@@ -278,5 +278,7 @@ export default {
   "Your daily gift is waiting at the daycare.": "Günlük hediyen kreşte seni bekliyor.",
   "{0} misses you. Pop by with a treat?": "{0} seni özledi. Bir ikramla uğrar mısın?",
   "The puppies are waiting for you. Time to open the doors?": "Yavrular seni bekliyor. Kapıları açma vakti mi?",
-  "waiting": "bekliyor"
+  "waiting": "bekliyor",
+  "{0}: tap a waiting dog, then the room.": "{0}: önce bekleyen bir köpeğe, sonra odaya dokun.",
+  "Tap the dog so it finishes faster!": "Köpeğe dokun, daha çabuk bitsin!"
 };

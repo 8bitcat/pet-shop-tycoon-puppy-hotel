@@ -201,7 +201,7 @@ function koTick(){
 export function tips(id, txt, knId){ if(S.tips[id] || !S.guide.klar) return; S.tips[id] = true; T.tipsNu = { txt, knId, t: C.t }; spara(); }
 function ritaTips(){
   const tp = T.tipsNu; if(!tp || C.modal) return;
-  const k = tp.knId ? C.KN.filter((q) => q.id === tp.knId).pop() : null; if(tp.knId && !k) return;   // bara där knappen den pekar på finns
+  const k = tp.knId ? C.KN.filter((q) => (tp.knId instanceof RegExp ? tp.knId.test(q.id) : q.id === tp.knId)).pop() : null; if(tp.knId && !k) return;   // bara där knappen den pekar på finns
   if(tp.sedd == null) tp.sedd = C.t; const t0 = tp.sedd; if(C.t - t0 > 7){ T.tipsNu = null; return; }
   const w = Math.min(C.W - 32, 300), rad = radbryt(tp.txt, w - 24, 14), h = rad.length * 18 + 22;
   let y = k ? k.y - h - 22 : C.H / 2, x = k ? Math.max(16, Math.min(C.W - w - 16, k.x + k.w / 2 - w / 2)) : (C.W - w) / 2;
@@ -290,12 +290,13 @@ function ritaStation(id, p){
     const pl = G.platser(id, n), hundar = T.dag ? T.dag.gaster.filter((q) => q.paStation === id) : [];
     for(const q of hundar){ const [px, py] = pl[q.plats] || pl[0]; ritaPaStation(q, id, x + px * 2, y + py * 2); }
     bild(G.stationFram(id, n, fi), x, y);
+    // stationens yta först, hundarnas «hjälp till»-ytor efter, så att de ligger överst (u2, a4)
+    kn('st_' + id, x, y, p.w, p.h, () => tryckStation(id));
     for(const q of hundar){ const [px, py] = pl[q.plats] || pl[0]; ritaStationOvan(q, id, x + px * 2, y + py * 2); }
     if(b && b.klar > nu) ritaBygger(x, y, b);
     etikettSt(L(d.namn), x + 8, y + 18, passar && ledig(id) >= 0);
     if(T.felSt?.id === id && C.t - T.felSt.t < 0.4 && Math.floor((C.t - T.felSt.t) * 10) % 2 === 0){ g.fillStyle = 'rgba(232,96,76,0.35)'; g.fillRect(x, y, p.w, p.h); }
     if(passar){ g.strokeStyle = Math.sin(C.t * 8) > 0 ? '#f6d050' : '#a8d65a'; g.lineWidth = 4; g.strokeRect(x + 2, y + 2, p.w - 4, p.h - 4); }
-    kn('st_' + id, x, y, p.w, p.h, () => tryckStation(id));
   } else if(b && b.klar > nu){ bild(G.stationTom(id), x, y); ritaBygger(x, y, b); etikettSt(L(d.namn), x + 8, y + 18);
     kn('st_' + id, x, y, p.w, p.h, () => { ljud('klick'); toast(L(['{0} is being built.', '{0} byggs.'], L(d.namn)), 'bygg'); });
   } else if(T.avtack?.id === id && C.t - T.avtack.t < 1.4){   // K18: låset faller och stationen avtäcks
@@ -352,7 +353,8 @@ function ritaStationOvan(q, id, px, py){
   if(id === 'fon'){ const c = G.luft(f4); bild(c, x - 44, y - 34); }
   // hur länge till: en liten stapel ovanför
   const d = D.STATIONER[id].tid; matare(x - 22, y - 62, 44, 6, 1 - q.kvar / d, 'gul');
-  kn('hjalp_' + q.id, x - 30, y - 56, 60, 60, () => hjalpTill(q, x, y));
+  // med en vald eller dragen hund går trycket till stationen (dit hunden ska), annars hjälper det hunden på platsen
+  if(T.val == null && !T.drag && T.dag?.fas === 'dag') kn('hjalp_' + q.id, x - 30, y - 56, 60, 60, () => hjalpTill(q, x, y));
 }
 function ritaAgare(a){
   const fi = Math.floor(C.t * 7 + a.v) % 4, anim = a.vinka > 0 ? 'vinka' : 'walk';
@@ -438,6 +440,8 @@ function valjGast(gs){ if(T.dag?.fas !== 'dag') return; ljud('voff'); T.val = T.
 function tryckStation(id){
   const gs = T.val != null ? gast(T.val) : null;
   if(gs){ skicka(gs, id); return; }
+  // u2: mitt under dagen öppnas ingen ruta (klockan hade gått vidare bakom den), bara en lapp
+  if(T.dag?.fas === 'dag'){ ljud('klick'); toast(L(['{0}: tap a waiting dog, then the room.', '{0}: tryck på en hund som väntar och sedan på rummet.'], L(D.STATIONER[id].namn)), 'st_' + id); return; }
   ljud('klick'); M.oppna('stationInfo', { id });
 }
 // Tryck på en hund som är på en station: hjälp till, så går det lite fortare (K20: puff och ljud)
@@ -454,7 +458,7 @@ export function geGodis(){
 }
 
 function dagTick(dt){
-  const d = T.dag; if(!d || C.modal?.typ === 'paus') return;
+  const d = T.dag; if(!d || C.modal) return;   // m18: dagen står still medan en ruta är öppen (Paus, Bygg, Butik …)
   if(d.fas === 'dag'){
     const guideVantar = d.guide && S.guide.steg < GS.VANTA;
     const vantande = d.gaster.filter((q) => q.inne && !q.ute && !q.paStation && q.behov.length && !(q.mal && Math.hypot(q.mal.x - q.x, q.mal.y - q.y) > 2));
@@ -476,7 +480,9 @@ function dagTick(dt){
       if(q && Math.random() < dt * 0.6){ skicka(q, D.BEHOV[q.behov[0]].station, true); T.skotareT = 2.5; T.skotareX = 250 + Math.random() * 60; } } }
     // stationerna
     for(const q of d.gaster) if(q.paStation){
-      if(q.mal && q.malW){ const dx = q.mal.x - q.sx, dy = q.mal.y - q.sy, l = Math.hypot(dx, dy), f = 260 * dt; if(l <= f){ q.sx = q.mal.x; q.sy = q.mal.y; q.malW = false; } else { q.sx += dx / l * f; q.sy += dy / l * f; } continue; }
+      if(q.mal && q.malW){ const dx = q.mal.x - q.sx, dy = q.mal.y - q.sy, l = Math.hypot(dx, dy), f = 260 * dt; if(l <= f){ q.sx = q.mal.x; q.sy = q.mal.y; q.malW = false;
+          // u2: första gången en hund står på en station visar en hand och en lapp att man kan hjälpa till
+          if(!d.guide) tips('hjalp', L(['Tap the dog so it finishes faster!', 'Tryck på hunden så blir den klar fortare!']), /^hjalp_/); } else { q.sx += dx / l * f; q.sy += dy / l * f; } continue; }
       if(q.skaka > 0){ q.skaka -= dt; if(q.skaka <= 0) stationKlar2(q); continue; }
       q.kvar -= dt * (d.fart > 1 ? 2.5 : 1);
       if(q.kvar <= 0){ if(q.paStation === 'bad' || q.paStation === 'pool'){ q.skaka = 0.7; ljud('skak'); } else stationKlar2(q); }

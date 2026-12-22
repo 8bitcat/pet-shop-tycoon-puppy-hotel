@@ -278,5 +278,7 @@ export default {
   "Your daily gift is waiting at the daycare.": "Dein Tagesgeschenk wartet in der Tagesstätte.",
   "{0} misses you. Pop by with a treat?": "{0} vermisst dich. Schaust du mit einem Leckerli vorbei?",
   "The puppies are waiting for you. Time to open the doors?": "Die Welpen warten auf dich. Zeit, die Türen zu öffnen?",
-  "waiting": "warten"
+  "waiting": "warten",
+  "{0}: tap a waiting dog, then the room.": "{0}: Tippe einen wartenden Hund an, dann den Raum.",
+  "Tap the dog so it finishes faster!": "Tippe den Hund an, dann ist er schneller fertig!"
 };

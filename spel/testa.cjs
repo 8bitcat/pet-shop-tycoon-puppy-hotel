@@ -75,7 +75,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
 
   // ---- dag 2: öppna, dra varje hund till rätt station, kvällen ----
   await tryck(/^navOppna$/, 800);
-  let tid0 = Date.now(), dragna = 0;
+  let tid0 = Date.now(), dragna = 0, hjalpProvad = false;
   while(Date.now() - tid0 < 90000){
     const s = await S(); if(s.fas !== 'dag') break;
     const g = await p.evaluate(() => window.SPEL.gaster());
@@ -84,6 +84,14 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     for(const q of g.filter((q) => q.inne && !q.st && q.behov.length)){
       const a = k.find((x) => x.id === 'hund_' + q.namn), st = k.find((x) => x.id === 'st_' + BEH[q.behov[0]]);
       if(a && st){ await dra(a, st); dragna++; await p.waitForTimeout(250); if(dragna === 2) await bild('dag-hund-pa-station'); break; }
+    }
+    // u2/a4: ett tryck på en hund på en station hjälper till (ingen ruta öppnas, tiden kortas)
+    if(!hjalpProvad){ const h = (await kn()).filter((x) => x.id.startsWith('hjalp_')).pop();
+      if(h){ hjalpProvad = true; const id = +h.id.slice(6), fore = (await p.evaluate(() => window.SPEL.gaster())).find((q) => q.id === id)?.kvar;
+        await p.mouse.click(h.x + h.w / 2, h.y + h.h / 2); await p.waitForTimeout(30);
+        const efter = (await p.evaluate(() => window.SPEL.gaster())).find((q) => q.id === id)?.kvar, s2 = await S(); await bild('dag-hjalp-till');
+        console.log('hjälp till:', fore?.toFixed(2), '→', efter?.toFixed(2), s2.modal ? 'ruta ' + s2.modal : 'ingen ruta ✓');
+        if(s2.modal) fel.push('tryck på hunden på stationen öppnade rutan ' + s2.modal); if(!(fore - efter > 0.4)) fel.push('hjälp till kortade inte tiden'); }
     }
     if(dragna === 1) await bild('dag-lobbyn');
     await p.waitForTimeout(400);

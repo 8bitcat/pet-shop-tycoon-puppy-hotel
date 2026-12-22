@@ -123,3 +123,8 @@ först när Apple har godkänt 1.0.
   sin plats medan den är på en station, så att den alltid kommer tillbaka dit. Hundar som är klara lägger sig och vilar
   vid väggen bakom raden (utan namn och tryckyta), eftersom de annars hade tagit platserna. Hundskötaren står vid disken
   (x 350) så att han inte skymmer den femte platsen. Testet kollar nivå 10 med tio hundar: högst fem i raden, 0 överlapp.
+- **u2 + m18 + a4 (hjälp till):** stationens tryckyta registreras före hundarnas, så att ett tryck på en hund på en
+  station hjälper till (glitter, pip, −0,6 s). Är en hund vald eller dras den går trycket till stationen som förut.
+  Första gången en hund står på en station visar ett engångstips med hand «Tryck på hunden så blir den klar fortare!».
+  Under dagen öppnar ett tryck på en station utan vald hund ingen ruta, bara en lapp, och dagen står still medan
+  vilken ruta som helst är öppen (inte bara Paus). Testet trycker på en hund på en station: ingen ruta, tiden kortas.

@@ -278,5 +278,7 @@ export default {
   "Your daily gift is waiting at the daycare.": "Je dagelijkse cadeau wacht in de opvang.",
   "{0} misses you. Pop by with a treat?": "{0} mist je. Even langskomen met een snoepje?",
   "The puppies are waiting for you. Time to open the doors?": "De puppy's wachten op je. Tijd om de deuren te openen?",
-  "waiting": "wachten"
+  "waiting": "wachten",
+  "{0}: tap a waiting dog, then the room.": "{0}: tik op een wachtende hond en dan op de ruimte.",
+  "Tap the dog so it finishes faster!": "Tik op de hond, dan is hij sneller klaar!"
 };

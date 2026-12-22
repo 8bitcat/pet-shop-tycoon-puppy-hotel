@@ -278,5 +278,7 @@ export default {
   "Your daily gift is waiting at the daycare.": "Päivän lahjasi odottaa hoitolassa.",
   "{0} misses you. Pop by with a treat?": "{0} kaipaa sinua. Pistäydy herkun kanssa?",
   "The puppies are waiting for you. Time to open the doors?": "Pennut odottavat sinua. Aika avata ovet?",
-  "waiting": "odottaa"
+  "waiting": "odottaa",
+  "{0}: tap a waiting dog, then the room.": "{0}: napauta odottavaa koiraa ja sitten huonetta.",
+  "Tap the dog so it finishes faster!": "Napauta koiraa, niin se on nopeammin valmis!"
 };

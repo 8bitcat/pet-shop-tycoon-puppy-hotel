@@ -278,5 +278,7 @@ export default {
   "Your daily gift is waiting at the daycare.": "Hadiah harian kamu menanti di taska.",
   "{0} misses you. Pop by with a treat?": "{0} rindu kamu. Singgah bawa snek?",
   "The puppies are waiting for you. Time to open the doors?": "Anak anjing menunggu kamu. Masa buka pintu?",
-  "waiting": "menunggu"
+  "waiting": "menunggu",
+  "{0}: tap a waiting dog, then the room.": "{0}: ketik anjing yang menunggu, kemudian biliknya.",
+  "Tap the dog so it finishes faster!": "Ketik anjing itu supaya cepat siap!"
 };
