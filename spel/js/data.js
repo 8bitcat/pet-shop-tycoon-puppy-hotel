@@ -192,6 +192,18 @@ export const UTST = { veckodag: 6, bas: 11, perNiva: 1.3, spridning: 8, palsDaga
   texter: { kvar: ['Only dogs on the podium win the show rosette.', 'Bara hundar på prispallen vinner utställningsrosetten.'] } };
 // s10: kvällspromenaden längs stranden, en gång om dagen efter att dagiset stängt. sek = promenadens längd, fart = hur
 // fort stranden rullar (punkter/s), var = sekunder mellan sakerna i sanden. Varje sak är värd mynt × (1 + perNiva × nivån).
+// s11: inredningen av lobbyn (Bygg → Inredning), från nivå 4 (Tassbo dagis). Det första valet i varje sort är dagisets
+// eget och kostar inget. Köpt inredning är kvar och kan bytas fritt.
+export const INREDNING = { niva: 3, ordning: ['tapet', 'golv', 'matta', 'lampa'], kat: {
+  tapet: { namn: ['Wallpaper', 'Tapet'], val: [{ id: 'standard', namn: ['Cream boards', 'Gräddvita brädor'], pris: 0 }, { id: 'rosa', namn: ['Pink dots', 'Rosa prickar'], pris: 2500 },
+    { id: 'bla', namn: ['Blue stripes', 'Blå ränder'], pris: 4000 }, { id: 'gron', namn: ['Mint paws', 'Mintgröna tassar'], pris: 6500 }, { id: 'guld', namn: ['Golden stars', 'Gyllene stjärnor'], pris: 9000 }] },
+  golv: { namn: ['Floor', 'Golv'], val: [{ id: 'standard', namn: ['Oak planks', 'Ekplankor'], pris: 0 }, { id: 'ljus', namn: ['Birch', 'Björk'], pris: 3000 },
+    { id: 'mork', namn: ['Walnut', 'Valnöt'], pris: 5000 }, { id: 'klinker', namn: ['Terracotta tiles', 'Klinker'], pris: 8000 }, { id: 'rutor', namn: ['Checkered tiles', 'Rutigt kakel'], pris: 12000 }] },
+  matta: { namn: ['Rug', 'Matta'], val: [{ id: 'standard', namn: ['Red rug', 'Röd matta'], pris: 0 }, { id: 'bla', namn: ['Blue rug', 'Blå matta'], pris: 1500 },
+    { id: 'mossa', namn: ['Leaf rug', 'Lövmatta'], pris: 2500 }, { id: 'randig', namn: ['Rainbow rug', 'Regnbågsmatta'], pris: 4000 }, { id: 'ben', namn: ['Bone rug', 'Benmatta'], pris: 6000 }] },
+  lampa: { namn: ['Lamps', 'Lampor'], val: [{ id: 'ingen', namn: ['No lamps', 'Inga lampor'], pris: 0 }, { id: 'lykta', namn: ['Lanterns', 'Lyktor'], pris: 2000 },
+    { id: 'klot', namn: ['Paper lamps', 'Papperslampor'], pris: 3500 }, { id: 'slinga', namn: ['String lights', 'Ljusslinga'], pris: 6000 }, { id: 'krona', namn: ['Chandelier', 'Ljuskrona'], pris: 15000 }] },
+} };
 export const PROMENAD = { sek: 45, fart: 46, var: 1.4, perNiva: 0.25, hundar: 3, saker: { pinne: { mynt: 6, vikt: 5 }, snacka: { mynt: 10, vikt: 4 }, stjarna: { mynt: 25, vikt: 1 } } };
 
 // ---------- köpen ----------

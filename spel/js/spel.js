@@ -296,6 +296,17 @@ export const promenadRedo = () => S.guide.klar && S.hundar.length >= D.PROMENAD.
 export const promenadHundar = () => [...S.hundar].sort((a, b) => (b.stamgast ? 1 : 0) - (a.stamgast ? 1 : 0) || (b.vanskap | 0) - (a.vanskap | 0) || b.id - a.id).slice(0, D.PROMENAD.hundar);
 export function promenadKlar(m, n){ if(S.promenad?.datum === idagStr()) return false; mynt(m, 'gava'); S.promenad = { datum: idagStr(), mynt: m, saker: n };
   P.h('promenad', { mynt: m, saker: n }); spara(); return true; }
+// ---------- s11: inredningen av lobbyn ----------
+// S.inred: valet i varje sort (tapet, golv, matta, lampa) och det som är köpt (agt). Det första valet i varje sort är gratis.
+export const inred = () => S.inred || (S.inred = { tapet: 'standard', golv: 'standard', matta: 'standard', lampa: 'ingen', agt: {} });
+export const inredOppen = () => S.guide.klar && S.niva >= D.INREDNING.niva;
+export const inredAger = (kat, id) => { const v = D.INREDNING.kat[kat]?.val.find((q) => q.id === id); return !!v && (!v.pris || !!inred().agt[kat + ':' + id]); };
+export function inredVal(kat, id){
+  const v = D.INREDNING.kat[kat]?.val.find((q) => q.id === id); if(!v || !inredOppen()) return null; const r = inred();
+  if(inredAger(kat, id)){ r[kat] = id; spara(); return 'valt'; }
+  if(!betala(v.pris, 'inred_' + kat)) return null;
+  r.agt[kat + ':' + id] = true; r[kat] = id; P.h('inredning', { kat, id, pris: v.pris }); spara(); return 'kopt';
+}
 export function hamtaTillbaka(){ const t = S.tillbaka; if(!t) return false; mynt(500, 'gava'); S.godisExtra = (S.godisExtra | 0) + 3; S.tillbaka = null; P.h('tillbaka_gava', { dagar: t.dagar }); spara(); return true; }
 
 // ---------- K14: engångstips med pil ----------
@@ -346,11 +357,13 @@ function ritaDagis(dt){
   g.save(); g.beginPath(); g.rect(0, t0 - 6, C.W, t1 - t0 + 12); g.clip();
   // golvet
   const ty0 = Math.floor((cam.y - 8) / 32), ty1 = Math.ceil((cam.y + t1 - t0 + 8) / 32), tx1 = Math.ceil(C.W / 32) + 1;
-  for(let ty = ty0; ty <= ty1; ty++) for(let tx = -1; tx <= tx1; tx++) bild(G.golv(tx, ty), (ox() % 32) + tx * 32, wy(ty * 32));
+  const ri = inred();   // s11: tapeten, golvet, mattan och lamporna spelaren har valt
+  for(let ty = ty0; ty <= ty1; ty++) for(let tx = -1; tx <= tx1; tx++) bild(G.golv(tx, ty, ri.golv), (ox() % 32) + tx * 32, wy(ty * 32));
   // lobbyn och dörren
   const ly = wy(0);
   const tm = T.tema ? D.TEMAN[T.tema] : null, dl = dagFas() === 'kvall' || dagFas() === 'klar' ? 'kvall' : dagFas() === 'dag' ? 'oppen' : 'stangd';
-  bild(G.lobby(187, !!tm?.gran), lobbyX(0), ly);
+  bild(G.lobby(187, !!tm?.gran, ri.tapet, ri.golv, ri.matta), lobbyX(0), ly);
+  if(ri.lampa && ri.lampa !== 'ingen') bild(G.lampor(187, ri.lampa, Math.floor(C.t * 1.5)), lobbyX(0), ly);
   // a10: på morgonen slås dörren upp i två bilder, och på kvällen tonas kvällshimlen in med ljuset (kvallAndel)
   const du = T.dorrT != null ? C.t - T.dorrT : 9, dd = dl === 'oppen' && du < 0.2 ? (du < 0.1 ? 'glipa' : 'halv') : dl, ka0 = kvallAndel();
   if(dd === 'kvall' && ka0 < 1){ bild(G.dorr('oppen', (tm?.sno || (tm?.regn ? 'regn' : false))), lobbyX(8), ly + 8); g.globalAlpha = ka0; bild(G.dorr('kvall', (tm?.sno || (tm?.regn ? 'regn' : false))), lobbyX(8), ly + 8); g.globalAlpha = 1; }
@@ -803,6 +816,7 @@ function avslutaDag(){
 export function nyMorgon(){
   T.dag = null; T.agare = []; T.sk = null; C.modal = null; musik('morgon'); cam.y = 0; T.kam = null; spara();
   if(!S.guide.klar && S.guide.steg === GS.KVALL) guideSteg(GS.BYGG);
+  if(inredOppen() && S.tips.stam) tips('inred', L(['New in Build: Decor. Wallpaper, floors, rugs and lamps for your lobby.', 'Nytt i Bygg: Inredning. Tapeter, golv, mattor och lampor till lobbyn.']), 'navBygg');   // s11
   if(promenadRedo() && S.tips.stam) tips('promenad', L(['Three dogs are waiting for the evening walk on the beach!', 'Tre hundar väntar på kvällspromenaden längs stranden!']), 'sidPromenad');   // s10
   // K23: startpaketet en gång efter en bra dag, från pass 3, aldrig efter en dålig dag
   if(S.guide.klar && stamgaster().length && !S.tips.stam) tips('stam', L(['Happy dogs become regulars and come back on their own weekday. See them in Dogs.', 'Glada hundar blir stamgäster och kommer tillbaka på sin egen veckodag. Se dem under Hundar.']), 'navHundar');
@@ -1093,7 +1107,7 @@ M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, mal
   guideStart, guideHoppa, startpaketAktivt, stationKlar, stationOppen, platser, totalPlatser, byggerNu, nastaPris, nastaTid, stamgaster, maxVanskap,
   vanskapSumma, antalRaser, tricks, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
   temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt,
-  idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta, promenadHundar, promenadKlar });
+  idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta, promenadHundar, promenadKlar, inred, inredOppen, inredAger, inredVal });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
@@ -1117,5 +1131,5 @@ requestAnimationFrame(loop);
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
   cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
-  utstAnmal, utstPoang, utstIdag, promenadRedo,
+  utstAnmal, utstPoang, utstIdag, promenadRedo, inredVal,
   spara, notiser: () => P.notisPlan(), rastLeksak, nyHund, rasordning: () => D.RASORDNING.slice(), betalning: (id) => betalning(T.dag.gaster.find((q) => q.id === id)), tricks: (id) => tricks(hund(id)), mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };

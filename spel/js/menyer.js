@@ -282,6 +282,19 @@ const TYPER = {
         knapp('lastSpa', x, y + 170, w, 48, L(['{0} · {1}', '{0} · {1}'], L(D.KOP.spa.namn), P.prisText('spa')), async () => { if(await kopa('spa', 'station') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_spa' }); } }, visaSpa ? 300 : 246); },
   bygg(m){
     const s = S(), rader = [];
+    // s11: fliken Inredning (tapet, golv, matta, lampor) från nivå 4
+    const flikar = F.inredOppen() ? [['st', L(['Stations', 'Stationer'])], ['inred', L(['Decor', 'Inredning'])]] : null;
+    if(flikar && m.flik === 'inred'){ const r = F.inred();
+      rader.push(R(40, (x, y, w) => stycke(L(['Make the lobby your own. Everything you buy stays, and you can switch back any time.', 'Gör lobbyn till din egen. Det du köper blir kvar, och du kan byta tillbaka när du vill.']), x, y + 16, w, { storlek: 12, farg: FARG.gra })));
+      for(const kat of D.INREDNING.ordning){ const k = D.INREDNING.kat[kat];
+        rader.push(R(34, (x, y) => text(L(k.namn), x + 4, y + 26, { storlek: 16, farg: FARG.text })));
+        for(const v of k.val){ const ager = F.inredAger(kat, v.id), vald = r[kat] === v.id;
+          rader.push(R(60, (x, y, w) => rad(x, y, w, 58, G.inredProv(kat, v.id), L(v.namn), vald ? L(['In use', 'Används']) : ager ? L(['Yours', 'Din']) : '', vald ? '✓' : ager ? L(['Use', 'Använd']) : tal(v.pris),
+            () => { if(vald) return; const res = F.inredVal(kat, v.id); if(res){ ljud(res === 'kopt' ? 'kop' : 'klick'); if(res === 'kopt'){ F.fest(C.W / 2, C.H / 3); toast(L(['New in the lobby: {0}!', 'Nytt i lobbyn: {0}!'], L(v.namn)), 'bygg'); } } },
+            { id: 'inred_' + kat + '_' + v.id, markerad: vald, farg: ager ? 'gron' : 'gul', knappIkon: ager ? null : 'mynt', knappAv: !ager && s.mynt < v.pris,
+              nar: () => { const saknas = Math.ceil(v.pris - s.mynt); P.h('pengar_racker_inte', { saknas, varfor: 'inred_' + kat }); oppna('brist', { saknas }); } }))); } }
+      ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true, flikar });
+      return; }
     rader.push(R(40, (x, y, w) => stycke(L(['More places = more dogs at once. More stations = new needs and better pay.', 'Fler platser = fler hundar samtidigt. Fler stationer = nya behov och bättre betalt.']), x, y + 16, w, { storlek: 12, farg: FARG.gra })));
     for(const id of D.STATIONORDNING){ const d = D.STATIONER[id], las = !F.stationOppen(id), n = F.platser(id), pris = F.nastaPris(id), bygger = F.byggerNu(id);
       rader.push(R(96, (x, y, w) => { C.g.fillStyle = m.id === id ? 'rgba(246,208,80,0.28)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(x, y + 2, w, 92);
@@ -294,7 +307,7 @@ const TYPER = {
             nar: () => { const saknas = Math.ceil(pris - s.mynt); P.h('pengar_racker_inte', { saknas, varfor: 'bygg_' + id }); oppna('brist', { saknas }); } });
         stycke(L(d.text), x + 46, y + 74, w - 56, { storlek: 11, farg: FARG.gra, rad: 13 }); })); }
     if(kopTillat() && !s.kop.spa && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { visat(m, 'spa', 'bygg'); rad(x, y, w, 78, 'kop_spa', L(D.KOP.spa.namn), L(['Grooming table and pool right away', 'Trimbord och pool direkt']), P.prisText('spa'), () => kopa('spa', 'bygg'), { id: 'byggSpa', farg: 'gul' }); }));
-    ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true });
+    ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true, flikar });
     if(m.id && !m.skrollad){ m.skrollad = true; const i = D.STATIONORDNING.indexOf(m.id); m.sk = Math.min(m.skMax, Math.max(0, 40 + i * 96 - 60)); }
   },
   // ---------- godiset ----------

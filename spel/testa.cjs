@@ -296,6 +296,26 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     if(Math.round(r.m - m0) !== pm.mynt || !r.pr || r.modal || r.redo) fel.push('promenadens belöning: ' + JSON.stringify([m0, pm, r]));
     await p.waitForTimeout(300); if((await kn()).some((q) => q.id === 'sidPromenad')) fel.push('Promenad syns kvar efter dagens promenad'); }
 
+  // ---- s11: inredningen – fliken i Bygg, köpa, byta tillbaka gratis, för lite mynt och lobbyn med allt nytt ----
+  { const n0 = await p.evaluate(() => { const s = window.SPEL.S(), n = s.niva; s.niva = Math.max(n, 3); s.mynt += 40000; window.SPEL.C.modal = null; window.SPEL.T.tipsNu = null; return n; });
+    await tryck(/^navBygg$/, 500); await bild('inred-bygg-flikar'); await tryck(/^flik_inred$/, 400); await bild('inred-lista');
+    const m0 = await p.evaluate(() => window.SPEL.S().mynt);
+    await tryck(/^inred_tapet_guld_k$/, 500); await tryck(/^inred_golv_ljus_k$/, 500);
+    const a = await p.evaluate(() => { const s = window.SPEL.S(); return { r: JSON.parse(JSON.stringify(s.inred)), m: s.mynt }; });
+    console.log('inredningen: köpt', JSON.stringify(a.r), '−' + Math.round(m0 - a.m), 'mynt');
+    if(a.r.tapet !== 'guld' || a.r.golv !== 'ljus' || Math.round(m0 - a.m) !== 12000) fel.push('inredningen: köpet ' + JSON.stringify([m0, a]));
+    await tryck(/^inred_tapet_standard_k$/, 300); await tryck(/^inred_tapet_guld_k$/, 300);
+    const b2 = await p.evaluate(() => { const s = window.SPEL.S(); return { t: s.inred.tapet, m: s.mynt }; }); if(b2.t !== 'guld' || b2.m !== a.m) fel.push('inredningen: byta tillbaka kostade eller fungerade inte ' + JSON.stringify(b2));
+    await bild('inred-kopt');
+    const ok = await p.evaluate(() => [window.SPEL.inredVal('matta', 'ben'), window.SPEL.inredVal('lampa', 'slinga')]); if(ok.includes(null)) fel.push('inredningen: matta/lampa ' + JSON.stringify(ok));
+    await p.evaluate(() => { const s = window.SPEL.S(); window.__m = s.mynt; s.mynt = 100; }); await tryck(/^inred_golv_klinker_k$/, 400);
+    if((await S()).modal !== 'brist') fel.push('inredningen: för lite mynt öppnade inte bristrutan (' + (await S()).modal + ')');
+    await p.evaluate(() => { window.SPEL.S().mynt = window.__m; window.SPEL.C.modal = null; }); await p.waitForTimeout(500); await bild('inred-lobby');
+    await p.evaluate(() => { const r = window.SPEL.S().inred; r.tapet = 'rosa'; r.golv = 'rutor'; r.matta = 'randig'; r.lampa = 'krona'; }); await p.waitForTimeout(300); await bild('inred-lobby-2');
+    await p.evaluate(() => { const r = window.SPEL.S().inred; r.tapet = 'gron'; r.golv = 'klinker'; r.matta = 'mossa'; r.lampa = 'klot'; }); await p.waitForTimeout(300); await bild('inred-lobby-3');
+    await p.evaluate(() => { const r = window.SPEL.S().inred; r.tapet = 'bla'; r.golv = 'mork'; r.matta = 'bla'; r.lampa = 'lykta'; }); await p.waitForTimeout(300); await bild('inred-lobby-4');
+    await p.evaluate((n) => { const s = window.SPEL.S(); s.niva = n; s.inred = { tapet: 'standard', golv: 'standard', matta: 'standard', lampa: 'ingen', agt: s.inred.agt }; }, n0); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;

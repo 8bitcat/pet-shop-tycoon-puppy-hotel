@@ -336,3 +336,13 @@ först när Apple har godkänt 1.0.
   trycker Hämta i slutrutan. Första gången visar en ruta vad man ska göra och handen pekar på en sak. Mätningen får
   `promenad`. Notisen «Tre hundar väntar på kvällspromenaden» är inte inlagd, eftersom notiserna ligger i
   `plattform.js` som Game Center-spåret ändrar just nu. Den får läggas till när det spåret är klart.
+- **s11 (inredningen):** Bygg får två flikar, «Stationer» och «Inredning», från nivå 4 (Tassbo dagis, `D.INREDNING.niva`),
+  och ett engångstips pekar på Bygg. I Inredning finns fyra sorter med fem val var: tapet (gräddvita brädor, rosa
+  prickar, blå ränder, mintgröna tassar, gyllene stjärnor), golv (ek, björk, valnöt, klinker, rutigt kakel), matta
+  (röd, blå, löv, regnbåge, ben) och lampor (inga, lyktor, papperslampor, ljusslinga som blinkar, ljuskrona). Det första
+  valet i varje sort är dagisets eget och gratis. De andra kostar 1 500–15 000 mynt, så att det finns något att lägga
+  mynten på också efter Tassbo Grand. Köpt inredning blir kvar och kan bytas fritt (`S.inred`). Tapeten, golvet och
+  mattan ritas i lobbyn (`G.lobby`), och golvet också mellan rummen (`G.golv`). Rummens egna golv är som förut.
+  Lamporna ritas ovanpå lobbyn (`G.lampor`). Varje val har en provbild i listan (`G.inredProv`). För lite mynt ger
+  bristrutan, som för stationerna. Mätningen får `inredning`. På morgonen täcker lappen med dagens gäster mitten av
+  väggen, så en del av lamporna och tapeten syns först när dagen börjar.
