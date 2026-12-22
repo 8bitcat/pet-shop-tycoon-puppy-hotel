@@ -1,5 +1,5 @@
 export default {
-  "{0} is ready!": "{0} is klaar!",
+  "Built: {0}!": "Klaar: {0}!",
   "Not enough coins": "Te weinig munten",
   "Care for {0} dogs": "Verzorg {0} honden",
   "Earn {0} hearts": "Verdien {0} hartjes",

@@ -1,5 +1,5 @@
 export default {
-  "{0} is ready!": "{0} er klar!",
+  "Built: {0}!": "Bygget: {0}!",
   "Not enough coins": "Ikke nok mynter",
   "Care for {0} dogs": "Ta vare på {0} hunder",
   "Earn {0} hearts": "Tjen {0} hjerter",

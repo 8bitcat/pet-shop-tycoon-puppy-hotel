@@ -1,5 +1,5 @@
 export default {
-  "{0} is ready!": "{0} on valmis!",
+  "Built: {0}!": "Valmis: {0}!",
   "Not enough coins": "Kolikot eivät riitä",
   "Care for {0} dogs": "Hoida {0} koiraa",
   "Earn {0} hearts": "Ansaitse {0} sydäntä",

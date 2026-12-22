@@ -139,7 +139,7 @@ const TYPER = {
     const typ = m.del || 'rosett';
     const huvud = (x, y, w) => {
       C.g.fillStyle = 'rgba(246,208,80,0.25)'; C.g.fillRect(x, y + 4, w, 112);
-      const c = F.hundBild(h, { anim: 'glad', fi: Math.floor(C.t * 5) % 4 }); C.g.imageSmoothingEnabled = false; C.g.drawImage(c, x + 24, y + 112 - c.height * 3, c.width * 3, c.height * 3);
+      const c = F.hundBild(h, { anim: 'glad', fi: Math.floor(C.t * 5) % 4 }); bild(G.hundSkugga(22), x + 48, y + 104); bildFot(c, x + 70, y + 108);
       text(h.namn, x + 140, y + 36, { storlek: 18, max: w - 150 }); text(rasNamn(h), x + 140, y + 56, { storlek: 13, farg: FARG.gra, max: w - 150 });
       text(L(['Dressed-up dogs pay +15 %', 'Uppklädda hundar betalar +15 %']), x + 140, y + 76, { storlek: 12, farg: FARG.gron, max: w - 150 });
       if(l.length > 1) knapp('garByt', x + 140, y + 82, 120, 32, L(['Next dog', 'Nästa hund']), () => { const i = l.indexOf(h); m.id = l[(i + 1) % l.length].id; ljud('voff'); }, { farg: 'brun', storlek: 13 });
@@ -379,4 +379,3 @@ const TYPER = {
       knapp('notisNej', x, y + 176, w, 40, L(['No thanks', 'Nej tack']), () => { C.modal = null; P.nejNotis(); }, { farg: 'vit', storlek: 13 }); }, 300, { las: true });
   },
 };
-void bildFot;

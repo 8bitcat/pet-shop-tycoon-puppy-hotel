@@ -1,5 +1,5 @@
 export default {
-  "{0} is ready!": "{0} sudah siap!",
+  "Built: {0}!": "Siap: {0}!",
   "Not enough coins": "Syiling tidak cukup",
   "Care for {0} dogs": "Jaga {0} anjing",
   "Earn {0} hearts": "Dapatkan {0} hati",

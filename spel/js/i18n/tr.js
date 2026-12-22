@@ -1,5 +1,5 @@
 export default {
-  "{0} is ready!": "{0} hazır!",
+  "Built: {0}!": "Hazır: {0}!",
   "Not enough coins": "Yeterli altın yok",
   "Care for {0} dogs": "{0} köpeğe bak",
   "Earn {0} hearts": "{0} kalp kazan",

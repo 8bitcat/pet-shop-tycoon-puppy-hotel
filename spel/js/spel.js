@@ -73,7 +73,7 @@ function byggKlart(id){
   if(S.st[id]) S.st[id].n = Math.min(D.STATIONER[id].max, S.st[id].n + 1); else S.st[id] = { n: 1 };
   delete S.bygger[id]; ljud('bygg');
   const r = stationRekt(id); if(r) fx({ typ: 'puff', x: r.x + r.w / 2, y: r.y + r.h - 8 });
-  if(S.guide.klar){ toast(L(['{0} is ready!', '{0} är klar!'], L(D.STATIONER[id].namn)), 'st_' + id); fest(C.W / 2, C.H * 0.45); }
+  if(S.guide.klar){ toast(L(['Built: {0}!', 'Klart: {0}!'], L(D.STATIONER[id].namn)), 'st_' + id); fest(C.W / 2, C.H * 0.45); }
   spara();
 }
 function byggTick(nu){ for(const id of Object.keys(S.bygger)) if(S.bygger[id].klar <= nu) byggKlart(id); }
