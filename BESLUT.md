@@ -166,3 +166,6 @@ först när Apple har godkänt 1.0.
   morgon, i övermorgon, dagen efter …), så guidens Bella, Otto och Kasper får tre olika dagar. Alla stamgäster som har
   sin veckodag kommer, och dagen blir större om det behövs (alltid minst en ny hund också). Förut kom bara två fast tre
   hade samma dag, och Hundboken lovade fel.
+- **m13 (fler behov):** en hund som vill fler saker efter den i bubblan har en liten röd lapp «+1», «+2» eller «+3» på
+  bubblans hörn (ritad i pixlar i `G.bubblaFler`, ingen text), så att det inte känns som ett fel när den kommer tillbaka
+  till lobbyn.

@@ -338,8 +338,9 @@ function ritaGast(gs, dt){
   bildFot(hundBild(gs.hund, { anim, fi, smutsig: gs.behov.includes('bad'), vat: gs.skaka > 0 }), sx, sy, gs.dir < 0);
   if(gs.skaka > 0){ const c = G.droppar(Math.floor(C.t * 10) % 4); bild(c, sx - c.width, sy - 46); }
   // behovet i en bubbla, och humöret som en liten stapel
-  if(!gar && gs.behov.length && !gs.ute){ const arg = gs.humor < 40, sk = arg ? Math.round(Math.sin(C.t * 30) * 1) * 2 : 0;
-    bild(G.bubbla(gs.behov[0], arg), sx + 4 + sk, sy - 70 + Math.round(Math.sin(C.t * 4 + gs.id) * 1) * 2); }
+  if(!gar && gs.behov.length && !gs.ute){ const arg = gs.humor < 40, sk = arg ? Math.round(Math.sin(C.t * 30) * 1) * 2 : 0, bx = sx + 4 + sk, by = sy - 70 + Math.round(Math.sin(C.t * 4 + gs.id) * 1) * 2;
+    bild(G.bubbla(gs.behov[0], arg), bx, by);
+    if(gs.behov.length > 1) bild(G.bubblaFler(gs.behov.length - 1), bx + 24, by - 6); }   // m13: «+1» = vill en sak till efter det här
   else if(!gar && !gs.behov.length && Math.sin(C.t * 0.8 + gs.id * 2) > 0.9) bild(G.bubbla('hjarta'), sx + 4, sy - 70);
   if(vilar) return;   // vilar vid väggen: inget namn, ingen stapel och ingen tryckyta
   if(gs.inne && !gs.ute && T.dag?.fas === 'dag' && gs.behov.length) matare(sx - 22, sy + 2, 44, 6, gs.humor / 100, gs.humor > 60 ? 'gron' : gs.humor > 35 ? 'gul' : 'rod');

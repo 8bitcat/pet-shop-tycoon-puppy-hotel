@@ -637,6 +637,10 @@ export const bubblaNamn = Object.keys(GLYF);
 export function bubbla(namn, arg){ return memo('bub' + namn + (arg ? 1 : 0), () => { const P = Pix(18, 18), k = arg ? ROD[1] : undefined;
   platta(P, 2, 1, 14, 12, [0xfffaec, 0xfff8ec, VITT[1]], k); P.rect(3, 12, 12, 1, arg ? ROD[1] : VITT[2]); P.rect(7, 13, 4, 1, arg ? ROD[1] : 0xfff8ec); P.rect(8, 13, 2, 1, 0xfff8ec); P.rect(8, 14, 2, 1, arg ? ROD[1] : 0xfff8ec); if(!arg) P.px(8, 15, VITT[1]);
   karta(P, 4, 2, GLYF[namn] || GLYF.utrop); return ut(P); }); }
+// m13: en liten röd lapp «+1» på bubblans hörn när hunden vill fler saker efter den här
+const SIFFROR = { '+': ['...', '.a.', 'aaa', '.a.', '...'], 1: ['.a.', 'aa.', '.a.', '.a.', 'aaa'], 2: ['aa.', '..a', '.a.', 'a..', 'aaa'], 3: ['aa.', '..a', '.a.', '..a', 'aa.'] };
+export function bubblaFler(n){ n = kl(n | 0, 1, 3); return memo('bubf' + n, () => { const P = Pix(11, 9);
+  platta(P, 1, 1, 9, 7, [ROD[0], ROD[1], ROD[2]]); karta(P, 2, 2, SIFFROR['+'], { a: 0xfff8ec }); karta(P, 6, 2, SIFFROR[n], { a: 0xfff8ec }); return ut(P); }); }
 export function skum(fi){ const f = (fi | 0) & 3; return memo('skum' + f, () => { const P = Pix(24, 10);
   for(let i = 0; i < 7; i++){ const x = 3 + i * 3 + ((i + f) & 1), y = 6 - ((i * 2 + f) % 3), r = (i + f) % 3 === 0 ? 2 : 1; P.ellips(x, y, r + 1, r, 0xffffff); P.px(x + 1, y + (r > 1 ? 1 : 0), 0xd0ecf8); }
   P.px(4 + f * 5, 1, 0xffffff); P.px(18 - f * 3, 2 - (f & 1), 0xd0ecf8); return ut(P); }); }
