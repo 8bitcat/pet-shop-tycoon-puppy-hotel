@@ -301,5 +301,7 @@ export default {
   "Present": "Kado",
   "It's snowing outside and the tree is up in the lobby! Until 6 January: a Christmas present and a Christmas task every day, and the Santa hat and the Christmas scarf are free in the Wardrobe.": "Di luar turun salju dan pohon Natal sudah ada di lobi! Sampai 6 Januari: kado Natal dan tugas Natal setiap hari, dan topi Sinterklas serta syal Natal gratis di Lemari.",
   "Santa hat": "Topi Sinterklas",
-  "Christmas scarf": "Syal Natal"
+  "Christmas scarf": "Syal Natal",
+  "{0} missed you!": "{0} kangen kamu!",
+  "You were away for {0} days. Here is a welcome-back gift:": "Kamu pergi selama {0} hari. Ini hadiah selamat datang kembali:"
 };

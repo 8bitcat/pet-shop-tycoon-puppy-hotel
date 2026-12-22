@@ -138,6 +138,18 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     const efter = await p.evaluate(() => { const t = window.SPEL.datum(null), s = window.SPEL.S(); return { t, luva: !!s.klader['luva:tomte'], duk: !!s.klader['halsduk:jul'] }; });
     console.log('efter julveckan:', JSON.stringify(efter)); if(efter.t || !efter.luva || !efter.duk) fel.push('efter julveckan: ' + JSON.stringify(efter)); await p.waitForTimeout(400); await bild('jul-efter'); }
 
+  // ---- s1: välkommen tillbaka efter 4 dagar borta, en gång per frånvaro ----
+  { const f0 = await p.evaluate(() => { const s = window.SPEL.S(); return { m: s.mynt, g: s.godisExtra | 0 }; });
+    await p.evaluate(() => window.SPEL.kollaTillbaka(Date.now() - 4 * 864e5));
+    for(let i = 0; i < 20 && (await S()).modal !== 'tillbaka'; i++) await p.waitForTimeout(150);
+    await bild('tillbaka-ruta'); if((await S()).modal !== 'tillbaka') fel.push('välkommen tillbaka-rutan öppnades inte');
+    await tryck(/^tillbakaTa$/, 600);
+    const f1 = await p.evaluate(() => { const s = window.SPEL.S(); return { m: s.mynt, g: s.godisExtra | 0, kvar: !!s.tillbaka }; });
+    console.log('välkommen tillbaka:', f1.m - f0.m, 'mynt,', f1.g - f0.g, 'godis', f1.kvar ? 'FEL (kvar)' : '✓');
+    if(Math.round(f1.m - f0.m) !== 500 || f1.g - f0.g !== 3 || f1.kvar) fel.push('välkommen tillbaka-gåvan: ' + JSON.stringify([f0, f1]));
+    await p.evaluate(() => window.SPEL.kollaTillbaka(Date.now() - 1 * 864e5)); await p.waitForTimeout(600);
+    if((await S()).modal === 'tillbaka') { fel.push('välkommen tillbaka efter bara en dag'); await stang(); } }
+
   // ---- nivåerna: hoppa upp nivå för nivå ----
   for(let i = 0; i < 9; i++){
     await p.evaluate(() => { const s = window.SPEL.S(); s.mynt += 2e6; window.SPEL.nastaNiva(true); window.SPEL.C.modal = null; });

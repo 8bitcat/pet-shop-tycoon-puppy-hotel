@@ -301,5 +301,7 @@ export default {
   "Present": "Presente",
   "It's snowing outside and the tree is up in the lobby! Until 6 January: a Christmas present and a Christmas task every day, and the Santa hat and the Christmas scarf are free in the Wardrobe.": "Está nevando lá fora e a árvore já está na recepção! Até 6 de janeiro: um presente de Natal e uma tarefa de Natal todo dia, e o gorro de Papai Noel e o cachecol de Natal são grátis em Roupas.",
   "Santa hat": "Gorro de Papai Noel",
-  "Christmas scarf": "Cachecol de Natal"
+  "Christmas scarf": "Cachecol de Natal",
+  "{0} missed you!": "{0} sentiu sua falta!",
+  "You were away for {0} days. Here is a welcome-back gift:": "Você ficou fora {0} dias. Aqui está um presente de boas-vindas:"
 };

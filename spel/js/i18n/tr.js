@@ -301,5 +301,7 @@ export default {
   "Present": "Hediye",
   "It's snowing outside and the tree is up in the lobby! Until 6 January: a Christmas present and a Christmas task every day, and the Santa hat and the Christmas scarf are free in the Wardrobe.": "Dışarıda kar yağıyor ve ağaç lobide! 6 Ocak'a kadar: her gün bir yılbaşı hediyesi ve bir yılbaşı görevi var, Noel Baba şapkası ve yılbaşı atkısı gardıropta bedava.",
   "Santa hat": "Noel Baba şapkası",
-  "Christmas scarf": "Yılbaşı atkısı"
+  "Christmas scarf": "Yılbaşı atkısı",
+  "{0} missed you!": "{0} seni özledi!",
+  "You were away for {0} days. Here is a welcome-back gift:": "{0} gündür yoktun. İşte bir hoş geldin hediyesi:"
 };

@@ -301,5 +301,7 @@ export default {
   "Present": "Joululahja",
   "It's snowing outside and the tree is up in the lobby! Until 6 January: a Christmas present and a Christmas task every day, and the Santa hat and the Christmas scarf are free in the Wardrobe.": "Ulkona sataa lunta ja kuusi on aulassa! 6. tammikuuta asti: joululahja ja joulutehtävä joka päivä, ja tonttulakki ja joulukaulaliina ovat ilmaisia Vaatekaapissa.",
   "Santa hat": "Tonttulakki",
-  "Christmas scarf": "Joulukaulaliina"
+  "Christmas scarf": "Joulukaulaliina",
+  "{0} missed you!": "{0} on kaivannut sinua!",
+  "You were away for {0} days. Here is a welcome-back gift:": "Olit poissa {0} päivää. Tässä tervetulolahja:"
 };

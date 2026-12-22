@@ -187,3 +187,8 @@ först när Apple har godkänt 1.0.
   hundar gå hem glada. Julklappen är en egen knapp efter Gåva (med prick) och ett tryck på granen: 300–1 500 mynt och
   ibland godis, störst nyårsafton och sista dagen. Testbart med `?datum=2026-12-28` eller `SPEL.datum('2026-12-28')`.
   Ingen julmusik. Allt ritat i kod med 1 bildpunkt = 2×2 (ikonerna i Garderoben i 2×, inte förstorade).
+- **s1 (välkommen tillbaka):** efter minst 3 dagar borta (räknat från senaste sparningen vid kallstart, och från när
+  appen gick i bakgrunden när den kommer tillbaka) öppnas «Bella har saknat dig!» först i kön (K9), med den stamgäst som
+  har mest vänskap (annars Bella) som byst. 500 mynt och 3 godis med «Hämta». Gåvan sparas i `S.tillbaka` tills den
+  hämtas, så den kommer en gång per frånvaro även om appen stängs innan rutan hann visas. Rutan har ingen ✕ (bara
+  «Hämta»), som kvällsrutan, så att gåvan inte försvinner av misstag. Mätningen får `tillbaka` och `tillbaka_gava`.

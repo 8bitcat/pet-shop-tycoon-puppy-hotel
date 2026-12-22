@@ -347,6 +347,15 @@ const TYPER = {
         s.gava = { senast: F.dagStr(), svit: steg }; F.spara(); ljud('gava'); F.fest(C.W / 2, y + 120);
         F.flyg(x + w / 2, y + 200, 'mynt', 0.1, 8); toast(L(['Gift collected!', 'Gåvan är hämtad!']), 'gava'); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: 'gava' }); }, 350);
   },
+  // ---------- s1: välkommen tillbaka efter minst 3 dagar ----------
+  tillbaka(){ const s = S(); if(!s.tillbaka){ C.modal = null; return; }
+    const h = [...F.stamgaster()].sort((a, b) => (b.vanskap | 0) - (a.vanskap | 0))[0] || F.hund(s.hundar.find((q) => q.namn === 'Bella')?.id), namn = h ? h.namn : 'Bella';
+    ruta(L(['{0} missed you!', '{0} har saknat dig!'], namn), 'hjarta', (x, y, w) => {
+      const c = G.hundByst(h ? { ras: h.ras, v: h.v, halsband: F.hex(h.klad.halsband), rosett: F.hex(h.klad.rosett), troja: F.hex(h.klad.troja), luva: h.klad.luva || 0, halsduk: h.klad.halsduk || 0, tunga: Math.floor(C.t * 1.6) % 2 } : { ras: 'tax', v: 0, tunga: Math.floor(C.t * 1.6) % 2 });
+      bild(c, x, y + 4);
+      stycke(L(['You were away for {0} days. Here is a welcome-back gift:', 'Du var borta i {0} dagar. Här är en välkommen tillbaka-gåva:'], s.tillbaka.dagar), x + 112, y + 18, w - 112, { storlek: 14, rad: 18 });
+      ikon('mynt', x + 112, y + 84); text('+500', x + 148, y + 106, { storlek: 16 }); ikon('godis', x + 212, y + 84); text('+3', x + 248, y + 106, { storlek: 16 });
+      knapp('tillbakaTa', x, y + 136, w, 50, L(['Collect', 'Hämta']), () => { if(!F.hamtaTillbaka()) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + 160, y + 96, 'mynt', 0, 8); C.modal = null; }, { farg: 'gul', ikon: 'gava' }); }, 264, { las: true }); },
   // ---------- s2: temat börjar (julveckan) ----------
   tema(m){ const t = D.TEMAN[m.id]; if(!t){ C.modal = null; return; } const stam = F.stamgaster().length > 0, th = radbryt(L(t.text), Math.min(C.W - 28, 362) - 32, 14).length * 18;
     ruta(L(t.namn), t.ikon, (x, y, w) => { const h = stycke(L(t.text), x, y + 10, w, { storlek: 14, rad: 18 });

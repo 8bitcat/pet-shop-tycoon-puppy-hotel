@@ -35,6 +35,7 @@ function nyttSpel(){
 let S, befintlig = false;
 try { const r = Q.has('ny') ? null : localStorage.getItem(KEY); if(r){ S = Object.assign(nyttSpel(), JSON.parse(r)); befintlig = true; } } catch { /* ok */ }
 if(!S) S = nyttSpel();
+const bortaSedan = befintlig ? S.sistSedd : 0;   // s1: när spelaren senast var här (före första sparningen)
 const T = { fx: [], flyg: [], ko: [], tipsNu: null, skak: 0, studs: 0, studsH: 0, dag: null, val: null, drag: null, agare: [], skotareT: 0, skotareX: 0 };
 C.S = S; C.T = T; C.scen = 'dagis';
 export function spara(){ S.sistSedd = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* fullt */ } }
@@ -229,6 +230,15 @@ function koTick(){
   if(['notis', 'erbjudande'].includes(k.typ)){ if(autoRutor >= 1) return; autoRutor++; }   // högst en egen ruta per start
   M.oppna(k.typ, k.o);
 }
+
+// ---------- s1: välkommen tillbaka efter minst 3 dagar borta ----------
+// Gåvan (500 mynt och 3 godis) väntar i S.tillbaka tills den hämtas, så att den kommer en gång per frånvaro även om
+// appen stängs innan rutan hunnit visas. Kollas vid start och när appen kommer tillbaka från bakgrunden.
+export function kollaTillbaka(sedan){
+  if(sedan && !S.tillbaka && S.guide.klar){ const dagar = Math.floor((Date.now() - sedan) / 864e5); if(dagar >= 3){ S.tillbaka = { dagar }; P.h('tillbaka', { dagar }); spara(); } }
+  if(S.tillbaka && S.guide.klar) ko('tillbaka', {}, true);
+}
+export function hamtaTillbaka(){ const t = S.tillbaka; if(!t) return false; mynt(500, 'gava'); S.godisExtra = (S.godisExtra | 0) + 3; S.tillbaka = null; P.h('tillbaka_gava', { dagar: t.dagar }); spara(); return true; }
 
 // ---------- K14: engångstips med pil ----------
 export function tips(id, txt, knId){ if(S.tips[id] || !S.guide.klar) return; S.tips[id] = true; T.tipsNu = { txt, knId, t: C.t }; spara(); }
@@ -913,15 +923,15 @@ P.startaStats(befintlig);
 M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, malText, malKlara, nivaKlar, nastaNiva, dagisNamn, uppdragVarde,
   guideStart, guideHoppa, startpaketAktivt, stationKlar, stationOppen, platser, totalPlatser, byggerNu, nastaPris, nastaTid, stamgaster, maxVanskap,
   vanskapSumma, antalRaser, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
-  temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag });
+  temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
   return { stam: st ? st.namn : null, n: antalGaster(), bygg: b ? { namn: L(D.STATIONER[b[0]].namn), t: b[1].klar } : null }; },
   serverInfo: () => ({ stjarnor: S.niva + 1, svit: S.gava.svit | 0, idag: S.du?.st.hundar | 0 }), oppnad: () => {} });
 P.startaUppdatering();
-if(!S.guide.klar) guideStart();
-document.addEventListener('visibilitychange', () => { if(document.hidden) spara(); else dagen(); });
+if(!S.guide.klar) guideStart(); else kollaTillbaka(bortaSedan);
+document.addEventListener('visibilitychange', () => { if(document.hidden){ T.dold = Date.now(); spara(); } else { dagen(); if(T.dold) kollaTillbaka(T.dold); T.dold = 0; } });
 musik(T.dag ? 'dag' : 'morgon');
 document.fonts?.load?.('16px Pix').catch(() => {});
 requestAnimationFrame(loop);
@@ -929,5 +939,5 @@ requestAnimationFrame(loop);
 // för testerna och skärmbilderna
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
-  cam, nastaNiva, guideStart, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
+  cam, nastaNiva, guideStart, kollaTillbaka, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
   spara, mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };
