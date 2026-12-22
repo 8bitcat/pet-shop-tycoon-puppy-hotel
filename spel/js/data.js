@@ -14,8 +14,13 @@ export const RASER = {
   pudel:      { namn: ['Poodle', 'Pudel'],                  storlek: 1, niva: 3, v: [['White', 'Vit'], ['Apricot', 'Aprikos']] },
   dalmatiner: { namn: ['Dalmatian', 'Dalmatiner'],          storlek: 2, niva: 5, v: [['Black spots', 'Svarta prickar'], ['Brown spots', 'Bruna prickar']] },
   husky:      { namn: ['Husky', 'Husky'],                   storlek: 2, niva: 7, v: [['Grey', 'Grå'], ['Red', 'Röd']] },
+  // s8: fyra nya raser, en var på nivå 4, 6, 7 och 9 (Hundboken 16 → 24)
+  corgi:      { namn: ['Corgi', 'Corgi'],                   storlek: 1, niva: 3, v: [['Red and white', 'Röd och vit'], ['Tricolour', 'Trefärgad']] },
+  chihuahua:  { namn: ['Chihuahua', 'Chihuahua'],           storlek: 0, niva: 5, v: [['Fawn', 'Ljus'], ['Chocolate', 'Choklad']] },
+  schafer:    { namn: ['German shepherd', 'Schäfer'],       storlek: 2, niva: 6, v: [['Black and tan', 'Svart med tanteckning'], ['Black', 'Svart']] },
+  bernhardiner: { namn: ['St. Bernard', 'Bernhardiner'], storlek: 2, niva: 8, v: [['Red and white', 'Röd och vit'], ['Mahogany', 'Mahogny']] },
 };
-export const RASORDNING = ['tax', 'mops', 'golden', 'beagle', 'vallhund', 'pudel', 'dalmatiner', 'husky'];
+export const RASORDNING = ['tax', 'mops', 'golden', 'beagle', 'vallhund', 'pudel', 'corgi', 'dalmatiner', 'chihuahua', 'schafer', 'husky', 'bernhardiner'];
 // s3: varje hund har en favoritleksak (sparas i hunden). Texten står på stamgästens kort i hundboken.
 export const LEKSAKER = { boll: ['Loves the ball', 'Älskar bollen'], rep: ['Loves the rope toy', 'Älskar repet'], anka: ['Loves the rubber duck', 'Älskar gummiankan'], ben: ['Loves the chew bone', 'Älskar tuggbenet'] };
 // Rastgårdens platser har var sin leksak, i den här ordningen och förskjuten ett steg varje dag (S.dag), så att det
@@ -81,7 +86,7 @@ export const NIVAER = [
   { namn: ['Spa Stable', 'Spa-stallet'],               mal: [{ typ: 'bygg', id: 'pool' }, { typ: 'raser', n: 6 }, { typ: 'hundar', n: 90 }] },
   { namn: ['Beach Hotel', 'Strandhotellet'],           mal: [{ typ: 'hjartan', n: 600 }, { typ: 'platser', n: 16 }, { typ: 'stamgaster', n: 10 }] },
   { namn: ['House of Regulars', 'Stamgästernas hus'],  mal: [{ typ: 'bygg', id: 'vet' }, { typ: 'vanskap', n: 3 }, { typ: 'hundar', n: 150 }] },
-  { namn: ['Finest on the Coast', 'Kustens finaste'],  mal: [{ typ: 'raser', n: 8 }, { typ: 'hjartan', n: 1300 }, { typ: 'perfekt', n: 5 }] },
+  { namn: ['Finest on the Coast', 'Kustens finaste'],  mal: [{ typ: 'raser', n: 10 }, { typ: 'hjartan', n: 1300 }, { typ: 'perfekt', n: 5 }] },
   { namn: ['Tassbo Grand', 'Tassbo Grand'],            mal: [{ typ: 'hundar', n: 320 }, { typ: 'vanskap', n: 5 }, { typ: 'stamgaster', n: 20 }] },
 ];
 export const DAGISNAMN = 'Tassbo';

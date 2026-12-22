@@ -216,6 +216,18 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.evaluate(() => { const s = window.SPEL.S(); s.st.sov = window.SPEL._sov; s.natt = null; window.SPEL.T.ko.length = 0; window.SPEL.T.tipsNu = null; }); await p.waitForTimeout(400);
     await tryck(/^navHundar$/, 600); await bild('trick-hundboken'); await stang(); }
 
+  // ---- s8: fyra nya raser (12 raser, 24 i hundboken), som börjar komma på nivå 4, 6, 7 och 9 ----
+  { const r = await p.evaluate(() => { const s = window.SPEL.S(), spar = JSON.stringify({ h: s.hundar, nid: s.nid, raser: s.raser, niva: s.niva }), ut = {};
+      for(const n of [2, 3, 5, 6, 8]){ s.niva = n; const set = new Set(); for(let i = 0; i < 160; i++) set.add(window.SPEL.nyHund().ras); ut[n] = [...set]; }
+      const o = JSON.parse(spar); Object.assign(s, { hundar: o.h, nid: o.nid, raser: o.raser, niva: o.niva }); return { ut, ordning: window.SPEL.rasordning() }; });
+    const nya = ['corgi', 'chihuahua', 'schafer', 'bernhardiner'], fore = { corgi: 3, chihuahua: 5, schafer: 6, bernhardiner: 8 };
+    console.log('nya raser per nivå:', Object.entries(r.ut).map(([n, l]) => n + ':' + nya.filter((x) => l.includes(x)).join('+')).join(' '), '· raser', r.ordning.length);
+    if(r.ordning.length !== 12) fel.push('rasordningen har inte 12 raser: ' + r.ordning.length);
+    for(const x of nya) for(const [n, l] of Object.entries(r.ut)) if(l.includes(x) !== (+n >= fore[x])) fel.push(`${x} på nivå ${n}: ${l.includes(x) ? 'kom för tidigt' : 'kom inte'}`);
+    await p.evaluate(() => { const s = window.SPEL.S(); window.SPEL._raser = JSON.stringify(s.raser); for(const ras of window.SPEL.rasordning()) s.raser[ras] = [true, true]; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; });
+    await tryck(/^navHundar$/, 600); await tryck(/^flik_raser$/, 500); await p.evaluate(() => { const m = window.SPEL.C.modal; m.sk = m.skMax; }); await p.waitForTimeout(400); await bild('raser-nya');
+    await stang(); await p.evaluate(() => { window.SPEL.S().raser = JSON.parse(window.SPEL._raser); }); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;

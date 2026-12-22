@@ -291,3 +291,10 @@ först när Apple har godkänt 1.0.
   (sitter och lyfter framtassen) och `rulla` (magen, ryggen med tassarna i luften, magen). Varje trick ger 8 % mer betalt
   (`BETALNING.trick`). Kortet i Hundboken visar «Trick: Sitt, Ge tass» bredvid hjärtana, och kvällsrutan säger «Nytt
   trick: Ge tass!». Mätningen får `trick {trick}` när ett nytt trick lärs in.
+- **s8 (fyra nya raser):** corgi (röd och vit, trefärgad), chihuahua (ljus, choklad), schäfer (svart med tanteckning,
+  svart) och bernhardiner (röd och vit, mahogny), så att Hundboken går från 16 till 24. Var och en har egna mått (`HR`),
+  egen päls (`hundPals`) och eget huvud framifrån (`FRAM`; stående öron kan nu vara högre, sitta längre ut och luta utåt:
+  `orh`, `orx`, `orl`). Alla tolv animationer inklusive tricken ritas av samma skelett. De börjar komma på nivå 4 (corgi),
+  6 (chihuahua), 7 (schäfer) och 9 (bernhardiner), så att varje nivå efter 3 har något nytt i Hundboken. Målet «raser» på
+  nivå 9 är höjt från 8 till 10, eftersom det nu finns 12 raser att träffa då. På svenska heter rasen «Bernhardiner»
+  (det får plats på kortet).

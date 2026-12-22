@@ -319,4 +319,11 @@ export default {
   "Roll over": "Pyöri",
   "Tricks: {0}": "Temput: {0}",
   "New trick: {0}!": "Uusi temppu: {0}!",
+  "Corgi": "Corgi",
+  "Chihuahua": "Chihuahua",
+  "German shepherd": "Saksanpaimenkoira",
+  "St. Bernard": "Bernhardinkoira",
+  "Red and white": "Punavalkoinen",
+  "Chocolate": "Suklaa",
+  "Mahogany": "Mahonki",
 };

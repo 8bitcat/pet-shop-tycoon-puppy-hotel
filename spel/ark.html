@@ -31,25 +31,25 @@ const golvet = (b, h) => { const c = document.createElement('canvas'); c.width =
 // ---------- 1 hundarna ----------
 sek('1 · G.hund – 8 raser × 2 varianter (idle 0), på gräs och på golvet');
 rad('på gräs'); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.hund({ ras, v, anim: 'idle', fi: 0 }), ras + ' ' + v);
-rad('på golvet'); { const L = [[golvet(16 * 34, 48), 0, 0]]; RASORDNING.forEach((ras, i) => { for(const v of [0, 1]) L.push([G.hund({ ras, v, anim: v ? 'sitt' : 'idle', fi: 0 }), 4 + (i * 2 + v) * 33, 14]); }); duk(16 * 34, 48, L, 'idle och sitt på G.golv'); }
-rad('i rad ×3'); { const L = []; RASORDNING.forEach((ras, i) => L.push([G.hund({ ras, v: 0, anim: 'idle', fi: 0 }), i * 30, 0])); duk(8 * 30 + 4, 26, L, 'siluetterna bredvid varandra', 3); }
+rad('på golvet'); { const L = [[golvet(16 * 50, 48), 0, 0]]; RASORDNING.forEach((ras, i) => { for(const v of [0, 1]) L.push([G.hund({ ras, v, anim: v ? 'sitt' : 'idle', fi: 0 }), 4 + (i * 2 + v) * 33, 14]); }); duk(16 * 50, 48, L, 'idle och sitt på G.golv'); }
+rad('i rad ×3'); { const L = []; RASORDNING.forEach((ras, i) => L.push([G.hund({ ras, v: 0, anim: 'idle', fi: 0 }), i * 30, 0])); duk(RASORDNING.length * 30 + 4, 26, L, 'siluetterna bredvid varandra', 2); }
 
 sek('2 · G.hund – animationerna (idle 4, walk 4, glad 4, sitt 2, ata 2, sova 2, skaka 4, leka 4, springa 4, simma 2, s6: tass 2, rulla 4)');
 const AN = Object.entries(G.HUNDANIM);
-for(const ras of RASORDNING) for(const v of [0, 1]){ if(v && !['tax', 'beagle', 'husky'].includes(ras)) continue; rad(ras + ' ' + v); for(const [a, n] of AN) for(let fi = 0; fi < n; fi++) vis(G.hund({ ras, v, anim: a, fi }), a + ' ' + fi); }
+for(const ras of RASORDNING) for(const v of [0, 1]){ if(v && !['tax', 'beagle', 'husky', 'corgi', 'schafer'].includes(ras)) continue; rad(ras + ' ' + v); for(const [a, n] of AN) for(let fi = 0; fi < n; fi++) vis(G.hund({ ras, v, anim: a, fi }), a + ' ' + fi); }
 rad('s6: tricken ×4'); for(const ras of ['golden', 'tax', 'mops', 'dalmatiner']){ vis(G.hund({ ras, v: 0, anim: 'sitt', fi: 0 }), ras + ' sitt', 4); for(let fi = 0; fi < 2; fi++) vis(G.hund({ ras, v: 0, anim: 'tass', fi }), 'tass ' + fi, 4); for(let fi = 0; fi < 4; fi++) vis(G.hund({ ras, v: 0, anim: 'rulla', fi, halsband: hx('rod') }), 'rulla ' + fi, 4); }
 
 sek('3 · G.hundPorträtt (24×24) – alla raser och varianter, med kläder och okänd');
 rad(); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.hundPortratt({ ras, v }), ras + ' ' + v);
-rad('kläder'); RASORDNING.forEach((ras, i) => vis(G.hundPortratt({ ras, v: i & 1, rosett: hx(FARGORDNING[i]), halsband: hx(FARGORDNING[(i + 3) % 10]) }), ras)); vis(G.hundPortratt({ ras: 'golden', v: 0, okand: true }), 'okänd'); vis(G.hundPortratt({ ras: 'husky', v: 0, okand: true }), 'okänd');
+rad('kläder'); RASORDNING.forEach((ras, i) => vis(G.hundPortratt({ ras, v: i & 1, rosett: hx(FARGORDNING[i % 10]), halsband: hx(FARGORDNING[(i + 3) % 10]) }), ras)); vis(G.hundPortratt({ ras: 'golden', v: 0, okand: true }), 'okänd'); vis(G.hundPortratt({ ras: 'husky', v: 0, okand: true }), 'okänd');
 rad('×4'); for(const ras of RASORDNING) vis(G.hundPortratt({ ras, v: 0 }), ras, 4);
 rad('rasPortratt (Hundboken)'); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.rasPortratt({ ras, v }), ras + ' ' + v); vis(G.rasPortratt({ ras: 'mops', v: 0, okand: true }), 'okänd mops'); vis(G.rasPortratt({ ras: 'husky', v: 0, okand: true }), 'okänd husky');
 rad('rasPortratt ×3'); for(const ras of RASORDNING) vis(G.rasPortratt({ ras, v: 0 }), ras, 3);
 
 sek('4 · Kläderna: halsband, rosett, tröja (alla färger), smutsig och våt');
-rad('halsband'); FARGORDNING.forEach((f, i) => vis(G.hund({ ras: RASORDNING[i % 8], v: 0, anim: 'idle', fi: 0, halsband: hx(f) }), f));
-rad('rosett'); FARGORDNING.forEach((f, i) => vis(G.hund({ ras: RASORDNING[(i + 3) % 8], v: 1, anim: 'idle', fi: 0, rosett: hx(f) }), f));
-rad('tröja'); FARGORDNING.forEach((f, i) => vis(G.hund({ ras: RASORDNING[(i + 5) % 8], v: 0, anim: 'idle', fi: 0, troja: hx(f) }), f));
+rad('halsband'); FARGORDNING.forEach((f, i) => vis(G.hund({ ras: RASORDNING[i % RASORDNING.length], v: 0, anim: 'idle', fi: 0, halsband: hx(f) }), f));
+rad('rosett'); FARGORDNING.forEach((f, i) => vis(G.hund({ ras: RASORDNING[(i + 3) % RASORDNING.length], v: 1, anim: 'idle', fi: 0, rosett: hx(f) }), f));
+rad('tröja'); FARGORDNING.forEach((f, i) => vis(G.hund({ ras: RASORDNING[(i + 5) % RASORDNING.length], v: 0, anim: 'idle', fi: 0, troja: hx(f) }), f));
 rad('allt + anim'); for(const ras of RASORDNING) for(const a of ['walk', 'sitt', 'sova']) vis(G.hund({ ras, v: 0, anim: a, fi: 0, halsband: hx('rod'), rosett: hx('rosa'), troja: hx('bla') }), ras + ' ' + a);
 rad('smutsig'); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.hund({ ras, v, anim: 'idle', fi: 0, smutsig: true }), ras + ' ' + v);
 rad('våt'); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.hund({ ras, v, anim: v ? 'skaka' : 'idle', fi: 1, vat: true }), ras + ' ' + v);
@@ -57,7 +57,7 @@ rad('våt'); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.hund({ ra
 // ---------- stationerna ----------
 const ANIMST = { mat: 'ata', rast: 'leka', bad: 'idle', sov: 'sova', fon: 'idle', agility: 'springa', pool: 'simma', vet: 'sitt' };
 const stScen = (id, n, fi, medHund = true) => { const L = [[G.station(id, n, fi), 0, 0]];
-  if(medHund) G.platser(id, n).forEach(([x, y], i) => { const ras = RASORDNING[(i * 3 + STATIONORDNING.indexOf(id) + n) % 8]; L.push([G.hund({ ras, v: (i + n) & 1, anim: ANIMST[id], fi: fi + i, vat: id === 'bad', rosett: id === 'fon' ? hx('rosa') : null }), x - 16, y - 25]);
+  if(medHund) G.platser(id, n).forEach(([x, y], i) => { const ras = RASORDNING[(i * 3 + STATIONORDNING.indexOf(id) + n) % RASORDNING.length]; L.push([G.hund({ ras, v: (i + n) & 1, anim: ANIMST[id], fi: fi + i, vat: id === 'bad', rosett: id === 'fon' ? hx('rosa') : null }), x - 16, y - 25]);
     if(id === 'bad') L.push([G.skum(fi + i), x - 12, y - 26]); if(id === 'sov') L.push([G.zzz(fi + i), x + 6, y - 26]); if(id === 'fon') L.push([G.luft(fi), x + 2, y - 22]); });
   L.push([G.stationFram(id, n, fi), 0, 0]); return L; };
 sek('5 · G.station + G.stationFram med hundar på G.platser – 1 … max platser');

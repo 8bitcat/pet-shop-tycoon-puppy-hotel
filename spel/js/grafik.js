@@ -116,6 +116,12 @@ const HR = {
   pudel:      { ox: 15.5, L: 3.4, rh: 3.4, rc: 4.4, ll: 6, lw: 2, gap: 1, hr: 3.5, hx: 3.4, hy: -5.4, nl: 3.4, nr: 1.4, ny: 0.9, ora: 'pom', pom: 1, sv: { l: 4.2, a: 68, k: 0, r0: 0.8, r1: 0.8, w: 24, typ: 'tofs' } },
   dalmatiner: { ox: 15.0, L: 4.1, rh: 4.1, rc: 4.4, ll: 7, lw: 2, gap: 2, hr: 4.2, hx: 3.6, hy: -5.4, nl: 3.0, nr: 1.9, ny: 1.2, ora: 'hang', ol: 4.6, orr: 1.8, og: 3, sv: { l: 6.2, a: 54, k: 7, r0: 1.1, r1: 0.7, w: 24 } },
   husky:      { ox: 14.6, L: 4.1, rh: 4.8, rc: 5.0, ll: 5.5, lw: 3, gap: 1, hr: 4.6, hx: 3.7, hy: -4.4, nl: 2.9, nr: 1.9, ny: 1.3, ora: 'sta', ol: 4.4, ow: 4.4, og: 3, sv: { l: 9, a: 100, k: 36, r0: 1.9, r1: 1.5, w: 12, typ: 'yvig' } },
+  // s8: corgin låg och lång med stora stående öron och en liten stubbsvans, chihuahuan liten med stort huvud och jätteöron,
+  // schäfern stor med sluttande hängande svans, bernhardinern störst med tungt huvud och bred nos
+  corgi:      { ox: 15.4, L: 4.7, rh: 3.8, rc: 4.0, ll: 2.4, lw: 2, gap: 1, hr: 4.1, hx: 3.6, hy: -4.0, nl: 2.8, nr: 1.7, ny: 1.2, ora: 'sta', ol: 5.6, ow: 4.8, sv: { l: 2.2, a: 40, k: 0, r0: 1.4, r1: 1.1, w: 30 } },
+  chihuahua:  { ox: 15.6, L: 2.3, rh: 2.7, rc: 2.9, ll: 3.6, lw: 2, gap: 1, hr: 4.0, hx: 2.5, hy: -3.6, nl: 1.5, nr: 1.2, ny: 1.0, ora: 'sta', ol: 4.6, ow: 4.8, og: 3, sv: { l: 4.8, a: 84, k: 26, r0: 0.8, r1: 0.6, w: 26 } },
+  schafer:    { ox: 15.4, L: 4.4, rh: 4.3, rc: 5.0, ll: 6, lw: 3, gap: 1, hr: 4.3, hx: 3.8, hy: -5.6, nl: 3.4, nr: 1.9, ny: 1.3, ora: 'sta', ol: 4.8, ow: 4.2, sv: { l: 6.4, a: -48, k: 14, r0: 1.7, r1: 1.2, w: 10, typ: 'yvig' } },
+  bernhardiner: { ox: 14.8, L: 4.4, rh: 5.2, rc: 5.5, ll: 5.5, lw: 3, gap: 1, hr: 5.0, hx: 3.7, hy: -4.8, nl: 2.5, nr: 2.4, ny: 1.6, ora: 'hang', ol: 4.8, orr: 2.2, brost: 1, sv: { l: 6.0, a: -30, k: 16, r0: 1.8, r1: 1.3, w: 12, typ: 'fjader' } },
 };
 
 // ---------- pälsarna ----------
@@ -156,6 +162,30 @@ function hundPals(ras, v, vat){ return memo('hp' + ras + v + (vat ? 1 : 0), () =
     K.kropp = (t, tf, of) => of < -0.2 || (tf > 0.84 && of < 0.35) ? Wt[t] : of > 0.6 ? R[Math.min(3, t + 1)] : R[t]; K.hals = (t, tf, of) => of < 0.15 ? Wt[t] : R[t];
     K.skalle = (t, nx, ny) => (ny > 0.08 && nx > -0.5) || (nx > 0.55 && ny > -0.45) ? Wt[t] : R[t]; K.fram = (t, nx, ny) => ny > 0.05 || (Math.abs(nx) < 0.17 && ny > -0.65) ? Wt[t] : R[t];
     K.nos = t => Wt[t]; K.mule = Wt; K.oraIn = Wt[2]; K.ora = t => R[t]; K.ben = (t, tl, len) => Wt[tass(t, tl, len)]; K.svans = (t, tf, of) => of > 0.2 ? Wt[t] : R[t]; K.oga = T(0x8ad4f8); K.bryn = Wt[0]; K.L = Wt;
+  } else if(ras === 'corgi'){
+    // s8: röd och vit (v0) eller trefärgad med svart sadel (v1). Vitt på bröst, mage, nos, bläs och ben
+    const R = rp(v ? [0xf4c088, 0xdc9a5c, 0xb4763e, 0x8a5630] : [0xf2a85e, 0xd8843a, 0xb0642a, 0x864a22]); K = en(R);
+    K.kropp = (t, tf, of) => of < -0.4 || (tf > 0.84 && of < 0.25) ? Wt[t] : v && of > -0.1 && tf < 0.82 ? D[t] : R[t]; K.hals = (t, tf, of) => of < -0.05 ? Wt[t] : R[t];
+    K.skalle = (t, nx, ny) => (ny > 0.22 && nx > -0.3) || (nx > 0.6 && ny > -0.4) ? Wt[t] : R[t]; K.fram = (t, nx, ny) => Math.abs(nx) < 0.16 || (ny > 0.28 && Math.abs(nx) < 0.75) ? Wt[t] : R[t];
+    K.nos = (t, tf, of) => of < 0.3 ? Wt[t] : R[t]; K.mule = Wt; K.ben = (t, tl, len) => tl > len * 0.35 ? Wt[tass(t, tl, len)] : R[t]; K.svans = t => (v ? D : R)[t]; K.L = Wt;
+  } else if(ras === 'chihuahua'){
+    // s8: ljus (v0) eller choklad (v1) med ljusare nos och bröst
+    const R = rp(v ? [0xb07a50, 0x8c5a3c, 0x6a402c, 0x4c2e22] : [0xf8dca8, 0xeabc7c, 0xc8965a, 0xa07444]), Lj = ljus(R); K = en(R);
+    K.kropp = (t, tf, of) => tf > 0.82 && of < 0.1 ? Lj[t] : R[t]; K.hals = (t, tf, of) => of < -0.2 ? Lj[t] : R[t]; K.nos = (t, tf, of) => of < 0.2 ? Lj[t] : R[t]; K.mule = Lj;
+    K.fram = (t, nx, ny) => ny > 0.35 && Math.abs(nx) < 0.45 ? Lj[t] : R[t]; if(v) K.bryn = Lj[1];
+  } else if(ras === 'schafer'){
+    // s8: svart och tan (v0) med svart sadel, svart nos och svarta öron, eller helsvart (v1)
+    const Tn = rp([0xeeb070, 0xd08c4a, 0xa86834, 0x804c28]), Sv = rp([0x5e5664, 0x403a48, 0x2e2a34, 0x201c26]);
+    if(v){ K = en(Sv); K.mork = 1; K.mule = [Sv[0], Sv[0], Sv[1], Sv[2]]; K.oraIn = Sv[1]; K.ora = t => Sv[Math.min(3, t + 1)]; }
+    else { K = en(Tn); K.kropp = (t, tf, of) => of > -0.15 && tf > 0.08 && tf < 0.86 ? Sv[t] : Tn[t]; K.hals = (t, tf, of) => of > 0.35 ? Sv[t] : Tn[t];
+      K.skalle = (t, nx, ny) => nx > 0.35 && ny > -0.5 ? Sv[Math.min(3, t)] : nx < -0.4 && ny < -0.2 ? Sv[t] : Tn[t]; K.fram = (t, nx, ny) => ny > -0.05 && Math.abs(nx) < 0.42 ? Sv[t] : Tn[t];
+      K.nos = t => Sv[t]; K.mule = [Sv[0], Sv[0], Sv[1], Sv[2]]; K.ora = t => Sv[Math.min(3, t + 1)]; K.oraIn = Sv[1]; K.svans = (t, tf) => tf > 0.3 ? Sv[t] : Tn[t]; K.bryn = Tn[0]; }
+  } else if(ras === 'bernhardiner'){
+    // s8: röd och vit (v0) eller mahogny och vit (v1): vit nos, bläs, bröst, mage, ben och svanstipp
+    const R = rp(v ? [0xb8623c, 0x94482a, 0x723422, 0x522618] : [0xe8904e, 0xc66c34, 0x9c5228, 0x723c20]); K = en(R);
+    K.kropp = (t, tf, of) => of < -0.3 || (tf > 0.78 && of < 0.45) ? Wt[t] : R[t]; K.hals = (t, tf, of) => of < 0.2 ? Wt[t] : R[t];
+    K.skalle = (t, nx, ny) => (ny > 0.15 && nx > -0.35) || (nx > 0.5 && ny > -0.6) ? Wt[t] : R[t]; K.fram = (t, nx, ny) => Math.abs(nx) < 0.2 || (ny > 0.25 && Math.abs(nx) < 0.8) ? Wt[t] : R[t];
+    K.nos = t => Wt[t]; K.mule = Wt; K.ben = (t, tl, len) => Wt[tass(t, tl, len)]; K.svans = (t, tf) => tf > 0.72 ? Wt[t] : R[t]; K.L = Wt;
   } else K = en(rp(v ? [0xfff6e0, 0xf6e4c0, 0xdec89c, 0xbaa078] : [0xfbd88c, 0xecb45c, 0xcc8e40, 0xa46c2e]));
   K.L = K.L || ljus(K.R); K.mun = mix(K.R[3], OGA, 0.45); return K; }); }
 
@@ -355,13 +385,18 @@ const FRAM = {
   pudel:      { rx: 5.5, ry: 5.6, mw: 0.36, mh: 0.52, my: 0.6 },
   dalmatiner: { rx: 6.0, ry: 6.0, mw: 0.46, mh: 0.46, my: 0.5 },
   husky:      { rx: 6.7, ry: 5.6, mw: 0.48, mh: 0.42, my: 0.48 },
+  // s8: orh = öronens höjd, orx = hur långt ut de sitter, orl = hur mycket de lutar utåt (stående öron)
+  corgi:      { rx: 6.0, ry: 5.3, mw: 0.4, mh: 0.42, my: 0.54, orh: 1.2, orx: 0.62, orl: 0.2 },
+  chihuahua:  { rx: 6.3, ry: 5.9, mw: 0.34, mh: 0.32, my: 0.5, oga: 1.15, orh: 1.1, orx: 0.72, orl: 0.5 },
+  schafer:    { rx: 5.8, ry: 5.8, mw: 0.42, mh: 0.5, my: 0.56, orh: 1.15 },
+  bernhardiner: { rx: 7.3, ry: 6.0, mw: 0.64, mh: 0.44, my: 0.5 },
 };
 function huvudFram(P, cx, cy, rasId, v, s, o = {}){ const ras = HR[rasId] ? rasId : 'golden', B = HR[ras], K = hundPals(ras, v & 1, false), FR = FRAM[ras] || {}, rx = (FR.rx || 6.4) * s, ry = (FR.ry || 5.6) * s, my0 = FR.my ?? 0.46, q = Math.max(1, Math.round(s)), fx = Math.floor(cx), fy = Math.floor(cy);
   // bröstet (i tröjan om hunden har en: bysten i Garderoben)
   const TR = o.troja ? ramp(hex(o.troja)) : null, ry2 = cy + ry + 3.2 * s - 4.6 * s;
   oval(P, cx, cy + ry + 3.2 * s, rx * 0.72, 4.6 * s, (t, nx, ny, px, py) => TR ? (py < ry2 + 2.6 * s && py > ry2 + 1.2 * s ? TR[0] : TR[Math.min(3, t + 1)]) : K.hals(Math.min(3, t + 1), 0.5, -0.5, px, py));
   if(B.ora === 'hang') for(const d of [-1, 1]) kap(P, [cx + d * rx * 0.78, cy - ry * 0.5], 2.0 * s, [cx + d * rx * 1.02, cy - ry * 0.5 + B.ol * 1.35 * s], 2.2 * s, t => K.ora(Math.min(3, t + (d > 0 ? 1 : 0)), 0.5));
-  if(B.ora === 'sta') for(const d of [-1, 1]){ const h = Math.round(6 * s), bx0 = cx + d * rx * 0.58, by = cy - ry * 0.55; for(let j = 0; j < h + Math.round(2 * s); j++){ const hw = (j + 1) * 0.46, mx = bx0 + d * (h - j) * 0.1, y = Math.floor(by - h + j);
+  if(B.ora === 'sta') for(const d of [-1, 1]){ const h = Math.round(6 * s * (FR.orh || 1)), bx0 = cx + d * rx * (FR.orx || 0.58), by = cy - ry * 0.55; for(let j = 0; j < h + Math.round(2 * s); j++){ const hw = (j + 1) * 0.46, mx = bx0 + d * (h - j) * (FR.orl ?? 0.1), y = Math.floor(by - h + j);
       for(let x = Math.round(mx - hw); x < Math.round(mx + hw); x++) P.px(x, y, j > h * 0.3 && Math.abs(x + 0.5 - mx) < hw - 1.1 * s ? (K.oraIn || mix(K.R[2], ROSA, 0.4)) : K.ora(d < 0 ? 0 : 1, 0)); } }
   oval(P, cx, cy, rx, ry, (t, nx, ny, px, py) => K.fram(t, nx, ny, px - fx, py - fy));
   if(B.ora === 'vik') for(const d of [-1, 1]) oval(P, cx + d * rx * 0.8, cy - ry * 0.62, 2.0 * s, 2.4 * s, t => K.ora(Math.min(3, t + (d > 0 ? 1 : 0)), 0));

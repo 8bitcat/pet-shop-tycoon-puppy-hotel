@@ -319,4 +319,11 @@ export default {
   "Roll over": "Roule",
   "Tricks: {0}": "Tours : {0}",
   "New trick: {0}!": "Nouveau tour : {0} !",
+  "Corgi": "Corgi",
+  "Chihuahua": "Chihuahua",
+  "German shepherd": "Berger allemand",
+  "St. Bernard": "Saint-Bernard",
+  "Red and white": "Roux et blanc",
+  "Chocolate": "Chocolat",
+  "Mahogany": "Acajou",
 };

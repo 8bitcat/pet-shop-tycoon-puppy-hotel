@@ -319,4 +319,11 @@ export default {
   "Roll over": "Yuvarlan",
   "Tricks: {0}": "Numaralar: {0}",
   "New trick: {0}!": "Yeni numara: {0}!",
+  "Corgi": "Corgi",
+  "Chihuahua": "Chihuahua",
+  "German shepherd": "Alman çoban köpeği",
+  "St. Bernard": "Saint Bernard",
+  "Red and white": "Kızıl beyaz",
+  "Chocolate": "Çikolata",
+  "Mahogany": "Maun",
 };

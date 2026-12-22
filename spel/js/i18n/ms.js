@@ -319,4 +319,11 @@ export default {
   "Roll over": "Berguling",
   "Tricks: {0}": "Helah: {0}",
   "New trick: {0}!": "Helah baharu: {0}!",
+  "Corgi": "Corgi",
+  "Chihuahua": "Chihuahua",
+  "German shepherd": "Gembala Jerman",
+  "St. Bernard": "Saint Bernard",
+  "Red and white": "Merah putih",
+  "Chocolate": "Coklat",
+  "Mahogany": "Mahogani",
 };
