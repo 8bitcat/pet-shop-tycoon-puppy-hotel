@@ -726,6 +726,10 @@ function ritaGuide(){
   const mitt = mal ? (mal2 ? Math.max(mal.y + mal.h, mal2.y + mal2.h) : mal.y + mal.h / 2) : 0;
   let by = !mal ? (m.ingen ? golv - bh : C.H * 0.4) : (mitt > C.H / 2 ? Math.max(C.st + 8, Math.min(mal.y, mal2 ? mal2.y : 1e4) - bh - 30) : Math.min(golv - bh, mitt + 44));
   if(mal2 && by + bh > Math.min(mal.y, mal2.y) && by < Math.max(mal.y + mal.h, mal2.y + mal2.h)) by = golv - bh + 96;   // aldrig över hunden eller stationen
+  // u3: när målet ligger i kvällsrutan eller gåvorutan lägger sig guiden ovanför rutan (eller under den om det inte
+  // finns plats), så att hundarnas betalning och dag 1–7 syns medan guiden pratar om dem
+  const ruta = C.modal && ['kvall', 'gava'].includes(C.modal.typ) ? C.KN.find((k) => k.id === 'ruta') : null;
+  if(ruta){ by = C.st + 8; if(by + bh > ruta.y - 4 && ruta.y + ruta.h + 8 + bh <= C.H - C.sb) by = ruta.y + ruta.h + 8; }
   const bx = 16; by = jamn(by);
   panel(bx, by, jamn(tw), jamn(bh), 'papper');
   bild(G.agarePortratt(), bx + 10, by + 12);

@@ -128,3 +128,6 @@ först när Apple har godkänt 1.0.
   Första gången en hund står på en station visar ett engångstips med hand «Tryck på hunden så blir den klar fortare!».
   Under dagen öppnar ett tryck på en station utan vald hund ingen ruta, bara en lapp, och dagen står still medan
   vilken ruta som helst är öppen (inte bara Paus). Testet trycker på en hund på en station: ingen ruta, tiden kortas.
+- **u3 (guidens ruta):** när guiden pekar in i kvällsrutan eller gåvorutan lägger sig guidens ruta ovanför rutan, i
+  bandet under notchen (finns det inte plats där, under rutan). Kvällens lista och dag 1–7 syns hela tiden. I Bygg står
+  den kvar under målet, eftersom arket börjar högt upp och det inte finns plats ovanför.
