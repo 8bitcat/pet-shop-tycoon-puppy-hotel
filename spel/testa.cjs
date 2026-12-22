@@ -228,6 +228,30 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await tryck(/^navHundar$/, 600); await tryck(/^flik_raser$/, 500); await p.evaluate(() => { const m = window.SPEL.C.modal; m.sk = m.skMax; }); await p.waitForTimeout(400); await bild('raser-nya');
     await stang(); await p.evaluate(() => { window.SPEL.S().raser = JSON.parse(window.SPEL._raser); }); }
 
+  // ---- s9: de rullande temaveckorna – strand, valp och regn var fjärde vecka från 7 jan 2027, julveckan går före ----
+  { const sch = await p.evaluate(() => { const s = window.SPEL.S(), spar = JSON.stringify({ a: s.temaSett, b: s.klader, c: s.du }), ut = Object.fromEntries(['2026-06-01', '2027-01-06', '2027-01-07', '2027-01-13', '2027-01-14', '2027-02-04', '2027-02-10', '2027-03-04', '2027-04-01', '2027-12-09', '2027-12-30', '2028-01-06', '2028-01-07']
+      .map((d) => [d, window.SPEL.datum(d)])); window.SPEL.datum(null); const o = JSON.parse(spar); s.temaSett = o.a; s.klader = o.b; s.du = o.c; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; return ut; });
+    const vant = { '2026-06-01': null, '2027-01-06': 'jul', '2027-01-07': 'strand', '2027-01-13': 'strand', '2027-01-14': null, '2027-02-04': 'valp', '2027-02-10': 'valp', '2027-03-04': 'regn', '2027-04-01': 'strand', '2027-12-09': 'strand', '2027-12-30': 'jul', '2028-01-06': 'jul', '2028-01-07': 'valp' };
+    console.log('temaschemat:', Object.entries(sch).map(([d, t]) => d.slice(2) + '=' + (t || '-')).join(' '));
+    for(const [d, t] of Object.entries(vant)) if(sch[d] !== t) fel.push(`temat ${d}: ${sch[d]} i stället för ${t}`);
+    await p.evaluate(() => { window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum(null); window.SPEL.datum('2027-01-08'); });
+    for(let i = 0; i < 20 && (await S()).modal !== 'tema'; i++) await p.waitForTimeout(150);
+    if((await S()).modal !== 'tema') fel.push('temarutan för strandveckan öppnades inte'); await bild('strand-temarutan'); await stang();
+    const m0 = (await S()).mynt; await tryck(/^sidTema$/, 500); await bild('strand-gava'); await tryck(/^temaTa$/, 600); const m1 = (await S()).mynt;
+    console.log('strandväskan:', m0, '→', m1); if(m1 - m0 < 300) fel.push('strandväskan gav inga mynt');
+    const su = await p.evaluate(() => window.SPEL.S().du.uppdrag.filter((u) => u.tema).map((u) => u.tema + ':' + u.typ)); if(su.length !== 1 || !su[0].startsWith('strand')) fel.push('stranduppdraget saknas: ' + su.join(' '));
+    await tryck(/^sidUppdrag$/, 500); await bild('strand-uppdrag'); await stang();
+    await tryck(/^navGarderob$/, 500); await tryck(/^del_tema_strand$/, 400); await tryck(/^tklad_rosett$/, 300); await tryck(/^tklad_halsband$/, 300); await bild('strand-garderob');
+    const kl = await p.evaluate(() => { const h = window.SPEL.S().hundar.find((q) => q.stamgast); return h.klad.rosett + '/' + h.klad.halsband; }); console.log('strandkläder på stamgästen:', kl);
+    if(kl !== 'strand/strand') fel.push('strandkläderna gick inte att ta på: ' + kl); await stang();
+    // regnveckan: regnet utanför dörren när dagiset är öppet
+    await p.evaluate(() => { window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2027-03-05'); }); for(let i = 0; i < 20 && (await S()).modal !== 'tema'; i++) await p.waitForTimeout(150);
+    if((await S()).modal !== 'tema') fel.push('temarutan för regnveckan öppnades inte'); await bild('regn-temarutan'); await stang();
+    await tryck(/^navOppna$/, 600); await p.waitForTimeout(1800); await bild('regn-dag'); await p.evaluate(() => window.SPEL.oppna('paus')); await p.waitForTimeout(300); await tryck(/^pausAvbryt$/, 400);
+    for(let i = 0; i < 60 && (await S()).fas === 'kvall'; i++) await p.waitForTimeout(400); await p.waitForTimeout(500); if((await S()).modal === 'kvall') await tryck(/^kvallHamta$/, 1300); await stang();
+    const ut = await p.evaluate(() => { const t = window.SPEL.datum(null), s = window.SPEL.S(); return { t, sett: Object.keys(s.temaSett), kl: ['rosett:strand', 'halsband:strand', 'rosett:regn'].map((k) => !!s.klader[k]) }; });
+    console.log('efter temaveckorna:', JSON.stringify(ut)); if(ut.t || ut.kl.includes(false) || !ut.sett.includes('strand-2027-01-07') || !ut.sett.includes('regn-2027-03-04')) fel.push('efter temaveckorna: ' + JSON.stringify(ut)); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;

@@ -38,6 +38,11 @@ export const harKlad = (typ, f) => { const s = S(), n = D.kladLas(typ, f); if(D.
   return !!(s.klader[typ + ':' + f] || s.kop.garderob || s.kop.tassbo || (n != null && F.vanskapSumma() >= n)); };
 // s2: temaflikarna i Garderoben – ett tema som spelaren har fått kläder från (de blir kvar efter veckan)
 const temaFlikar = () => D.TEMAORDNING.filter((id) => D.TEMAN[id].klader.some(([t, f]) => S().klader[t + ':' + f]));
+// s9: bilden för ett temaplagg (tomteluvan och julhalsduken har egna ikoner, temarosetterna och -halsbanden ritas i sin färg)
+// och temats egna texter (uppdrag, gåva, Garderoben)
+const kladBild = (t, f) => t === 'luva' ? 'tomteluva' : t === 'halsduk' ? 'julhalsduk' : G.kladIkon(t, F.hex(f));
+const kladIk = (t, f, x, y) => { const b = kladBild(t, f); if(typeof b === 'string') ikon(b, x, y); else bild(b, x, y); };
+const temaTexter = (id) => (D.TEMAN[id] || D.TEMAN.jul).texter;
 
 // ---------- skroll i arken ----------
 let skrollRegion = null;
@@ -175,17 +180,20 @@ const TYPER = {
       text(L(['Dressed-up dogs pay +15 %', 'Uppklädda hundar betalar +15 %']), x + 140, y + 76, { storlek: 12, farg: FARG.gron, max: w - 150 });
       if(l.length > 1) knapp('garByt', x + 140, y + 88, 120, 32, L(['Next dog', 'Nästa hund']), () => { const i = l.indexOf(h); m.id = l[(i + 1) % l.length].id; ljud('voff'); }, { farg: 'brun', storlek: 13 });
       return 140; };
-    const flikar = [...D.KLADORDNING.map((d) => [d, L(D.KLADER[d])]), ...temaFlikar().map((id) => ['tema_' + id, L(D.TEMAN[id].kort)])];
+    // s9: en enda temaflik (annars blir flikarna för smala när man har kläder från flera teman), med veckans tema först
+    const tf = temaFlikar(), tsel = typ.startsWith('tema_') && tf.includes(typ.slice(5)) ? typ.slice(5) : tf.includes(C.T.tema) ? C.T.tema : tf[tf.length - 1];
+    const flikar = [...D.KLADORDNING.map((d) => [d, L(D.KLADER[d])]), ...(tf.length ? [['tema_' + tsel, tf.length > 1 ? L(['Themes', 'Teman']) : L(D.TEMAN[tsel].kort)]] : [])];
     const rader = [R(56, (x, y, w) => { const bw = Math.floor(w / flikar.length); flikar.forEach(([d, namn], i) => knapp('del_' + d, x + i * bw, y + 6, bw - 6, 44, namn, () => { m.del = d; ljud('klick'); }, { farg: d === typ ? 'gul' : 'vit', storlek: 13 })); })];
     // s2: temafliken – temats kläder (tomteluvan, julhalsduken) som stora rutor med bild och namn
-    if(typ.startsWith('tema_')){ const l2 = (D.TEMAN[typ.slice(5)]?.klader || []).filter(([t, f]) => harKlad(t, f));
-      rader.push(R(112, (x, y, w) => { const cw = Math.floor(w / 2);
-        l2.forEach(([t, f], j) => { const cx = x + j * cw, vald = h.klad[t] === f;
+    if(typ.startsWith('tema_')){ const ord = [tsel, ...tf.filter((id) => id !== tsel)].filter((id) => D.TEMAN[id]);
+      const l2 = ord.flatMap((id) => D.TEMAN[id].klader.map(([t, f]) => [t, f, id])).filter(([t, f]) => harKlad(t, f));
+      for(let i = 0; i < l2.length; i += 2) rader.push(R(112, (x, y, w) => { const cw = Math.floor(w / 2);
+        l2.slice(i, i + 2).forEach(([t, f, id], j) => { const cx = x + j * cw, vald = h.klad[t] === f;
           C.g.fillStyle = vald ? 'rgba(246,208,80,0.45)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(cx + 2, y + 4, cw - 4, 104);
-          ikon(t === 'luva' ? 'tomteluva' : 'julhalsduk', cx + cw / 2 - 16, y + 30);
+          kladIk(t, f, cx + cw / 2 - 16, y + 30);
           text(L(D.TEMAKLAD[t + ':' + f]), cx + cw / 2, y + 96, { just: 'center', storlek: 13, max: cw - 10 });
-          kn('tklad_' + t, cx, y + 4, cw, 104, () => { ljud('klick'); h.klad[t] = vald ? null : f; if(!vald){ ljud('voff'); F.raknaUppdrag('temaklad'); P.h('klader', { typ: t, farg: f }); } F.spara(); }); }); }));
-      rader.push(R(46, (x, y, w) => stycke(L(['Christmas clothes stay in the Wardrobe after the week.', 'Julkläderna blir kvar i Garderoben efter veckan.']), x, y + 20, w, { storlek: 12, farg: FARG.gra })));
+          kn('tklad_' + t + (id === tsel ? '' : '_' + f), cx, y + 4, cw, 104, () => { ljud('klick'); h.klad[t] = vald ? null : f; if(!vald){ ljud('voff'); if(id === C.T.tema) F.raknaUppdrag('temaklad'); P.h('klader', { typ: t, farg: f }); } F.spara(); }); }); }));
+      rader.push(R(46, (x, y, w) => stycke(L(ord.length > 1 ? ['Theme clothes stay in the Wardrobe after their week.', 'Temakläderna blir kvar i Garderoben efter sin vecka.'] : temaTexter(tsel).kvar), x, y + 20, w, { storlek: 12, farg: FARG.gra })));
       ark(L(['Wardrobe', 'Garderob']), 'garderob', rader, { huvud, hog: true }); return; }
     const kol = 5; for(let i = 0; i < D.FARGORDNING.length; i += kol) rader.push(R(80, (x, y, w) => { const cw = Math.floor(w / kol);
       for(let j = 0; j < kol && i + j < D.FARGORDNING.length; j++){ const f = D.FARGORDNING[i + j], d = D.FARGER[f], har = harKlad(typ, f), cx = x + j * cw, vald = h.klad[typ] === f, las = D.kladLas(typ, f);
@@ -417,26 +425,27 @@ const TYPER = {
   // ---------- s2: temat börjar (julveckan) ----------
   tema(m){ const t = D.TEMAN[m.id]; if(!t){ C.modal = null; return; } const stam = F.stamgaster().length > 0, th = radbryt(L(t.text), Math.min(C.W - 28, 362) - 32, 14).length * 18;
     ruta(L(t.namn), t.ikon, (x, y, w) => { const h = stycke(L(t.text), x, y + 10, w, { storlek: 14, rad: 18 });
-      ikon('tomteluva', x + w / 2 - 76, y + h + 6, 2); ikon('julhalsduk', x + w / 2 - 16, y + h + 6, 2); ikon(t.ikon, x + w / 2 + 44, y + h + 6, 2);
+      kladIk(...t.klader[0], x + w / 2 - 76, y + h + 6); kladIk(...t.klader[1], x + w / 2 - 16, y + h + 6); ikon(t.ikon, x + w / 2 + 44, y + h + 6, 2);
       const by = y + h + 52; if(stam) knapp('temaGarderob', x, by, w, 46, L(['Dress up a regular', 'Klä upp en stamgäst']), () => oppna('garderob', { del: 'tema_' + m.id }), { farg: 'gul', ikon: 'garderob' });
       knapp('temaOk', x, by + (stam ? 54 : 0), w, 44, L(['Lovely!', 'Härligt!']), () => stang(), { farg: 'gron' }); }, 58 + th + 52 + (stam ? 54 : 0) + 60); },
   // ---------- s2: dagens temagåva (julklappen under granen) ----------
   julklapp(){ const id = C.T.tema; if(!id){ C.modal = null; return; } const t = D.TEMAN[id], klar = F.temaGavaKlar(), gv = F.temaGava(), dag = F.temaDag(id) + 1, n = F.temaDagar(id);
     ruta(L(t.gava), t.ikon, (x, y, w) => {
       text(L(['{0} · day {1} of {2}', '{0} · dag {1} av {2}'], L(t.namn), dag, n), x, y + 8, { storlek: 13, farg: FARG.gra, max: w });
-      bild(G.julgran(Math.floor(C.t * 2.5)), x + w / 2 - 26, y + 24);   // granen med klapparna (1 bildpunkt = 2×2 som allt annat)
-      if(klar) ikon(t.ikon, x + w / 2 + 30, y + 76 + Math.round(Math.sin(C.t * 9)) * 2);   // K17: dagens klapp skakar lite innan den öppnas
+      if(t.gran){ bild(G.julgran(Math.floor(C.t * 2.5)), x + w / 2 - 26, y + 24);   // granen med klapparna (1 bildpunkt = 2×2 som allt annat)
+        if(klar) ikon(t.ikon, x + w / 2 + 30, y + 76 + Math.round(Math.sin(C.t * 9)) * 2); }   // K17: dagens klapp skakar lite innan den öppnas
+      else ikon(t.ikon, x + w / 2 - 32, y + 36 + (klar ? Math.round(Math.sin(C.t * 9)) * 2 : 0), 4);   // s9: temats gåva, stor
       const inne = [L(['+{0} coins', '+{0} mynt'], tal(gv.mynt)), ...(gv.godis ? [L(['+{0} treats', '+{0} godis'], gv.godis)] : [])].join(' · ');
-      text(klar ? inne : L(['Opened! A new present tomorrow.', 'Öppnad! En ny julklapp i morgon.']), x + w / 2, y + 128, { just: 'center', storlek: 15, max: w, farg: klar ? FARG.text : FARG.gron });
+      text(klar ? inne : L(t.texter.oppnad), x + w / 2, y + 128, { just: 'center', storlek: 15, max: w, farg: klar ? FARG.text : FARG.gron });
       knapp('temaTa', x, y + 142, w, 48, klar ? L(['Open', 'Öppna']) : L(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if(!klar){ ljud('nej'); return; }
-        const g = F.hamtaTemaGava(); if(!g) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + w / 2, y + 60, 'mynt', 0.1, 8); toast(L(['Merry Christmas! +{0} coins', 'God jul! +{0} mynt'], tal(g.mynt)), t.ikon); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: t.ikon }); }, 266); },
+        const g = F.hamtaTemaGava(); if(!g) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + w / 2, y + 60, 'mynt', 0.1, 8); toast(L(t.texter.tack, tal(g.mynt)), t.ikon); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: t.ikon }); }, 266); },
   // ---------- dagens uppdrag ----------
   uppdrag(){
     const s = S(), l = s.du.uppdrag;
     const t = (u) => u.typ === 'hundar' ? L(['Care for {0} dogs', 'Ta hand om {0} hundar'], u.n) : u.typ === 'bad' ? L(['Bathe {0} dogs', 'Bada {0} hundar'], u.n)
-      : u.typ === 'godis' ? L(['Give Christmas treats to {0} dogs', 'Ge julgodis till {0} hundar'], u.n) : u.typ === 'temaklad' ? L(['Dress a regular for Christmas', 'Klä en stamgäst i julkläder'])
+      : u.typ === 'godis' ? L(temaTexter(C.T.tema).godis, u.n) : u.typ === 'temaklad' ? L(temaTexter(C.T.tema).klad)
       : u.typ === 'glada' ? L(['{0} dogs go home happy', '{0} hundar går hem glada'], u.n) : L(['Earn {0} hearts', 'Få {0} hjärtan'], u.n);
-    const ik = { hundar: 'hund', bad: 'st_bad', hjartan: 'hjarta', godis: 'godis', temaklad: 'tomteluva', glada: 'hjarta' };
+    const ik = { hundar: 'hund', bad: 'st_bad', hjartan: 'hjarta', godis: 'godis', temaklad: kladBild(...(D.TEMAN[C.T.tema] || D.TEMAN.jul).klader[0]), glada: 'hjarta' };
     ark(L(['Today\'s tasks', 'Dagens uppdrag']), 'uppdrag', l.map((u, i) => R(84, (x, y, w) => { const v = Math.min(u.n, F.uppdragVarde(u)), klar = v >= u.n;
       if(u.tema){ C.g.fillStyle = 'rgba(76,138,54,0.16)'; C.g.fillRect(x, y + 2, w, 80); }   // s2: juluppdraget i grönt
       rad(x, y, w, 84, ik[u.typ], t(u), `${v}/${u.n} · ${L(['reward', 'belöning'])} ${tal(u.mynt)}`, u.tagen ? '✓' : klar ? L(['Collect', 'Hämta']) : null,

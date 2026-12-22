@@ -107,6 +107,10 @@ export const FARGER = {
   turkos: { namn: ['Teal', 'Turkos'],    hex: '#2a9a9a' },
   vit:    { namn: ['White', 'Vit'],      hex: '#f4ead6' },
   guld:   { namn: ['Gold', 'Guld'],      hex: '#f6d050' },
+  // s9: temafärgerna (bara i temaveckornas flikar, inte i FARGORDNING). monster = prickarnas färg på rosetten och halsbandet
+  strand: { namn: ['Beach', 'Strand'],   hex: '#2aa8c8', monster: '#fff8ec' },
+  valp:   { namn: ['Puppy', 'Valp'],     hex: '#f592b8', monster: '#fff8ec' },
+  regn:   { namn: ['Rain', 'Regn'],      hex: '#f0c030', monster: '#3d6cb8' },
 };
 export const FARGORDNING = ['rod', 'bla', 'rosa', 'gron', 'gul', 'lila', 'orange', 'turkos', 'vit', 'guld'];
 // Vad som är gratis och vad vänskapen låser upp (vänskapssumman = alla stamgästers vänskap tillsammans)
@@ -117,9 +121,12 @@ export const kladLas = (typ, f) => KLADLAS[typ + ':' + f];   // undefined = bara
 // ---------- dagens gåva (förlåtande svit: missar man en dag går man tillbaka ett steg, inte till noll) ----------
 export const GAVOR = [{ mynt: 100 }, { mynt: 160 }, { mynt: 240, godis: 2 }, { mynt: 340 }, { mynt: 460 }, { mynt: 600 }, { mynt: 1200, klader: true }];
 
-// ---------- veckoteman (s2 Julveckan; s9 lägger fler teman här) ----------
-// Datumstyrda i lokal tid: fran/till = 'MM-DD' (till räknas med) och får gå över nyår. Medan temat pågår:
-//   sno/gran   grafiken ritar snö utanför dörren och en julgran i lobbyn
+// ---------- veckoteman (s2 Julveckan, s9 Strand-, Valp- och Regnveckan) ----------
+// Julveckan är datumstyrd i lokal tid: fran/till = 'MM-DD' (till räknas med, får gå över nyår). Övriga teman rullar
+// (TEMARULL): från start kommer en temavecka var steg:e dag, i turordning. Julveckan går alltid först. Medan temat pågår:
+//   sno/gran   grafiken ritar snö utanför dörren och en julgran i lobbyn (regn: regndroppar utanför dörren)
+//   texter     uppdragens, gåvans och Garderobens texter för just det temat
+//   vikt       extra vikt på hundarnas behov under veckan (se behovFor i spel.js)
 //   klader     [typ, id] som är gratis i Garderoben under temat och blir kvar efteråt (namnen i TEMAKLAD)
 //   uppdrag    ett temauppdrag om dagen, i den här ordningen dag för dag
 //   gavor      en temagåva om dagen (index = dag i temat; den sista gäller resten)
@@ -129,11 +136,46 @@ export const TEMAN = {
       'Det snöar ute och granen står i lobbyn! Till 6 januari: en julklapp och ett juluppdrag varje dag, och tomteluvan och julhalsduken är gratis i Garderoben.'],
     klader: [['luva', 'tomte'], ['halsduk', 'jul']],
     uppdrag: ['godis', 'temaklad', 'glada'],
+    texter: { godis: ['Give Christmas treats to {0} dogs', 'Ge julgodis till {0} hundar'], klad: ['Dress a regular for Christmas', 'Klä en stamgäst i julkläder'],
+      oppnad: ['Opened! A new present tomorrow.', 'Öppnad! En ny julklapp i morgon.'], tack: ['Merry Christmas! +{0} coins', 'God jul! +{0} mynt'],
+      kvar: ['Christmas clothes stay in the Wardrobe after the week.', 'Julkläderna blir kvar i Garderoben efter veckan.'] },
     gavor: [{ mynt: 300, godis: 2 }, { mynt: 350 }, { mynt: 400, godis: 2 }, { mynt: 450 }, { mynt: 800, godis: 3 }, { mynt: 600 },
       { mynt: 500, godis: 2 }, { mynt: 550 }, { mynt: 600, godis: 2 }, { mynt: 650 }, { mynt: 1500, godis: 5 }] },
+  strand: { namn: ['Beach Week at Tassbo', 'Strandveckan på Tassbo'], kort: ['Beach', 'Strand'], gava: ['Beach bag', 'Strandväska'], ikon: 'strandboll', vikt: { sim: 3, lek: 2 },
+    text: ['Sun, sand and splashing! For a week: a beach bag and a beach task every day, and the beach bow and the beach collar are free in the Wardrobe.',
+      'Sol, sand och plask! I en vecka: en strandväska och ett stranduppdrag varje dag, och strandrosetten och strandhalsbandet är gratis i Garderoben.'],
+    klader: [['rosett', 'strand'], ['halsband', 'strand']],
+    uppdrag: ['glada', 'temaklad', 'godis'],
+    texter: { godis: ['Give ice-cold treats to {0} dogs', 'Ge iskallt godis till {0} hundar'], klad: ['Dress a regular for the beach', 'Klä en stamgäst för stranden'],
+      oppnad: ['Opened! A new beach bag tomorrow.', 'Öppnad! En ny strandväska i morgon.'], tack: ['Beach day! +{0} coins', 'Stranddag! +{0} mynt'],
+      kvar: ['The beach clothes stay in the Wardrobe after the week.', 'Strandkläderna blir kvar i Garderoben efter veckan.'] },
+    gavor: [{ mynt: 300, godis: 2 }, { mynt: 350 }, { mynt: 400, godis: 2 }, { mynt: 450 }, { mynt: 500 }, { mynt: 550, godis: 2 }, { mynt: 900, godis: 3 }] },
+  valp: { namn: ['Puppy Week at Tassbo', 'Valpveckan på Tassbo'], kort: ['Puppies', 'Valpar'], gava: ['Puppy gift', 'Valppaket'], ikon: 'valppaket', vikt: { sov: 3, mat: 2 },
+    text: ['Puppies everywhere! For a week: a puppy gift and a puppy task every day, and the puppy bow and the puppy collar are free in the Wardrobe.',
+      'Valpar överallt! I en vecka: ett valppaket och ett valpuppdrag varje dag, och valprosetten och valphalsbandet är gratis i Garderoben.'],
+    klader: [['rosett', 'valp'], ['halsband', 'valp']],
+    uppdrag: ['temaklad', 'godis', 'glada'],
+    texter: { godis: ['Give puppy treats to {0} dogs', 'Ge valpgodis till {0} hundar'], klad: ['Dress a regular in puppy clothes', 'Klä en stamgäst i valpkläder'],
+      oppnad: ['Opened! A new puppy gift tomorrow.', 'Öppnat! Ett nytt valppaket i morgon.'], tack: ['Puppy love! +{0} coins', 'Valpkärlek! +{0} mynt'],
+      kvar: ['The puppy clothes stay in the Wardrobe after the week.', 'Valpkläderna blir kvar i Garderoben efter veckan.'] },
+    gavor: [{ mynt: 300, godis: 2 }, { mynt: 350 }, { mynt: 400, godis: 2 }, { mynt: 450 }, { mynt: 500 }, { mynt: 550, godis: 2 }, { mynt: 900, godis: 3 }] },
+  regn: { namn: ['Rain Week at Tassbo', 'Regnveckan på Tassbo'], kort: ['Rain', 'Regn'], gava: ['Rain gift', 'Regnpaket'], ikon: 'paraply', regn: true, vikt: { bad: 4 },
+    text: ['It\'s raining outside, so it\'s cosy indoors! For a week: a rain gift and a rain task every day, and the rainy day bow and collar are free in the Wardrobe.',
+      'Det regnar ute, så det är mysigt inne! I en vecka: ett regnpaket och ett regnuppdrag varje dag, och regnrosetten och regnhalsbandet är gratis i Garderoben.'],
+    klader: [['rosett', 'regn'], ['halsband', 'regn']],
+    uppdrag: ['godis', 'glada', 'temaklad'],
+    texter: { godis: ['Give cosy treats to {0} dogs', 'Ge mysgodis till {0} hundar'], klad: ['Dress a regular for the rain', 'Klä en stamgäst för regnet'],
+      oppnad: ['Opened! A new rain gift tomorrow.', 'Öppnat! Ett nytt regnpaket i morgon.'], tack: ['Cosy rain day! +{0} coins', 'Mysig regndag! +{0} mynt'],
+      kvar: ['The rain clothes stay in the Wardrobe after the week.', 'Regnkläderna blir kvar i Garderoben efter veckan.'] },
+    gavor: [{ mynt: 300, godis: 2 }, { mynt: 350 }, { mynt: 400, godis: 2 }, { mynt: 450 }, { mynt: 500 }, { mynt: 550, godis: 2 }, { mynt: 900, godis: 3 }] },
 };
-export const TEMAORDNING = ['jul'];
-export const TEMAKLAD = { 'luva:tomte': ['Santa hat', 'Tomteluva'], 'halsduk:jul': ['Christmas scarf', 'Julhalsduk'] };
+export const TEMAORDNING = ['jul', 'strand', 'valp', 'regn'];
+// s9: de rullande temaveckorna: första börjar 7 januari 2027, sedan en ny var fjärde vecka (steg dagar), 7 dagar var
+export const TEMARULL = { start: '2027-01-07', steg: 28, dagar: 7, ordning: ['strand', 'valp', 'regn'] };
+export const TEMAKLAD = { 'luva:tomte': ['Santa hat', 'Tomteluva'], 'halsduk:jul': ['Christmas scarf', 'Julhalsduk'],
+  'rosett:strand': ['Beach bow', 'Strandrosett'], 'halsband:strand': ['Beach collar', 'Strandhalsband'],
+  'rosett:valp': ['Puppy bow', 'Valprosett'], 'halsband:valp': ['Puppy collar', 'Valphalsband'],
+  'rosett:regn': ['Rainy day bow', 'Regnrosett'], 'halsband:regn': ['Rainy day collar', 'Regnhalsband'] };
 
 // ---------- köpen ----------
 // usd = reservpris innan App Store svarat. kr = ungefärligt pris för statistiken. once = engångsköp.

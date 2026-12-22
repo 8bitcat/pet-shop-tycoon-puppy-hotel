@@ -103,7 +103,7 @@ export function nyHund(o = {}){
 export const tricks = (h) => { if(!h?.stamgast) return []; const o = D.TRICKORDNING, i = h.id % o.length, n = D.TRICKVANSKAP.filter((v) => (h.vanskap | 0) >= v).length; return [o[i], o[(i + 1) % o.length]].slice(0, n); };
 const TRICK_TID = 1.5;   // så länge tricket visas när ägaren hämtar (sekunder)
 export const kladd = (h) => !!(h.klad.halsband || h.klad.rosett || h.klad.troja || h.klad.luva || h.klad.halsduk);
-export const hex = (f) => (f && D.FARGER[f] ? D.FARGER[f].hex : null);
+export const hex = (f) => (f && D.FARGER[f] ? D.FARGER[f].hex + (D.FARGER[f].monster ? '/' + D.FARGER[f].monster : '') : null);   // s9: temafärgerna har prickar
 export const hundBild = (h, o = {}) => G.hund({ ras: h.ras, v: h.v, halsband: hex(h.klad.halsband), rosett: hex(h.klad.rosett), troja: hex(h.klad.troja), luva: h.klad.luva || 0, halsduk: h.klad.halsduk || 0, anim: 'idle', fi: 0, ...o });
 export const portratt = (h, okand = false) => G.hundPortratt({ ras: h.ras, v: h.v, rosett: hex(h.klad.rosett), halsband: hex(h.klad.halsband), luva: h.klad.luva || 0, halsduk: h.klad.halsduk || 0, okand });
 
@@ -152,15 +152,25 @@ export const godisKvar = () => (S.godis.dag === dagStr() ? Math.max(0, D.GODIS.p
 let testDatum = /^\d{4}-\d{2}-\d{2}$/.test(Q.get('datum') || '') ? Q.get('datum') : null;
 export function idag(){ const n = new Date(); if(testDatum){ const [y, m, d] = testDatum.split('-').map(Number); n.setFullYear(y, m - 1, d); } return n; }
 const md = (d) => pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-function temaStart(id, n = idag()){ const [m, d] = D.TEMAN[id].fran.split('-').map(Number); let s = new Date(n.getFullYear(), m - 1, d); if(s > n) s = new Date(n.getFullYear() - 1, m - 1, d); return s; }
-export function temaNu(){ const d = md(idag()); return D.TEMAORDNING.find((id) => { const t = D.TEMAN[id]; return t.fran <= t.till ? d >= t.fran && d <= t.till : d >= t.fran || d <= t.till; }) || null; }
-export const temaDag = (id) => { const n = idag(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - temaStart(id)) / 864e5); };
-export const temaDagar = (id) => { const s = temaStart(id), [m, d] = D.TEMAN[id].till.split('-').map(Number); let e = new Date(s.getFullYear(), m - 1, d); if(e < s) e = new Date(s.getFullYear() + 1, m - 1, d); return Math.round((e - s) / 864e5) + 1; };
+// s9: de rullande temaveckorna (D.TEMARULL): vecka i börjar start + i·steg dagar och har temat ordning[i % antal]
+const TRULL = D.TEMARULL, midnatt = (n) => new Date(n.getFullYear(), n.getMonth(), n.getDate());
+const rullStart = (i) => { const [y, m, d] = TRULL.start.split('-').map(Number); return new Date(y, m - 1, d + i * TRULL.steg); };
+const rullDag = (n) => Math.round((midnatt(n) - rullStart(0)) / 864e5);   // dagar sedan första temaveckan
+const rullTema = (i) => TRULL.ordning[((i % TRULL.ordning.length) + TRULL.ordning.length) % TRULL.ordning.length];
+function temaStart(id, n = idag()){ const t = D.TEMAN[id];
+  if(!t.fran){ let i = Math.floor(Math.max(0, rullDag(n)) / TRULL.steg); while(i > 0 && rullTema(i) !== id) i--; if(rullTema(i) !== id) i = TRULL.ordning.indexOf(id); return rullStart(i); }
+  const [m, d] = t.fran.split('-').map(Number); let s = new Date(n.getFullYear(), m - 1, d); if(s > n) s = new Date(n.getFullYear() - 1, m - 1, d); return s; }
+export function temaNu(){ const n = idag(), d = md(n);
+  const fast = D.TEMAORDNING.find((id) => { const t = D.TEMAN[id]; if(!t.fran) return false; return t.fran <= t.till ? d >= t.fran && d <= t.till : d >= t.fran || d <= t.till; });
+  if(fast) return fast;   // julveckan går före
+  const r = rullDag(n); if(r < 0) return null; const i = Math.floor(r / TRULL.steg); return r - i * TRULL.steg < TRULL.dagar ? rullTema(i) : null; }
+export const temaDag = (id) => Math.round((midnatt(idag()) - temaStart(id)) / 864e5);
+export const temaDagar = (id) => { if(!D.TEMAN[id].fran) return TRULL.dagar; const s = temaStart(id), [m, d] = D.TEMAN[id].till.split('-').map(Number); let e = new Date(s.getFullYear(), m - 1, d); if(e < s) e = new Date(s.getFullYear() + 1, m - 1, d); return Math.round((e - s) / 864e5) + 1; };
 export const temaGavaKlar = () => !!T.tema && S.temaGava[T.tema] !== dagStr(idag().getTime());
 export const temaGava = () => { const l = D.TEMAN[T.tema].gavor; return l[Math.min(l.length - 1, Math.max(0, temaDag(T.tema)))]; };
 function temaTick(){
   const id = temaNu(); T.tema = id; if(!id) return;
-  const t = D.TEMAN[id], nyckel = id + '-' + temaStart(id).getFullYear();
+  const t = D.TEMAN[id], st = temaStart(id), nyckel = id + '-' + (t.fran ? st.getFullYear() : dagStr(st.getTime()));   // julen: jul-2026, de rullande: strand-2027-01-07
   for(const [typ, f] of t.klader) S.klader[typ + ':' + f] = true;   // gratis under veckan, och de blir kvar efteråt
   if(S.guide.klar && !S.temaSett[nyckel]){ S.temaSett[nyckel] = true; ko('tema', { id }); P.h('tema_start', { tema: id }); spara(); }
   // ett temauppdrag om dagen bland dagens uppdrag (godis, julkläder på en stamgäst, glada hundar)
@@ -304,11 +314,14 @@ function ritaDagis(dt){
   bild(G.lobby(187, !!tm?.gran), lobbyX(0), ly);
   // a10: på morgonen slås dörren upp i två bilder, och på kvällen tonas kvällshimlen in med ljuset (kvallAndel)
   const du = T.dorrT != null ? C.t - T.dorrT : 9, dd = dl === 'oppen' && du < 0.2 ? (du < 0.1 ? 'glipa' : 'halv') : dl, ka0 = kvallAndel();
-  if(dd === 'kvall' && ka0 < 1){ bild(G.dorr('oppen', !!tm?.sno), lobbyX(8), ly + 8); g.globalAlpha = ka0; bild(G.dorr('kvall', !!tm?.sno), lobbyX(8), ly + 8); g.globalAlpha = 1; }
-  else bild(G.dorr(dd, !!tm?.sno), lobbyX(8), ly + 8);
+  if(dd === 'kvall' && ka0 < 1){ bild(G.dorr('oppen', (tm?.sno || (tm?.regn ? 'regn' : false))), lobbyX(8), ly + 8); g.globalAlpha = ka0; bild(G.dorr('kvall', (tm?.sno || (tm?.regn ? 'regn' : false))), lobbyX(8), ly + 8); g.globalAlpha = 1; }
+  else bild(G.dorr(dd, (tm?.sno || (tm?.regn ? 'regn' : false))), lobbyX(8), ly + 8);
   // s2: snön faller utanför den öppna dörren (en bildpunkt per flinga, inom dörröppningen)
   if(tm?.sno && (dd === 'oppen' || dd === 'kvall')){ g.fillStyle = '#fff8ec'; for(let i = 0; i < 12; i++){ const sp = 14 + (i % 4) * 5, yy = (C.t * sp + i * 23) % 40, xx = (i * 13 + Math.round(Math.sin(C.t * 1.3 + i) * 3)) % 36;
     g.fillRect(jamn(lobbyX(8) + 6 + xx), jamn(ly + 8 + yy), 2, 2); } }
+  // s9: regnveckan – regnstrimmor som faller snett utanför den öppna dörren
+  if(tm?.regn && (dd === 'oppen' || dd === 'kvall')){ for(let i = 0; i < 10; i++){ const sp = 70 + (i % 3) * 16, yy = (C.t * sp + i * 29) % 34, xx = (i * 11 + Math.floor(yy / 8) * 2) % 36;
+    g.fillStyle = i & 1 ? '#eef6fc' : '#cfe0f0'; g.fillRect(jamn(lobbyX(8) + 6 + xx), jamn(ly + 8 + yy), 2, 6); } }
   // u1: hundar som inte får plats i raden väntar ute, och dörren säger hur många
   const ute = vantarUte();
   if(ute){ const a = '+' + ute, b = L(['waiting', 'väntar']), w = jamn(Math.max(bredd(a, 16), bredd(b, 11)) + 14), x = jamn(lobbyX(30) - w / 2);
@@ -532,7 +545,8 @@ function morgonGaster(){
 }
 function behovFor(i){
   const finns = D.STATIONORDNING.filter((id) => stationKlar(id) && id !== 'fon').map((id) => D.STATIONER[id].behov);
-  const vikt = { mat: 4, lek: 4, bad: 3, sov: 3, spring: 2, sim: 2, vet: 1 };
+  const vikt = { mat: 4, lek: 4, bad: 3, sov: 3, spring: 2, sim: 2, vet: 1 }, tv = T.tema ? D.TEMAN[T.tema].vikt : null;
+  if(tv) for(const b in tv) vikt[b] += tv[b];   // s9: temaveckan ändrar vad hundarna behöver (strand: fler simmare, regn: fler leriga)
   const k = Math.min(finns.length, 1 + (Math.random() < 0.45 + S.niva * 0.05 ? 1 : 0) + (S.niva >= 3 && Math.random() < 0.25 ? 1 : 0));
   const ut = []; let pool = finns.slice();
   while(ut.length < k && pool.length){ const tot = pool.reduce((a, b) => a + vikt[b], 0); let x = Math.random() * tot; let val = pool[0];

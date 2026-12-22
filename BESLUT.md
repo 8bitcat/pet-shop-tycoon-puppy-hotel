@@ -298,3 +298,14 @@ först när Apple har godkänt 1.0.
   6 (chihuahua), 7 (schäfer) och 9 (bernhardiner), så att varje nivå efter 3 har något nytt i Hundboken. Målet «raser» på
   nivå 9 är höjt från 8 till 10, eftersom det nu finns 12 raser att träffa då. På svenska heter rasen «Bernhardiner»
   (det får plats på kortet).
+- **s9 (veckoteman efter jul):** Strandveckan, Valpveckan och Regnveckan använder samma system som julveckan (`D.TEMAN`):
+  temaruta, en gåva och ett temauppdrag om dagen, egen flik i Garderoben och kläder som blir kvar. De rullar enligt
+  `D.TEMARULL`: första veckan börjar 7 januari 2027, sedan kommer en ny temavecka var fjärde vecka (28 dagar) i
+  turordningen strand, valp, regn, och varje vecka är 7 dagar. Julveckan (27 dec–6 jan) går alltid före, så en rullande
+  vecka som krockar med den visas som jul. Varje tema har en egen rosett och ett eget halsband: nya färger i `D.FARGER`
+  (strand turkos, valp rosa, regn gul) med prickar (`monster`), som ritas på hunden, i porträttet och i Garderoben
+  (`G.kladIkon`). Gåvorna har egna ikoner (strandboll, valppaket, paraply), och regnveckan har regn utanför dörren.
+  Uppdragens, gåvans och Garderobens texter ligger per tema (`texter`), så att julens texter inte syns på sommaren.
+  Hundarnas behov viktas efter veckan (`vikt`: strand fler simmare och lekar, valp fler sömniga och hungriga, regn fler
+  leriga), så att hundpoolens text «Strandveckor ger fler simmare» stämmer. `temaSett` får nyckeln `strand-2027-01-07`
+  (julen behåller `jul-2026`). Gåvorna är 300–900 mynt per dag, lite mindre än julens. Prova med `?datum=2027-01-08`.
