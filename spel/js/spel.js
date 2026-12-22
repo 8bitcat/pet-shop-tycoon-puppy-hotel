@@ -360,7 +360,7 @@ function ritaStation(id, p){
     const n = platser(id), fi = Math.floor(C.t * 5) % 4;
     bild(G.station(id, n, fi), x, y);
     const pl = G.platser(id, n), hundar = T.dag ? T.dag.gaster.filter((q) => q.paStation === id) : [];
-    for(const q of hundar){ const [px, py] = pl[q.plats] || pl[0]; ritaPaStation(q, id, x + px * 2, y + py * 2); }
+    for(const q of hundar){ const [px, py] = pl[q.plats] || pl[0]; ritaPaStation(q, id, x + px * 2, y + py * 2, x, y); }
     bild(G.stationFram(id, n, fi), x, y);
     // stationens yta först, hundarnas «hjälp till»-ytor efter, så att de ligger överst (u2, a4)
     kn('st_' + id, x, y, p.w, p.h, () => tryckStation(id));
@@ -414,12 +414,30 @@ function ritaGast(gs, dt){
   // 56 breda ytor 58 punkter isär: grannarnas ytor nuddar aldrig varandra (u1)
   if(T.dag?.fas === 'dag' && !gar && gs.behov.length) kn('hund_' + gs.hund.namn, sx - 28, sy - 56, 56, 72, () => valjGast(gs), { gid: gs.id });
 }
-function ritaPaStation(q, id, px, py){
+// a14: agilitybanan – hunden springer ett varv: längs framkanten till vänster, upp till tunnelns bortre ände, genom
+// tunneln (döljs där), ut genom öppningen, över det röda hindret och ner igen. Punkterna i stationens bildpunkter.
+const AGILITY = [[78, 46], [12, 46], [3, 26], [40, 24], [66, 24], [78, 32]], AG_FART = 70, AG_TUNNEL = [6, 34], AG_HINDER = [41, 65, 12];
+const AG_LANGD = AGILITY.map((p, i) => { const n = AGILITY[(i + 1) % AGILITY.length]; return Math.hypot(n[0] - p[0], n[1] - p[1]); }), AG_TOT = AG_LANGD.reduce((a, b) => a + b, 0);
+function agilityLage(d){ d = ((d % AG_TOT) + AG_TOT) % AG_TOT; let i = 0; while(d > AG_LANGD[i]){ d -= AG_LANGD[i]; i++; }
+  const a = AGILITY[i], b = AGILITY[(i + 1) % AGILITY.length], u = d / AG_LANGD[i], x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
+  const hopp = i === 3 && x > AG_HINDER[0] && x < AG_HINDER[1] ? Math.sin(Math.PI * (x - AG_HINDER[0]) / (AG_HINDER[1] - AG_HINDER[0])) * AG_HINDER[2] : 0;
+  return { x, y, h: hopp, dir: b[0] < a[0] ? -1 : 1, tunnel: i === 2 }; }
+function agilityStart(px, py){ let bast = 0, bd = 1e9; for(let d = 0; d < AG_TOT; d += 2){ const p = agilityLage(d), e = Math.hypot(p.x - px, p.y - py); if(e < bd){ bd = e; bast = d; } } return bast; }
+function ritaPaStation(q, id, px, py, ox = 0, oy = 0){
   const framme = !q.mal || Math.hypot(q.mal.x - q.sx, q.mal.y - q.sy) <= 2;
   let anim = framme ? ANIM_ST[id] : 'walk', fi = Math.floor(C.t * 6 + q.id) % (anim === 'ata' || anim === 'sitt' || anim === 'sova' || anim === 'simma' ? 2 : 4);
   let x = px, y = py;
-  if(!framme){ x = q.sx; y = q.sy; }
-  else if(id === 'agility' || id === 'pool'){ const s = Math.sin(C.t * 2 + q.id); x = px + s * 14; q.dir = Math.cos(C.t * 2 + q.id) >= 0 ? 1 : -1; }
+  if(!framme){ x = q.sx; y = q.sy; q.agT = null; }
+  else if(id === 'agility'){
+    if(q.agT == null){ q.agT = C.t; q.ag0 = agilityStart((px - ox) / 2, (py - oy) / 2); }
+    const a = agilityLage(q.ag0 + (C.t - q.agT) * AG_FART), gx = jamn(ox + a.x * 2), gy = jamn(oy + a.y * 2), upp = Math.round(a.h) * 2;
+    q.dir = a.dir; x = gx; y = gy - upp; fi = upp ? 2 : Math.floor(C.t * 10 + q.id) % 4;
+    g.save();
+    if(a.tunnel){ g.beginPath(); g.rect(0, 0, C.W, C.H); g.rect(ox + AG_TUNNEL[1] * 2, oy, -(AG_TUNNEL[1] - AG_TUNNEL[0]) * 2, 27 * 2); g.clip('evenodd'); }   // inne i tunneln syns hunden inte
+    if(upp){ const b = [14, 18, 22][D.RASER[q.hund.ras]?.storlek ?? 1]; bild(G.hundSkugga(b), gx - b, gy - 4); }
+    bildFot(hundBild(q.hund, { anim, fi, luft: !!upp }), x, y, q.dir < 0); g.restore();
+    q.ritadX = x; q.ritadY = gy; return; }
+  else if(id === 'pool'){ const s = Math.sin(C.t * 2 + q.id); x = px + s * 14; q.dir = Math.cos(C.t * 2 + q.id) >= 0 ? 1 : -1; }
   if(framme && q.skaka > 0){ anim = 'skaka'; fi = Math.floor(C.t * 10) % 4; }
   // m4/a2: i badkaret lyfts hunden (små hundar mest) så att huvud och rygg syns över skummet, och efter badet
   // kliver den ur och skakar sig på golvet bakom karet, där dropparna syns

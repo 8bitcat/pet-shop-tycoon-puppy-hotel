@@ -257,3 +257,8 @@ först när Apple har godkänt 1.0.
   med 1,35 gånger så många bildpunkter, inte förstorat, på en bricka med grön kant). En ras man inte träffat visas som
   sin egen siluett med «?», så att man ser vilken form som saknas. Alla raser och varianter finns i proof-arket
   (avsnitt 3).
+- **a14 (agility genom tunneln):** hunden på agilitybanan springer ett varv (70 bildpunkter/s, ca 2,9 s): längs
+  framkanten åt vänster, upp till tunnelns bortre ände, genom tunneln (där den klipps bort, så att den syns krypa in och
+  komma ut genom öppningen), över det röda hindret i en båge 12 bildpunkter hög med skuggan kvar på gräset, och ner
+  igen. Den börjar på den punkt av varvet som ligger närmast dess plats, så två hundar springer isär. Stapeln och
+  «hjälp till»-ytan följer hunden. Förut sprang den fram och tillbaka på en rad framför hindren.
