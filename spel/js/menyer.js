@@ -113,6 +113,22 @@ export function rita(dt){
   if(a < 1){ C.g.save(); C.g.globalAlpha = 0.35 + 0.65 * e; C.g.translate(0, Math.round((1 - e) * 12) * 2); f(m, dt); C.g.restore(); } else f(m, dt);
 }
 
+// a8/K16: en ruta som stängs (eller byts mot en annan) tonas ut och glider ner på 0,2 s, som när den öppnas. Under
+// uttoningen är den bara en bild: dess knappar tas bort och en yta över hela skärmen tar emot trycken, så att inget
+// går igenom till dagiset. Rutans egen kod ritar den med C.modal satt till den gamla rutan och får inte ändra den nya.
+let sistM = null, utM = null;
+export function ritaUt(){
+  if(sistM && C.modal !== sistM && sistM.t0 != null) utM = { m: sistM, t0: C.t };
+  sistM = C.modal;
+  if(!utM) return;
+  const a = (C.t - utM.t0) / 0.2, f = TYPER[utM.m.typ]; if(a >= 1 || !f){ utM = null; return; }
+  const nu = C.modal, kn0 = C.KN.length, e = a * a, sr = skrollRegion;
+  C.g.save(); C.g.globalAlpha = 1 - e; C.g.translate(0, Math.round(e * 6) * 2); C.modal = utM.m;
+  try { f(utM.m, 0); } finally { C.modal = nu; C.g.restore(); C.KN.length = kn0; skrollRegion = sr; }
+  kn('uttoning', 0, 0, C.W, C.H, () => {});
+}
+export const tonarUt = () => !!utM;
+
 const TYPER = {
   // ---------- hundboken: stamgästerna och raserna ----------
   hundbok(m){

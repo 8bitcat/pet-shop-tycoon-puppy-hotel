@@ -232,3 +232,8 @@ först när Apple har godkänt 1.0.
   (mjuk start och inbromsning), solen blir kvällsikonen halvvägs och det orange ljuset tonas in samtidigt
   (`kvallAndel`). Klockan stannar nu på 17:00 i stället för 16:50. Ägarna börjar komma när klockan är framme (1,1 s
   i stället för 0,6 s).
+- **a8 (rutorna tonas ut, K16):** en ruta som stängs, eller byts mot en annan, tonas ut och glider ner 12 punkter på
+  0,2 s (`M.ritaUt`). Det fungerar för alla sätt att stänga (✕, knappar, `C.modal = null` i koden), eftersom spelet
+  märker att rutan försvann. Under uttoningen är rutan bara en bild: dess knappar tas bort och en yta över hela skärmen
+  tar trycket, så inget går igenom till dagiset (filmat: tryck på Butik under uttoningen öppnar ingenting). Guiden
+  räknar inte ett sådant tryck som fel.

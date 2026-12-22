@@ -867,7 +867,7 @@ function ritaGuide(){
 }
 function guideTillater(k){
   const m = guideMal(); if(!m) return true;
-  if(k && k.id === 'ghoppa') return true;
+  if(k && (k.id === 'ghoppa' || k.id === 'uttoning')) return true;   // a8: tryck under en ruta som tonas ut gör inget
   if(m.ingen) return !k || !/^nav|^sid|^malrad|^meny|^paus|^hudMynt/.test(k.id);   // medan hundarna jobbar går det att trycka på dem
   if(m.drag && k && (k.id.startsWith('hund_') || k.id.startsWith('st_'))) return m.id.test(k.id) || (m.mal2 && k.id === m.mal2);
   return !!(k && m.id && m.id.test(k.id));
@@ -947,6 +947,7 @@ function loop(nu){
   g.setTransform(C.dpr, 0, 0, C.dpr, 0, 0); g.imageSmoothingEnabled = false;
   C.KN.length = 0; C.tipsRekt = null;
   ritaDagis(dt); ritaHud(); ritaBricka();
+  M.ritaUt();   // a8: rutan som just stängdes tonas ut
   if(C.modal) M.rita(dt);
   ritaTips();
   ritaGuide();
