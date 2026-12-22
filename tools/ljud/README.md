@@ -6,8 +6,8 @@ med venv:erna i `D:\GamesProjects\ai-ljud` (samma kedja som Dino Zoo Tycoon), in
 
 | Del | Antal | Modell | Skript |
 |---|---|---|---|
-| Musik: `stall` (gitarr och fiol), `bana` och `tavling` (mer tempo), sömlösa slingor 50–90 s | 3 låtar × 2 tagningar | ACE-Step | `gen_hs_musik.py` 
-| Effekter: klick, oppna, stang, nej, pling, hjarta, gnagg, frust, hovar, galopp, hopp, landa, riv, ho, mums, borste, grep, vatten, bygg, mynt, kop, gava, niva, fanfar, applad | 25 ljud × 3 tagningar | Stable Audio Open | `gen_hs_sfx.py`, promptarna i `hs_promptar.py` |
+| Musik: `morgon` (gitarr och ukulele), `dag` (mer tempo) och `kvall` (lugn), sömlösa slingor 50–90 s | 3 låtar × 2 tagningar | ACE-Step | `gen_hs_musik.py` 
+| Effekter: klick, oppna, stang, nej, pling, hjarta, voff, gnall, tassar, skak, plask, fon, mums, snark, boll, pip, dorr, ringklocka, vissla, bygg, mynt, kop, gava, niva, fanfar | 25 ljud × 3 tagningar | Stable Audio Open | `gen_hs_sfx.py`, promptarna i `hs_promptar.py` |
 | Val, trimning, nivå, kodning till `spel/audio/`, `manifest.json`, README, kontroll | – | ingen GPU | `hs_valj.py auto` |
 | Commit av `spel/audio/` och notis till Carl i Tornet | – | – | `hs_commit.sh` |
 
@@ -34,5 +34,5 @@ tools\ljud\hs_start.cmd gpu:<nr>          # färdiga filer i ut/ hoppas över
 ```
 
 Ett enskilt ljud på nytt (bara när du står först i kön):
-`cd D:\GamesProjects\ai-ljud && venv\Scripts\python.exe <repo>\tools\ljud\gen_hs_sfx.py gnagg --om --fran 4`,
-sedan `venv-ace\Scripts\python.exe <repo>\tools\ljud\hs_valj.py auto` (eller `koda gnagg=2`).
+`cd D:\GamesProjects\ai-ljud && venv\Scripts\python.exe <repo>\tools\ljud\gen_hs_sfx.py voff --om --fran 4`,
+sedan `venv-ace\Scripts\python.exe <repo>\tools\ljud\hs_valj.py auto` (eller `koda voff=2`).

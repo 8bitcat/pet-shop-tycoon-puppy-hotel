@@ -1,8 +1,8 @@
-"""HORSE STABLE: PIXEL RANCH — musik med ACE-Step v1 3.5B (lokalt, Apache 2.0), instrumentalt, egna melodier.
-Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_musik.py. Filen hamnar i spel/audio/music/: stall, bana och tavling (gårdens tre slingor,
+"""PET SHOP TYCOON: PUPPY HOTEL — musik med ACE-Step v1 3.5B (lokalt, Apache 2.0), instrumentalt, egna melodier.
+Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_musik.py. Filen hamnar i spel/audio/music/: morgon, dag och kvall (dagisets tre slingor,
 slinga 60–90 s). Två tagningar; hs_valj.py väljer den bästa.
 
-  set SANTA_LAS_I_SKRIPTET=1 & python santa_kor.py venv-ace/Scripts/python.exe <denna fil> stall [--fro 3]
+  set SANTA_LAS_I_SKRIPTET=1 & python santa_kor.py venv-ace/Scripts/python.exe <denna fil> morgon [--fro 3]
   --torr     skriv bara ut vad som skulle genereras
 En process per låt (KO.md tips 6). Låset tas per låt (santa_las.las_med_vram) och modellen laddas först när låset är vårt.
 Inga kända melodier: prompten ber om en egen melodi i en allmän stil, inga titlar eller artister.
@@ -17,21 +17,21 @@ sys.path.insert(0, AI)
 
 ROT = os.path.dirname(os.path.abspath(__file__))
 UT = os.path.join(ROT, "ut", "musik")
-BAS = ("instrumental, original melody, no vocals, video game soundtrack for a cozy pixel art horse stable game, "
+BAS = ("instrumental, original melody, no vocals, video game soundtrack for a cozy pixel art dog daycare game, "
        "warm and friendly, high quality")
 LATAR = {
-    # stallet och gården: lugn akustisk gitarr och fiol (KONCEPT.md)
-    "stall": (f"{BAS}, gentle fingerpicked acoustic guitar melody, warm solo fiddle, soft upright bass, light shaker, "
-              "sunny green valley morning on a small horse farm, calm and cosy folk, seamless loop, G major, 84 bpm",
-              110.0, (1, 2)),
-    # träningsbanan: mer tempo, galopprytm
-    "bana": (f"{BAS}, upbeat bluegrass acoustic guitar strumming, playful fiddle melody, banjo, brushed snare playing "
-             "a galloping rhythm, training a pony on a sunny jumping course, cheerful and bouncy, seamless loop, "
-             "D major, 120 bpm", 100.0, (1, 2)),
-    # tävlingen: festligt och lite spänt, men aldrig läskigt
-    "tavling": (f"{BAS}, bright festive horse show music, fiddle and acoustic guitar lead, light brass accents, "
-                "steady snare and kick galloping rhythm, a weekend show jumping competition with a happy crowd, "
-                "exciting but friendly, seamless loop, A major, 128 bpm", 100.0, (1, 2)),
+    # morgonen och byggandet mellan dagarna: lugn akustisk gitarr och ukulele (KONCEPT.md)
+    "morgon": (f"{BAS}, gentle fingerpicked acoustic guitar and soft ukulele melody, light glockenspiel, soft upright "
+               "bass, a sunny morning at a little seaside dog daycare in an old red stable, calm and cosy, "
+               "seamless loop, G major, 86 bpm", 110.0, (1, 2)),
+    # dagen: hundarna springer runt, mer tempo men fortfarande mysigt
+    "dag": (f"{BAS}, bouncy ukulele strumming, playful acoustic guitar melody, whistling lead, light hand claps and "
+            "brushed snare, happy puppies playing and running around, cheerful and busy but cosy, seamless loop, "
+            "D major, 112 bpm", 100.0, (1, 2)),
+    # kvällen: ägarna hämtar, varm och nöjd
+    "kvall": (f"{BAS}, warm slow acoustic guitar and ukulele duet, soft felt piano, gentle shaker, golden evening "
+              "sun by the sea as tired happy dogs go home with their owners, content and tender, seamless loop, "
+              "C major, 76 bpm", 100.0, (1, 2)),
 }
 
 

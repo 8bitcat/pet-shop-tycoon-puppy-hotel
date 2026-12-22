@@ -47,7 +47,7 @@ steg() {   # steg <logg> <venv-python> <skript> [args]
 }
 
 N=0
-for LAT in stall bana tavling; do   # en process per låt (KO.md tips 6); ett dödat försök körs om
+for LAT in morgon dag kvall; do   # en process per låt (KO.md tips 6); ett dödat försök körs om
   framsteg $N "ACE-Step: Puppy Hotel musik $LAT"
   OK=""
   for FORSOK in 1 2 3 4; do

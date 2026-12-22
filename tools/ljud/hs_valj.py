@@ -3,8 +3,8 @@ Kopia av dino-zoo-tycoon-1.1/tools/ljud/dz_valj.py.
 
   venv-ace/Scripts/python hs_valj.py auto       trimma + mät alla varianter, välj bästa, koda sfx och musik,
                                                 manifest.json, README, kontroll
-  venv-ace/Scripts/python hs_valj.py koda gnagg=2 klick=1 ...   tvinga ett val (sedan manifest + kontroll)
-  venv-ace/Scripts/python hs_valj.py musik stall=1
+  venv-ace/Scripts/python hs_valj.py koda voff=2 klick=1 ...   tvinga ett val (sedan manifest + kontroll)
+  venv-ace/Scripts/python hs_valj.py musik morgon=1
   venv-ace/Scripts/python hs_valj.py kontroll   längd, nivå och klipp för de kodade filerna
 Ingen lyssnar: valet görs på mått (tystnad, längd, klipp, sömmen i musiken).
 Effekterna jämnas till ungefär samma ljudstyrka (RMS i den hörbara delen), toppar högst -1,5 dBFS före AAC och
@@ -31,22 +31,22 @@ FFMPEG = shutil.which("ffmpeg") or (r"C:\Users\palss\AppData\Local\Microsoft\Win
                                      r".Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.1-full_build\bin\ffmpeg.exe")
 
 # musik: (slinga?, min s, max s)
-LATAR = {"stall": (True, 60.0, 90.0), "bana": (True, 50.0, 90.0), "tavling": (True, 50.0, 90.0)}
+LATAR = {"morgon": (True, 60.0, 90.0), "dag": (True, 50.0, 90.0), "kvall": (True, 50.0, 90.0)}
 # sfx: (minsta önskade längd, längsta längd) i s
 LANGD = {"klick": (0.03, 0.15), "oppna": (0.1, 0.5), "stang": (0.1, 0.5), "nej": (0.2, 0.7), "pling": (0.3, 1.0),
-         "hjarta": (0.3, 0.9), "gnagg": (0.8, 2.0), "frust": (0.3, 1.0), "hovar": (0.4, 1.2), "galopp": (0.8, 1.6),
-         "hopp": (0.3, 0.9), "landa": (0.2, 0.7), "riv": (0.4, 1.2), "ho": (0.3, 0.9), "mums": (0.3, 1.0),
-         "borste": (0.3, 0.9), "grep": (0.3, 0.9), "vatten": (0.4, 1.2), "bygg": (0.5, 1.4), "mynt": (0.15, 0.6),
-         "kop": (0.3, 0.9), "gava": (0.5, 1.4), "niva": (1.2, 2.6), "fanfar": (1.2, 2.8), "applad": (1.0, 2.6)}
+         "hjarta": (0.3, 0.9), "voff": (0.2, 0.8), "gnall": (0.3, 1.0), "tassar": (0.4, 1.2), "skak": (0.4, 1.2),
+         "plask": (0.3, 1.2), "fon": (0.5, 1.4), "mums": (0.4, 1.2), "snark": (0.6, 1.6), "boll": (0.2, 0.8),
+         "pip": (0.2, 0.7), "dorr": (0.3, 1.0), "ringklocka": (0.3, 1.0), "vissla": (0.3, 0.9), "bygg": (0.5, 1.4),
+         "mynt": (0.15, 0.6), "kop": (0.3, 0.9), "gava": (0.5, 1.4), "niva": (1.2, 2.6), "fanfar": (1.2, 2.8)}
 NYA = list(LANGD)
 TOPP = 10 ** (-1.5 / 20)   # -1,5 dBFS: marginal för AAC, så att inget klipper efter kodningen
 MAL_RMS = -16.0            # dBFS i den hörbara delen: effekterna låter ungefär lika starka
 AAC_TAK = -1.0             # toppen efter kodningen får vara högst så här (dBFS)
 FLERA = {"tyst": 60, "live": 50}
-OPT = {"bygg": FLERA, "hovar": FLERA, "galopp": FLERA, "applad": FLERA, "ho": FLERA, "borste": FLERA, "vatten": FLERA,
+OPT = {"bygg": FLERA, "tassar": FLERA, "skak": FLERA, "plask": FLERA, "mums": FLERA, "snark": FLERA, "fon": FLERA,
        "gava": {"tyst": 48, "live": 50}, "kop": {"tyst": 48, "live": 50}, "niva": {"tyst": 45, "live": 50},
-       "fanfar": {"tyst": 45, "live": 50}, "gnagg": {"tyst": 48, "live": 50}, "pling": {"tyst": 45}, "mynt": {"tyst": 45},
-       "hjarta": {"tyst": 45}, "nej": {"tyst": 45}, "frust": {"tyst": 45}, "oppna": {"tyst": 42}, "stang": {"tyst": 42}}
+       "fanfar": {"tyst": 45, "live": 50}, "voff": {"tyst": 48}, "gnall": {"tyst": 48}, "pling": {"tyst": 45}, "mynt": {"tyst": 45},
+       "hjarta": {"tyst": 45}, "nej": {"tyst": 45}, "oppna": {"tyst": 42}, "stang": {"tyst": 42}, "dorr": {"tyst": 45}}
 
 
 def hp(x, sr, f=40):
