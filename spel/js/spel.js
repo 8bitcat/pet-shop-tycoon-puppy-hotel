@@ -326,6 +326,7 @@ function ritaBygger(x, y, b){ bild(G.byggplats(92, 52, Math.floor(C.t * 4) % 4),
   panel(jamn(x + 92 - w / 2), y + 60, jamn(w), 28, 'mork'); ikon('klocka', x + 92 - w / 2 + 4, y + 58); text(kv, x + 92 - w / 2 + 38, y + 79, { storlek: 13, farg: FARG.ljus }); }
 
 // ---------- en gäst ----------
+const BADLYFT = [20, 12, 4];   // punkter (jämnt antal) som hunden lyfts i karet: liten, mellan, stor
 const ANIM_ST = { mat: 'ata', rast: 'leka', bad: 'sitt', sov: 'sova', fon: 'sitt', agility: 'springa', pool: 'simma', vet: 'sitt' };
 function ritaGast(gs, dt){
   const sx = gs.x, sy = wy(gs.y);
@@ -352,13 +353,17 @@ function ritaPaStation(q, id, px, py){
   if(!framme){ x = q.sx; y = q.sy; }
   else if(id === 'agility' || id === 'pool'){ const s = Math.sin(C.t * 2 + q.id); x = px + s * 14; q.dir = Math.cos(C.t * 2 + q.id) >= 0 ? 1 : -1; }
   if(framme && q.skaka > 0){ anim = 'skaka'; fi = Math.floor(C.t * 10) % 4; }
+  // m4/a2: i badkaret lyfts hunden (små hundar mest) så att huvud och rygg syns över skummet, och efter badet
+  // kliver den ur och skakar sig på golvet bakom karet, där dropparna syns
+  if(framme && id === 'bad'){ if(q.skaka > 0) y = py - 34; else y = py - BADLYFT[D.RASER[q.hund.ras]?.storlek ?? 1]; }
   bildFot(hundBild(q.hund, { anim, fi, vat: id === 'bad' || id === 'pool' || q.skaka > 0, smutsig: id === 'bad' && q.kvar > D.STATIONER.bad.tid * 0.5 }), x, y, q.dir < 0);
   q.ritadX = x; q.ritadY = y;
 }
 function ritaStationOvan(q, id, px, py){
   const framme = !q.mal || Math.hypot(q.mal.x - q.sx, q.mal.y - q.sy) <= 2; if(!framme) return;
   const x = q.ritadX ?? px, y = q.ritadY ?? py, f4 = Math.floor(C.t * 6) % 4;
-  if(id === 'bad'){ const c = G.skum(f4); bild(c, x - c.width, y - 30); }
+  if(id === 'bad' && !(q.skaka > 0)){ const c = G.skum(f4); bild(c, px - c.width, py - 30); }   // skummet ligger kvar i vattnet
+  if(q.skaka > 0){ const c = G.droppar(Math.floor(C.t * 10) % 4); bild(c, x - c.width, y - 46); }
   if(id === 'sov'){ const c = G.zzz(f4); bild(c, x + 10, y - 50 - (f4 * 2)); }
   if(id === 'rast'){ const c = G.boll(f4); bild(c, x + 26, y - 14 - Math.abs(Math.sin(C.t * 6)) * 20); }
   if(id === 'fon'){ const c = G.luft(f4); bild(c, x - 44, y - 34); }
@@ -517,7 +522,7 @@ function stationKlar2(q){
   const r = stationRekt(id), [px, py] = G.platser(id, platser(id))[q.plats] || [46, 44];
   flyg(r.x + px * 2, r.y + py * 2 - 40, 'hjarta', 0, 1); ljud('hjarta');
   // tillbaka till lobbyn: från skärmens station-koordinat till världens
-  q.paStation = null; q.x = r.x + px * 2; q.y = r.y + py * 2 + cam.y - topY(); tillLobby(q);
+  q.paStation = null; q.x = q.ritadX ?? r.x + px * 2; q.y = (q.ritadY ?? r.y + py * 2) + cam.y - topY(); q.ritadX = q.ritadY = null; tillLobby(q);
   if(!q.behov.length){ ljud('voff'); }
   guideHandling('klar', q);
 }

@@ -156,3 +156,7 @@ först när Apple har godkänt 1.0.
   hunden man drar ritas efter guidens nedtoning (och över rutor och skylten). Kvällsrutans stjärnor syns eftersom hela
   rutan är upplyst i guiden (m7). En hund som blir klar på en station hoppar av glädje i 0,6 s innan den går tillbaka, och
   i guiden ritas den hoppande hunden ovanpå det mörka lagret.
+- **m4 + a2 (badet):** hunden i karet lyfts efter storlek (små 20, mellan 12, stora 4 punkter), så att huvud och rygg
+  syns över skummet. Skummet ligger kvar i vattnet. Efter badet kliver hunden ur och skakar sig på golvet bakom karet
+  (inte under kanten) med droppar runt sig, och går sedan därifrån till lobbyn. Dropparna syns också när en hund skakar
+  sig i poolen.
