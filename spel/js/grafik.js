@@ -324,7 +324,20 @@ export function hund(o){ o = o || {}; const ras = HR[o.ras] ? o.ras : 'golden', 
 export function hundSkugga(b){ b = Math.max(3, b | 0); return memo('hsk' + b, () => { const P = Pix(b, 3); P.skugga((b - 1) / 2, 1, (b - 1) / 2, 1, 0.26); return P.canvas(); }); }
 
 // huvudet rakt framifrån (porträtt, ikoner och appikonen). (cx, cy) = skallens mitt, s = skalan (1 i porträttet)
-function huvudFram(P, cx, cy, rasId, v, s, o = {}){ const ras = HR[rasId] ? rasId : 'golden', B = HR[ras], K = hundPals(ras, v & 1, false), rx = 6.4 * s, ry = 5.6 * s, q = Math.max(1, Math.round(s)), fx = Math.floor(cx), fy = Math.floor(cy);
+// a13: varje ras har sin egen huvudform framifrån: rx/ry = skallens halva bredd och höjd, mw/mh/my = mulens bredd, höjd
+// och läge (andel av rx och ry), oga = ögonens storlek. Taxen och pudeln har lång smal nos, mopsen ett brett runt huvud
+// med kort nos, rynkor och stora ögon, vallhunden ett spetsigt rävansikte och huskyn ett brett huvud.
+const FRAM = {
+  tax:        { rx: 5.7, ry: 5.9, mw: 0.42, mh: 0.5, my: 0.58 },
+  mops:       { rx: 7.0, ry: 5.7, mw: 0.6, mh: 0.32, my: 0.42, oga: 1.2, rynkor: 1 },
+  golden:     { rx: 6.6, ry: 5.8 },
+  beagle:     { rx: 6.1, ry: 5.8, mw: 0.48, mh: 0.46, my: 0.52 },
+  vallhund:   { rx: 6.2, ry: 5.3, mw: 0.38, mh: 0.44, my: 0.52 },
+  pudel:      { rx: 5.5, ry: 5.6, mw: 0.36, mh: 0.52, my: 0.6 },
+  dalmatiner: { rx: 6.0, ry: 6.0, mw: 0.46, mh: 0.46, my: 0.5 },
+  husky:      { rx: 6.7, ry: 5.6, mw: 0.48, mh: 0.42, my: 0.48 },
+};
+function huvudFram(P, cx, cy, rasId, v, s, o = {}){ const ras = HR[rasId] ? rasId : 'golden', B = HR[ras], K = hundPals(ras, v & 1, false), FR = FRAM[ras] || {}, rx = (FR.rx || 6.4) * s, ry = (FR.ry || 5.6) * s, my0 = FR.my ?? 0.46, q = Math.max(1, Math.round(s)), fx = Math.floor(cx), fy = Math.floor(cy);
   // bröstet (i tröjan om hunden har en: bysten i Garderoben)
   const TR = o.troja ? ramp(hex(o.troja)) : null, ry2 = cy + ry + 3.2 * s - 4.6 * s;
   oval(P, cx, cy + ry + 3.2 * s, rx * 0.72, 4.6 * s, (t, nx, ny, px, py) => TR ? (py < ry2 + 2.6 * s && py > ry2 + 1.2 * s ? TR[0] : TR[Math.min(3, t + 1)]) : K.hals(Math.min(3, t + 1), 0.5, -0.5, px, py));
@@ -335,13 +348,14 @@ function huvudFram(P, cx, cy, rasId, v, s, o = {}){ const ras = HR[rasId] ? rasI
   if(B.ora === 'vik') for(const d of [-1, 1]) oval(P, cx + d * rx * 0.8, cy - ry * 0.62, 2.0 * s, 2.4 * s, t => K.ora(Math.min(3, t + (d > 0 ? 1 : 0)), 0));
   if(B.ora === 'pom'){ oval(P, cx, cy - ry * 0.85, 4.4 * s, 3.4 * s, t => K.L[t]); for(const d of [-1, 1]) oval(P, cx + d * rx * 1.0, cy + ry * 0.3, 2.8 * s, 3.9 * s, t => K.L[Math.min(3, t + 1)]); }
   // mulen, nosen och munnen
-  oval(P, cx, cy + ry * 0.46, rx * 0.5, ry * 0.42, t => K.mule[Math.max(0, t - 1)]);
-  const nw = Math.round(3 * s), nh = Math.round(2 * s), nx0 = Math.round(cx - nw / 2), ny0 = Math.round(cy + ry * 0.14), mun = mix(K.mule[3], OGA, 0.5);
+  oval(P, cx, cy + ry * my0, rx * (FR.mw ?? 0.5), ry * (FR.mh ?? 0.42), t => K.mule[Math.max(0, t - 1)]);
+  if(FR.rynkor){ const rc = mix(K.R[2], OGA, 0.35); for(const d of [-1, 1]) P.rect(Math.round(cx + d * rx * 0.16 - (d < 0 ? 2 * s : 0)), Math.round(cy - ry * 0.6), Math.round(2 * s), Math.max(1, Math.round(s * 0.6)), rc); P.rect(Math.round(cx - 0.5 * s), Math.round(cy - ry * 0.45), Math.max(1, Math.round(s)), Math.max(1, Math.round(s * 0.6)), rc); }
+  const nw = Math.round(3 * s), nh = Math.round(2 * s), nx0 = Math.round(cx - nw / 2), ny0 = Math.round(cy + ry * (my0 - 0.32)), mun = mix(K.mule[3], OGA, 0.5);
   P.rect(nx0, ny0, nw, nh, OGA); P.rect(nx0 + (nw > 3 ? 1 : 0), ny0, Math.max(1, q - 1), 1, 0x6a5862); if(nw > 4){ const m = P.get(nx0 - 1, ny0 + nh); P.px(nx0, ny0 + nh - 1, m); P.px(nx0 + nw - 1, ny0 + nh - 1, m); }
   const mx = Math.round(cx - q / 2), my = ny0 + nh; P.rect(mx, my, q, q, mun); P.rect(mx - q, my + q, q, q, mun); P.rect(mx + q, my + q, q, q, mun);
   if(o.tunga){ P.rect(mx, my + q, q, q + (q > 1 ? q - 1 : 1), TUNGA[0]); P.rect(mx, my + q + q, q, Math.max(1, q - 1), TUNGA[1]); }
   // ögonen
-  const ew = Math.max(2, Math.round(2 * s)), eh = Math.max(2, Math.round(2.8 * s)), ey = Math.round(cy - ry * 0.2 - eh / 2), g = Math.max(1, Math.round(s * 0.9));
+  const ew = Math.max(2, Math.round(2 * s * (FR.oga || 1))), eh = Math.max(2, Math.round(2.8 * s * (FR.oga || 1))), ey = Math.round(cy - ry * 0.2 - eh / 2), g = Math.max(1, Math.round(s * 0.9));
   for(const d of [-1, 1]){ const ex = Math.round(cx + d * rx * 0.46 - ew / 2); P.rect(ex, ey, ew, eh, OGA); if(K.oga) P.rect(ex, ey + eh - g, ew, g, K.oga); P.rect(ex, ey, g, g, 0xffffff); if(s >= 2) P.px(ex + ew - 1, ey + eh - 2, K.oga ? 0xffffff : 0x6a5862);
     if(K.mork) P.rect(ex, ey + eh, ew, 1, K.R[0]); if(K.bryn) P.rect(ex + (d < 0 ? ew - g : 0), ey - g - (q > 1 ? 1 : 0), g, g, K.bryn);
     if(!K.mork){ const bx0 = Math.round(cx + d * rx * 0.74 - q / 2), by = Math.round(cy + ry * 0.3), c = P.get(bx0, by); if(c >= 0) P.rect(bx0, by, q, q, mix(c, ROSA, 0.45)); } }
@@ -397,6 +411,15 @@ export function vagg(b){ b = Math.max(48, b | 0); return memo('vagg' + b, () => 
 function spjalRad(P, x0, x1, y, h, V = [0xffffff, VITT[0], VITT[2]]){ for(let x = x0; x + 2 <= x1; x += 3){ P.rect(x, y, 2, h, V[1]); P.px(x, y, V[0]); P.rect(x + 1, y + 1, 1, h - 1, V[2]); } P.rect(x0, y + 2, x1 - x0, 1, V[1]); P.rect(x0, y + 3, x1 - x0, 1, V[2]); }
 export function spjalor(b){ b = Math.max(6, b | 0); return memo('spj' + b, () => { const P = Pix(b, 6); spjalRad(P, 0, b, 0, 6); P.kontur(); return P.canvas(); }); }
 // dörrbladet i rött med vit ram, fönster upptill och kryss nertill
+// a13: rasporträttet i Hundbokens flik Raser, 32×32: samma huvud som porträttet men ritat med 1,35 gånger så många
+// bildpunkter (inte förstorat), på en större pergamentbricka med en grön kant. okand = rasens egen siluett med «?».
+export function rasPortratt(o){ o = o || {}; return memo('rpo' + [o.ras, o.v & 1, o.okand ? 1 : 0].join('|'), () => { const P = Pix(32, 32), H = Pix(32, 32), K = PAPPER, c = 15.5;
+  P.ellips(c, c, 15, 15, o.okand ? K[4] : GRAS[3]); P.ellips(c, c, 14, 14, o.okand ? K[2] : GRAS[1]); P.ellips(c, c, 13, 13, o.okand ? K[2] : K[1]); P.ellips(c - 0.5, c - 0.5, 12, 12, o.okand ? K[2] : K[0]);
+  for(let x = 6; x < 26; x++) P.px(x, 28, o.okand ? K[3] : K[2]);
+  huvudFram(H, 16, 14.5, o.ras, o.v | 0, 1.35, {}); H.kontur();
+  for(let y = 0; y < 32; y++) for(let x = 0; x < 32; x++){ const q = H.get(x, y); if(q < 0 || (x - c) ** 2 + (y - c) ** 2 > 13.6 ** 2) continue; P.px(x, y, o.okand ? K[3] : q); }
+  if(o.okand) karta(P, 14, 9, ['.NNN.', 'N...N', '...N.', '..N..', '.....', '..N..'], { N: K[1] });
+  return P.canvas(); }); }
 function stalldorr(P, x, y, w, h){ const R = STALLR; for(let j = 0; j < h; j++) for(let i = 0; i < w; i++) P.px(x + i, y + j, i % 4 === 3 ? R[2] : R[1]); P.ram(x, y, w, h, VITT[0]); P.rect(x + w - 1, y + 1, 1, h - 1, VITT[2]); P.rect(x + 1, y + h - 1, w - 1, 1, VITT[2]);
   const m = y + (h >> 1) - 1; P.rect(x + 1, m, w - 2, 1, VITT[0]); P.rect(x + 2, y + 3, w - 4, m - y - 5, 0xa8e0f0); P.rect(x + 2, y + 3, w - 4, 2, 0xc4ecf8); P.px(x + 3, y + 4, 0xffffff); P.ram(x + 2, y + 3, w - 4, m - y - 5, VITT[0]);
   P.linje(x + 2, m + 2, x + w - 3, y + h - 3, VITT[0]); P.linje(x + w - 3, m + 2, x + 2, y + h - 3, VITT[0]); }

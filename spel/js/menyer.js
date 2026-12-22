@@ -149,7 +149,7 @@ const TYPER = {
       for(let i = 0; i < alla.length; i += kol) rader.push(R(108, (x, y, w) => { const cw = (w - (kol - 1) * 8) / kol;
         for(let j = 0; j < kol && i + j < alla.length; j++){ const [r, v] = alla[i + j], har = s.raser[r]?.[v], d = D.RASER[r], cx = x + j * (cw + 8);
           C.g.fillStyle = har ? 'rgba(168,214,90,0.25)' : 'rgba(156,122,72,0.13)'; C.g.fillRect(cx, y + 2, cw, 102);
-          const p = G.hundPortratt({ ras: r, v, okand: !har }); bild(p, cx + cw / 2 - p.width, y + 8);
+          const p = G.rasPortratt({ ras: r, v, okand: !har }); bild(p, cx + cw / 2 - p.width, y + 8);   // a13: rasens eget porträtt
           text(har ? L(d.namn) : d.niva > s.niva ? L(['Level {0}', 'Nivå {0}'], d.niva + 1) : '???', cx + cw / 2, y + 84, { just: 'center', storlek: 12, max: cw - 6, farg: har ? FARG.text : FARG.gra });
           if(har) text(L(d.v[v]), cx + cw / 2, y + 100, { just: 'center', storlek: 10, max: cw - 6, farg: FARG.gra }); } }));
     }

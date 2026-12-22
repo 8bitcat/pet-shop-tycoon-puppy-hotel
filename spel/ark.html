@@ -42,6 +42,8 @@ sek('3 · G.hundPorträtt (24×24) – alla raser och varianter, med kläder och
 rad(); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.hundPortratt({ ras, v }), ras + ' ' + v);
 rad('kläder'); RASORDNING.forEach((ras, i) => vis(G.hundPortratt({ ras, v: i & 1, rosett: hx(FARGORDNING[i]), halsband: hx(FARGORDNING[(i + 3) % 10]) }), ras)); vis(G.hundPortratt({ ras: 'golden', v: 0, okand: true }), 'okänd'); vis(G.hundPortratt({ ras: 'husky', v: 0, okand: true }), 'okänd');
 rad('×4'); for(const ras of RASORDNING) vis(G.hundPortratt({ ras, v: 0 }), ras, 4);
+rad('rasPortratt (Hundboken)'); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.rasPortratt({ ras, v }), ras + ' ' + v); vis(G.rasPortratt({ ras: 'mops', v: 0, okand: true }), 'okänd mops'); vis(G.rasPortratt({ ras: 'husky', v: 0, okand: true }), 'okänd husky');
+rad('rasPortratt ×3'); for(const ras of RASORDNING) vis(G.rasPortratt({ ras, v: 0 }), ras, 3);
 
 sek('4 · Kläderna: halsband, rosett, tröja (alla färger), smutsig och våt');
 rad('halsband'); FARGORDNING.forEach((f, i) => vis(G.hund({ ras: RASORDNING[i % 8], v: 0, anim: 'idle', fi: 0, halsband: hx(f) }), f));

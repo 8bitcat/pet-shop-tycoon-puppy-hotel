@@ -250,3 +250,10 @@ först när Apple har godkänt 1.0.
 - **a12 (gåvan skakar och lyser, K17):** i Dagens gåva står dagens ruta som ett paket (ikonen `gava`) i stället för
   mynten, med en glans bakom (`G.glans`: åtta strålar i gult som vrider sig, 3 bilder/s). Var 1,3:e sekund skakar
   paketet och hoppar till i 0,45 s, tills man trycker Hämta. Övriga dagar visar belöningen som förut.
+- **a13 (egna rasporträtt):** varje ras har nu en egen huvudform framifrån (`FRAM` i grafik.js: skallens bredd och höjd,
+  mulens bredd, höjd och läge, ögonens storlek): taxen och pudeln lång smal nos, mopsen brett runt huvud med kort nos,
+  rynkor och stora ögon, vallhunden spetsigt rävansikte, huskyn brett huvud. Det gäller alla porträtt och bysten i
+  Garderoben. Hundbokens flik Raser har ett eget större porträtt (`G.rasPortratt`, 32×32 bildpunkter, huvudet ritat
+  med 1,35 gånger så många bildpunkter, inte förstorat, på en bricka med grön kant). En ras man inte träffat visas som
+  sin egen siluett med «?», så att man ser vilken form som saknas. Alla raser och varianter finns i proof-arket
+  (avsnitt 3).
