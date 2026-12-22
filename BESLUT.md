@@ -192,3 +192,9 @@ först när Apple har godkänt 1.0.
   har mest vänskap (annars Bella) som byst. 500 mynt och 3 godis med «Hämta». Gåvan sparas i `S.tillbaka` tills den
   hämtas, så den kommer en gång per frånvaro även om appen stängs innan rutan hann visas. Rutan har ingen ✕ (bara
   «Hämta»), som kvällsrutan, så att gåvan inte försvinner av misstag. Mätningen får `tillbaka` och `tillbaka_gava`.
+- **p1 (mätningen):** `erbjudande_visat {kop, plats}` skickas nu när raden eller rutan faktiskt ritas (en gång per
+  öppnad ruta: bristrutan, Godispåsen slut, kvällsrutan, Hundboken/Garderoben, byggrutan, sista stationen, Valpkorgen
+  i snabbraden en gång per session), inte vid trycket. `butik_oppnad` har fältet `plats` (meny, mynt, nav, garderob,
+  brist …) i stället för `fran`. Nya händelser: `ny_stamgast`, `vanskap_upp`, `gava`, `uppdrag`, `klader`,
+  `garderob_oppnad`, `station_full`, `dag_avbruten`, `notis_fragad`, `tema_start`, `tema_gava`. Testet läser alla
+  händelser ur `window.__h8` (inget skickas i test) och kollar att ingen har `fran` kvar.

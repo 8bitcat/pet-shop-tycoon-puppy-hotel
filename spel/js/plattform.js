@@ -15,7 +15,9 @@ export const DAG = 864e5;
 
 // ---------- statistik ----------
 export function startaStats(befintlig){ try { st8()?.start(STATS_APP, { version: VERSION, befintlig }); } catch { /* ok */ } }
-export const h = (n, f) => { try { st8()?.h(n, f); } catch { /* ok */ } };
+export const h = (n, f) => { try { window.__h8?.push([n, f || {}]); st8()?.h(n, f); } catch { /* ok */ } };   // __h8: testerna läser händelserna (stats8 skickar inget i tester)
+// butik_oppnad med fältet plats; stats8 minns platsen så att kop_start och kop som saknar plats får den (p1)
+export const butik = (plats) => { try { window.__h8?.push(['butik_oppnad', { plats }]); st8()?.butik(plats); } catch { /* ok */ } };
 
 // ---------- köpen (StoreKit 2 via @capgo/native-purchases) ----------
 // Produkterna skapas i App Store Connect med asc/asc-iap.mjs (id io.eightbitcat.petshoptycoonpuppyhotel.<nyckel>).

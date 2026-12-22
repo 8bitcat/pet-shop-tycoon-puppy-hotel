@@ -16,7 +16,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   const b = await chromium.launch({ channel: 'msedge' }), p = await b.newPage({ viewport: STOR ? { width: 430, height: 932 } : { width: 390, height: 844 }, deviceScaleFactor: SNABB ? 1 : 3 }), fel = [];
   p.on('pageerror', e => fel.push(String(e.stack || e))); p.on('console', m => { if(m.type() === 'error' && !/Failed to load resource|ERR_NAME|net::/.test(m.text())) fel.push(m.text()); });
   await p.goto(`http://127.0.0.1:${port}/index.html?lang=${LANG}&testkop=1&testnotis=1&notch=1`);
-  await p.evaluate(() => localStorage.clear()); await p.reload();
+  await p.evaluate(() => localStorage.clear()); await p.addInitScript(() => { window.__h8 = []; }); await p.reload();
   await p.waitForFunction(() => window.SPEL, null, { timeout: 60000 });
   let n = 0; const bild = async (namn) => { n++; await p.waitForTimeout(250); await p.screenshot({ path: path.join(UT, PFX + String(n).padStart(2, '0') + '-' + namn + '.png') }); };
   const kn = () => p.evaluate(() => window.SPEL.kn());
@@ -128,12 +128,12 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     if(m1 - m0 < 300) fel.push('julklappen gav inga mynt'); await p.evaluate(() => window.SPEL.oppna('julklapp')); await p.waitForTimeout(300); await bild('jul-julklapp-oppnad'); await stang();
     const ju = await p.evaluate(() => window.SPEL.S().du.uppdrag.filter((u) => u.tema).map((u) => u.typ + ':' + u.n)); console.log('juluppdraget:', ju.join(' ') || 'FEL saknas');
     if(ju.length !== 1) fel.push('juluppdraget saknas eller finns flera gånger: ' + ju.join(' '));
-    await tryck(/^sidUppdrag$/, 500); await bild('jul-uppdrag'); await stang();
+    await tryck(/^sidUppdrag$/, 500); await bild('jul-uppdrag'); await tryck(/^uppdrag0_k$/, 400); await stang();
     await tryck(/^navGarderob$/, 500); await tryck(/^del_tema_jul$/, 400); await tryck(/^tklad_luva$/, 300); await tryck(/^tklad_halsduk$/, 300); await bild('jul-garderob');
     const kl = await p.evaluate(() => { const h = window.SPEL.S().hundar.find((q) => q.stamgast); return h.klad.luva + '/' + h.klad.halsduk; }); console.log('julkläder på stamgästen:', kl);
     if(kl !== 'tomte/jul') fel.push('julkläderna gick inte att ta på: ' + kl); await stang();
     await tryck(/^navOppna$/, 600); await p.evaluate(() => { window.SPEL.T.dag.gaster.forEach((q, i) => { q.kommer = 0.3 + i * 0.4; if(i % 2 === 0){ q.hund.klad.luva = 'tomte'; q.hund.klad.halsduk = 'jul'; } }); });
-    await p.waitForTimeout(2600); await bild('jul-dag-sno'); await p.evaluate(() => window.SPEL.avbrytDag?.() ?? window.SPEL.startaKvall());
+    await p.waitForTimeout(2600); await bild('jul-dag-sno'); await p.evaluate(() => window.SPEL.oppna('paus')); await p.waitForTimeout(300); await tryck(/^pausAvbryt$/, 400);
     for(let i = 0; i < 60 && (await S()).fas === 'kvall'; i++) await p.waitForTimeout(400); await p.waitForTimeout(500); if((await S()).modal === 'kvall') await tryck(/^kvallHamta$/, 1300); await stang();
     const efter = await p.evaluate(() => { const t = window.SPEL.datum(null), s = window.SPEL.S(); return { t, luva: !!s.klader['luva:tomte'], duk: !!s.klader['halsduk:jul'] }; });
     console.log('efter julveckan:', JSON.stringify(efter)); if(efter.t || !efter.luva || !efter.duk) fel.push('efter julveckan: ' + JSON.stringify(efter)); await p.waitForTimeout(400); await bild('jul-efter'); }
@@ -149,6 +149,22 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     if(Math.round(f1.m - f0.m) !== 500 || f1.g - f0.g !== 3 || f1.kvar) fel.push('välkommen tillbaka-gåvan: ' + JSON.stringify([f0, f1]));
     await p.evaluate(() => window.SPEL.kollaTillbaka(Date.now() - 1 * 864e5)); await p.waitForTimeout(600);
     if((await S()).modal === 'tillbaka') { fel.push('välkommen tillbaka efter bara en dag'); await stang(); } }
+
+  // ---- p1: mätningen – erbjudande_visat när det syns, butik_oppnad med plats, de nya händelserna ----
+  { const [ses, i0] = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; return [n, window.__h8.length]; });
+    await p.evaluate(() => window.SPEL.oppna('brist', { saknas: 1200 })); await p.waitForTimeout(300); await stang();
+    await p.evaluate(() => window.SPEL.oppna('godisSlut')); await p.waitForTimeout(300); await stang();
+    await tryck(/^navButik$/, 400); await stang();
+    const h = await p.evaluate((i) => window.__h8.slice(i), i0); const har = (n, f) => h.some(([a, o]) => a === n && (!f || f(o)));
+    if(!har('erbjudande_visat', (o) => o.plats === 'brist')) fel.push('erbjudande_visat skickas inte när bristrutan syns');
+    if(!har('erbjudande_visat', (o) => o.kop === 'godis' && o.plats === 'godis')) fel.push('erbjudande_visat skickas inte när Godispåsen syns');
+    if(!har('butik_oppnad', (o) => o.plats === 'nav')) fel.push('butik_oppnad saknar plats: ' + JSON.stringify(h.filter(([a]) => a === 'butik_oppnad')));
+    await p.evaluate((n) => { window.SPEL.S().sessioner = n; }, ses);
+    const alla = await p.evaluate(() => window.__h8.slice()), namn = new Set(alla.map(([a]) => a));
+    const saknas = ['ny_stamgast', 'gava', 'notis_fragad', 'klader', 'uppdrag', 'dag_avbruten', 'garderob_oppnad', 'tema_gava'].filter((n) => !namn.has(n));
+    const medFran = alla.filter(([, o]) => o && 'fran' in o).map(([a]) => a);
+    console.log('mätningen:', [...namn].sort().join(' '));
+    if(saknas.length) fel.push('händelser som inte skickades: ' + saknas.join(' ')); if(medFran.length) fel.push('händelser med fältet fran: ' + medFran.join(' ')); }
 
   // ---- nivåerna: hoppa upp nivå för nivå ----
   for(let i = 0; i < 9; i++){

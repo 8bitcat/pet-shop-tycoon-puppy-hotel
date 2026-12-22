@@ -16,12 +16,15 @@ const ljud = (n) => C.ljud(n);
 
 export function oppna(typ, o = {}){
   C.modal = { sk: 0, skMax: 0, ...o, typ };
-  if(typ === 'butik') P.h('butik_oppnad', { fran: o.fran || 'meny' });
+  if(typ === 'butik') P.butik(o.plats || 'meny');   // p1: butik_oppnad med fältet plats (stats8.butik), så att köpen får samma plats
+  if(typ === 'garderob') P.h('garderob_oppnad');
   if(typ === 'kompisar') P.vanner.lista().then((l) => { if(C.modal?.typ === 'kompisar') C.modal.lista = l; }).catch(() => {});
 }
 export function stang(){ ljud('stang'); C.modal = null; }
 // K23: inga köpknappar under första passet
 const kopTillat = () => S().guide.klar && S().sessioner >= 2;
+// p1: erbjudande_visat när raden eller rutan faktiskt syns (en gång per öppnad ruta), inte när spelaren trycker
+const visat = (m, kop, plats) => { if(!m) return; m.visat = m.visat || {}; if(m.visat[kop]) return; m.visat[kop] = true; P.h('erbjudande_visat', { kop, plats }); };
 async function kopa(k, plats){
   ljud('klick'); const r = await P.kop(k, plats);
   if(r === 'web') toast(L(['Purchases work in the iPhone app.', 'Köp fungerar i iPhone-appen.']), 'butik');
@@ -117,8 +120,8 @@ const TYPER = {
     if(flik === 'stam'){
       const l = F.stamgaster().sort((a, b) => (b.vanskap | 0) - (a.vanskap | 0));
       // K22: Garderoben visas där den behövs – när en stamgäst har nått vänskap 3
-      if(s.garderobErbjuden && kopTillat() && !s.kop.garderob && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { const h = F.hund(s.garderobErbjuden); s.tips.garderobSedd = true;   // pricken på Hundar släcks
-        rad(x, y, w, 78, 'kop_garderob', L(D.KOP.garderob.namn), L(['{0} loves you! Dress up every regular.', '{0} älskar dig! Klä upp alla stamgäster.'], h ? h.namn : ''), P.prisText('garderob'), () => { P.h('erbjudande_visat', { kop: 'garderob', fran: 'hundbok' }); kopa('garderob', 'hundbok'); }, { id: 'bokGarderob', farg: 'gul', markerad: true, bryt: true }); }));
+      if(s.garderobErbjuden && kopTillat() && !s.kop.garderob && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { const h = F.hund(s.garderobErbjuden); s.tips.garderobSedd = true; visat(m, 'garderob', 'hundbok');   // pricken på Hundar släcks
+        rad(x, y, w, 78, 'kop_garderob', L(D.KOP.garderob.namn), L(['{0} loves you! Dress up every regular.', '{0} älskar dig! Klä upp alla stamgäster.'], h ? h.namn : ''), P.prisText('garderob'), () => kopa('garderob', 'hundbok'), { id: 'bokGarderob', farg: 'gul', markerad: true, bryt: true }); }));
       if(!l.length) rader.push(R(110, (x, y, w) => stycke(L(['No regulars yet. A dog that goes home happy becomes a regular and comes back on its own weekday.', 'Inga stamgäster än. En hund som går hem glad blir stamgäst och kommer tillbaka på sin egen veckodag.']), x, y + 22, w, { storlek: 14, farg: FARG.gra, rad: 18 })));
       for(const h of l) rader.push(R(84, (x, y, w) => {
         rad(x, y, w, 84, F.portratt(h), h.namn, `${rasNamn(h)} · ${L(D.VECKODAG[h.veckodag] || D.VECKODAG[0])}`, L(['Dress up', 'Klä upp']), () => oppna('garderob', { id: h.id }), { id: 'bok_' + h.id, farg: 'bla' });
@@ -160,7 +163,7 @@ const TYPER = {
           C.g.fillStyle = vald ? 'rgba(246,208,80,0.45)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(cx + 2, y + 4, cw - 4, 104);
           ikon(t === 'luva' ? 'tomteluva' : 'julhalsduk', cx + cw / 2 - 16, y + 30);
           text(L(D.TEMAKLAD[t + ':' + f]), cx + cw / 2, y + 96, { just: 'center', storlek: 13, max: cw - 10 });
-          kn('tklad_' + t, cx, y + 4, cw, 104, () => { ljud('klick'); h.klad[t] = vald ? null : f; if(!vald){ ljud('voff'); F.raknaUppdrag('temaklad'); } F.spara(); }); }); }));
+          kn('tklad_' + t, cx, y + 4, cw, 104, () => { ljud('klick'); h.klad[t] = vald ? null : f; if(!vald){ ljud('voff'); F.raknaUppdrag('temaklad'); P.h('klader', { typ: t, farg: f }); } F.spara(); }); }); }));
       rader.push(R(46, (x, y, w) => stycke(L(['Christmas clothes stay in the Wardrobe after the week.', 'Julkläderna blir kvar i Garderoben efter veckan.']), x, y + 20, w, { storlek: 12, farg: FARG.gra })));
       ark(L(['Wardrobe', 'Garderob']), 'garderob', rader, { huvud, hog: true }); return; }
     const kol = 5; for(let i = 0; i < D.FARGORDNING.length; i += kol) rader.push(R(80, (x, y, w) => { const cw = Math.floor(w / kol);
@@ -172,9 +175,9 @@ const TYPER = {
         else text(har ? L(d.namn) : L(['Shop', 'Butik']), cx + cw / 2, y + 60, { just: 'center', storlek: 11, farg: har ? FARG.text : FARG.gra, max: cw - 6 });
         kn('farg_' + f, cx, y, cw, 78, () => { if(!har){ ljud('nej');
             if(las != null) toast(L(['Unlocks at {0} friendship hearts in all.', 'Låses upp vid {0} vänskapshjärtan totalt.'], las), 'hjarta');
-            else if(kopTillat()){ P.h('erbjudande_visat', { kop: 'garderob', fran: 'garderob' }); oppna('butik', { markera: 'garderob', fran: 'garderob' }); }
+            else if(kopTillat()) oppna('butik', { markera: 'garderob', plats: 'garderob' });
             else toast(L(['Comes with the Wardrobe.', 'Följer med Garderoben.']), 'garderob'); return; }
-          ljud('klick'); h.klad[typ] = vald ? null : f; if(!vald) ljud('voff'); F.spara(); }); } }));
+          ljud('klick'); h.klad[typ] = vald ? null : f; if(!vald){ ljud('voff'); P.h('klader', { typ, farg: f }); } F.spara(); }); } }));
     rader.push(R(46, (x, y, w) => stycke(L(['You have {0} friendship hearts. More hearts unlock more colours.', 'Du har {0} vänskapshjärtan. Fler hjärtan låser upp fler färger.'], F.vanskapSumma()), x, y + 20, w, { storlek: 12, farg: FARG.gra })));
     ark(L(['Wardrobe', 'Garderob']), 'garderob', rader, { huvud, hog: true });
   },
@@ -218,7 +221,8 @@ const TYPER = {
       yy += 40;
       // K23: startpaketet en gång efter en bra dag, i resultatet och inte som egen ruta på startskärmen
       if(visaErbjud){ rad(x, yy, w, 60, 'kop_valpkorg', L(D.KOP.valpkorg.namn), L(['Thank-you offer · {0}', 'Tackerbjudande · {0}'], tid((S().startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)), P.prisText('valpkorg'), () => kopa('valpkorg', 'kvall'), { id: 'kvallErbjud', farg: 'gul', markerad: true, bryt: true }); yy += 64; }
-      if(visaSkotare){ rad(x, yy, w, 60, 'kop_skotare', L(D.KOP.skotare.namn), L(['Three dogs waited at once today.', 'Tre hundar väntade samtidigt i dag.']), P.prisText('skotare'), () => { P.h('erbjudande_visat', { kop: 'skotare', fran: 'kvall' }); kopa('skotare', 'kvall'); }, { id: 'kvallSkotare', farg: 'gul', markerad: true, bryt: true }); yy += 64; }
+      if(visaErbjud) visat(m, 'valpkorg', 'kvall'); if(visaSkotare) visat(m, 'skotare', 'kvall');
+      if(visaSkotare){ rad(x, yy, w, 60, 'kop_skotare', L(D.KOP.skotare.namn), L(['Three dogs waited at once today.', 'Tre hundar väntade samtidigt i dag.']), P.prisText('skotare'), () => kopa('skotare', 'kvall'), { id: 'kvallSkotare', farg: 'gul', markerad: true, bryt: true }); yy += 64; }
       // dricksen hämtas med en knapp och flyger till räknaren
       knapp('kvallHamta', x, yy, w, 50, m.tagen ? L(['Good night!', 'God natt!']) : L(['Collect tips +{0}', 'Hämta dricks +{0}'], tal(m.dricks)), () => {
         if(!m.tagen){ m.tagen = true; F.mynt(m.dricks); F.flyg(x + w / 2, yy, 'mynt', 0, 6); ljud('gava'); F.spara(); setTimeout(() => { if(C.modal === m) F.nyMorgon(); }, 900); return; }
@@ -239,7 +243,7 @@ const TYPER = {
       stycke(L(['Opens at level {0}. Reach the goals to grow your daycare.', 'Öppnar på nivå {0}. Klara målen så växer dagiset.'], d.niva + 1), x, y + 70, w, { storlek: 13, farg: FARG.gra });
       knapp('lastMal', x, y + 118, w, 44, L(['See goals', 'Se målen']), () => oppna('mal'), { farg: 'gron', ikon: 'stjarna' });
       // K22: Spa-avdelningen visas där bristen syns
-      if(visaSpa){ if(!m.visad){ m.visad = true; P.h('erbjudande_visat', { kop: 'spa', fran: 'station' }); }
+      if(visaSpa){ visat(m, 'spa', 'station');
         knapp('lastSpa', x, y + 170, w, 48, L(['{0} · {1}', '{0} · {1}'], L(D.KOP.spa.namn), P.prisText('spa')), async () => { if(await kopa('spa', 'station') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_spa' }); } }, visaSpa ? 300 : 246); },
   bygg(m){
     const s = S(), rader = [];
@@ -254,15 +258,15 @@ const TYPER = {
           { id: 'bygg_' + id, knappIkon: 'mynt', farg: 'gul', knappAv: pris != null && s.mynt < pris, av: las, bakgrund: false,
             nar: () => { const saknas = Math.ceil(pris - s.mynt); P.h('pengar_racker_inte', { saknas, varfor: 'bygg_' + id }); oppna('brist', { saknas }); } });
         stycke(L(d.text), x + 46, y + 74, w - 56, { storlek: 11, farg: FARG.gra, rad: 13 }); })); }
-    if(kopTillat() && !s.kop.spa && !s.kop.tassbo) rader.push(R(78, (x, y, w) => rad(x, y, w, 78, 'kop_spa', L(D.KOP.spa.namn), L(['Grooming table and pool right away', 'Trimbord och pool direkt']), P.prisText('spa'), () => { P.h('erbjudande_visat', { kop: 'spa', fran: 'bygg' }); kopa('spa', 'bygg'); }, { id: 'byggSpa', farg: 'gul' })));
+    if(kopTillat() && !s.kop.spa && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { visat(m, 'spa', 'bygg'); rad(x, y, w, 78, 'kop_spa', L(D.KOP.spa.namn), L(['Grooming table and pool right away', 'Trimbord och pool direkt']), P.prisText('spa'), () => kopa('spa', 'bygg'), { id: 'byggSpa', farg: 'gul' }); }));
     ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true });
     if(m.id && !m.skrollad){ m.skrollad = true; const i = D.STATIONORDNING.indexOf(m.id); m.sk = Math.min(m.skMax, Math.max(0, 40 + i * 96 - 60)); }
   },
   // ---------- godiset ----------
-  godisSlut(){
+  godisSlut(m){
     ruta(L(['Out of treats', 'Slut på godis']), 'godis', (x, y, w) => {
       stycke(L(['You get {0} free treats every day. A treat makes a waiting dog happy right away.', 'Du får {0} godisbitar gratis varje dag. Godis gör en väntande hund glad direkt.'], D.GODIS.perDag), x, y + 10, w, { storlek: 14, rad: 18 });
-      if(kopTillat()) knapp('godisKop', x, y + 96, w, 48, L(['{0} · {1}', '{0} · {1}'], L(D.KOP.godis.namn), P.prisText('godis')), async () => { P.h('erbjudande_visat', { kop: 'godis', fran: 'godis' }); if(await kopa('godis', 'godis') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_godis' });
+      if(kopTillat()){ visat(m, 'godis', 'godis'); knapp('godisKop', x, y + 96, w, 48, L(['{0} · {1}', '{0} · {1}'], L(D.KOP.godis.namn), P.prisText('godis')), async () => { if(await kopa('godis', 'godis') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_godis' }); }
       knapp('godisOk', x, y + (kopTillat() ? 152 : 96), w, 40, L(['OK', 'Okej']), () => stang(), { farg: 'vit', storlek: 14 }); }, kopTillat() ? 270 : 214);
   },
   // ---------- butiken (K24) ----------
@@ -288,13 +292,13 @@ const TYPER = {
       stycke(L(['You need {0} more coins. Every dog pays in the evening – happy dogs pay more.', 'Det saknas {0} mynt. Varje hund betalar på kvällen – glada hundar betalar mer.'], tal(m.saknas)), x, y + 10, w, { storlek: 15, rad: 19 });
       const dag = !C.T.dag;
       knapp('bristDag', x, y + 84, w, 46, dag ? L(['Open a new day', 'Öppna en ny dag']) : L(['Back to the dogs', 'Tillbaka till hundarna']), () => { C.modal = null; if(dag) F.oppnaDagen(); }, { farg: 'gron', ikon: 'dorr' });
-      if(kop){ if(!m.visad){ m.visad = true; P.h('erbjudande_visat', { kop, fran: 'brist' }); }
+      if(kop){ visat(m, kop, 'brist');
         knapp('bristKop', x, y + 138, w, 46, L(['{0} · {1}', '{0} · {1}'], L(D.KOP[kop].namn), P.prisText(kop)), async () => { if(await kopa(kop, 'brist') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_' + kop }); }
       knapp('bristOk', x, y + (kop ? 192 : 138), w, 40, L(['OK', 'Okej']), () => stang(), { farg: 'vit', storlek: 14 }); }, kop ? 310 : 256);
   },
   // ---------- startpaketet (K23) ----------
-  erbjudande(){
-    const s = S(), k = 'valpkorg', d = D.KOP[k], kvar = (s.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000;
+  erbjudande(m){
+    const s = S(), k = 'valpkorg', d = D.KOP[k], kvar = (s.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000; visat(m, k, 'erbjudande');
     ruta(L(d.namn), 'kop_valpkorg', (x, y, w) => { text(L(['Only for {0}', 'Bara i {0}'], tid(kvar)), x, y + 12, { storlek: 14, farg: FARG.rod });
       stycke(L(['What a lovely day! A thank-you basket for new daycare owners:', 'Vilken fin dag! En tackkorg för nya dagisägare:']), x, y + 36, w, { storlek: 14 });
       stycke(L(d.text), x, y + 80, w, { storlek: 15, farg: FARG.gron });
@@ -344,7 +348,7 @@ const TYPER = {
       knapp('gavaTa', x, y + 226, w, 48, klar ? L(['Collect', 'Hämta']) : L(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if(!klar){ ljud('nej'); return; }
         const gv = D.GAVOR[steg]; F.mynt(gv.mynt, 'gava'); if(gv.godis) s.godisExtra = (s.godisExtra | 0) + gv.godis;
         if(gv.klader){ const l = D.KLADORDNING.flatMap((t) => D.FARGORDNING.map((f) => [t, f])).filter(([t, f]) => !harKlad(t, f)); if(l.length){ const [t, f] = l[0]; s.klader[t + ':' + f] = true; toast(L(['New: {0} {1}', 'Nytt: {0} {1}'], L(D.FARGER[f].namn), L(D.KLADER[t]).toLowerCase()), 'garderob'); } }
-        s.gava = { senast: F.dagStr(), svit: steg }; F.spara(); ljud('gava'); F.fest(C.W / 2, y + 120);
+        s.gava = { senast: F.dagStr(), svit: steg }; P.h('gava', { dag: steg + 1 }); F.spara(); ljud('gava'); F.fest(C.W / 2, y + 120);
         F.flyg(x + w / 2, y + 200, 'mynt', 0.1, 8); toast(L(['Gift collected!', 'Gåvan är hämtad!']), 'gava'); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: 'gava' }); }, 350);
   },
   // ---------- s1: välkommen tillbaka efter minst 3 dagar ----------
@@ -382,7 +386,7 @@ const TYPER = {
     ark(L(['Today\'s tasks', 'Dagens uppdrag']), 'uppdrag', l.map((u, i) => R(84, (x, y, w) => { const v = Math.min(u.n, F.uppdragVarde(u)), klar = v >= u.n;
       if(u.tema){ C.g.fillStyle = 'rgba(76,138,54,0.16)'; C.g.fillRect(x, y + 2, w, 80); }   // s2: juluppdraget i grönt
       rad(x, y, w, 84, ik[u.typ], t(u), `${v}/${u.n} · ${L(['reward', 'belöning'])} ${tal(u.mynt)}`, u.tagen ? '✓' : klar ? L(['Collect', 'Hämta']) : null,
-        () => { if(u.tagen || !klar) return; u.tagen = true; F.mynt(u.mynt); F.flyg(x + w - 40, y + 40, 'mynt', 0, 5); F.spara(); ljud('gava'); }, { id: 'uppdrag' + i, farg: 'gul', knappIkon: u.tagen ? null : 'mynt', knappAv: u.tagen });
+        () => { if(u.tagen || !klar) return; u.tagen = true; P.h('uppdrag', { typ: u.typ, tema: u.tema ? 1 : 0 }); F.mynt(u.mynt); F.flyg(x + w - 40, y + 40, 'mynt', 0, 5); F.spara(); ljud('gava'); }, { id: 'uppdrag' + i, farg: 'gul', knappIkon: u.tagen ? null : 'mynt', knappAv: u.tagen });
       matare(x + 46, y + 70, w - 160, 8, v / u.n, 'gron'); })), { huvud: (x, y, w) => { stycke(L(['New tasks every morning.', 'Nya uppdrag varje morgon.']), x, y + 14, w, { storlek: 13, farg: FARG.gra }); return 30; } });
   },
   // ---------- kompisar ----------
@@ -429,8 +433,8 @@ const TYPER = {
       rad(x + 6, y, w - 6, 60, null, a.namn, 'App Store', L(['Open', 'Öppna']), () => P.oppnaSpel(a), { id: 'fler_' + a.id, bakgrund: false }); })));
   },
   // ---------- K26: notisfrågan som en egen ruta med ett konkret löfte ----------
-  notis(){
-    const namn = F.stamgaster()[0]?.namn || 'Bella';
+  notis(m){
+    const namn = F.stamgaster()[0]?.namn || 'Bella'; if(!m.fragad){ m.fragad = true; P.h('notis_fragad'); }   // p1: spelets egen notisfråga visades
     ruta(L(['Shall I remind you?', 'Ska jag påminna dig?']), 'notis', (x, y, w) => { stycke(L(['{0} will be waiting at the door. Shall I tell you when your regulars arrive, when a station is built and when your daily gift is ready? Never at night.', '{0} kommer att vänta vid dörren. Ska jag säga till när stamgästerna kommer, när en station är byggd och när dagens gåva väntar? Aldrig på natten.'], namn), x, y + 10, w, { storlek: 14, rad: 18 });
       knapp('notisJa', x, y + 120, w, 48, L(['Yes, remind me', 'Ja, påminn mig']), () => { C.modal = null; P.fragaNotis(); }, { farg: 'gron', ikon: 'notis' });
       knapp('notisNej', x, y + 176, w, 40, L(['No thanks', 'Nej tack']), () => { C.modal = null; P.nejNotis(); }, { farg: 'vit', storlek: 13 }); }, 300, { las: true });
