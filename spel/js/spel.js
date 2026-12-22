@@ -254,7 +254,10 @@ function ritaDagis(dt){
   D.STATIONORDNING.forEach((id, i) => ritaStation(id, stationPos(i)));
   // hundarna i lobbyn och på väg (sorterade på y), ägarna och skötaren
   const fig = [];
-  if(T.dag) for(const gs of T.dag.gaster) if(gs.inne && !gs.ute && !gs.paStation && T.drag?.gid !== gs.id) fig.push({ y: gs.y, rita: () => ritaGast(gs, dt) });
+  T.ovanpa = [];
+  if(T.dag) for(const gs of T.dag.gaster) if(gs.inne && !gs.ute && !gs.paStation && T.drag?.gid !== gs.id){
+    if(!S.guide.klar && gs.hopp > 0) T.ovanpa.push(gs);   // m2: i guiden hoppar hunden ovanpå guidens mörka lager
+    else fig.push({ y: gs.y, rita: () => ritaGast(gs, dt) }); }
   for(const a of T.agare) fig.push({ y: a.y, rita: () => ritaAgare(a) });
   if(harSkotare()) fig.push({ y: 112, rita: () => ritaSkotare() });
   fig.sort((a, b) => a.y - b.y).forEach((f) => f.rita());
@@ -268,8 +271,16 @@ function ritaDagis(dt){
   // kvällsljus
   if(dagFas() === 'kvall' || dagFas() === 'klar'){ g.fillStyle = 'rgba(240,150,80,0.14)'; g.fillRect(0, t0, C.W, t1 - t0); }
   g.restore();
-  // den dragna hunden ovanpå allt
+}
+// m2/a1: det som är belöning eller det spelaren håller i ritas efter guidens nedtoning: den dragna hunden, hundar som
+// hoppar av glädje i guiden, konfettin, glittret och hjärtan och mynt som flyger till räknarna
+function ritaOvanpa(dt){
+  if(T.ovanpa?.length){ const t0 = topY(), t1 = botY(); g.save(); g.beginPath(); g.rect(0, t0 - 6, C.W, t1 - t0 + 12); g.clip(); for(const gs of T.ovanpa) ritaGast(gs, dt); g.restore(); }
   if(T.drag){ const gs = gast(T.drag.gid); if(gs) bildFot(hundBild(gs.hund, { anim: 'walk', fi: Math.floor(C.t * 8) % 4, smutsig: gs.behov[0] === 'bad' }), T.drag.x, T.drag.y + 26); }
+  for(const f of T.fx){ if(f.typ === 'konf'){ f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 600 * dt; bild(G.konfetti(f.i), f.x, f.y); }
+    if(f.typ === 'glitter'){ bild(G.mini('stjarna'), f.x - 9, f.y - 9 - f.t * 20); }
+    if(f.typ === 'mynt' && f.skarm){ g.globalAlpha = Math.max(0, 1 - f.t / 1.4); text('+' + tal(f.v), f.x, f.y - f.t * 40, { just: 'center', storlek: 18, farg: FARG.guld, skugga: FARG.mork }); g.globalAlpha = 1; } }
+  ritaFlyg(dt);
 }
 function ritaMorgonSkylt(){
   // morgonen: en lapp i lobbyn med vilka som kommer i dag
@@ -319,7 +330,7 @@ const ANIM_ST = { mat: 'ata', rast: 'leka', bad: 'sitt', sov: 'sova', fon: 'sitt
 function ritaGast(gs, dt){
   const sx = gs.x, sy = wy(gs.y);
   const gar = gs.mal && Math.hypot(gs.mal.x - gs.x, gs.mal.y - gs.y) > 2, vilar = gs.vila >= 0 && !gs.behov.length;
-  let anim = gar ? 'walk' : gs.glad > 0 ? 'glad' : gs.skaka > 0 ? 'skaka' : gs.behov.length ? 'sitt' : vilar && T.dag?.fas === 'dag' ? 'sova' : 'idle';
+  let anim = gs.hopp > 0 ? 'glad' : gar ? 'walk' : gs.glad > 0 ? 'glad' : gs.skaka > 0 ? 'skaka' : gs.behov.length ? 'sitt' : vilar && T.dag?.fas === 'dag' ? 'sova' : 'idle';
   const fi = Math.floor(C.t * (anim === 'walk' || anim === 'glad' || anim === 'skaka' ? 8 : 3) + gs.id) % (anim === 'sitt' ? 2 : 4);
   if(T.val === gs.id) bild(G.ring(30), sx - 30, sy - 6);
   bildFot(hundBild(gs.hund, { anim, fi, smutsig: gs.behov.includes('bad'), vat: gs.skaka > 0 }), sx, sy, gs.dir < 0);
@@ -490,7 +501,8 @@ function dagTick(dt){
       if(q.kvar <= 0){ if(q.paStation === 'bad' || q.paStation === 'pool'){ q.skaka = 0.7; ljud('skak'); } else stationKlar2(q); }
     }
     // gång i lobbyn
-    for(const q of d.gaster) if(q.inne && !q.paStation && q.mal){ const dx = q.mal.x - q.x, dy = q.mal.y - q.y, l = Math.hypot(dx, dy), f = 150 * dt; if(l > 0.5){ q.dir = dx < 0 ? -1 : dx > 0 ? 1 : q.dir; if(l <= f){ q.x = q.mal.x; q.y = q.mal.y; } else { q.x += dx / l * f; q.y += dy / l * f; } } }
+    for(const q of d.gaster) if(q.hopp > 0) q.hopp -= dt;
+    for(const q of d.gaster) if(q.inne && !q.paStation && q.mal && !(q.hopp > 0)){ const dx = q.mal.x - q.x, dy = q.mal.y - q.y, l = Math.hypot(dx, dy), f = 150 * dt; if(l > 0.5){ q.dir = dx < 0 ? -1 : dx > 0 ? 1 : q.dir; if(l <= f){ q.x = q.mal.x; q.y = q.mal.y; } else { q.x += dx / l * f; q.y += dy / l * f; } } }
     for(const q of d.gaster){ if(q.glad > 0) q.glad -= dt; if(q.skaka > 0 && !q.paStation) q.skaka -= dt; }
     // kvällen: klockan är 18, eller alla har kommit och är nöjda
     const allaNojda = allaInne && d.gaster.every((q) => !q.behov.length && !q.paStation);
@@ -499,7 +511,8 @@ function dagTick(dt){
 }
 function stationKlar2(q){
   const id = q.paStation, beh = q.behov.shift(), d = T.dag;
-  q.humor = Math.min(100, q.humor + D.HUMOR.fylld); q.glad = 0.9; if(beh === 'bad'){ q.badad = true; S.tot.bad++; S.du.st.bad++; }
+  // a1: hunden hoppar till av glädje (hopp) innan den går tillbaka
+  q.humor = Math.min(100, q.humor + D.HUMOR.fylld); q.glad = 0.9; q.hopp = 0.6; if(beh === 'bad'){ q.badad = true; S.tot.bad++; S.du.st.bad++; }
   S.hjartan++; S.du.st.hjartan++; d.hjartan = (d.hjartan || 0) + 1;
   const r = stationRekt(id), [px, py] = G.platser(id, platser(id))[q.plats] || [46, 44];
   flyg(r.x + px * 2, r.y + py * 2 - 40, 'hjarta', 0, 1); ljud('hjarta');
@@ -520,7 +533,8 @@ function startaKvall(){
 function kvallTick(dt){
   const d = T.dag, fart = d.snabb ? 3 : 1;
   d.kvallT -= dt * fart;
-  for(const q of d.gaster) if(q.mal && !q.ute){ const dx = q.mal.x - q.x, dy = q.mal.y - q.y, l = Math.hypot(dx, dy), f = 160 * dt * fart; if(l > 0.5){ q.dir = dx < 0 ? -1 : 1; if(l <= f){ q.x = q.mal.x; q.y = q.mal.y; } else { q.x += dx / l * f; q.y += dy / l * f; } } }
+  for(const q of d.gaster) if(q.hopp > 0) q.hopp -= dt * fart;
+  for(const q of d.gaster) if(q.mal && !q.ute && !(q.hopp > 0)){ const dx = q.mal.x - q.x, dy = q.mal.y - q.y, l = Math.hypot(dx, dy), f = 160 * dt * fart; if(l > 0.5){ q.dir = dx < 0 ? -1 : 1; if(l <= f){ q.x = q.mal.x; q.y = q.mal.y; } else { q.x += dx / l * f; q.y += dy / l * f; } } }
   if(d.kvallT <= 0){ const q = d.gaster.find((v) => !v.hamtas && !v.ute);
     if(q){ q.hamtas = true; const v = q.hund.id % 8; T.agare.push({ gid: q.id, v, x: lobbyX(DORR.x), y: DORR.y + 4, dir: 1, fas: 'in', vinka: 0 }); ljud('dorr'); d.kvallT = 1.0; } }
   for(const a of T.agare){ const q = gast(a.gid); if(!q) continue;
@@ -831,14 +845,10 @@ function loop(nu){
   g.setTransform(C.dpr, 0, 0, C.dpr, 0, 0); g.imageSmoothingEnabled = false;
   C.KN.length = 0; C.tipsRekt = null;
   ritaDagis(dt); ritaHud(); ritaBricka();
-  // glitter och konfetti ovanpå allt
-  for(const f of T.fx){ if(f.typ === 'konf'){ f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 600 * dt; bild(G.konfetti(f.i), f.x, f.y); }
-    if(f.typ === 'glitter'){ bild(G.mini('stjarna'), f.x - 9, f.y - 9 - f.t * 20); }
-    if(f.typ === 'mynt' && f.skarm){ g.globalAlpha = Math.max(0, 1 - f.t / 1.4); text('+' + tal(f.v), f.x, f.y - f.t * 40, { just: 'center', storlek: 18, farg: FARG.guld, skugga: FARG.mork }); g.globalAlpha = 1; } }
   if(C.modal) M.rita(dt);
-  ritaFlyg(dt);
   ritaTips();
   ritaGuide();
+  ritaOvanpa(dt);
   ritaToast(dt);
   koTick();
   requestAnimationFrame(loop);

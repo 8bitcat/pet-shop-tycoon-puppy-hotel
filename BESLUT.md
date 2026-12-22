@@ -152,3 +152,7 @@ först när Apple har godkänt 1.0.
 - **m1 (välkomsten):** under guidens drag-steg öppnar ett tryck på det upplysta rummet ingen ruta. Ramen runt rummet
   skakar och blir röd en kort stund, och handen börjar om draget från hunden. Testet trycker på matskålarna i första
   steget och kollar att ingen ruta öppnas och att guiden står kvar.
+- **m2 + a1 (belöningen ovanpå guiden):** konfettin, glittret, «+N»-mynten, hjärtan och mynt som flyger till räknarna och
+  hunden man drar ritas efter guidens nedtoning (och över rutor och skylten). Kvällsrutans stjärnor syns eftersom hela
+  rutan är upplyst i guiden (m7). En hund som blir klar på en station hoppar av glädje i 0,6 s innan den går tillbaka, och
+  i guiden ritas den hoppande hunden ovanpå det mörka lagret.
