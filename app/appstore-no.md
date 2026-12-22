@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – den norske App Store-siden (no, bokmål)
+# Pet Shop Tycoon: Puppy Hotel – den norske App Store-siden (no)
 
 Leses av `node asc/asc-app.mjs` (kodeblokkene under hver fet overskrift). Oversatt fra `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Stell, ri og avl ponnier
+Mat, bad og lek med hunder
 ```
 
 **Promotional Text** (max 170)
 ```
-Ta over en liten stall med ponnien Kanel. Gi høy, børst og måk boksen, hopp på treningsbanen, vinn rosetter på stevner og bygg ut to bokser til Mestergården.
+Åpne en hundebarnehage i en gammel stall. Dra hundene til matskålene, lekeplassen og badekaret, gjør dem glade og gjør Tassbo til byens fineste hundehotell.
 ```
 
 **Description** (max 4,000)
 ```
-Mormors gamle stall har to bokser, en gjørmete hestehage og en kanelbrun ponni som heter Kanel. Ta over tømmene og bygg den ut, boks for boks, til den fineste gården i dalen.
+Den gamle stallen står tom, men hver morgen banker det på døra: en sulten dachs, en golden retriever som vil leke og en mops som har rullet seg i gjørma. Velkommen til Tassbo, din helt egen hundebarnehage.
 
-STELL HESTENE DINE
-Gå inn i boksen og stell hesten selv. Fyll krybba med høy, gi en sprø gulrot, fyll på vannbøtta, børst gjørma ut av pelsen og måk med greipen. En mett, ren og glad hest vrinsker når du kommer inn – og hopper bedre.
+DRA HVER HUND DIT DEN VIL
+Hver hund viser i en liten boble hva den trenger. Dra den til matskålene, lekeplassen eller badekaret – eller trykk på hunden og så på stasjonen. Hunden spiser, jager ballen eller får et skumbad og rister av seg vannet. Jo raskere den får hjelp, jo gladere er den.
 
-HOPP PÅ BANEN
-Ri ut på treningsbanen og trykk i riktig øyeblikk for å hoppe over kryss, oksere, murer og vanngraver. Perfekte avsprang gir stjerner for fart, hopp og lydighet, og hesten blir bedre for hver runde.
+GLADE HUNDER BLIR FASTE GJESTER
+Om kvelden kommer eierne for å hente hundene sine. Glade hunder betaler mer og gir en liten driks. En hund som drar glad hjem, blir en fast gjest og kommer tilbake på sin egen ukedag – Bella på tirsdager, Otto på fredager. Jo flere glade besøk, jo sterkere vennskap.
 
-VINN ROSETTER PÅ STEVNER
-Still opp i klasser fra ponniklassen til Grand Prix mot andre ryttere. Blå, røde og gule rosetter fyller rosettveggen, og hver lørdag og søndag har Helgecupen sin egen bane og en regnbuerosett.
+FÅ HUNDEBARNEHAGEN DIN TIL Å VOKSE
+Flere matskåler, flere kurver på soverommet og flere plasser på lekeplassen gjør at flere hunder kan komme samtidig. Hvert nivå åpner nye stasjoner:
+• Matskåler, lekeplass og badekar
+• Soverom med hundekurver
+• Stellebord med føning og en sløyfe
+• Agilitybane med tunnel og hopp
+• Hundebasseng og veterinærkrok
 
-AVL FØLL OG FYLL PELSBOKA
-Bygg føllstallen, velg to hester, og et føll blir født i en pelsfarge fra foreldrene – eller en helt ny. Føllene vokser opp i sanntid i hestehagen. Fuks, brun, skimmel, palomino, blakk, cremello, skjevet, tigret og den sjeldne rødskimmelen: klarer du å fylle hele pelsboka?
+ÅTTE RASER Å BLI KJENT MED
+Dachs, mops, golden retriever, beagle, svensk vallhund, puddel, dalmatiner og husky, alle i to farger. Fyll hundeboken med alle seksten.
 
-TI NIVÅER FRA TO BOKSER TIL MESTERGÅRDEN
-Hvert nivå åpner nye bokser, nye bygninger og nye raser:
-• Ponnier, fjordhester, arabere, kaldblodshester og varmblodshester
-• Salrom, beite, ridehall og føllstall
-• Hestebasseng og stevnearena
-• Opptil åtte bokser i to stallbygninger
+PYNT DE FASTE GJESTENE
+Sløyfer, halsbånd og gensere i ti farger. Vennskap med de faste gjestene låser opp nye farger, og en pyntet hund betaler litt mer.
 
-PYNT DEG TIL STEVNET
-Salunderlag, hjelmer, fletter og bandasjer i tolv farger. Vinn rosetter for å låse opp nye farger. En hest i full farge får en liten bonus på stevnet.
+TI NIVÅER FRA DEN GAMLE STALLEN TIL TASSBO GRAND
+Hvert nivå har tre mål: ta vare på flere hunder, tjen hjerter, bygg nye stasjoner og vinn faste gjester. En gave venter hver dag, og det er nye oppgaver hver morgen. Korte økter, én hånd, stående format. Legg til venner med en kode på seks sifre og se hvem sin hundebarnehage vokser raskest.
 
-ET ROLIG STED Å KOMME TILBAKE TIL
-Glade hester holder ridetimer mens du er borte, en gave venter hver dag, og det kommer nye oppdrag hver morgen. Korte økter, én hånd, stående skjerm. Legg til venner med en sekssifret kode og se hvem som vinner flest rosetter.
+Håndtegnet pikselkunst, ukulele og gitar og et glad voff når en hund er fornøyd.
 
-Håndtegnet pikselgrafikk, akustisk gitar og fele i stallen, og litt bluegrass når du rir.
-
-Ingen reklame, ingen lootbokser og ingen sporing. Alle ti nivåene kan nås uten å betale. Valgfrie kjøp: Mestergårdpakken, Fjordhesten Saga, Stevnegarderobe, Rytterpakke, Høyloft og Gulrotpose.
+Ingen reklame, ingen loot boxes og ingen sporing. Alle ti nivåene kan nås uten å betale. Valgfrie kjøp: Tassbo Alt-i-ett, Hundepasseren, Spa-fløyen, Garderoben, Valpekurv, Kjeksboks, Pose med godbiter.
 
 Tilgjengelig på 15 språk.
 ```
 
 **Keywords** (max 100)
 ```
-hest,hester,ridning,sprangridning,stall,hestespill,føll,gård,dyr,koselig,simulator,stevne,rideskole
+hund,hunder,valp,hundebarnehage,kjæledyr,dyr,simulator,koselig,hundesalong,raser,søt,spa,stell,spill
 ```

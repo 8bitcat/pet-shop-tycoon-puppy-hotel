@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – de Nederlandse App Store-pagina (nl-NL)
+# Pet Shop Tycoon: Puppy Hotel – de Nederlandse App Store-pagina (nl-NL)
 
-Gelezen door `node asc/asc-app.mjs` (de codeblokken onder elke vetgedrukte kop). Vertaald uit `app/appstore-en.md`.
+Gelezen door `node asc/asc-app.mjs` (de codeblokken onder elke vette kop). Vertaald uit `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Verzorg, rijd en fok pony's
+Voer, bad en speel met honden
 ```
 
 **Promotional Text** (max 170)
 ```
-Neem een kleine stal over met pony Kanel. Geef hooi, borstel en mest uit, spring het parcours, win rozetten op wedstrijden en bouw twee boxen uit tot de Meesterranch.
+Open een hondenopvang in een oude stal. Sleep de honden naar de voerbakken, de speelweide en het bad, maak ze blij en maak van Tassbo het mooiste hondenhotel.
 ```
 
 **Description** (max 4,000)
 ```
-Oma's oude stal heeft twee boxen, een modderige paddock en één kaneelkleurige pony die Kanel heet. Neem de teugels over en bouw hem box voor box uit tot de mooiste ranch van het dal.
+De oude stal staat leeg, maar elke ochtend wordt er op de deur geklopt: een hongerige teckel, een golden retriever die wil spelen en een mopshond die door de modder heeft gerold. Welkom bij Tassbo, je eigen hondenopvang.
 
-VERZORG JE PAARDEN
-Ga de box in en zorg zelf voor je paard. Vul de ruif met hooi, geef een knapperige wortel, vul de wateremmer bij, borstel de modder uit de vacht en mest uit met de riek. Een paard dat gegeten heeft, schoon en blij is, hinnikt als je binnenkomt – en springt beter.
+SLEEP ELKE HOND NAAR WAAR HIJ HEEN WIL
+Elke hond laat in een bubbeltje zien wat hij nodig heeft. Sleep hem naar de voerbakken, de speelweide of het bad – of tik op de hond en dan op het station. De hond eet, rent achter de bal aan of krijgt een schuimbad en schudt het water af. Hoe sneller hij geholpen wordt, hoe blijer hij is.
 
-SPRING HET PARCOURS
-Rijd het oefenparcours op en tik op het juiste moment om over kruisjes, oxers, muurtjes en sloten te springen. Perfecte afzetten leveren sterren op voor snelheid, springen en gehoorzaamheid, en je paard wordt na elke rit beter.
+BLIJE HONDEN WORDEN VASTE KLANTEN
+'s Avonds komen de baasjes hun honden ophalen. Blije honden betalen meer en geven een kleine fooi. Een hond die blij naar huis gaat, wordt een vaste klant en komt op zijn eigen weekdag terug – Bella op dinsdag, Otto op vrijdag. Hoe meer blije bezoekjes, hoe sterker de vriendschap.
 
-WIN ROZETTEN OP WEDSTRIJDEN
-Start in rubrieken van de ponyklasse tot de Grand Prix tegen andere ruiters. Blauwe, rode en gele rozetten vullen je rozettenmuur, en elke zaterdag en zondag heeft de Weekendcup een eigen parcours en een regenboogrozet.
+LAAT JE OPVANG GROEIEN
+Meer voerbakken, meer mandjes in de slaapkamer en meer plekken op de speelweide laten meer honden tegelijk komen. Elk level opent nieuwe stations:
+• Voerbakken, speelweide en bad
+• Slaapkamer met hondenmandjes
+• Trimtafel met föhn en een strik
+• Agilityparcours met tunnel en sprongen
+• Hondenzwembad en dierenartshoek
 
-FOK VEULENS EN VUL HET VACHTBOEK
-Bouw de veulenstal, kies twee paarden en er wordt een veulen geboren met een vachtkleur van de ouders – of een gloednieuwe. Veulens groeien in het echt op in de paddock. Vos, bruin, schimmel, palomino, valk, cremello, bont, appaloosa en de zeldzame roodschimmel: krijg jij het hele vachtboek vol?
+ACHT RASSEN OM TE LEREN KENNEN
+Teckel, mopshond, golden retriever, beagle, Zweedse vallhund, poedel, dalmatiër en husky, elk in twee kleuren. Vul het hondenboek met alle zestien.
 
-TIEN NIVEAUS VAN TWEE BOXEN TOT DE MEESTERRANCH
-Elk niveau opent nieuwe boxen, nieuwe gebouwen en nieuwe rassen:
-• Pony's, fjordenpaarden, Arabieren, trekpaarden en warmbloeden
-• Zadelkamer, weide, rijhal en veulenstal
-• Paardenbad en wedstrijdarena
-• Tot acht boxen in twee stallen
+KLEED JE VASTE KLANTEN AAN
+Strikken, halsbanden en truien in tien kleuren. Vriendschap met je vaste klanten ontgrendelt nieuwe kleuren, en een aangeklede hond betaalt iets meer.
 
-TOP GEKLEED NAAR DE WEDSTRIJD
-Zadeldekjes, caps, vlechtjes en bandages in twaalf kleuren. Win rozetten om nieuwe kleuren vrij te spelen. Een paard in volle kleuren krijgt een kleine bonus op de wedstrijd.
+TIEN LEVELS VAN DE OUDE STAL TOT TASSBO GRAND
+Elk level heeft drie doelen: zorg voor meer honden, verdien hartjes, bouw nieuwe stations en win vaste klanten. Elke dag wacht er een cadeau en elke ochtend zijn er nieuwe taken. Korte sessies, één hand, staand. Voeg vrienden toe met een code van zes cijfers en zie wiens opvang het snelst groeit.
 
-EEN RUSTIGE PLEK OM TERUG TE KOMEN
-Blije paarden geven rijlessen terwijl je weg bent, elke dag wacht er een cadeau en elke ochtend zijn er nieuwe taken. Korte sessies, één hand, staand scherm. Voeg vrienden toe met een code van zes cijfers en kijk wie de meeste rozetten wint.
+Met de hand getekende pixelart, ukelele en gitaar en een vrolijke woef als een hond tevreden is.
 
-Handgetekende pixelart, een soundtrack met akoestische gitaar en viool, en een beetje bluegrass als je rijdt.
-
-Geen advertenties, geen lootboxen en geen tracking. Alle tien niveaus zijn te halen zonder te betalen. Optionele aankopen: Meesterranch-pakket, Saga het fjordenpaard, Wedstrijdgarderobe, Ruiterpakket, Hooizolder en Zak wortels.
+Geen advertenties, geen lootboxes en geen tracking. Alle tien levels zijn te bereiken zonder te betalen. Optionele aankopen: Tassbo Alles-in-één, De hondenverzorger, Spa-vleugel, De garderobe, Puppymandje, Koekjestrommel, Zakje snoepjes.
 
 Beschikbaar in 15 talen.
 ```
 
 **Keywords** (max 100)
 ```
-paard,paarden,paardrijden,springen,manege,veulen,boerderij,dieren,simulator,wedstrijd,paardenspel
+hond,honden,hondenopvang,huisdier,dieren,simulator,gezellig,trimsalon,rassen,schattig,spa,verzorgen
 ```

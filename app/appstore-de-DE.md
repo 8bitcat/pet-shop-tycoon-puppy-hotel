@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – die deutsche App Store-Seite (de-DE)
+# Pet Shop Tycoon: Puppy Hotel – die deutsche App Store-Seite (de-DE)
 
 Gelesen von `node asc/asc-app.mjs` (die Codeblöcke unter jeder fetten Überschrift). Übersetzt aus `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Ponys pflegen, reiten, züchten
+Hunde füttern, baden, spielen
 ```
 
 **Promotional Text** (max 170)
 ```
-Übernimm einen kleinen Stall mit Pony Kanel. Füttern, putzen, ausmisten, den Parcours springen, Schleifen auf Turnieren gewinnen und zwei Boxen zum Meisterhof ausbauen.
+Eröffne eine Hundetagesstätte im alten Stall. Zieh die Hunde zu Napf, Spielwiese und Wanne, mach sie glücklich und führe Tassbo zum feinsten Hundehotel der Stadt.
 ```
 
 **Description** (max 4,000)
 ```
-Omas alter Stall hat zwei Boxen, eine matschige Koppel und ein zimtfarbenes Pony namens Kanel. Nimm die Zügel in die Hand und bau ihn Box für Box zum schönsten Hof im Tal aus.
+Der alte Stall steht leer, doch jeden Morgen klopft es an der Tür: ein hungriger Dackel, ein Golden Retriever, der spielen will, und ein Mops, der sich im Matsch gewälzt hat. Willkommen in Tassbo, deiner ganz eigenen Hundetagesstätte.
 
-PFLEGE DEINE PFERDE
-Geh in die Box und kümmere dich selbst um dein Pferd. Füll die Krippe mit Heu, gib eine knackige Karotte, füll den Wassereimer auf, bürste den Schlamm aus dem Fell und miste mit der Gabel aus. Ein sattes, sauberes und frohes Pferd wiehert, wenn du hereinkommst – und springt besser.
+ZIEH JEDEN HUND DORTHIN, WO ER HIN WILL
+Jeder Hund zeigt in einer kleinen Blase, was er braucht. Zieh ihn zu den Futternäpfen, zur Spielwiese oder zur Badewanne – oder tipp erst den Hund und dann die Station an. Der Hund frisst, jagt den Ball oder bekommt ein Schaumbad und schüttelt das Wasser ab. Je schneller er Hilfe bekommt, desto glücklicher ist er.
 
-SPRING DEN PARCOURS
-Reite auf den Trainingsparcours und tippe im richtigen Moment, um über Kreuzsprünge, Oxer, Mauern und Wassergräben zu springen. Perfekte Absprünge bringen Sterne für Tempo, Springen und Gehorsam, und dein Pferd wird mit jedem Ritt besser.
+GLÜCKLICHE HUNDE WERDEN STAMMGÄSTE
+Am Abend holen die Besitzer ihre Hunde ab. Glückliche Hunde zahlen mehr und geben ein kleines Trinkgeld. Ein Hund, der zufrieden nach Hause geht, wird Stammgast und kommt an seinem eigenen Wochentag wieder – Bella dienstags, Otto freitags. Je mehr glückliche Besuche, desto stärker die Freundschaft.
 
-GEWINNE SCHLEIFEN AUF TURNIEREN
-Starte in Klassen vom Ponyspringen bis zum Grand Prix gegen andere Reiter. Blaue, rote und gelbe Schleifen füllen deine Schleifenwand, und jeden Samstag und Sonntag hat der Wochenend-Cup einen eigenen Parcours und eine Regenbogenschleife.
+BAUE DEINE HUNDETAGESSTÄTTE AUS
+Mehr Futternäpfe, mehr Körbchen im Schlafzimmer und mehr Plätze auf der Spielwiese lassen mehr Hunde gleichzeitig kommen. Jede Stufe öffnet neue Stationen:
+• Futternäpfe, Spielwiese und Badewanne
+• Schlafzimmer mit Hundekörbchen
+• Pflegetisch mit Föhnen und einer Schleife
+• Agility-Parcours mit Tunnel und Sprüngen
+• Hundepool und Tierarztecke
 
-ZÜCHTE FOHLEN UND FÜLL DAS FELLBUCH
-Bau den Fohlenstall, wähl zwei Pferde aus, und ein Fohlen kommt in einer Fellfarbe der Eltern zur Welt – oder in einer ganz neuen. Fohlen wachsen in Echtzeit auf der Koppel heran. Fuchs, Brauner, Schimmel, Palomino, Falbe, Cremello, Schecke, Appaloosa und der seltene Rotschimmel: Schaffst du das ganze Fellbuch?
+ACHT RASSEN ZUM KENNENLERNEN
+Dackel, Mops, Golden Retriever, Beagle, Schwedischer Vallhund, Pudel, Dalmatiner und Husky, jeweils in zwei Farben. Füll das Hundebuch mit allen sechzehn.
 
-ZEHN STUFEN VON ZWEI BOXEN BIS ZUM MEISTERHOF
-Jede Stufe öffnet neue Boxen, neue Gebäude und neue Rassen:
-• Ponys, Fjordpferde, Araber, Kaltblüter und Warmblüter
-• Sattelkammer, Weide, Reithalle und Fohlenstall
-• Pferdepool und Turnierplatz
-• Bis zu acht Boxen in zwei Stallgebäuden
+SCHICK MACHEN FÜR DIE STAMMGÄSTE
+Schleifen, Halsbänder und Pullover in zehn Farben. Die Freundschaft mit deinen Stammgästen schaltet neue Farben frei, und ein schick gemachter Hund zahlt etwas mehr.
 
-SCHICK FÜRS TURNIER
-Schabracken, Helme, Zöpfe und Bandagen in zwölf Farben. Gewinne Schleifen, um neue Farben freizuschalten. Ein Pferd in voller Farbe bekommt auf dem Turnier einen kleinen Bonus.
+ZEHN STUFEN VOM ALTEN STALL BIS ZUM TASSBO GRAND
+Jede Stufe hat drei Ziele: mehr Hunde betreuen, Herzen verdienen, neue Stationen bauen und Stammgäste gewinnen. Jeden Tag wartet ein Geschenk und jeden Morgen gibt es neue Aufgaben. Kurze Runden, eine Hand, Hochformat. Füge Freunde mit einem sechsstelligen Code hinzu und schau, wessen Hundetagesstätte am schnellsten wächst.
 
-EIN RUHIGER ORT ZUM WIEDERKOMMEN
-Frohe Pferde geben Reitstunden, während du weg bist, jeden Tag wartet ein Bonus und jeden Morgen gibt es neue Aufgaben. Kurze Runden, eine Hand, Hochformat. Füge Freunde mit einem sechsstelligen Code hinzu und schau, wer die meisten Schleifen gewinnt.
+Handgezeichnete Pixelgrafik, Ukulele und Gitarre und ein fröhliches Wuff, wenn ein Hund zufrieden ist.
 
-Handgezeichnete Pixelgrafik, ein Soundtrack mit Akustikgitarre und Fiedel und ein bisschen Bluegrass beim Reiten.
-
-Keine Werbung, keine Lootboxen und kein Tracking. Alle zehn Stufen sind ohne Bezahlen erreichbar. Optionale Käufe: Meisterhof-Paket, Fjordpferd Saga, Turnier-Garderobe, Reiter-Paket, Heuboden und Karottensack.
+Keine Werbung, keine Lootboxen und kein Tracking. Alle zehn Stufen sind ohne Bezahlen erreichbar. Optionale Käufe: Tassbo Alles-in-Einem, Der Hundebetreuer, Spa-Flügel, Die Garderobe, Welpenkorb, Keksdose, Beutel voller Leckerlis.
 
 Verfügbar in 15 Sprachen.
 ```
 
 **Keywords** (max 100)
 ```
-pferd,pferde,pferdespiel,springreiten,reitstall,fohlen,bauernhof,tiere,turnier,reitschule,gemütlich
+hund,hunde,welpe,tierpflege,haustier,tiere,simulator,gemütlich,hundepension,rassen,süß,salon,spa
 ```

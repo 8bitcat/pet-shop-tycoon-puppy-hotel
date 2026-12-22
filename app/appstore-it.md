@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – la pagina App Store in italiano (it)
+# Pet Shop Tycoon: Puppy Hotel – la pagina dell'App Store in italiano (it)
 
 Letto da `node asc/asc-app.mjs` (i blocchi di codice sotto ogni titolo in grassetto). Tradotto da `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Cura, cavalca e alleva pony
+Nutri, lava e gioca coi cani
 ```
 
 **Promotional Text** (max 170)
 ```
-Prendi una piccola scuderia con la pony Kanel. Dai il fieno, striglia e pulisci il box, salta il percorso, vinci coccarde alle gare e fai di due box il Ranch Maestro.
+Apri un asilo per cani in una vecchia stalla. Trascina i cani alle ciotole, al parco giochi e alla vasca, rendili felici e fai di Tassbo il miglior hotel per cani.
 ```
 
 **Description** (max 4,000)
 ```
-La vecchia scuderia della nonna ha due box, un paddock fangoso e una pony color cannella di nome Kanel. Prendi le redini e ingrandiscila, box dopo box, fino a farne il ranch più bello della valle.
+La vecchia stalla è vuota, ma ogni mattina qualcuno bussa alla porta: un bassotto affamato, un golden retriever che vuole giocare e un carlino che si è rotolato nel fango. Benvenuto a Tassbo, il tuo asilo per cani.
 
-PRENDITI CURA DEI TUOI CAVALLI
-Entra nel box e occupati del tuo cavallo con le tue mani. Riempi la mangiatoia di fieno, dai una carota croccante, rabbocca il secchio dell'acqua, togli il fango dal mantello con la spazzola e pulisci il box con il forcone. Un cavallo sazio, pulito e felice nitrisce quando entri, e salta meglio.
+TRASCINA OGNI CANE DOVE VUOLE ANDARE
+Ogni cane mostra in un fumetto ciò di cui ha bisogno. Trascinalo alle ciotole, al parco giochi o alla vasca – oppure tocca il cane e poi la postazione. Il cane mangia, rincorre la palla o fa un bagno di schiuma e si scrolla l'acqua di dosso. Più in fretta viene aiutato, più è felice.
 
-SALTA IL PERCORSO
-Esci sul campo ostacoli e tocca al momento giusto per saltare croci, oxer, muri e riviere. Gli stacchi perfetti fanno guadagnare stelle per velocità, salto e obbedienza, e il tuo cavallo migliora a ogni uscita.
+I CANI FELICI DIVENTANO CLIENTI FISSI
+La sera arrivano i padroni a riprendere i loro cani. I cani felici pagano di più e lasciano una piccola mancia. Un cane che torna a casa contento diventa un cliente fisso e ritorna nel suo giorno della settimana – Bella il martedì, Otto il venerdì. Più visite felici, più forte è l'amicizia.
 
-VINCI COCCARDE ALLE GARE
-Partecipa alle categorie, dalla classe pony al Gran Premio, contro altri cavalieri. Coccarde blu, rosse e gialle riempiono la tua parete delle coccarde, e ogni sabato e domenica la Coppa Weekend ha il suo percorso e una coccarda arcobaleno.
+FAI CRESCERE IL TUO ASILO
+Più ciotole, più cucce nella camera da letto e più posti nel parco giochi permettono a più cani di venire insieme. Ogni livello apre nuove postazioni:
+• Ciotole, parco giochi e vasca
+• Camera da letto con cucce per cani
+• Tavolo da toelettatura con asciugatura e fiocco
+• Percorso di agility con tunnel e salti
+• Piscina per cani e angolo del veterinario
 
-ALLEVA PULEDRI E COMPLETA L'ALBUM
-Costruisci la nursery, scegli due cavalli e nasce un puledro con un mantello preso dai genitori, o uno del tutto nuovo. I puledri crescono in tempo reale nel paddock. Sauro, baio, grigio, palomino, isabella, crema, pezzato, appaloosa e il raro sauro roano: riuscirai a completare tutto l'album?
+OTTO RAZZE DA CONOSCERE
+Bassotto, carlino, golden retriever, beagle, vallhund svedese, barboncino, dalmata e husky, ciascuno in due colori. Riempi il libro dei cani con tutti e sedici.
 
-DIECI LIVELLI, DA DUE BOX AL RANCH MAESTRO
-Ogni livello sblocca nuovi box, nuovi edifici e nuove razze:
-• Pony, fjord, arabi, cavalli da tiro e cavalli a sangue caldo
-• Selleria, pascolo, maneggio e nursery
-• Piscina per cavalli e campo gara
-• Fino a otto box in due scuderie
+VESTI I TUOI CLIENTI FISSI
+Fiocchi, collari e maglioni in dieci colori. L'amicizia con i clienti fissi sblocca nuovi colori, e un cane ben vestito paga un po' di più.
 
-TUTTI ELEGANTI PER LA GARA
-Sottosella, caschi, trecce e fasce in dodici colori. Vinci coccarde per sbloccare nuovi colori. Un cavallo tutto in tinta riceve un piccolo bonus in gara.
+DIECI LIVELLI DALLA VECCHIA STALLA A TASSBO GRAND
+Ogni livello ha tre obiettivi: accudire più cani, guadagnare cuori, costruire nuove postazioni e conquistare clienti fissi. Ogni giorno ti aspetta un regalo e ogni mattina ci sono nuovi compiti. Sessioni brevi, una mano, formato verticale. Aggiungi amici con un codice di sei cifre e scopri il cui asilo cresce più in fretta.
 
-UN POSTO TRANQUILLO DOVE TORNARE
-I cavalli felici danno lezioni di equitazione mentre sei via, ogni giorno ti aspetta un regalo e ogni mattina ci sono nuove missioni. Sessioni brevi, una mano, in verticale. Aggiungi amici con un codice di sei cifre e scopri chi vince più coccarde.
+Pixel art disegnata a mano, ukulele e chitarra, e un allegro bau quando un cane è contento.
 
-Pixel art disegnata a mano, una colonna sonora di chitarra acustica e violino e un po' di bluegrass quando cavalchi.
-
-Niente pubblicità, niente loot box e nessun tracciamento. Tutti e dieci i livelli si raggiungono senza pagare. Acquisti facoltativi: «Pack Ranch Maestro», «Saga, cavalla fjord», «Guardaroba da gara», «Pack Cavaliere», «Fienile» e «Sacco di carote».
+Niente pubblicità, niente loot box e niente tracciamento. Tutti e dieci i livelli si raggiungono senza pagare. Acquisti facoltativi: Tassbo Tutto in Uno, L'accudente dei cani, Ala spa, Il guardaroba, Cesta del cucciolo, Barattolo di biscotti, Sacchetto di biscottini.
 
 Disponibile in 15 lingue.
 ```
 
 **Keywords** (max 100)
 ```
-cavallo,cavalli,equitazione,ostacoli,scuderia,puledro,fattoria,animali,simulatore,gara,maneggio
+cani,cane,cucciolo,asilo,animali,simulatore,accogliente,toelettatura,gestionale,razze,carino,spa
 ```

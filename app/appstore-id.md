@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – halaman App Store bahasa Indonesia (id)
+# Pet Shop Tycoon: Puppy Hotel – halaman App Store dalam bahasa Indonesia (id)
 
 Dibaca oleh `node asc/asc-app.mjs` (blok kode di bawah setiap judul tebal). Diterjemahkan dari `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Rawat, tunggangi & ternak poni
+Beri makan, mandikan, bermain
 ```
 
 **Promotional Text** (max 170)
 ```
-Ambil alih istal kecil bersama poni Kanel. Beri jerami, sikat, bersihkan kandang, lompati arena, menangkan pita di lomba, dan kembangkan dua kandang jadi Ranch Utama.
+Buka penitipan anjing di kandang tua. Seret anjing ke mangkuk makan, taman bermain, dan bak mandi, buat mereka bahagia, dan jadikan Tassbo hotel anjing terbaik di kota.
 ```
 
 **Description** (max 4,000)
 ```
-Istal tua milik Nenek punya dua kandang, padang becek, dan seekor poni berwarna kayu manis bernama Kanel. Pegang tali kekangnya dan kembangkan istal itu, kandang demi kandang, menjadi ranch terbaik di lembah.
+Kandang tua itu kosong, tetapi setiap pagi ada yang mengetuk pintu: dachshund yang lapar, golden retriever yang ingin bermain, dan pug yang baru berguling di lumpur. Selamat datang di Tassbo, penitipan anjing milikmu sendiri.
 
-RAWAT KUDA-KUDAMU
-Masuk ke kandang dan rawat kudamu sendiri. Isi palungan dengan jerami, beri wortel yang renyah, isi ember air, sikat lumpur dari bulunya, dan bersihkan kandang dengan garpu. Kuda yang kenyang, bersih, dan bahagia meringkik saat kamu datang – dan melompat lebih baik.
+SERET SETIAP ANJING KE TEMPAT YANG DIA MAU
+Setiap anjing menunjukkan kebutuhannya dalam gelembung kecil. Seret ke mangkuk makan, taman bermain, atau bak mandi – atau ketuk anjingnya lalu ketuk stasiunnya. Anjing makan, mengejar bola, atau mandi busa lalu mengibaskan air. Makin cepat dibantu, makin bahagia dia.
 
-LOMPATI ARENA
-Berkudalah ke arena latihan dan ketuk di saat yang tepat untuk melompati palang silang, oxer, tembok, dan kolam air. Tolakan sempurna memberi bintang untuk kecepatan, lompatan, dan kepatuhan, dan kudamu makin hebat setiap kali berlatih.
+ANJING BAHAGIA JADI LANGGANAN
+Sore hari para pemilik datang menjemput anjingnya. Anjing yang bahagia membayar lebih dan memberi tip kecil. Anjing yang pulang dengan senang akan jadi langganan dan datang lagi di hari mingguannya sendiri – Bella setiap Selasa, Otto setiap Jumat. Makin banyak kunjungan bahagia, makin kuat persahabatannya.
 
-MENANGKAN PITA DI LOMBA
-Ikuti kelas mulai dari kelas poni hingga Grand Prix melawan penunggang lain. Pita biru, merah, dan kuning memenuhi dinding pitamu, dan setiap Sabtu dan Minggu Piala Akhir Pekan punya arena sendiri dan pita pelangi.
+KEMBANGKAN PENITIPANMU
+Lebih banyak mangkuk makan, keranjang di kamar tidur, dan tempat di taman bermain membuat lebih banyak anjing bisa datang sekaligus. Setiap level membuka stasiun baru:
+• Mangkuk makan, taman bermain, dan bak mandi
+• Kamar tidur dengan keranjang anjing
+• Meja grooming dengan pengering dan pita
+• Arena agility dengan terowongan dan lompatan
+• Kolam renang anjing dan sudut dokter hewan
 
-TERNAKKAN ANAK KUDA DAN LENGKAPI BUKU WARNA
-Bangun istal anak kuda, pilih dua kuda, dan lahirlah anak kuda dengan warna bulu dari induknya – atau warna yang benar-benar baru. Anak kuda tumbuh dewasa secara real-time di padang. Kastanye, coklat, abu-abu, palomino, dun, krem, pinto, appaloosa, dan roan stroberi yang langka: bisakah kamu melengkapi seluruh buku warna?
+DELAPAN RAS UNTUK DIKENAL
+Dachshund, pug, golden retriever, beagle, vallhund Swedia, poodle, dalmatian, dan husky, masing-masing dalam dua warna. Isi buku anjing dengan keenam belasnya.
 
-SEPULUH LEVEL DARI DUA KANDANG HINGGA RANCH UTAMA
-Setiap level membuka kandang baru, bangunan baru, dan ras baru:
-• Poni, kuda fjord, kuda Arab, kuda penarik, dan kuda darah hangat
-• Ruang pelana, padang, arena dalam, dan istal anak kuda
-• Kolam kuda dan arena lomba
-• Hingga delapan kandang di dua bangunan istal
+DANDANI LANGGANANMU
+Pita, kalung, dan sweter dalam sepuluh warna. Persahabatan dengan langgananmu membuka warna baru, dan anjing yang berdandan membayar sedikit lebih banyak.
 
-TAMPIL GAYA DI LOMBA
-Alas pelana, helm, kepang, dan balut kaki dalam dua belas warna. Menangkan pita untuk membuka warna baru. Kuda dengan warna lengkap mendapat bonus kecil di lomba.
+SEPULUH LEVEL DARI KANDANG TUA SAMPAI TASSBO GRAND
+Setiap level punya tiga tujuan: merawat lebih banyak anjing, mengumpulkan hati, membangun stasiun baru, dan meraih langganan. Hadiah menunggu setiap hari dan ada tugas baru setiap pagi. Sesi singkat, satu tangan, mode potret. Tambah teman dengan kode enam digit dan lihat penitipan siapa yang tumbuh paling cepat.
 
-TEMPAT TENANG UNTUK KEMBALI
-Kuda yang bahagia memberi les berkuda saat kamu pergi, ada hadiah setiap hari, dan tugas baru setiap pagi. Sesi singkat, satu tangan, mode potret. Tambahkan teman dengan kode enam digit dan lihat siapa yang memenangkan pita terbanyak.
+Pixel art gambar tangan, ukulele dan gitar, serta gonggongan riang saat anjing senang.
 
-Pixel art gambar tangan, musik gitar akustik dan biola, dan sedikit bluegrass saat kamu berkuda.
-
-Tanpa iklan, tanpa loot box, dan tanpa pelacakan. Semua sepuluh level bisa dicapai tanpa membayar. Pembelian opsional: Paket Ranch Utama, Saga si Kuda Fjord, Lemari Lomba, Paket Berkuda, Lumbung, dan Sekantong Wortel.
+Tanpa iklan, tanpa loot box, dan tanpa pelacakan. Kesepuluh level bisa dicapai tanpa membayar. Pembelian opsional: Tassbo Semua Sekaligus, Perawat Anjing, Sayap Spa, Lemari Pakaian, Keranjang Anak Anjing, Toples Biskuit, Sekantong Camilan.
 
 Tersedia dalam 15 bahasa.
 ```
 
 **Keywords** (max 100)
 ```
-kuda,game kuda,berkuda,lompat rintangan,istal,anak kuda,peternakan,hewan,santai,simulator,lomba
+anjing,anak anjing,penitipan,hewan,simulator,nyaman,salon,spa,merawat,ras,lucu,peliharaan
 ```

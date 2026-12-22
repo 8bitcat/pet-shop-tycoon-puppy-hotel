@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – suomenkielinen App Store -sivu (fi)
+# Pet Shop Tycoon: Puppy Hotel – suomenkielinen App Store -sivu (fi)
 
-Lukija: `node asc/asc-app.mjs` (koodilohkot kunkin lihavoidun otsikon alla). Käännetty tiedostosta `app/appstore-en.md`.
+Lukee `node asc/asc-app.mjs` (lihavoitujen otsikoiden alla olevat koodilohkot). Käännetty tiedostosta `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Hoida, ratsasta ja jalosta
+Ruoki, pese ja leiki koirille
 ```
 
 **Promotional Text** (max 170)
 ```
-Ota hoitoosi pieni talli ja Kanel-poni. Anna heinää, harjaa ja siivoa karsina, hyppää rataa, voita ruusukkeita kisoissa ja laajenna kaksi karsinaa Mestaritilaksi.
+Perusta koiranhoitola vanhaan talliin. Vedä koirat ruokakupeille, leikkikentälle ja ammeeseen, tee ne onnellisiksi ja kasvata Tassbosta kaupungin hienoin koirahotelli.
 ```
 
 **Description** (max 4,000)
 ```
-Mummon vanhassa tallissa on kaksi karsinaa, mutainen tarha ja yksi kanelinruskea poni nimeltä Kanel. Tartu ohjaksiin ja laajenna tallia karsina kerrallaan laakson hienoimmaksi tilaksi.
+Vanha talli on tyhjillään, mutta joka aamu ovelle koputetaan: nälkäinen mäyräkoira, leikkimään haluava kultainen noutaja ja mopsi, joka on piehtaroinut mudassa. Tervetuloa Tassboon, omaan koiranhoitolaasi.
 
-HOIDA HEVOSIASI
-Mene karsinaan ja hoida hevostasi itse. Täytä seimi heinällä, anna rapea porkkana, täytä vesisanko, harjaa muta pois karvasta ja siivoa karsina talikolla. Kylläinen, puhdas ja iloinen hevonen hirnuu, kun tulet sisään – ja hyppää paremmin.
+VEDÄ JOKAINEN KOIRA SINNE, MINNE SE HALUAA
+Jokainen koira näyttää pienessä kuplassa, mitä se tarvitsee. Vedä se ruokakupeille, leikkikentälle tai ammeeseen – tai napauta koiraa ja sitten pistettä. Koira syö, jahtaa palloa tai saa vaahtokylvyn ja ravistelee veden pois. Mitä nopeammin se saa apua, sitä onnellisempi se on.
 
-HYPPÄÄ RATA
-Ratsasta harjoitusradalle ja napauta oikealla hetkellä, niin hevonen hyppää ristikoiden, oksereiden, muurien ja vesiesteiden yli. Täydelliset ponnistukset tuovat tähtiä nopeudesta, hypyistä ja tottelevaisuudesta, ja hevosesi kehittyy joka kierroksella.
+ONNELLISISTA KOIRISTA TULEE VAKIOVIERAITA
+Illalla omistajat tulevat hakemaan koiriaan. Onnelliset koirat maksavat enemmän ja jättävät pienen juomarahan. Koirasta, joka lähtee kotiin tyytyväisenä, tulee vakiovieras, ja se palaa omana viikonpäivänään – Bella tiistaisin, Otto perjantaisin. Mitä enemmän onnellisia käyntejä, sitä vahvempi ystävyys.
 
-VOITA RUUSUKKEITA KISOISSA
-Osallistu luokkiin poniluokasta Grand Prix'hin muita ratsastajia vastaan. Siniset, punaiset ja keltaiset ruusukkeet täyttävät ruusukeseinäsi, ja joka lauantai ja sunnuntai Viikonloppucupissa on oma rata ja sateenkaariruusuke.
+KASVATA HOITOLAASI
+Lisää ruokakuppeja, lisää koiranpetejä makuuhuoneessa ja lisää paikkoja leikkikentällä, ja useampi koira mahtuu kerralla. Jokainen taso avaa uusia pisteitä:
+• Ruokakupit, leikkikenttä ja amme
+• Makuuhuone koiranpedeillä
+• Trimmauspöytä föönauksella ja rusetilla
+• Agility-rata tunneleineen ja esteineen
+• Koira-allas ja eläinlääkärinnurkka
 
-KASVATA VARSOJA JA TÄYTÄ VÄRIKIRJA
-Rakenna varsatalli, valitse kaksi hevosta, ja varsa syntyy vanhempiensa värisenä – tai aivan uuden värisenä. Varsat kasvavat tarhassa oikeassa ajassa. Rautias, ruunikko, kimo, palomino, hallakko, cremello, kirjava, appaloosa ja harvinainen punapäistärikkö: saatko koko värikirjan täyteen?
+KAHDEKSAN ROTUA TUTUSTUMISEEN
+Mäyräkoira, mopsi, kultainen noutaja, beagle, ruotsinpystykorva, villakoira, dalmatiankoira ja husky, kukin kahdessa värissä. Täytä koirakirja kaikilla kuudellatoista.
 
-KYMMENEN TASOA KAHDESTA KARSINASTA MESTARITILAKSI
-Jokainen taso avaa uusia karsinoita, uusia rakennuksia ja uusia rotuja:
-• Ponit, vuonohevoset, arabit, työhevoset ja lämminveriset
-• Satulahuone, laidun, maneesi ja varsatalli
-• Hevosallas ja kisa-areena
-• Jopa kahdeksan karsinaa kahdessa tallirakennuksessa
+PUKEUTA VAKIOVIERAASI
+Rusetit, kaulapannat ja villapaidat kymmenessä värissä. Ystävyys vakiovieraisiin avaa uusia värejä, ja pukeutunut koira maksaa hieman enemmän.
 
-PUKEUDU KISOIHIN
-Satulahuovat, kypärät, letit ja pintelit kahdessatoista värissä. Voita ruusukkeita, niin saat uusia värejä käyttöön. Täysissä väreissä oleva hevonen saa kisoissa pienen bonuksen.
+KYMMENEN TASOA VANHASTA TALLISTA TASSBO GRANDIIN
+Jokaisella tasolla on kolme tavoitetta: hoida useampaa koiraa, ansaitse sydämiä, rakenna uusia pisteitä ja voita vakiovieraita. Joka päivä odottaa lahja ja joka aamu on uusia tehtäviä. Lyhyet pelikerrat, yksi käsi, pystysuunta. Lisää ystäviä kuusinumeroisella koodilla ja katso, kenen hoitola kasvaa nopeimmin.
 
-RAUHALLINEN PAIKKA, JOHON PALATA
-Iloiset hevoset pitävät ratsastustunteja, kun olet poissa, lahja odottaa joka päivä ja joka aamu on uusia tehtäviä. Lyhyitä pelihetkiä, yhdellä kädellä, pystyasennossa. Lisää kavereita kuusinumeroisella koodilla ja katso, kuka voittaa eniten ruusukkeita.
+Käsin piirrettyä pikselitaidetta, ukulelea ja kitaraa sekä iloinen hau, kun koira on tyytyväinen.
 
-Käsin piirretty pikseligrafiikka, akustisen kitaran ja viulun soundtrack ja vähän bluegrassia, kun ratsastat.
-
-Ei mainoksia, ei loot boxeja eikä seurantaa. Kaikki kymmenen tasoa voi saavuttaa maksamatta. Vapaaehtoiset ostot: Mestaritila-paketti, Vuonohevonen Saga, Kisavaatekaappi, Ratsupaketti, Heinävintti ja Porkkanapussi.
+Ei mainoksia, ei loot boxeja eikä seurantaa. Kaikki kymmenen tasoa voi saavuttaa maksamatta. Valinnaiset ostokset: Tassbo Kaikki yhdessä, Koiranhoitaja, Spa-siipi, Vaatekaappi, Pentukori, Keksipurkki, Namipussi.
 
 Saatavilla 15 kielellä.
 ```
 
 **Keywords** (max 100)
 ```
-hevonen,hevoset,heppapeli,poni,ratsastus,esteratsastus,talli,varsa,maatila,eläimet,simulaattori
+koira,koirat,pentu,koirapeli,lemmikki,eläin,simulaattori,tunnelmallinen,hoitola,rotu,söpö,trimmaus
 ```

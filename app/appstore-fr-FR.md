@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – la page App Store en français (fr-FR)
+# Pet Shop Tycoon: Puppy Hotel – la page App Store en français (fr-FR)
 
-Lu par `node asc/asc-app.mjs` (les blocs de code sous chaque titre en gras). Traduit depuis `app/appstore-en.md`.
+Lu par `node asc/asc-app.mjs` (les blocs de code sous chaque titre en gras). Traduit de `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Poneys : soigne, monte, élève
+Nourris, lave et joue
 ```
 
 **Promotional Text** (max 170)
 ```
-Reprends une petite écurie avec Kanel le poney. Donne du foin, brosse, cure le box, saute le parcours, gagne des flots en concours et fais de deux boxes le Grand Ranch.
+Ouvre une garderie canine dans une vieille écurie. Mène les chiens aux gamelles, à l'aire de jeux et au bain, rends-les heureux et fais de Tassbo le plus bel hôtel canin.
 ```
 
 **Description** (max 4,000)
 ```
-La vieille écurie de grand-mère a deux boxes, un paddock boueux et un poney couleur cannelle nommé Kanel. Prends les rênes et agrandis-la, box après box, jusqu'à en faire le plus beau ranch de la vallée.
+La vieille écurie est vide, mais chaque matin on frappe à la porte : un teckel affamé, un golden retriever qui veut jouer et un carlin qui s'est roulé dans la boue. Bienvenue à Tassbo, ta propre garderie canine.
 
-PRENDS SOIN DE TES CHEVAUX
-Entre dans le box et occupe-toi toi-même de ton cheval. Remplis la mangeoire de foin, donne une carotte croquante, remplis le seau d'eau, brosse la boue de sa robe et cure le box à la fourche. Un cheval rassasié, propre et heureux hennit quand tu entres – et saute mieux.
+GLISSE CHAQUE CHIEN LÀ OÙ IL VEUT ALLER
+Chaque chien montre dans une petite bulle ce dont il a besoin. Glisse-le vers les gamelles, l'aire de jeux ou la baignoire – ou touche le chien, puis la station. Le chien mange, court après la balle ou prend un bain moussant et secoue l'eau. Plus vite il est aidé, plus il est heureux.
 
-SAUTE LE PARCOURS
-Pars sur le parcours d'entraînement et touche l'écran au bon moment pour franchir croisillons, oxers, murs et rivières. Les battues parfaites rapportent des étoiles de vitesse, de saut et d'obéissance, et ton cheval progresse à chaque sortie.
+LES CHIENS HEUREUX DEVIENNENT DES HABITUÉS
+Le soir, les maîtres viennent chercher leurs chiens. Les chiens heureux paient plus et laissent un petit pourboire. Un chien qui rentre content devient un habitué et revient de lui-même son jour de la semaine – Bella le mardi, Otto le vendredi. Plus il y a de visites heureuses, plus l'amitié est forte.
 
-GAGNE DES FLOTS EN CONCOURS
-Participe à des épreuves, de la classe poney au Grand Prix, contre d'autres cavaliers. Les flots bleus, rouges et jaunes remplissent ton mur des flots, et chaque samedi et dimanche, la Coupe week-end a son propre parcours et un flot arc-en-ciel.
+FAIS GRANDIR TA GARDERIE
+Plus de gamelles, plus de paniers dans la chambre et plus de places dans l'aire de jeux permettent d'accueillir plus de chiens à la fois. Chaque niveau ouvre de nouvelles stations :
+• Gamelles, aire de jeux et baignoire
+• Chambre avec paniers pour chiens
+• Table de toilettage avec séchage et un nœud
+• Parcours d'agility avec tunnel et sauts
+• Piscine canine et coin vétérinaire
 
-ÉLÈVE DES POULAINS ET COMPLÈTE L'ALBUM
-Construis la nurserie, choisis deux chevaux et un poulain naît avec une robe héritée de ses parents – ou une toute nouvelle. Les poulains grandissent en temps réel au paddock. Alezan, bai, gris, palomino, isabelle, crème, pie, appaloosa et le rare aubère : sauras-tu compléter tout l'album ?
+HUIT RACES À DÉCOUVRIR
+Teckel, carlin, golden retriever, beagle, vallhund suédois, caniche, dalmatien et husky, chacun en deux couleurs. Remplis le carnet des chiens avec les seize.
 
-DIX NIVEAUX, DE DEUX BOXES AU GRAND RANCH
-Chaque niveau ouvre de nouveaux boxes, de nouveaux bâtiments et de nouvelles races :
-• Poneys, fjords, chevaux arabes, chevaux de trait et sang-chauds
-• Sellerie, pré, manège et nurserie
-• Piscine pour chevaux et carrière de concours
-• Jusqu'à huit boxes dans deux écuries
+HABILLE TES HABITUÉS
+Nœuds, colliers et pulls en dix couleurs. L'amitié avec tes habitués débloque de nouvelles couleurs, et un chien bien habillé paie un peu plus.
 
-DE BELLES TENUES POUR LE CONCOURS
-Tapis de selle, bombes, tresses et bandes en douze couleurs. Gagne des flots pour débloquer de nouvelles couleurs. Un cheval tout en couleurs obtient un petit bonus en concours.
+DIX NIVEAUX DE LA VIEILLE ÉCURIE À TASSBO GRAND
+Chaque niveau a trois objectifs : s'occuper de plus de chiens, gagner des cœurs, construire de nouvelles stations et fidéliser des habitués. Un cadeau t'attend chaque jour et de nouvelles tâches chaque matin. Parties courtes, une main, format portrait. Ajoute des amis avec un code à six chiffres et vois qui fait grandir sa garderie le plus vite.
 
-UN COIN DE CALME OÙ REVENIR
-Les chevaux heureux donnent des leçons d'équitation pendant ton absence, un cadeau t'attend chaque jour et de nouvelles missions arrivent chaque matin. Parties courtes, à une main, en mode portrait. Ajoute des amis avec un code à six chiffres et vois qui gagne le plus de flots.
+Pixel art dessiné à la main, ukulélé et guitare, et un joyeux ouaf quand un chien est content.
 
-Pixel art dessiné à la main, une bande-son de guitare acoustique et de violon, et un peu de bluegrass quand tu montes.
-
-Pas de pub, pas de loot box et aucun pistage. Les dix niveaux sont tous accessibles sans payer. Achats facultatifs : « Pack Grand Ranch », « Saga, cheval fjord », « Tenues de concours », « Pack Cavalier », « Fenil » et « Sac de carottes ».
+Pas de publicité, pas de loot boxes et pas de suivi. Les dix niveaux sont accessibles sans payer. Achats facultatifs : Tassbo Tout-en-un, Le soigneur canin, Aile spa, La garde-robe, Panier du chiot, Boîte à biscuits, Sachet de friandises.
 
 Disponible en 15 langues.
 ```
 
 **Keywords** (max 100)
 ```
-cheval,chevaux,équitation,obstacles,écurie,poulain,ferme,animaux,concours,équestre,haras,jument
+chien,chiot,garderie,animaux,simulateur,cosy,toilettage,gestion,races,mignon,pension,spa,soigner,jeu
 ```

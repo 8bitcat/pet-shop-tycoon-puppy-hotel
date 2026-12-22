@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – la página de App Store en español (es-ES)
+# Pet Shop Tycoon: Puppy Hotel – la página de la App Store en español (es-ES)
 
 Leído por `node asc/asc-app.mjs` (los bloques de código bajo cada encabezado en negrita). Traducido de `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Cuida, monta y cría ponis
+Alimenta, baña y juega
 ```
 
 **Promotional Text** (max 170)
 ```
-Hazte cargo de un pequeño establo con la poni Kanel. Da heno, cepilla y limpia, salta en la pista, gana escarapelas en concursos y haz de dos boxes el Rancho Maestro.
+Abre una guardería canina en un viejo establo. Arrastra a los perros al comedero, al patio y a la bañera, hazlos felices y haz de Tassbo el mejor hotel canino.
 ```
 
 **Description** (max 4,000)
 ```
-El viejo establo de la abuela tiene dos boxes, un prado embarrado y una poni color canela llamada Kanel. Toma las riendas y amplíalo, box a box, hasta tener el mejor rancho del valle.
+El viejo establo está vacío, pero cada mañana llaman a la puerta: un teckel hambriento, un golden retriever que quiere jugar y un pug que se ha revolcado en el barro. Bienvenido a Tassbo, tu propia guardería canina.
 
-CUIDA DE TUS CABALLOS
-Entra en el box y cuida tú mismo de tu caballo. Llena el pesebre de heno, dale una zanahoria crujiente, rellena el cubo de agua, quita el barro del pelaje con el cepillo y limpia la cuadra con la horca. Un caballo bien comido, limpio y feliz relincha cuando entras, y salta mejor.
+ARRASTRA A CADA PERRO ADONDE QUIERE IR
+Cada perro muestra en un globito lo que necesita. Arrástralo al comedero, al patio de juegos o a la bañera, o toca al perro y luego la estación. El perro come, persigue la pelota o recibe un baño de espuma y se sacude el agua. Cuanto antes reciba ayuda, más feliz está.
 
-SALTA EN LA PISTA
-Sal a la pista de saltos y toca en el momento justo para saltar cruzadas, oxers, muros y rías. Las batidas perfectas dan estrellas de velocidad, salto y obediencia, y tu caballo mejora con cada salida.
+LOS PERROS FELICES SE HACEN HABITUALES
+Por la tarde llegan los dueños a recoger a sus perros. Los perros felices pagan más y dejan una pequeña propina. Un perro que se va a casa contento se hace habitual y vuelve en su propio día de la semana: Bella los martes, Otto los viernes. Cuantas más visitas felices, más fuerte es la amistad.
 
-GANA ESCARAPELAS EN CONCURSOS
-Compite en categorías desde la de ponis hasta el Gran Premio contra otros jinetes. Las escarapelas azules, rojas y amarillas llenan tu pared de escarapelas, y cada sábado y domingo la Copa del Finde tiene su propio recorrido y una escarapela arcoíris.
+HAZ CRECER TU GUARDERÍA
+Más comederos, más cestas en el dormitorio y más sitios en el patio de juegos permiten que vengan más perros a la vez. Cada nivel abre nuevas estaciones:
+• Comederos, patio de juegos y bañera
+• Dormitorio con cestas para perros
+• Mesa de peluquería con secador y un lazo
+• Circuito de agility con túnel y saltos
+• Piscina canina y rincón del veterinario
 
-CRÍA POTROS Y COMPLETA EL ÁLBUM
-Construye la maternidad, elige dos caballos y nacerá un potro con un pelaje de sus padres, o uno totalmente nuevo. Los potros crecen en tiempo real en el prado. Alazán, castaño, tordo, palomino, bayo, cremello, pío, appaloosa y el raro ruano: ¿conseguirás completar todo el álbum?
+OCHO RAZAS PARA CONOCER
+Teckel, pug, golden retriever, beagle, vallhund sueco, caniche, dálmata y husky, cada uno en dos colores. Llena el libro de perros con los dieciséis.
 
-DIEZ NIVELES, DE DOS BOXES AL RANCHO MAESTRO
-Cada nivel abre nuevos boxes, nuevos edificios y nuevas razas:
-• Ponis, caballos fiordos, árabes, caballos de tiro y de sangre caliente
-• Guadarnés, prado, picadero y maternidad
-• Piscina para caballos y gran pista de concurso
-• Hasta ocho boxes en dos cuadras
+VISTE A TUS HABITUALES
+Lazos, collares y jerséis en diez colores. La amistad con tus habituales desbloquea nuevos colores, y un perro bien vestido paga un poco más.
 
-VISTE A TU CABALLO PARA EL CONCURSO
-Sudaderos, cascos, trenzas y vendas en doce colores. Gana escarapelas para desbloquear colores nuevos. Un caballo con todos sus colores recibe un pequeño extra en los concursos.
+DIEZ NIVELES DEL VIEJO ESTABLO A TASSBO GRAND
+Cada nivel tiene tres objetivos: cuidar a más perros, ganar corazones, construir nuevas estaciones y conseguir habituales. Cada día te espera un regalo y cada mañana hay tareas nuevas. Partidas cortas, una mano, formato vertical. Añade amigos con un código de seis dígitos y mira cuya guardería crece más rápido.
 
-UN LUGAR TRANQUILO AL QUE VOLVER
-Los caballos felices dan clases de equitación mientras no estás, cada día te espera un regalo y hay misiones nuevas cada mañana. Partidas cortas, con una mano y en vertical. Añade amigos con un código de seis cifras y mira quién gana más escarapelas.
+Pixel art dibujado a mano, ukelele y guitarra, y un alegre guau cuando un perro está contento.
 
-Pixel art dibujado a mano, una banda sonora de guitarra acústica y violín, y un poco de bluegrass cuando montas.
-
-Sin anuncios, sin cajas de botín y sin rastreo. Los diez niveles se pueden alcanzar sin pagar. Compras opcionales: «Pack Rancho Maestro», «Saga, la yegua fiordo», «Vestuario de gala», «Pack Jinete», «Pajar» y «Saco de zanahorias».
+Sin anuncios, sin cajas de botín y sin rastreo. Los diez niveles se pueden alcanzar sin pagar. Compras opcionales: Tassbo Todo en Uno, El cuidador canino, Ala de spa, El vestidor, Cesta de cachorro, Tarro de galletas, Bolsa de golosinas.
 
 Disponible en 15 idiomas.
 ```
 
 **Keywords** (max 100)
 ```
-caballo,caballos,equitación,hípica,saltos,establo,potro,granja,animales,simulador,concurso,yegua
+perros,cachorros,guardería,mascotas,animales,simulador,acogedor,peluquería,cuidar,razas,spa,gestión
 ```

@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – a página da App Store em português (pt-BR)
+# Pet Shop Tycoon: Puppy Hotel – a página da App Store em português do Brasil (pt-BR)
 
 Lido por `node asc/asc-app.mjs` (os blocos de código sob cada título em negrito). Traduzido de `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Cuide, monte e crie pôneis
+Alimente, dê banho e brinque
 ```
 
 **Promotional Text** (max 170)
 ```
-Assuma um pequeno estábulo com a pônei Kanel. Dê feno, escove e limpe a baia, salte na pista, ganhe rosetas nas provas e transforme duas baias no Rancho Mestre.
+Abra uma creche canina em um velho estábulo. Arraste os cães até as tigelas, o parquinho e a banheira, deixe todos felizes e faça do Tassbo o melhor hotel canino.
 ```
 
 **Description** (max 4,000)
 ```
-O velho estábulo da vovó tem duas baias, um piquete enlameado e uma pônei cor de canela chamada Kanel. Pegue as rédeas e amplie tudo, baia por baia, até ter o rancho mais bonito do vale.
+O velho estábulo está vazio, mas toda manhã alguém bate à porta: um salsicha faminto, um golden retriever que quer brincar e um pug que rolou na lama. Bem-vindo ao Tassbo, a sua própria creche canina.
 
-CUIDE DOS SEUS CAVALOS
-Entre na baia e cuide do seu cavalo com as próprias mãos. Encha o cocho de feno, dê uma cenoura crocante, complete o balde de água, tire a lama do pelo com a escova e limpe a baia com o forcado. Um cavalo bem alimentado, limpo e feliz relincha quando você chega, e salta melhor.
+ARRASTE CADA CÃO PARA ONDE ELE QUER IR
+Cada cão mostra num balãozinho o que precisa. Arraste-o até as tigelas, o parquinho ou a banheira – ou toque no cão e depois na estação. O cão come, corre atrás da bola ou toma um banho de espuma e sacode a água. Quanto mais rápido receber ajuda, mais feliz fica.
 
-SALTE NA PISTA
-Saia para a pista de treino e toque na hora certa para saltar cruzetas, oxers, muros e rias. Batidas perfeitas rendem estrelas de velocidade, salto e obediência, e seu cavalo melhora a cada volta.
+CÃES FELIZES VIRAM CLIENTES FIÉIS
+À noite os donos vêm buscar os cães. Cães felizes pagam mais e deixam uma pequena gorjeta. Um cão que volta para casa contente vira cliente fiel e retorna sozinho no seu dia da semana – Bella às terças, Otto às sextas. Quanto mais visitas felizes, mais forte a amizade.
 
-GANHE ROSETAS NAS PROVAS
-Dispute categorias da classe pônei ao Grande Prêmio contra outros cavaleiros. Rosetas azuis, vermelhas e amarelas enchem sua parede de rosetas, e todo sábado e domingo a Copa Semanal tem pista própria e uma roseta arco-íris.
+FAÇA SUA CRECHE CRESCER
+Mais tigelas, mais caminhas no quarto e mais lugares no parquinho permitem que mais cães venham ao mesmo tempo. Cada nível abre novas estações:
+• Tigelas, parquinho e banheira
+• Quarto com caminhas para cães
+• Mesa de tosa com secador e um laço
+• Pista de agility com túnel e saltos
+• Piscina canina e cantinho do veterinário
 
-CRIE POTROS E COMPLETE O ÁLBUM
-Construa a maternidade, escolha dois cavalos e nasce um potro com uma pelagem dos pais, ou uma totalmente nova. Os potros crescem em tempo real no piquete. Alazão, castanho, tordilho, palomino, baio, cremelo, pampa, appaloosa e o raro rosilho: você consegue completar o álbum inteiro?
+OITO RAÇAS PARA CONHECER
+Salsicha, pug, golden retriever, beagle, vallhund sueco, poodle, dálmata e husky, cada um em duas cores. Complete o livro de cães com os dezesseis.
 
-DEZ NÍVEIS, DE DUAS BAIAS AO RANCHO MESTRE
-Cada nível libera novas baias, novos prédios e novas raças:
-• Pôneis, cavalos fjord, árabes, cavalos de tração e de sangue quente
-• Selaria, pasto, picadeiro e maternidade
-• Piscina para cavalos e arena de provas
-• Até oito baias em dois estábulos
+VISTA SEUS CLIENTES FIÉIS
+Laços, coleiras e suéteres em dez cores. A amizade com seus clientes fiéis libera novas cores, e um cão bem vestido paga um pouco mais.
 
-CAPRICHE NO VISUAL DA PROVA
-Mantas, capacetes, tranças e bandagens em doze cores. Ganhe rosetas para liberar novas cores. Um cavalo com o visual completo ganha um pequeno bônus nas provas.
+DEZ NÍVEIS DO VELHO ESTÁBULO ATÉ O TASSBO GRAND
+Cada nível tem três metas: cuidar de mais cães, ganhar corações, construir novas estações e conquistar clientes fiéis. Um presente espera todo dia e há novas tarefas toda manhã. Partidas curtas, uma mão, modo retrato. Adicione amigos com um código de seis dígitos e veja quem tem a creche que mais cresce.
 
-UM LUGAR TRANQUILO PARA VOLTAR
-Cavalos felizes dão aulas de equitação enquanto você está fora, um presente espera todo dia e há missões novas toda manhã. Partidas curtas, com uma mão, na vertical. Adicione amigos com um código de seis dígitos e veja quem ganha mais rosetas.
+Pixel art desenhada à mão, ukulele e violão, e um au-au feliz quando um cão está contente.
 
-Pixel art desenhada à mão, trilha sonora de violão e violino, e um pouco de bluegrass quando você cavalga.
-
-Sem anúncios, sem loot boxes e sem rastreamento. Todos os dez níveis podem ser alcançados sem pagar. Compras opcionais: "Pacote Rancho Mestre", "Saga, a égua fjord", "Kit de prova", "Kit Cavaleiro", "Paiol" e "Saco de cenouras".
+Sem anúncios, sem loot boxes e sem rastreamento. Todos os dez níveis podem ser alcançados sem pagar. Compras opcionais: Tassbo Tudo em Um, O cuidador de cães, Ala de spa, O guarda-roupa, Cesta do filhote, Pote de biscoitos, Saquinho de petiscos.
 
 Disponível em 15 idiomas.
 ```
 
 **Keywords** (max 100)
 ```
-cavalo,cavalos,hipismo,equitação,salto,estábulo,potro,fazenda,animais,simulador,haras,égua,prova
+cachorro,cães,filhote,creche,pet,animais,simulador,aconchegante,banho e tosa,raças,fofo,spa
 ```

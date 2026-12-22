@@ -1,59 +1,57 @@
-# Horse Stable: Pixel Ranch – polska strona App Store (pl)
+# Pet Shop Tycoon: Puppy Hotel – polska strona App Store (pl)
 
 Czytane przez `node asc/asc-app.mjs` (bloki kodu pod każdym pogrubionym nagłówkiem). Przetłumaczone z `app/appstore-en.md`.
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Dbaj, jeźdź i hoduj kucyki
+Karm, kąp i baw się z psami
 ```
 
 **Promotional Text** (max 170)
 ```
-Przejmij małą stajnię z kucykiem Kanel. Daj siana, wyczyść konia i boks, skacz na torze, zdobywaj rozety na zawodach i rozbuduj dwa boksy w Mistrzowskie Ranczo.
+Otwórz psi hotel w starej stajni. Przeciągaj psy do misek, na plac zabaw i do wanny, spraw, by były szczęśliwe, i uczyń Tassbo najlepszym psim hotelem w mieście.
 ```
 
 **Description** (max 4,000)
 ```
-Stara stajnia babci ma dwa boksy, błotnisty padok i jednego cynamonowego kucyka o imieniu Kanel. Przejmij wodze i rozbuduj ją, boks po boksie, w najpiękniejsze ranczo w dolinie.
+Stara stajnia stoi pusta, ale każdego ranka ktoś puka do drzwi: głodny jamnik, golden retriever, który chce się bawić, i mops, który tarzał się w błocie. Witaj w Tassbo, własnym przedszkolu dla psów.
 
-DBAJ O SWOJE KONIE
-Wejdź do boksu i zajmij się koniem własnoręcznie. Napełnij żłób sianem, daj chrupiącą marchewkę, dolej wody do wiadra, wyczesz błoto z sierści szczotką i wyrzuć obornik widłami. Najedzony, czysty i szczęśliwy koń rży, gdy wchodzisz – i lepiej skacze.
+PRZECIĄGNIJ KAŻDEGO PSA TAM, GDZIE CHCE IŚĆ
+Każdy pies pokazuje w dymku, czego potrzebuje. Przeciągnij go do misek, na plac zabaw lub do wanny – albo dotknij psa, a potem stanowiska. Pies je, goni piłkę albo dostaje kąpiel w pianie i otrząsa się z wody. Im szybciej dostanie pomoc, tym jest szczęśliwszy.
 
-SKACZ NA TORZE
-Wyjedź na tor treningowy i stuknij we właściwej chwili, by skoczyć przez krzyżaki, oksery, murki i rowy z wodą. Idealne odbicia dają gwiazdki za szybkość, skoki i posłuszeństwo, a twój koń jest lepszy po każdym przejeździe.
+SZCZĘŚLIWE PSY ZOSTAJĄ STAŁYMI BYWALCAMI
+Wieczorem właściciele przychodzą po swoje psy. Szczęśliwe psy płacą więcej i zostawiają mały napiwek. Pies, który wraca do domu zadowolony, zostaje stałym bywalcem i przychodzi sam w swój dzień tygodnia – Bella we wtorki, Otto w piątki. Im więcej szczęśliwych wizyt, tym mocniejsza przyjaźń.
 
-ZDOBYWAJ ROZETY NA ZAWODACH
-Startuj w konkursach od klasy kucyków po Grand Prix przeciwko innym jeźdźcom. Niebieskie, czerwone i żółte rozety wypełniają twoją ścianę rozet, a w każdą sobotę i niedzielę Puchar Weekendu ma własny tor i tęczową rozetę.
+ROZBUDUJ SWOJE PRZEDSZKOLE
+Więcej misek, więcej legowisk w sypialni i więcej miejsc na placu zabaw sprawia, że może przyjść więcej psów naraz. Każdy poziom odblokowuje nowe stanowiska:
+• Miski, plac zabaw i wanna
+• Sypialnia z legowiskami
+• Stół do pielęgnacji z suszarką i kokardą
+• Tor agility z tunelem i przeszkodami
+• Basen dla psów i kącik weterynarza
 
-HODUJ ŹREBAKI I UZUPEŁNIJ KSIĘGĘ MAŚCI
-Zbuduj stajnię źrebiąt, wybierz dwa konie, a urodzi się źrebak w maści po rodzicach – albo w zupełnie nowej. Źrebaki rosną na padoku w czasie rzeczywistym. Kasztanowata, gniada, siwa, izabelowata, bułana, kremowa, srokata, tarantowata i rzadki rudy deresz: czy zapełnisz całą księgę maści?
+OSIEM RAS DO POZNANIA
+Jamnik, mops, golden retriever, beagle, szwedzki vallhund, pudel, dalmatyńczyk i husky, każdy w dwóch maściach. Wypełnij księgę psów wszystkimi szesnastoma.
 
-DZIESIĘĆ POZIOMÓW: OD DWÓCH BOKSÓW DO MISTRZOWSKIEGO RANCZA
-Każdy poziom otwiera nowe boksy, nowe budynki i nowe rasy:
-• Kucyki, konie fiordzkie, araby, konie zimnokrwiste i półkrwi
-• Siodlarnia, pastwisko, ujeżdżalnia i stajnia źrebiąt
-• Basen dla koni i arena zawodów
-• Do ośmiu boksów w dwóch budynkach stajni
+UBIERZ SWOICH STAŁYCH BYWALCÓW
+Kokardy, obroże i swetry w dziesięciu kolorach. Przyjaźń ze stałymi bywalcami odblokowuje nowe kolory, a ubrany pies płaci trochę więcej.
 
-PRZYSTRÓJ KONIA NA ZAWODY
-Czapraki, kaski, warkocze i owijki w dwunastu kolorach. Zdobywaj rozety, by odblokować nowe kolory. Koń w pełnych barwach dostaje mały bonus na zawodach.
+DZIESIĘĆ POZIOMÓW OD STAREJ STAJNI DO TASSBO GRAND
+Każdy poziom ma trzy cele: zaopiekuj się większą liczbą psów, zdobywaj serduszka, buduj nowe stanowiska i zdobywaj stałych bywalców. Codziennie czeka prezent, a co rano nowe zadania. Krótkie sesje, jedna ręka, pionowo. Dodawaj znajomych sześciocyfrowym kodem i sprawdź, czyje przedszkole rośnie najszybciej.
 
-SPOKOJNE MIEJSCE, DO KTÓREGO SIĘ WRACA
-Szczęśliwe konie prowadzą lekcje jazdy, gdy cię nie ma, codziennie czeka prezent, a każdego ranka są nowe zadania. Krótkie sesje, jedna ręka, ekran pionowy. Dodaj znajomych sześciocyfrowym kodem i sprawdź, kto zdobędzie najwięcej rozet.
+Ręcznie rysowana grafika pikselowa, ukulele i gitara oraz radosne hau, gdy pies jest zadowolony.
 
-Ręcznie rysowana grafika pikselowa, muzyka na gitarę akustyczną i skrzypce oraz odrobina bluegrassu podczas jazdy.
+Bez reklam, bez loot boxów i bez śledzenia. Wszystkie dziesięć poziomów można osiągnąć bez płacenia. Opcjonalne zakupy: Tassbo Wszystko w jednym, Opiekun psów, Skrzydło spa, Garderoba, Koszyk szczeniaka, Słoik na ciastka, Woreczek smakołyków.
 
-Bez reklam, bez skrzynek z losowymi nagrodami i bez śledzenia. Wszystkie dziesięć poziomów można osiągnąć bez płacenia. Opcjonalne zakupy: „Mistrzowskie Ranczo”, „Saga, koń fiordzki”, „Garderoba na zawody”, „Pakiet jeźdźca”, „Stodoła” i „Worek marchewek”.
-
-Gra dostępna w 15 językach.
+Dostępne w 15 językach.
 ```
 
 **Keywords** (max 100)
 ```
-koń,konie,jeździectwo,skoki,stajnia,źrebak,farma,zwierzęta,symulator,zawody,ujeżdżenie,ranczo,klacz
+psy,pies,szczeniak,przedszkole,zwierzęta,symulator,przytulna,fryzjer,opieka,rasy,słodkie,spa
 ```
