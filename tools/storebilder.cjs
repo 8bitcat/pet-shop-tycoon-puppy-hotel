@@ -38,7 +38,7 @@ const RUBRIK = {
 async function byggDagis(pg) {
   await pg.evaluate(async () => {
     const sp = await import('./js/spel.js'), SP = window.SPEL, S = SP.S();
-    S.guide = { steg: 6, klar: true }; S.introKlar = true; S.startpaket.visad = 1; S.sessioner = 30; S.tips = { oppna: 1, stam: 1 };
+    S.guide = { steg: 6, klar: true }; S.introKlar = true; SP.T.dag = null; SP.T.agare = []; S.startpaket.visad = 1; S.sessioner = 30; S.tips = { oppna: 1, stam: 1 };
     for (let i = 0; i < 5; i++) { S.mynt = 1e7; SP.nastaNiva(true); SP.C.modal = null; }
     for (const [id, n] of [['mat', 3], ['rast', 2], ['bad', 2], ['sov', 3], ['fon', 1], ['agility', 1], ['pool', 1]]) S.st[id] = { n };
     S.bygger = {};
@@ -47,7 +47,7 @@ async function byggDagis(pg) {
       const h = sp.nyHund({ namn, ras, v }); h.stamgast = true; h.veckodag = (new Date().getDay() + i) % 7; h.vanskap = 5 - (i % 4); h.glada = 10;
       const [ha, ro, tr] = klad[i]; h.klad = { halsband: ha, rosett: ro, troja: tr }; });
     for (const r of ['tax', 'mops', 'golden', 'beagle', 'vallhund', 'pudel']) S.raser[r] = { 0: true, 1: r !== 'pudel' };
-    S.hjartan = 412; S.betyg = 4.6; S.tot.hundar = 96; S.mynt = 18450; S.gava.senast = ''; SP.spara();
+    S.hjartan = 412; S.betyg = 4.6; S.dag = 20; S.tot.hundar = 96; S.mynt = 18450; S.gava.senast = ''; SP.spara();
   });
 }
 const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(SPEL) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); }
@@ -81,7 +81,7 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
       const beh = [['bad'], ['mat'], ['lek'], ['sov'], ['bad', 'fon'], ['spring'], ['mat'], ['sim'], ['lek']];
       d.gaster.forEach((q, i) => { q.behov = beh[i % beh.length].slice(); q.antal = q.behov.length; q.humor = 62 + (i * 13) % 35; }); });
     await pg.waitForTimeout(2500);
-    await ev(() => { const SP = window.SPEL, d = SP.T.dag; d.gaster.slice(1, 6).forEach((q) => SP.skicka(q.id, { mat: 'mat', lek: 'rast', sov: 'sov', spring: 'agility', sim: 'pool' }[q.behov[0]] || 'mat')); });
+    await ev(() => { const SP = window.SPEL, d = SP.T.dag; d.gaster.slice(1, 4).forEach((q) => SP.skicka(q.id, { mat: 'mat', lek: 'rast', sov: 'sov', spring: 'agility', sim: 'pool' }[q.behov[0]] || 'mat')); });
     await pg.waitForTimeout(1800);
     { const g = await ev(() => window.SPEL.gaster()), k = await ev(() => window.SPEL.kn()), q = g.find((x) => x.inne && !x.st && x.behov[0] === 'bad');
       const a = q && k.find((x) => x.id === 'hund_' + q.namn), st = k.find((x) => x.id === 'st_bad');
