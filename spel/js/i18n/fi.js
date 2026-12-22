@@ -277,5 +277,6 @@ export default {
   "{0} dogs are waiting at the door. Time to open the daycare!": "{0} koiraa odottaa ovella. On aika avata hoitola!",
   "Your daily gift is waiting at the daycare.": "Päivän lahjasi odottaa hoitolassa.",
   "{0} misses you. Pop by with a treat?": "{0} kaipaa sinua. Pistäydy herkun kanssa?",
-  "The puppies are waiting for you. Time to open the doors?": "Pennut odottavat sinua. Aika avata ovet?"
+  "The puppies are waiting for you. Time to open the doors?": "Pennut odottavat sinua. Aika avata ovet?",
+  "waiting": "odottaa"
 };

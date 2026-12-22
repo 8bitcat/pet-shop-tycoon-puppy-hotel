@@ -277,5 +277,6 @@ export default {
   "{0} dogs are waiting at the door. Time to open the daycare!": "{0} köpek kapıda bekliyor. Kreşi açma vakti!",
   "Your daily gift is waiting at the daycare.": "Günlük hediyen kreşte seni bekliyor.",
   "{0} misses you. Pop by with a treat?": "{0} seni özledi. Bir ikramla uğrar mısın?",
-  "The puppies are waiting for you. Time to open the doors?": "Yavrular seni bekliyor. Kapıları açma vakti mi?"
+  "The puppies are waiting for you. Time to open the doors?": "Yavrular seni bekliyor. Kapıları açma vakti mi?",
+  "waiting": "bekliyor"
 };

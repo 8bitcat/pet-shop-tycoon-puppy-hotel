@@ -277,5 +277,6 @@ export default {
   "{0} dogs are waiting at the door. Time to open the daycare!": "{0} honden wachten bij de deur. Tijd om de opvang te openen!",
   "Your daily gift is waiting at the daycare.": "Je dagelijkse cadeau wacht in de opvang.",
   "{0} misses you. Pop by with a treat?": "{0} mist je. Even langskomen met een snoepje?",
-  "The puppies are waiting for you. Time to open the doors?": "De puppy's wachten op je. Tijd om de deuren te openen?"
+  "The puppies are waiting for you. Time to open the doors?": "De puppy's wachten op je. Tijd om de deuren te openen?",
+  "waiting": "wachten"
 };

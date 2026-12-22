@@ -277,5 +277,6 @@ export default {
   "{0} dogs are waiting at the door. Time to open the daycare!": "{0} anjing menunggu di pintu. Saatnya buka penitipan!",
   "Your daily gift is waiting at the daycare.": "Hadiah hariannya menunggu di penitipan.",
   "{0} misses you. Pop by with a treat?": "{0} kangen kamu. Mampir bawa camilan?",
-  "The puppies are waiting for you. Time to open the doors?": "Anak-anak anjing menunggumu. Saatnya buka pintu?"
+  "The puppies are waiting for you. Time to open the doors?": "Anak-anak anjing menunggumu. Saatnya buka pintu?",
+  "waiting": "menunggu"
 };

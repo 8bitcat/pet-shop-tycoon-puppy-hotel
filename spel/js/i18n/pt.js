@@ -278,4 +278,5 @@ export default {
   "Your daily gift is waiting at the daycare.": "Seu presente diário está esperando na creche.",
   "{0} misses you. Pop by with a treat?": "{0} sente sua falta. Que tal passar por aqui com um petisco?",
   "The puppies are waiting for you. Time to open the doors?": "Os filhotes estão esperando por você. Hora de abrir as portas?",
+  "waiting": "esperam"
 };

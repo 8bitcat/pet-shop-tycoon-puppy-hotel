@@ -101,7 +101,18 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   }
   await p.evaluate(() => { const s = window.SPEL.S(); for(const [id, n] of [['mat', 3], ['rast', 3], ['bad', 2], ['sov', 4], ['fon', 2], ['agility', 2], ['pool', 2], ['vet', 2]]) s.st[id] = { n }; s.bygger = {}; });
   await p.waitForTimeout(1500); await bild('niva-10');
-  await tryck(/^navOppna$/, 2500); await bild('niva-10-dag');
+  await p.evaluate(() => { window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.T.tipsNu = null; });
+  await p.evaluate(() => { window.SPEL.S().dag = 20; window.SPEL.oppnaDagen(); window.SPEL.T.dag?.gaster.forEach((q, i) => { q.kommer = 0.5 + i * 0.5; }); });   // alla tio kommer på fem sekunder
+  // u1: högst fem hundar i lobbyn, tryckytorna ligger aldrig över varandra, resten väntar ute
+  let maxI = 0, overlapp = 0, sagUte = false;
+  for(let i = 0; i < 40; i++){ await p.waitForTimeout(250);
+    const r = await p.evaluate(() => { const h = window.SPEL.kn().filter((k) => k.id.startsWith('hund_')); let o = 0;
+      for(let a = 0; a < h.length; a++) for(let b = a + 1; b < h.length; b++){ const A = h[a], B = h[b]; if(A.x < B.x + B.w && B.x < A.x + A.w && A.y < B.y + B.h && B.y < A.y + A.h) o++; }
+      const g = window.SPEL.gaster(); return { o, i: g.filter((q) => q.inne && !q.st && q.behov.length).length, ute: g.filter((q) => q.vantarUte).length }; });
+    maxI = Math.max(maxI, r.i); overlapp += r.o; if(r.ute) sagUte = true; if(r.ute && i > 10) break; }
+  console.log('lobbyn nivå 10: högst', maxI, 'hundar i raden, överlapp', overlapp, sagUte ? '· väntar ute ✓' : '');
+  if(maxI > 5) fel.push('fler än fem hundar i lobbyns rad: ' + maxI); if(overlapp) fel.push('hundarnas tryckytor ligger över varandra: ' + overlapp);
+  await bild('niva-10-dag');
   await p.mouse.move(195, 400); await p.mouse.down(); await p.mouse.move(195, 150, { steps: 10 }); await p.mouse.up(); await p.waitForTimeout(400);
   await bild('niva-10-skrollad');
 

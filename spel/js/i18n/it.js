@@ -277,5 +277,6 @@ export default {
   "{0} dogs are waiting at the door. Time to open the daycare!": "{0} cani aspettano alla porta. È ora di aprire l'asilo!",
   "Your daily gift is waiting at the daycare.": "Il tuo regalo del giorno ti aspetta all'asilo.",
   "{0} misses you. Pop by with a treat?": "{0} ha nostalgia di te. Passi a trovarlo con un premietto?",
-  "The puppies are waiting for you. Time to open the doors?": "I cuccioli ti aspettano. È ora di aprire le porte?"
+  "The puppies are waiting for you. Time to open the doors?": "I cuccioli ti aspettano. È ora di aprire le porte?",
+  "waiting": "in attesa"
 };

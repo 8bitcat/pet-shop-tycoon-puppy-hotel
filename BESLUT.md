@@ -112,3 +112,14 @@ Servertestet godkänt. Grundreglerna 11–15 (händelse, Game Center, PPO, säso
   (54 förslag: u1–u7, m1–m22, a1–a14, s1–s12, p1–p8). Störst: hundarna i lobbyn står i vägen för varandra (fel hund i
   5 av 10 tryck), «hjälp till» på en station går inte att nå, guidens mörka lager täcker de första belöningarna, och
   bristrutan vid poolen erbjuder bara Kakburken som inte räcker. Inget är byggt än – Carl väljer i rapporten.
+
+## Rapportens förslag (från 22 dec)
+
+Carl bad om alla förslag. Första omgången byggs i ordning, provkörs med `spel/testa.cjs` och går ut som självuppdatering
+först när Apple har godkänt 1.0.
+
+- **u1 + m17 (lobbyn):** högst fem hundar som behöver något står i en rad, 58 punkter isär med 56 breda tryckytor som
+  aldrig nuddar varandra. De som inte får plats väntar ute, och dörren visar «+3 väntar». En hund med fler behov behåller
+  sin plats medan den är på en station, så att den alltid kommer tillbaka dit. Hundar som är klara lägger sig och vilar
+  vid väggen bakom raden (utan namn och tryckyta), eftersom de annars hade tagit platserna. Hundskötaren står vid disken
+  (x 350) så att han inte skymmer den femte platsen. Testet kollar nivå 10 med tio hundar: högst fem i raden, 0 överlapp.
