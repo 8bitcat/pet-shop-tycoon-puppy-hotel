@@ -4,7 +4,7 @@ import * as G from './grafik.js';
 import { L } from './i18n.js';
 
 export const FARG = { text: '#3a2626', ljus: '#fff8ec', gron: '#4c8a36', gronLjus: '#a8d65a', rod: '#c23e3a', guld: '#f6d050', gra: '#8a7e78', mork: '#2a1c1e', bla: '#3d6cb8', tra: '#7c4a2a', papper: '#fff4dc' };
-export const C = { g: null, W: 390, H: 844, st: 0, sb: 0, dpr: 1, S: null, T: null, KN: [], t: 0, modal: null, tryck: null, ljud: () => {}, toast: [], scen: 'dagis', toastY: 0 };
+export const C = { g: null, W: 390, H: 844, st: 0, sb: 0, dpr: 1, S: null, T: null, KN: [], t: 0, modal: null, tryck: null, ljud: () => {}, toast: [], scen: 'dagis' };
 
 // ---------- tryckytor ----------
 // Varje bildruta registrerar det som går att trycka på, i ritordning. Ett tryck går till den översta som träffas.
@@ -84,8 +84,9 @@ export function matare(x, y, w, h, andel, farg = 'gron'){ G.matare(C.g, jamn(x),
 // ---------- små meddelanden som glider upp ----------
 export function toast(s, ikonNamn = null){ C.toast = C.toast.filter((t) => t.s !== s); C.toast.push({ s, ikon: ikonNamn, t: 0 }); if(C.toast.length > 3) C.toast.shift(); }
 export function ritaToast(dt){
-  // K5: med en ruta öppen ligger lapparna längst ner, så att de inte skymmer rutans rubrik och ✕
-  const g = C.g; let y = C.modal ? C.H - C.sb - 150 - (C.toast.length - 1) * 42 : (C.toastY || C.st + 252);   // på dagiset precis under skylten
+  // K5/u4: lapparna ligger alltid nederst, ovanför knapparna: med en ruta öppen skymmer de inte rubriken och ✕, under
+  // dagen inte hundarnas bubblor i lobbyn och på morgonen inte skylten «Dag 2»
+  const g = C.g; let y = C.H - C.sb - (C.modal ? 150 : 140) - (C.toast.length - 1) * 42;
   for(const t of C.toast){ t.t += dt; const a = t.t < 0.2 ? t.t / 0.2 : t.t > 2.6 ? Math.max(0, 1 - (t.t - 2.6) / 0.4) : 1;
     g.globalAlpha = a; const w = Math.min(C.W - 40, bredd(t.s, 14) + (t.ikon ? 48 : 28)); const x = Math.round((C.W - w) / 4) * 2;
     panel(x, y, jamn(w), 36, 'mork'); if(t.ikon) ikon(t.ikon, x + 6, y + 2); text(t.s, x + (t.ikon ? 42 : 14), y + 23, { storlek: 14, farg: FARG.ljus, max: w - 20 }); y += 42; g.globalAlpha = 1; }

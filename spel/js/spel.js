@@ -817,7 +817,6 @@ function loop(nu){
   sparTid += dt; if(sparTid > 5){ sparTid = 0; spara(); }
   g.setTransform(C.dpr, 0, 0, C.dpr, 0, 0); g.imageSmoothingEnabled = false;
   C.KN.length = 0;
-  C.toastY = topY() + 8;
   ritaDagis(dt); ritaHud(); ritaBricka();
   // glitter och konfetti ovanpå allt
   for(const f of T.fx){ if(f.typ === 'konf'){ f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 600 * dt; bild(G.konfetti(f.i), f.x, f.y); }

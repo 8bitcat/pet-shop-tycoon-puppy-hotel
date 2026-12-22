@@ -131,3 +131,5 @@ först när Apple har godkänt 1.0.
 - **u3 (guidens ruta):** när guiden pekar in i kvällsrutan eller gåvorutan lägger sig guidens ruta ovanför rutan, i
   bandet under notchen (finns det inte plats där, under rutan). Kvällens lista och dag 1–7 syns hela tiden. I Bygg står
   den kvar under målet, eftersom arket börjar högt upp och det inte finns plats ovanför.
+- **u4 (lapparna):** lapparna (toasten) ligger alltid nederst, ovanför knapparna, precis som med en ruta öppen. Under
+  dagen skymmer de inte bubblorna i lobbyn och på morgonen inte skylten «Dag 2».
