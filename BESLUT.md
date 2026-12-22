@@ -215,3 +215,19 @@ först när Apple har godkänt 1.0.
   populärast). Fotraden säger nu «Engångsköp, utom Kakburken och Godispåsen som går att köpa flera gånger. Alla
   stationer går också att bygga för mynt.», på två rader, och fotens höjd räknas från radbrytningen så att texten får
   plats på alla språk.
+- **s5 (Game Center) går ut i 1.0.1 med ett nytt bygge, inte som självuppdatering** (det behöver plugin och entitlement).
+  Två topplistor: «Veckans perfekta dagar» (återkommande varje vecka från måndag 28 dec 00:00 svensk tid, räknas i
+  `S.pv`) och «Omhändertagna hundar» (`S.tot.hundar`). Tio prestationer (410 p): Öppningsdagen, Första stamgästen,
+  Perfekt dag, Tio perfekta dagar, Hundvän (100 hundar), Bubbelexpert (100 bad), Hundhotellet (nivå 5), Hela hundboken,
+  Bästa vänner (fem stamgäster med vänskap 5) och Tassbo Grand. Texter på 15 språk i `app/gamecenter.json`, medaljerna
+  ritas av `tools/gc-bilder.cjs` (brons/silver/guld efter poäng) och skapas i App Store Connect med
+  `asc/asc-gamecenter.mjs allt`. Inloggningen är tyst och sker först när guiden och notisfrågan är klara. Knappen
+  «Game Center» i Menyn syns bara när pluginet finns, så självuppdaterade 1.0-spelare ser den inte.
+  **Vid inskicket av 1.0.1, i den här ordningen (APPLE-FEL.md):** 1) `node asc/asc-gamecenter.mjs koll` ska ge 0 utan
+  bild (alla bilder COMPLETE; fastnad bild: `bild <id> <locale>`). 2) Bygget måste ha entitlementen, och App ID:t
+  GAME_CENTER (asc-xtool gör en ny profil). 3) `node asc/asc-gamecenter.mjs version --version 1.0.1` (gameCenterAppVersions)
+  innan versionen läggs i ett reviewSubmission, annars 409 BUILD_INDICATES_GAME_CENTER_ENABLED. 4) `asc-app.mjs` gör utkastet.
+  5) `node asc/asc-gamecenter.mjs inskick --version 1.0.1` lägger topplistorna och prestationerna i samma inskick.
+  6) `asc-app.mjs skicka`. Topplistor och prestationer granskas första gången tillsammans med appversionen.
+  Läget 22 dec kl. 19.45: 2 topplistor och 10 prestationer i ASC (PREPARE_FOR_SUBMISSION), 15 språk var, 150 av 150
+  prestationsbilder COMPLETE (`koll` exit 0). GAME_CENTER påslagen på App ID:t 17.16, efter att bygge 2 blev VALID.
