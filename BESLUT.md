@@ -94,3 +94,14 @@ Servertestet godkänt. Grundreglerna 11–15 (händelse, Game Center, PPO, säso
   den första visar dagiset med en hund på väg till badet.
 
 **Kvar till 1.0.1:** gåvan skakar före öppning (K17), egna rasporträtt i hundboken.
+
+## Bygge och inskick 1.0 (2026-12-22)
+
+- Bygge 1 hemma med xtool i WSL (byggkön bygg:313): VALID, inskickskoll 0 fel. Den enda varningen (2.3.8, namnet på
+  telefonen) är kollad för hand: hemskärmen visar «Puppy Hotel», som finns i App Store-namnet.
+- TestFlight: IN_BETA_TESTING i gruppen Intern, Carl INSTALLED.
+- App Store: 5 bilder × 15 språk (6,9"; Apple skalar ner till 6,5"), App Privacy publicerad, gratis i 174 länder
+  (inte Kina), 4+, Games/Simulation + Family.
+- Inskick 883f1214-8e37-454b-ab9d-21d0fce5b234: 1.0 + alla 7 köp, WAITING_FOR_REVIEW, AFTER_APPROVAL.
+- Rekommenderade val: köpens priser = spelets butik; gratis app; inga 6,5"-bilder; ingen granskningsfilm (Notes for
+  review förklarar guiden och köpen); rapporten beställd i tornet.
