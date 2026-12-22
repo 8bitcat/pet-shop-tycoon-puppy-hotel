@@ -932,7 +932,13 @@ P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, s
   serverInfo: () => ({ stjarnor: S.niva + 1, svit: S.gava.svit | 0, idag: S.du?.st.hundar | 0 }), oppnad: () => {} });
 P.startaUppdatering();
 if(!S.guide.klar) guideStart(); else kollaTillbaka(bortaSedan);
-document.addEventListener('visibilitychange', () => { if(document.hidden){ T.dold = Date.now(); spara(); } else { dagen(); if(T.dold) kollaTillbaka(T.dold); T.dold = 0; } });
+// p2: kommer appen tillbaka efter minst 30 min i bakgrunden räknas det som ett nytt speltillfälle (sessioner, egna rutor, erbjudandeknappen)
+function aterkomst(sedan){
+  if(!sedan) return false; kollaTillbaka(sedan);
+  const min = Math.round((Date.now() - sedan) / 60000); if(min < 30) return false;
+  S.sessioner++; autoRutor = 0; T.erbKnapp = false; spara(); P.h('ny_session', { min, n: S.sessioner }); return true;
+}
+document.addEventListener('visibilitychange', () => { if(document.hidden){ T.dold = Date.now(); spara(); } else { dagen(); aterkomst(T.dold); T.dold = 0; } });
 musik(T.dag ? 'dag' : 'morgon');
 document.fonts?.load?.('16px Pix').catch(() => {});
 requestAnimationFrame(loop);
@@ -940,5 +946,5 @@ requestAnimationFrame(loop);
 // för testerna och skärmbilderna
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
-  cam, nastaNiva, guideStart, kollaTillbaka, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
+  cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
   spara, mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };

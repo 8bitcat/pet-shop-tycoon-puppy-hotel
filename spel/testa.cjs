@@ -150,6 +150,14 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.evaluate(() => window.SPEL.kollaTillbaka(Date.now() - 1 * 864e5)); await p.waitForTimeout(600);
     if((await S()).modal === 'tillbaka') { fel.push('välkommen tillbaka efter bara en dag'); await stang(); } }
 
+  // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
+  { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
+      const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;
+      const lang = window.SPEL.aterkomst(Date.now() - 45 * 60000), n2 = S().sessioner; S().sessioner = n0; return { kort, lang, n0, n1, n2 }; });
+    console.log('nytt speltillfälle efter 30 min:', JSON.stringify(r));
+    if(r.kort || r.n1 !== r.n0) fel.push('10 min i bakgrunden räknades som nytt speltillfälle');
+    if(!r.lang || r.n2 !== r.n0 + 1) fel.push('45 min i bakgrunden räknades inte som nytt speltillfälle'); }
+
   // ---- p1: mätningen – erbjudande_visat när det syns, butik_oppnad med plats, de nya händelserna ----
   { const [ses, i0] = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; return [n, window.__h8.length]; });
     await p.evaluate(() => window.SPEL.oppna('brist', { saknas: 1200 })); await p.waitForTimeout(300); await stang();

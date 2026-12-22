@@ -198,3 +198,6 @@ först när Apple har godkänt 1.0.
   brist …) i stället för `fran`. Nya händelser: `ny_stamgast`, `vanskap_upp`, `gava`, `uppdrag`, `klader`,
   `garderob_oppnad`, `station_full`, `dag_avbruten`, `notis_fragad`, `tema_start`, `tema_gava`. Testet läser alla
   händelser ur `window.__h8` (inget skickas i test) och kollar att ingen har `fran` kvar.
+- **p2 (nytt speltillfälle):** kommer appen tillbaka efter minst 30 minuter i bakgrunden räknas `S.sessioner` upp,
+  gränsen «högst en egen ruta per start» nollas och Valpkorgsknappen räknas som visad igen. Händelsen heter
+  `ny_session {min, n}`. Kortare pauser än 30 min ändrar ingenting.
