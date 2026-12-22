@@ -454,4 +454,7 @@ export default {
   "Come and meet my best regular!": "Ayo kenalan dengan langganan terbaikku!",
   "Have a waggy day!": "Semoga harimu penuh kibasan ekor!",
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Baru di Teman: kirim camilan ke teman sekali sehari, dengan salam dari langganan terbaikmu.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Papan peringkat dan pencapaian",
+  "Sign in to Game Center in the iPhone settings.": "Masuk ke Game Center di pengaturan iPhone."
 };

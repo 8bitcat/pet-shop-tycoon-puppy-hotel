@@ -454,4 +454,7 @@ export default {
   "Come and meet my best regular!": "Gel, en iyi müdavimimle tanış!",
   "Have a waggy day!": "Kuyruk sallamalı bir gün dilerim!",
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Dostlar'da yeni: günde bir kez arkadaşına en iyi müdavimin selamıyla bir ikram gönder.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Liderlik tabloları ve başarılar",
+  "Sign in to Game Center in the iPhone settings.": "iPhone ayarlarından Game Center'a giriş yap."
 };

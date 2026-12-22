@@ -454,4 +454,7 @@ export default {
   "Come and meet my best regular!": "Kom og hils på den beste stamgjesten min!",
   "Have a waggy day!": "Ha en logrende dag!",
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Nytt under Venner: send en venn en godbit én gang om dagen, med en hilsen fra den beste stamgjesten din.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Topplister og prestasjoner",
+  "Sign in to Game Center in the iPhone settings.": "Logg inn i Game Center under Innstillinger på iPhone."
 };

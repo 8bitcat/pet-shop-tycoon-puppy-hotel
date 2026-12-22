@@ -454,4 +454,7 @@ export default {
   "Come and meet my best regular!": "Tule tapaamaan paras vakkarini!",
   "Have a waggy day!": "Häntää heiluttavaa päivää!",
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Uutta Ystävissä: lähetä ystävälle herkku kerran päivässä parhaan vakkarisi tervehdyksen kera.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Tulostaulut ja saavutukset",
+  "Sign in to Game Center in the iPhone settings.": "Kirjaudu Game Centeriin iPhonen asetuksissa."
 };

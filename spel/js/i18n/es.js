@@ -454,4 +454,7 @@ export default {
   "Come and meet my best regular!": "¡Ven a conocer a mi mejor habitual!",
   "Have a waggy day!": "¡Que tengas un día de mover la cola!",
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Nuevo en Amigos: envía un premio a un amigo una vez al día, con un saludo de tu mejor habitual.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Clasificaciones y logros",
+  "Sign in to Game Center in the iPhone settings.": "Inicia sesión en Game Center en los ajustes del iPhone."
 };
