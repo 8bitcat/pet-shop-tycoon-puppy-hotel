@@ -1142,7 +1142,7 @@ P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
   const nt = S.natt?.lista.map((x) => x.namn) || [];   // s4: morgonnotisen säger att övernattningsgästen har sovit gott
-  return { stam: st ? st.namn : null, natt: nt.length > 1 ? L(['{0} and {1}', '{0} och {1}'], nt[0], nt[1]) : nt[0] || null, n: antalGaster(), bygg: b ? { namn: L(D.STATIONER[b[0]].namn), t: b[1].klar } : null }; },
+  return { stam: st ? st.namn : null, natt: nt.length > 1 ? L(['{0} and {1}', '{0} och {1}'], nt[0], nt[1]) : nt[0] || null, n: antalGaster(), promenad: promenadRedo(), bygg: b ? { namn: L(D.STATIONER[b[0]].namn), t: b[1].klar } : null }; },
   serverInfo: () => ({ stjarnor: S.niva + 1, svit: S.gava.svit | 0, idag: S.du?.st.hundar | 0 }), oppnad: () => {} });
 P.startaUppdatering();
 // s5 (1.0.1): Game Center – tyst inloggning när guiden och notisfrågan är klara, sedan topplistor och prestationer ur

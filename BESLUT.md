@@ -336,6 +336,7 @@ först när Apple har godkänt 1.0.
   trycker Hämta i slutrutan. Första gången visar en ruta vad man ska göra och handen pekar på en sak. Mätningen får
   `promenad`. Notisen «Tre hundar väntar på kvällspromenaden» är inte inlagd, eftersom notiserna ligger i
   `plattform.js` som Game Center-spåret ändrar just nu. Den får läggas till när det spåret är klart.
+- **s10 notisen (22 dec, efter Game Center-sammanslagningen):** har dagiset stängt i dag och promenaden inte gjorts, kommer «Tre hundar väntar på kvällspromenaden längs stranden!» kl. 19 (eller en halvtimme efter att appen lagts undan, aldrig efter 21). Id 607 i `plattform.js`, `lage().promenad = promenadRedo()`.
 - **s11 (inredningen):** Bygg får två flikar, «Stationer» och «Inredning», från nivå 4 (Tassbo dagis, `D.INREDNING.niva`),
   och ett engångstips pekar på Bygg. I Inredning finns fyra sorter med fem val var: tapet (gräddvita brädor, rosa
   prickar, blå ränder, mintgröna tassar, gyllene stjärnor), golv (ek, björk, valnöt, klinker, rutigt kakel), matta
