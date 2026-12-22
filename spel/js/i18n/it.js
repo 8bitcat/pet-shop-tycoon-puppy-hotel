@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Ripristina acquisti",
   "{0} purchases restored": "{0} acquisti ripristinati",
   "Restore works in the iPhone app.": "Il ripristino funziona nell'app per iPhone.",
-  "One-time purchases. Every station can also be built with coins.": "Acquisti singoli. Ogni postazione si può costruire anche con le monete.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Ti servono altre {0} monete. Ogni cane paga la sera – i cani felici pagano di più.",
   "Open a new day": "Apri un nuovo giorno",
   "Back to the dogs": "Torna ai cani",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Miglior prezzo",
   "The Dog Carer": "La Curatrice",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Un'aiutante che dà da mangiare ai cani e li porta a giocare da sola.",
-  "Most popular": "Il più scelto",
   "Spa Wing": "Ala Spa",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Tavolo toelettatura e piscina subito, e paga doppia per i cani lavati.",
   "The Wardrobe": "Il Guardaroba",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Sei stato via {0} giorni. Ecco un regalo di bentornato:",
   "5,000 coins for your next build.": "5.000 monete per la tua prossima costruzione.",
   "Next goal: {0} for {1} coins.": "Prossimo obiettivo: {0} per {1} monete.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 monete subito, più l'Ala Spa e La Curatrice."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 monete subito, più l'Ala Spa e La Curatrice.",
+  "Saves time": "Fa risparmiare tempo",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Acquisti singoli, tranne il Vaso biscotti e il Sacchetto di Premi, che puoi ricomprare. Ogni postazione si può costruire anche con le monete."
 };

@@ -211,3 +211,7 @@ först när Apple har godkänt 1.0.
   på den här eller nästa nivå och är inte byggd), får nivårutan en rad med Tassbo allt-i-ett («Nästa mål: Hundpool för
   7 000 mynt.» och vad paketet ger). En gång per nivå (`S.tassboNiva`), bara när köp är tillåtna och Tassbo inte är
   köpt. Samma pris. `erbjudande_visat {kop: 'tassbo', plats: 'niva'}` när raden syns.
+- **p6 (butikens texter):** Hundskötarens märke «Populärast» blev «Sparar tid» (det fanns inget som visade att den var
+  populärast). Fotraden säger nu «Engångsköp, utom Kakburken och Godispåsen som går att köpa flera gånger. Alla
+  stationer går också att bygga för mynt.», på två rader, och fotens höjd räknas från radbrytningen så att texten får
+  plats på alla språk.

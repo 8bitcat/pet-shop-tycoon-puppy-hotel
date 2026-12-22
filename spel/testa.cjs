@@ -176,7 +176,9 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   { const [ses, i0] = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; return [n, window.__h8.length]; });
     await p.evaluate(() => window.SPEL.oppna('brist', { saknas: 1200 })); await p.waitForTimeout(300); await stang();
     await p.evaluate(() => window.SPEL.oppna('godisSlut')); await p.waitForTimeout(300); await stang();
-    await tryck(/^navButik$/, 400); await stang();
+    await tryck(/^navButik$/, 400); await bild('butik-fot');
+    { const r = (await kn()).find((q) => q.id === 'aterstall'); if(!r || r.y + r.h + 40 > 844 - 34) fel.push('butiken: fotraden får inte plats ovanför hemlinjen ' + JSON.stringify(r)); }
+    await stang();
     const h = await p.evaluate((i) => window.__h8.slice(i), i0); const har = (n, f) => h.some(([a, o]) => a === n && (!f || f(o)));
     if(!har('erbjudande_visat', (o) => o.plats === 'brist')) fel.push('erbjudande_visat skickas inte när bristrutan syns');
     if(!har('erbjudande_visat', (o) => o.kop === 'godis' && o.plats === 'godis')) fel.push('erbjudande_visat skickas inte när Godispåsen syns');

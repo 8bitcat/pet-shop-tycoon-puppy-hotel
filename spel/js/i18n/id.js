@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Pulihkan pembelian",
   "{0} purchases restored": "{0} pembelian dipulihkan",
   "Restore works in the iPhone app.": "Pemulihan hanya bisa di aplikasi iPhone.",
-  "One-time purchases. Every station can also be built with coins.": "Pembelian sekali bayar. Setiap pos juga bisa dibangun dengan koin.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Kamu butuh {0} koin lagi. Tiap anjing membayar di malam hari – anjing senang bayar lebih.",
   "Open a new day": "Buka hari baru",
   "Back to the dogs": "Kembali ke anjing",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Paling hemat",
   "The Dog Carer": "Si Perawat Anjing",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Pembantu yang memberi makan dan mengajak anjing bermain sendiri.",
-  "Most popular": "Terlaris",
   "Spa Wing": "Sayap Spa",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Meja grooming dan kolam langsung, plus bayaran ganda untuk anjing bersih.",
   "The Wardrobe": "Lemari",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Kamu pergi selama {0} hari. Ini hadiah selamat datang kembali:",
   "5,000 coins for your next build.": "5.000 koin untuk bangunan berikutnya.",
   "Next goal: {0} for {1} coins.": "Target berikutnya: {0} seharga {1} koin.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 koin langsung, plus Sayap Spa dan Si Perawat Anjing."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 koin langsung, plus Sayap Spa dan Si Perawat Anjing.",
+  "Saves time": "Hemat waktu",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Pembelian sekali bayar, kecuali Toples Biskuit dan Kantong Camilan yang bisa dibeli lagi. Setiap pos juga bisa dibangun dengan koin."
 };

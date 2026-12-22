@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Restaurer",
   "{0} purchases restored": "{0} achats restaurés",
   "Restore works in the iPhone app.": "La restauration marche dans l'appli iPhone.",
-  "One-time purchases. Every station can also be built with coins.": "Achats uniques. Chaque poste peut aussi se construire avec des pièces.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Il te manque {0} pièces. Chaque chien paie le soir – les chiens heureux paient plus.",
   "Open a new day": "Nouveau jour",
   "Back to the dogs": "Retour aux chiens",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Meilleur prix",
   "The Dog Carer": "La Gardienne",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Une aide qui nourrit les chiens et les fait jouer toute seule.",
-  "Most popular": "Le plus populaire",
   "Spa Wing": "Aile Spa",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "La table de toilettage et la piscine tout de suite, et double paie pour les chiens lavés.",
   "The Wardrobe": "La Garde-robe",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Tu es parti {0} jours. Voici un cadeau de retour :",
   "5,000 coins for your next build.": "5 000 pièces pour ta prochaine construction.",
   "Next goal: {0} for {1} coins.": "Prochain objectif : {0} pour {1} pièces.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 pièces tout de suite, plus l'Aile Spa et La Gardienne."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 pièces tout de suite, plus l'Aile Spa et La Gardienne.",
+  "Saves time": "Gain de temps",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Achats uniques, sauf le Pot à Biscuits et le Sac de Friandises, que tu peux racheter. Chaque poste peut aussi se construire avec des pièces."
 };

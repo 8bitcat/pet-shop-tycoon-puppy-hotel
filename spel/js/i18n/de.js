@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Käufe wiederherstellen",
   "{0} purchases restored": "{0} Käufe wiederhergestellt",
   "Restore works in the iPhone app.": "Wiederherstellen funktioniert in der iPhone-App.",
-  "One-time purchases. Every station can also be built with coins.": "Einmalkäufe. Jede Station kann auch mit Münzen gebaut werden.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Dir fehlen noch {0} Münzen. Jeder Hund zahlt am Abend – glückliche Hunde zahlen mehr.",
   "Open a new day": "Neuen Tag öffnen",
   "Back to the dogs": "Zurück zu den Hunden",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Top-Preis",
   "The Dog Carer": "Die Hundebetreuerin",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Eine Helferin, die die Hunde füttert und ganz allein mit ihnen spielt.",
-  "Most popular": "Am beliebtesten",
   "Spa Wing": "Spa-Flügel",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Pflegetisch und Hundepool sofort, und doppelte Bezahlung für gebadete Hunde.",
   "The Wardrobe": "Die Garderobe",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Du warst {0} Tage weg. Hier ist ein Willkommensgeschenk:",
   "5,000 coins for your next build.": "5.000 Münzen für deinen nächsten Bau.",
   "Next goal: {0} for {1} coins.": "Nächstes Ziel: {0} für {1} Münzen.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Sofort 30.000 Münzen, dazu der Spa-Flügel und die Hundebetreuerin."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Sofort 30.000 Münzen, dazu der Spa-Flügel und die Hundebetreuerin.",
+  "Saves time": "Spart Zeit",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Einmalkäufe, außer Keksdose und Leckerli-Beutel, die du öfter kaufen kannst. Jede Station kann auch mit Münzen gebaut werden."
 };

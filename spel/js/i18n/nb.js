@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Gjenopprett kjøp",
   "{0} purchases restored": "{0} kjøp gjenopprettet",
   "Restore works in the iPhone app.": "Gjenoppretting fungerer i iPhone-appen.",
-  "One-time purchases. Every station can also be built with coins.": "Engangskjøp. Alle stasjoner kan også bygges med mynter.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Du trenger {0} mynter til. Hver hund betaler om kvelden – fornøyde hunder betaler mer.",
   "Open a new day": "Åpne en ny dag",
   "Back to the dogs": "Tilbake til hundene",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Beste kjøp",
   "The Dog Carer": "Hundepasseren",
   "A helper who feeds the dogs and takes them out to play all by herself.": "En hjelper som mater hundene og tar dem med ut for å leke helt selv.",
-  "Most popular": "Mest populær",
   "Spa Wing": "Spa-fløy",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Stellebordet og hundebassenget med en gang, og dobbel betaling for badede hunder.",
   "The Wardrobe": "Garderoben",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Du var borte i {0} dager. Her er en velkommen tilbake-gave:",
   "5,000 coins for your next build.": "5000 mynter til neste bygg.",
   "Next goal: {0} for {1} coins.": "Neste mål: {0} for {1} mynter.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 mynter med en gang, pluss Spa-fløyen og Hundepasseren."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 mynter med en gang, pluss Spa-fløyen og Hundepasseren.",
+  "Saves time": "Sparer tid",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Engangskjøp, unntatt Kjeksboksen og Godbitposen, som kan kjøpes flere ganger. Alle stasjoner kan også bygges med mynter."
 };

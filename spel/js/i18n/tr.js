@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Satın almaları geri yükle",
   "{0} purchases restored": "{0} satın alma geri yüklendi",
   "Restore works in the iPhone app.": "Geri yükleme iPhone uygulamasında çalışır.",
-  "One-time purchases. Every station can also be built with coins.": "Tek seferlik satın almalar. Her istasyon altınla da yapılabilir.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "{0} altın daha lazım. Her köpek akşam öder – mutlu köpekler daha çok öder.",
   "Open a new day": "Yeni bir gün aç",
   "Back to the dogs": "Köpeklere dön",
@@ -255,7 +254,6 @@ export default {
   "Best value": "En iyi fiyat",
   "The Dog Carer": "Köpek Bakıcısı",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Köpekleri besleyen ve oynamaya çıkaran, her şeyi tek başına yapan bir yardımcı.",
-  "Most popular": "En popüler",
   "Spa Wing": "Spa Kanadı",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Bakım masası ve köpek havuzu hemen, yıkanan köpekler için çift ödeme.",
   "The Wardrobe": "Gardırop",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "{0} gündür yoktun. İşte bir hoş geldin hediyesi:",
   "5,000 coins for your next build.": "Bir sonraki inşaatın için 5.000 altın.",
   "Next goal: {0} for {1} coins.": "Sıradaki hedef: {1} altına {0}.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Hemen 30.000 altın, ayrıca Spa Kanadı ve Köpek Bakıcısı."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Hemen 30.000 altın, ayrıca Spa Kanadı ve Köpek Bakıcısı.",
+  "Saves time": "Zaman kazandırır",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Kurabiye Kabı ve İkram Torbası dışında tek seferlik satın almalar; bu ikisi tekrar alınabilir. Her istasyon altınla da yapılabilir."
 };

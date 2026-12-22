@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Palauta ostokset",
   "{0} purchases restored": "{0} ostosta palautettu",
   "Restore works in the iPhone app.": "Palautus toimii iPhone-sovelluksessa.",
-  "One-time purchases. Every station can also be built with coins.": "Kertaostoksia. Jokaisen pisteen voi rakentaa myös kolikoilla.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Tarvitset vielä {0} kolikkoa. Jokainen koira maksaa illalla – iloiset koirat maksavat enemmän.",
   "Open a new day": "Avaa uusi päivä",
   "Back to the dogs": "Takaisin koirien luo",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Paras arvo",
   "The Dog Carer": "Koirahoitaja",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Auttaja, joka ruokkii koirat ja vie ne leikkimään aivan itse.",
-  "Most popular": "Suosituin",
   "Spa Wing": "Kylpyläsiipi",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Trimmauspöytä ja koira-allas heti sekä kaksinkertainen palkka pestyistä koirista.",
   "The Wardrobe": "Vaatekaappi",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Olit poissa {0} päivää. Tässä tervetulolahja:",
   "5,000 coins for your next build.": "5 000 kolikkoa seuraavaan rakennukseen.",
   "Next goal: {0} for {1} coins.": "Seuraava tavoite: {0}, {1} kolikkoa.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 kolikkoa heti, sekä Kylpyläsiipi ja Koirahoitaja."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 kolikkoa heti, sekä Kylpyläsiipi ja Koirahoitaja.",
+  "Saves time": "Säästää aikaa",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Kertaostoksia, paitsi Keksipurkki ja Herkkupussi, jotka voi ostaa monta kertaa. Jokaisen pisteen voi rakentaa myös kolikoilla."
 };

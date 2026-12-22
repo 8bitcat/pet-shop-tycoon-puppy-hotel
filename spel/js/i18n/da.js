@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Gendan køb",
   "{0} purchases restored": "{0} køb gendannet",
   "Restore works in the iPhone app.": "Gendan virker i iPhone-appen.",
-  "One-time purchases. Every station can also be built with coins.": "Engangskøb. Alle stationer kan også bygges med mønter.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Du mangler {0} mønter. Hver hund betaler om aftenen – glade hunde betaler mere.",
   "Open a new day": "Åbn en ny dag",
   "Back to the dogs": "Tilbage til hundene",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Bedste værdi",
   "The Dog Carer": "Hundepasseren",
   "A helper who feeds the dogs and takes them out to play all by herself.": "En hjælper, der fodrer hundene og tager dem med ud at lege helt af sig selv.",
-  "Most popular": "Mest populær",
   "Spa Wing": "Spa-fløj",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Plejebordet og hundepoolen med det samme og dobbelt betaling for badede hunde.",
   "The Wardrobe": "Garderoben",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Du var væk i {0} dage. Her er en velkommen tilbage-gave:",
   "5,000 coins for your next build.": "5.000 mønter til dit næste byggeri.",
   "Next goal: {0} for {1} coins.": "Næste mål: {0} for {1} mønter.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 mønter med det samme, plus Spa-fløjen og Hundepasseren."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 mønter med det samme, plus Spa-fløjen og Hundepasseren.",
+  "Saves time": "Sparer tid",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Engangskøb, undtagen Kiksdåsen og Posen med godbidder, som kan købes flere gange. Alle stationer kan også bygges med mønter."
 };

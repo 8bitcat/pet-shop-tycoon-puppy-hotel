@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Aankopen herstellen",
   "{0} purchases restored": "{0} aankopen hersteld",
   "Restore works in the iPhone app.": "Herstellen werkt in de iPhone-app.",
-  "One-time purchases. Every station can also be built with coins.": "Eenmalige aankopen. Elk onderdeel kun je ook met munten bouwen.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Je hebt nog {0} munten nodig. Elke hond betaalt 's avonds – blije honden betalen meer.",
   "Open a new day": "Begin een nieuwe dag",
   "Back to the dogs": "Terug naar de honden",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Beste deal",
   "The Dog Carer": "De Hondenoppas",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Een helper die de honden helemaal zelf voert en mee uit spelen neemt.",
-  "Most popular": "Meest populair",
   "Spa Wing": "Spa-vleugel",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "De trimtafel en het hondenzwembad meteen, en dubbele betaling voor gewassen honden.",
   "The Wardrobe": "De Kast",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Je was {0} dagen weg. Hier is een welkom-terug-cadeau:",
   "5,000 coins for your next build.": "5.000 munten voor je volgende bouw.",
   "Next goal: {0} for {1} coins.": "Volgend doel: {0} voor {1} munten.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Meteen 30.000 munten, plus de Spa-vleugel en De Hondenoppas."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Meteen 30.000 munten, plus de Spa-vleugel en De Hondenoppas.",
+  "Saves time": "Bespaart tijd",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Eenmalige aankopen, behalve de Koekjespot en de Zak snoepjes, die je vaker kunt kopen. Elk onderdeel kun je ook met munten bouwen."
 };

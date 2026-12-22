@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Pulihkan pembelian",
   "{0} purchases restored": "{0} pembelian dipulihkan",
   "Restore works in the iPhone app.": "Pemulihan berfungsi dalam aplikasi iPhone.",
-  "One-time purchases. Every station can also be built with coins.": "Pembelian sekali sahaja. Setiap stesen juga boleh dibina dengan syiling.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Kamu perlukan {0} syiling lagi. Setiap anjing membayar pada waktu petang – anjing gembira bayar lebih.",
   "Open a new day": "Buka hari baru",
   "Back to the dogs": "Kembali ke anjing",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Nilai terbaik",
   "The Dog Carer": "Penjaga Anjing",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Pembantu yang memberi makan anjing dan membawa mereka bermain sendirian.",
-  "Most popular": "Paling popular",
   "Spa Wing": "Sayap Spa",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Meja dandan dan kolam anjing terus, dan bayaran berganda untuk anjing yang dimandikan.",
   "The Wardrobe": "Pakaian",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Kamu tiada selama {0} hari. Ini hadiah selamat kembali:",
   "5,000 coins for your next build.": "5,000 syiling untuk binaan seterusnya.",
   "Next goal: {0} for {1} coins.": "Matlamat seterusnya: {0} dengan {1} syiling.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30,000 syiling serta-merta, serta Sayap Spa dan Penjaga Anjing."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30,000 syiling serta-merta, serta Sayap Spa dan Penjaga Anjing.",
+  "Saves time": "Jimat masa",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Pembelian sekali sahaja, kecuali Balang Biskut dan Beg Snek yang boleh dibeli lagi. Setiap stesen juga boleh dibina dengan syiling."
 };

@@ -114,7 +114,6 @@ export default {
   "Restore purchases": "Przywróć zakupy",
   "{0} purchases restored": "Przywrócono zakupów: {0}",
   "Restore works in the iPhone app.": "Przywracanie działa w aplikacji na iPhone'a.",
-  "One-time purchases. Every station can also be built with coins.": "Zakupy jednorazowe. Każde stanowisko można też zbudować za monety.",
   "You need {0} more coins. Every dog pays in the evening – happy dogs pay more.": "Brakuje ci jeszcze {0} monet. Każdy pies płaci wieczorem – szczęśliwe płacą więcej.",
   "Open a new day": "Otwórz nowy dzień",
   "Back to the dogs": "Wróć do psów",
@@ -255,7 +254,6 @@ export default {
   "Best value": "Okazja",
   "The Dog Carer": "Opiekunka psów",
   "A helper who feeds the dogs and takes them out to play all by herself.": "Pomocniczka, która sama karmi psy i zabiera je na zabawę.",
-  "Most popular": "Najpopularniejsze",
   "Spa Wing": "Strefa Spa",
   "The grooming table and the dog pool right away, and double pay for bathed dogs.": "Stół do strzyżenia i basen od razu oraz podwójna płaca za wykąpane psy.",
   "The Wardrobe": "Szafa",
@@ -305,5 +303,7 @@ export default {
   "You were away for {0} days. Here is a welcome-back gift:": "Nie było cię {0} dni. Oto prezent na powitanie:",
   "5,000 coins for your next build.": "5000 monet na następną budowę.",
   "Next goal: {0} for {1} coins.": "Następny cel: {0} za {1} monet.",
-  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 monet od razu, a do tego Strefa Spa i Opiekunka psów."
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 monet od razu, a do tego Strefa Spa i Opiekunka psów.",
+  "Saves time": "Oszczędza czas",
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Zakupy jednorazowe, poza Słoikiem ciastek i Torbą smakołyków, które można kupić wiele razy. Każde stanowisko można też zbudować za monety."
 };

@@ -280,9 +280,12 @@ const TYPER = {
         if(d.marke){ const mt = L(d.marke), mw = bredd(mt, 12) + 12; C.g.fillStyle = FARG.rod; C.g.fillRect(x + 46, y + 32, mw, 18); text(mt, x + 52, y + 46, { storlek: 12, farg: FARG.ljus }); }
         stycke(L(d.text), x + 46, y + (d.marke ? 64 : 48), w - 166, { storlek: 12, farg: FARG.gra, rad: 14 });
         knapp('kop_' + k, x + w - 112, y + 14, 112, 44, ager ? '' : P.prisText(k), () => { if(ager){ ljud('nej'); return; } kopa(k, 'butik'); }, { farg: ager ? 'gra' : k === 'tassbo' ? 'gul' : 'gron', storlek: 15, ikon: ager ? 'ok' : null }); })); }
-    ark(L(['Shop', 'Butik']), 'butik', rader, { hog: true, fotH: 92, fot: (x, y, w) => {
+    // p6: fotraden säger att Kakburken och Godispåsen går att köpa flera gånger (de andra är engångsköp)
+    const fotT = L(['One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.', 'Engångsköp, utom Kakburken och Godispåsen som går att köpa flera gånger. Alla stationer går också att bygga för mynt.']);
+    const fotR = radbryt(fotT, C.W - 36, 11).length;
+    ark(L(['Shop', 'Butik']), 'butik', rader, { hog: true, fotH: 66 + fotR * 14, fot: (x, y, w) => {
       knapp('aterstall', x, y + 2, w, 40, L(['Restore purchases', 'Återställ köp']), async () => { const n = await P.aterstall(); toast(typeof n === 'number' ? L(['{0} purchases restored', '{0} köp återställda'], n) : L(['Restore works in the iPhone app.', 'Återställning fungerar i iPhone-appen.']), 'aterstall'); }, { farg: 'vit', storlek: 14 });
-      text(L(['One-time purchases. Every station can also be built with coins.', 'Engångsköp. Alla stationer går också att bygga för mynt.']), x + w / 2, y + 62, { just: 'center', storlek: 11, farg: FARG.gra, max: w }); } });
+      stycke(fotT, x + w / 2, y + 60, w, { just: 'center', storlek: 11, rad: 14, farg: FARG.gra }); } });
   },
   // ---------- K22: för lite mynt ----------
   brist(m){

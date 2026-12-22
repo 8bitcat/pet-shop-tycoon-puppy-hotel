@@ -123,7 +123,7 @@ export const TEMAKLAD = { 'luva:tomte': ['Santa hat', 'Tomteluva'], 'halsduk:jul
 // Prisstegen (G3): Godispåsen $0.99 … Tassbo allt-i-ett $19.99.
 export const KOP = {
   tassbo:   { usd: '$19.99', kr: 199, once: true, namn: ['Tassbo All-in-One', 'Tassbo allt-i-ett'], text: ['The Dog Carer, the Spa Wing, the Wardrobe, 30,000 coins and double coins forever.', 'Hundskötaren, Spa-avdelningen, Garderoben, 30 000 mynt och dubbla mynt för alltid.'], marke: ['Best value', 'Bäst värde'] },
-  skotare:  { usd: '$4.99',  kr: 49,  once: true, namn: ['The Dog Carer', 'Hundskötaren'], text: ['A helper who feeds the dogs and takes them out to play all by herself.', 'En medhjälpare som själv matar hundarna och tar ut dem på lek.'], marke: ['Most popular', 'Populärast'] },
+  skotare:  { usd: '$4.99',  kr: 49,  once: true, namn: ['The Dog Carer', 'Hundskötaren'], text: ['A helper who feeds the dogs and takes them out to play all by herself.', 'En medhjälpare som själv matar hundarna och tar ut dem på lek.'], marke: ['Saves time', 'Sparar tid'] },
   spa:      { usd: '$5.99',  kr: 59,  once: true, namn: ['Spa Wing', 'Spa-avdelningen'], text: ['The grooming table and the dog pool right away, and double pay for bathed dogs.', 'Trimbordet och hundpoolen direkt, och dubbel betalning för badade hundar.'] },
   garderob: { usd: '$3.99',  kr: 39,  once: true, namn: ['The Wardrobe', 'Garderoben'], text: ['All 30 bows, collars and sweaters for your dogs.', 'Alla 30 rosetter, halsband och tröjor till hundarna.'] },
   valpkorg: { usd: '$2.99',  kr: 29,  once: true, namn: ['Puppy Basket', 'Valpkorgen'], text: ['2,000 coins, an extra bed and a pink collar.', '2 000 mynt, en extra sovplats och ett rosa halsband.'], marke: ['Starter', 'Start'] },
