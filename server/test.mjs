@@ -77,7 +77,7 @@ try {
   check(!till.includes(Q.kod), 'Q får ingen push (klockan är 21 hos Q, tyst från 21)');
   check(!till.includes(D.kod), 'D får ingen push (ingen pushkod)');
   const tB = (d1.push || []).find((x) => x.kod === B.kod)?.text;
-  check(tB === 'Foggy Owl is riding at the horse show right now and has ridden 3 classes today. Your horses are waiting for you!', `engelsk text till B: «${tB}»`);
+  check(tB === 'Foggy Owl has opened their dog daycare and cared for 3 dogs today. Your puppies are waiting for you!', `engelsk text till B: «${tB}»`);
   const bl2 = await get(`/vanner?id=${B.id}&dag=${idag}`);
   const a2 = bl2.vanner.find((x) => x.kod === A.kod);
   check(a2 && a2.idag && a2.idag.stjarnor === 3 && a2.idag.tips === 2 && a2.idag.ledtradar === 7 && a2.idag.t > 0 && a2.streak === 5 && a2.rang === 2, 'B ser A:s klarade uppdrag i dag (stjärnor, tips, ledtrådar, t) + streak och rang');
@@ -97,7 +97,7 @@ try {
   const d5a = await post('/dag', { id: G.id, dag: idag, stjarnor: 0, tips: 0, ledtradar: 0, nyckel, torr: true });
   check(d5a.ok && d5a.push.length === 0, '0 uppdrag klarade: ingen kompispush');
   const d5 = await post('/dag', { id: G.id, dag: idag, stjarnor: 1, tips: 1, ledtradar: 2, nyckel, torr: true });
-  check(d5.push?.[0]?.text === 'Copper Hare rider på tävling just nu och har ridit 1 klass i dag. Dina hästar väntar på dig!', `svensk text till F: «${d5.push?.[0]?.text}»`);
+  check(d5.push?.[0]?.text === 'Copper Hare har öppnat sitt hunddagis och tagit hand om 1 hund i dag. Dina valpar väntar på dig!', `svensk text till F: «${d5.push?.[0]?.text}»`);
   check((await post('/dag', { id: G.id, dag: idag, stjarnor: 3, tips: 1, ledtradar: 2 })).ok, '/dag utan testnyckel svarar { ok }');
   // tyska via sprak 'de-DE'
   const X = await ny('Rusty Lark', 'de-DE', TZ_DAG, tok());
@@ -105,7 +105,7 @@ try {
   const Y = await ny('Mossy Toad', 'en', TZ_DAG);
   await post('/van', { id: Y.id, kod: X.kod });
   const d6 = await post('/dag', { id: Y.id, dag: idag, stjarnor: 2, tips: 0, ledtradar: 0, nyckel, torr: true });
-  check(d6.push?.[0]?.text === 'Mossy Toad reitet gerade auf dem Turnier und ist heute 2 Prüfungen geritten. Deine Pferde warten auf dich!', `sprak 'de-DE' → tysk text: «${d6.push?.[0]?.text}»`);
+  check(d6.push?.[0]?.text === 'Mossy Toad hat die Hundetagesstätte geöffnet und heute 2 Hunde versorgt. Deine Welpen warten auf dich!', `sprak 'de-DE' → tysk text: «${d6.push?.[0]?.text}»`);
 
   // ---- låna ut en hjälte: /lana + lanad i /vanner (kvar från skalet, oanvänt i 1.0) ----
   check((await post('/lana', { id: A.id, hjalte: { namn: 'Sir Bramble', klass: 'knight', niva: 7 } })).ok, '/lana: A lånar ut riddaren Sir Bramble (nivå 7)');
@@ -124,7 +124,7 @@ try {
   // ---- tackguld: /tack + /tack/hamta (kvar från skalet, oanvänt i 1.0) ----
   const t1 = await post('/tack', { id: B.id, kod: A.kod, guld: 120, klass: 'knight', namn: 'Sir Bramble', nyckel, torr: true });
   check(t1.ok && t1.guld === 120 && t1.push?.kod === A.kod, '/tack: B tackar A, A (vaken, pushkod) får push');
-  check(t1.push?.text === 'Amber Fox skickade 120 mynt till dig som tack. Hämta dem i stallet!', `svensk tacktext till A: «${t1.push?.text}»`);
+  check(t1.push?.text === 'Amber Fox skickade 120 mynt till dig som tack. Hämta dem på dagiset!', `svensk tacktext till A: «${t1.push?.text}»`);
   check((await post('/tack', { id: B.id, kod: A.kod, guld: 50, klass: 'knight', namn: 'Sir Bramble', nyckel, torr: true })).fel === 'grans', "samma par inom en timme → fel:'grans'");
   check((await post('/tack', { id: G.id, kod: A.kod, guld: 50, klass: 'knight', nyckel, torr: true })).fel === 'van', "tack från någon som inte är vän → fel:'van'");
   check((await post('/tack', { id: A.id, kod: A.kod, guld: 50, klass: 'knight', nyckel, torr: true })).fel === 'egen', "tack till sig själv → fel:'egen'");
@@ -145,7 +145,7 @@ try {
   const tsvar = [];
   for (const x of lantagare) tsvar.push(await post('/tack', { id: x.id, kod: L.kod, guld: 999, klass: 'smith', namn: 'Ash', nyckel, torr: true }));
   check(tsvar[0].guld === 500, `guldet kläms till 500 (fick ${tsvar[0].guld})`);
-  check(tsvar[0].push?.text === 'Borrower 1 sent you 500 coins as thanks. Collect them at the stable!', `engelsk tacktext: «${tsvar[0].push?.text}»`);
+  check(tsvar[0].push?.text === 'Borrower 1 sent you 500 coins as thanks. Collect them at the daycare!', `engelsk tacktext: «${tsvar[0].push?.text}»`);
   check(tsvar.slice(0, 10).every((r) => r.ok) && tsvar[10].fel === 'grans', "tio tack per långivare och dygn, det elfte → fel:'grans'");
   const hL = await post('/tack/hamta', { id: L.id });
   check(hL.guld === 5000 && hL.fran.length === 10 && hL.fran[0].namn === 'Borrower 1', `L hämtar 5000 guld från 10 vänner`);
