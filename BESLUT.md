@@ -388,6 +388,20 @@ först när Apple har godkänt 1.0.
   174 länder utan Kina och en egen granskningsbild (`tools/storebilder.cjs iap julkorg`), skapad med
   `asc-iap.mjs allt julkorg`, som bara rör de köp som nämns. **Inskicket:** granskaren hittar korgen bara 27 dec–6 jan
   (Review Note säger det). Skickas 1.0.1 in efter 6 januari tas korgen inte med, utan väntar till nästa jul.
+- **p8 (Säsongspasset, $2.99, förbrukningsbart köp `sasongspass`):** Apple tillåter inte ett engångsköp som slutar gälla,
+  och en prenumeration är för tung för ett pass på en månad. Därför är passet ett förbrukningsbart köp som gäller den
+  pågående säsongen. En säsong är 28 dagar och börjar med temaveckan (strand, valp, regn i tur och ordning). Säsongerna
+  ligger kant i kant från 7 januari 2027, så passet går alltid att köpa och granska från det datumet. Passet har en
+  gratisrad och en guldrad med 8 steg var: mynt, godis och säsongens tröja och halsduk (nya temaplagg i Garderoben).
+  Spelaren tjänar tassar: 1 för varje glad hund, 3 för ett uppdrag (5 för ett temauppdrag) och 2 för dagens gåva. Varje
+  belöning syns innan köpet och inget är slumpat. Det som har nåtts men inte hämtats när säsongen slutar hämtas åt
+  spelaren. Köps passet utan säsong, eller en gång till samma säsong, sparas köpet till nästa säsong, så inget köp går
+  förlorat. Guldraden visas bara när den går att köpa eller redan är köpt. Passet nås via «Pass» i snabbraden, via
+  temagåvan under temaveckan och i butiken. Det är förbrukningsbart och kommer därför inte tillbaka med Återställ köp,
+  vilket är Apples standard för den typen. I ASC står det READY_TO_SUBMIT med 15 språk, $2.99, 174 länder utan Kina och
+  en egen granskningsbild (`tools/storebilder.cjs iap pass`), skapat med `asc-iap.mjs allt sasongspass`.
+  **Inskicket:** före 7 januari 2027 finns inget pass i spelet. Skickas 1.0.1 in före dess säger Review Note att
+  enhetens datum ska vara 7 januari 2027 eller senare, annars väntar passet till nästa version.
 
 **Byggen under granskningen av 1.0 (22 dec):** 1.0 står WAITING_FOR_REVIEW med bygge 1 och rörs inte.
 - Bygge 3 (job-000432): VALID, IN_BETA_TESTING, Carl INSTALLED. Innehåller 49 av 54 förslag (allt utom s5, p5, p7, p8).

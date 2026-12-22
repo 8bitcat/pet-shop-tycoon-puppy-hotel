@@ -148,6 +148,7 @@ export const TEMAN = {
     text: ['Sun, sand and splashing! For a week: a beach bag and a beach task every day, and the beach bow and the beach collar are free in the Wardrobe.',
       'Sol, sand och plask! I en vecka: en strandväska och ett stranduppdrag varje dag, och strandrosetten och strandhalsbandet är gratis i Garderoben.'],
     klader: [['rosett', 'strand'], ['halsband', 'strand']],
+    extra: [['troja', 'strand'], ['halsduk', 'strand']],   // p8: säsongspassets guldrad
     uppdrag: ['glada', 'temaklad', 'godis'],
     texter: { godis: ['Give ice-cold treats to {0} dogs', 'Ge iskallt godis till {0} hundar'], klad: ['Dress a regular for the beach', 'Klä en stamgäst för stranden'],
       oppnad: ['Opened! A new beach bag tomorrow.', 'Öppnad! En ny strandväska i morgon.'], tack: ['Beach day! +{0} coins', 'Stranddag! +{0} mynt'],
@@ -157,6 +158,7 @@ export const TEMAN = {
     text: ['Puppies everywhere! For a week: a puppy gift and a puppy task every day, and the puppy bow and the puppy collar are free in the Wardrobe.',
       'Valpar överallt! I en vecka: ett valppaket och ett valpuppdrag varje dag, och valprosetten och valphalsbandet är gratis i Garderoben.'],
     klader: [['rosett', 'valp'], ['halsband', 'valp']],
+    extra: [['troja', 'valp'], ['halsduk', 'valp']],   // p8: säsongspassets guldrad
     uppdrag: ['temaklad', 'godis', 'glada'],
     texter: { godis: ['Give puppy treats to {0} dogs', 'Ge valpgodis till {0} hundar'], klad: ['Dress a regular in puppy clothes', 'Klä en stamgäst i valpkläder'],
       oppnad: ['Opened! A new puppy gift tomorrow.', 'Öppnat! Ett nytt valppaket i morgon.'], tack: ['Puppy love! +{0} coins', 'Valpkärlek! +{0} mynt'],
@@ -166,6 +168,7 @@ export const TEMAN = {
     text: ['It\'s raining outside, so it\'s cosy indoors! For a week: a rain gift and a rain task every day, and the rainy day bow and collar are free in the Wardrobe.',
       'Det regnar ute, så det är mysigt inne! I en vecka: ett regnpaket och ett regnuppdrag varje dag, och regnrosetten och regnhalsbandet är gratis i Garderoben.'],
     klader: [['rosett', 'regn'], ['halsband', 'regn']],
+    extra: [['troja', 'regn'], ['halsduk', 'regn']],   // p8: säsongspassets guldrad
     uppdrag: ['godis', 'glada', 'temaklad'],
     texter: { godis: ['Give cosy treats to {0} dogs', 'Ge mysgodis till {0} hundar'], klad: ['Dress a regular for the rain', 'Klä en stamgäst för regnet'],
       oppnad: ['Opened! A new rain gift tomorrow.', 'Öppnat! Ett nytt regnpaket i morgon.'], tack: ['Cosy rain day! +{0} coins', 'Mysig regndag! +{0} mynt'],
@@ -180,7 +183,21 @@ export const TEMAKLAD = { 'luva:tomte': ['Santa hat', 'Tomteluva'], 'halsduk:jul
   'rosett:strand': ['Beach bow', 'Strandrosett'], 'halsband:strand': ['Beach collar', 'Strandhalsband'],
   'rosett:valp': ['Puppy bow', 'Valprosett'], 'halsband:valp': ['Puppy collar', 'Valphalsband'],
   'rosett:regn': ['Rainy day bow', 'Regnrosett'], 'halsband:regn': ['Rainy day collar', 'Regnhalsband'],
-  'rosett:utst': ['Show rosette', 'Utställningsrosett'] };
+  'rosett:utst': ['Show rosette', 'Utställningsrosett'],
+  // p8: säsongspassets plagg (guldraden), i temats färg med ränder
+  'troja:strand': ['Beach sweater', 'Strandtröja'], 'halsduk:strand': ['Beach scarf', 'Strandhalsduk'],
+  'troja:valp': ['Puppy sweater', 'Valptröja'], 'halsduk:valp': ['Puppy scarf', 'Valphalsduk'],
+  'troja:regn': ['Rainy day sweater', 'Regntröja'], 'halsduk:regn': ['Rainy day scarf', 'Regnhalsduk'] };
+
+// ---------- p8: säsongspasset ----------
+// En säsong är 28 dagar (TEMARULL.steg) och börjar med en rullande temavecka (strand, valp, regn), första 7 januari 2027.
+// Säsongerna ligger kant i kant, så passet finns alltid från januari. Tassar samlas hela säsongen: tassar = per glad hund,
+// per hämtat uppdrag (temauppdrag mer) och per hämtad gåva. steg = tassar som behövs för varje steg. Gratisraden är för
+// alla, guldraden låses upp med köpet Säsongspasset för den säsong som pågår. Det som nåtts men inte hämtats när säsongen
+// slutar hämtas åt spelaren. Plaggen (klad) är i säsongens temafärg och blir kvar.
+export const PASS = { tassar: { glad: 1, uppdrag: 3, temauppdrag: 5, gava: 2 }, steg: [10, 25, 45, 70, 100, 135, 175, 220],
+  gratis: [{ mynt: 150 }, { godis: 2 }, { mynt: 250 }, { godis: 3 }, { mynt: 400 }, { godis: 4 }, { mynt: 600 }, { mynt: 1000, godis: 3 }],
+  guld: [{ mynt: 500 }, { klad: 'troja' }, { godis: 5 }, { mynt: 1200 }, { klad: 'halsduk' }, { godis: 8 }, { mynt: 2000 }, { mynt: 3000, godis: 10 }] };
 
 // ---------- s7: hundutställningen på lördagar ----------
 // En gång varje lördag (idag(), riktigt datum) anmäler spelaren en stamgäst. Domaren ger 0–10 poäng i tre delar:
@@ -228,6 +245,8 @@ export const KOP = {
   godis:    { usd: '$0.99',  kr: 10,  namn: ['Bag of Treats', 'Godispåsen'], text: ['1,500 coins and 10 treats.', '1 500 mynt och 10 godisbitar.'] },
   // p7 (1.0.1): nya köp visas bara när App Store har svarat med köpet (ny: true, plattform.finns), på webben med ?testkop=1.
   // Julkorgen säljs bara under julveckan (tema), men den som äger den ser den alltid i butiken (och kan återställa den).
+  // p8: förbrukningsköp som låser upp guldraden i säsongspasset för säsongen som pågår (pass: true)
+  sasongspass: { usd: '$2.99', kr: 29, ny: true, pass: true, namn: ['Season Pass', 'Säsongspasset'], text: ['The gold row of this season\'s pass: more coins and treats, a sweater and a scarf. Lasts until the season ends.', 'Guldraden i säsongspasset: mer mynt och godis, en tröja och en halsduk. Gäller säsongen ut.'], marke: ['This season', 'Den här säsongen'] },
   julkorg:  { usd: '$1.99',  kr: 19,  once: true, ny: true, tema: 'jul', namn: ['Christmas Basket', 'Julkorgen'], text: ['A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.', 'En guldtomteluva, en polkagrishalsduk, en julgran i lobbyn och 2 000 mynt.'], marke: ['Christmas', 'Jul'] },
 };
-export const KOPORDNING = ['tassbo', 'skotare', 'spa', 'garderob', 'valpkorg', 'julkorg', 'kakburk', 'godis'];
+export const KOPORDNING = ['tassbo', 'skotare', 'spa', 'garderob', 'valpkorg', 'julkorg', 'sasongspass', 'kakburk', 'godis'];

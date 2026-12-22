@@ -170,6 +170,7 @@ export const temaDagar = (id) => { if(!D.TEMAN[id].fran) return TRULL.dagar; con
 export const temaGavaKlar = () => !!T.tema && S.temaGava[T.tema] !== dagStr(idag().getTime());
 export const temaGava = () => { const l = D.TEMAN[T.tema].gavor; return l[Math.min(l.length - 1, Math.max(0, temaDag(T.tema)))]; };
 function temaTick(){
+  passNu();   // p8: ny säsong (eller slut på den gamla)
   const id = temaNu(); T.tema = id; if(!id) return;
   const t = D.TEMAN[id], st = temaStart(id), nyckel = id + '-' + (t.fran ? st.getFullYear() : dagStr(st.getTime()));   // julen: jul-2026, de rullande: strand-2027-01-07
   for(const [typ, f] of t.klader) S.klader[typ + ':' + f] = true;   // gratis under veckan, och de blir kvar efteråt
@@ -185,9 +186,42 @@ function temaTick(){
 export function hamtaTemaGava(){
   if(!temaGavaKlar()) return null; const gv = temaGava();
   mynt(gv.mynt, 'gava'); if(gv.godis) S.godisExtra = (S.godisExtra | 0) + gv.godis;
-  S.temaGava[T.tema] = dagStr(idag().getTime()); P.h('tema_gava', { tema: T.tema, dag: temaDag(T.tema) + 1 }); spara(); return gv;
+  S.temaGava[T.tema] = dagStr(idag().getTime()); P.h('tema_gava', { tema: T.tema, dag: temaDag(T.tema) + 1 }); passTassar(D.PASS.tassar.gava); spara(); return gv;
 }
 export const raknaUppdrag = (typ, n = 1) => { if(S.du) S.du.st[typ] = (S.du.st[typ] | 0) + n; };
+
+// ---------- p8: säsongspasset (D.PASS) ----------
+// Säsong i = 28 dagar från den rullande temaveckan i (strand, valp, regn …), kant i kant från 7 januari 2027. S.pass gäller
+// den pågående säsongen: { nyckel, tema, tassar, g: hämtade gratissteg, b: hämtade guldsteg, kopt }. S.passKredit = köp
+// som kom när ingen säsong pågick eller när guldraden redan var upplåst (t.ex. ett köp som godkändes senare): det låser
+// upp nästa säsong, så att inget köp går förlorat.
+export function sasong(){ const r = rullDag(idag()); if(r < 0) return null; const i = Math.floor(r / TRULL.steg), slut = rullStart(i + 1);
+  return { i, tema: rullTema(i), nyckel: rullTema(i) + '-' + dagStr(rullStart(i).getTime()), kvar: Math.max(1, Math.round((slut - midnatt(idag())) / 864e5)) }; }
+const passSteg = (ps) => ps ? D.PASS.steg.filter((n) => ps.tassar >= n).length : 0;
+function passGe(ps, rad, i){ const b = (rad === 'g' ? D.PASS.gratis : D.PASS.guld)[i];
+  if(b.mynt) mynt(b.mynt, 'gava'); if(b.godis) S.godisExtra = (S.godisExtra | 0) + b.godis; if(b.klad) S.klader[b.klad + ':' + ps.tema] = true;
+  ps[rad].push(i); return b; }
+// säsongen är slut: det som nåtts men inte hämtats hämtas åt spelaren
+function passAvsluta(){ const ps = S.pass; if(!ps) return; let n = 0, m = 0;
+  for(let i = 0; i < passSteg(ps); i++) for(const rad of ps.kopt ? ['g', 'b'] : ['g']) if(!ps[rad].includes(i)){ m += passGe(ps, rad, i).mynt || 0; n++; }
+  S.pass = null; spara();
+  if(n){ P.h('pass_slut', { n, steg: passSteg(ps), kopt: ps.kopt ? 1 : 0 }); toast(L(['Season pass: {0} rewards collected for you (+{1} coins).', 'Säsongspasset: {0} belöningar hämtade åt dig (+{1} mynt).'], n, tal(m)), 'pass'); } }
+export function passNu(){ const ss = sasong(); if(!ss){ if(S.pass) passAvsluta(); return null; }
+  if(S.pass?.nyckel !== ss.nyckel){ passAvsluta(); S.pass = { nyckel: ss.nyckel, tema: ss.tema, tassar: 0, g: [], b: [], kopt: false };
+    if((S.passKredit | 0) > 0){ S.passKredit--; S.pass.kopt = true; } spara(); }
+  return S.pass; }
+export const passNiva = () => passSteg(S.pass);
+export const passKan = (rad, i) => { const ps = S.pass; return !!ps && i < passSteg(ps) && !ps[rad].includes(i) && (rad === 'g' || ps.kopt); };
+export const passRedo = () => !!passNu() && S.guide.klar && D.PASS.steg.some((_, i) => passKan('g', i) || passKan('b', i));
+export const passKanKopas = () => !!passNu() && !S.pass.kopt && !(S.passKredit | 0);
+export function passHamta(rad, i){ const ps = passNu(); if(!ps || !passKan(rad, i)) return null; const b = passGe(ps, rad, i);
+  P.h('pass_steg', { rad: rad === 'g' ? 'gratis' : 'guld', steg: i + 1 }); spara(); return b; }
+export function passTassar(n){ const ps = passNu(); if(!ps || !S.guide.klar || !(n > 0)) return; const f = passSteg(ps); ps.tassar += n;
+  if(passSteg(ps) > f) toast(L(['Season pass: step {0} reached!', 'Säsongspasset: steg {0} nått!'], passSteg(ps)), 'pass'); }
+// köpet: guldraden för säsongen som pågår, annars sparas det till nästa säsong
+function passKop(){ const ps = passNu();
+  if(ps && !ps.kopt){ ps.kopt = true; toast(L(['The gold row is unlocked until the season ends!', 'Guldraden är upplåst säsongen ut!']), 'pass'); }
+  else { S.passKredit = (S.passKredit | 0) + 1; toast(L(['Your season pass is saved for the next season.', 'Säsongspasset sparas till nästa säsong.']), 'pass'); } }
 
 // ---------- nivåmålen ----------
 export function malVarde(m){
@@ -818,7 +852,7 @@ function betalaHund(q){
   h.besok++; S.tot.hundar++; S.du.st.hundar++;
   if(!S.raser[h.ras]) S.raser[h.ras] = {}; if(!S.raser[h.ras][h.v]){ S.raser[h.ras][h.v] = true; rad.nyRas = true; }
   const glad = q.humor >= D.HUMOR.gladGrans && !q.behov.length;
-  if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; raknaUppdrag('glada'); flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
+  if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; raknaUppdrag('glada'); passTassar(D.PASS.tassar.glad); flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
   if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + (q.favorit ? 2 : 1); const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; P.h('vanskap_upp', { niva: ny }); if(D.TRICKVANSKAP.includes(ny)){ rad.nyTrick = tricks(h).slice(-1)[0]; P.h('trick', { trick: rad.nyTrick }); } if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
   // m12: dagens nya stamgäster får var sin veckodag (i morgon, i övermorgon …), så att de inte krockar
   else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1 + d.res.rader.filter((r) => r.nyStam).length) % 7; h.glada = q.favorit ? 2 : 1; h.vanskap = 1; rad.nyStam = true; P.h('ny_stamgast', { ras: h.ras, antal: stamgaster().length });
@@ -904,7 +938,9 @@ function ritaHud(){
       ['sidVanner', 'kompisar', L(['Friends', 'Kompisar']), godisKanSkicka() && !!(S.halsningar?.length || P.vanner.cachad()?.vanner?.length), () => M.oppna('kompisar')],
     ];
     // s2: under ett tema (julveckan) en egen knapp för dagens temagåva, direkt efter Gåva
-    if(T.tema) lista.splice(1, 0, ['sidTema', D.TEMAN[T.tema].ikon, L(D.TEMAN[T.tema].gava), temaGavaKlar(), () => M.oppna('julklapp')]);
+    if(T.tema) lista.splice(1, 0, ['sidTema', D.TEMAN[T.tema].ikon, L(D.TEMAN[T.tema].gava), temaGavaKlar() || passRedo(), () => M.oppna('julklapp')]);
+    // p8: utanför temaveckan har säsongspasset samma plats (under temaveckan nås det från temagåvan)
+    else if(passNu() && S.guide.klar) lista.splice(1, 0, ['sidPass', 'pass', L(['Pass', 'Pass']), passRedo(), () => M.oppna('pass')]);
     // u5: knappen heter efter det den säljer, och tiden som är kvar står i en röd lapp på ikonen (ingen prick)
     if(startpaketAktivt() && !T.erbKnapp){ T.erbKnapp = true; P.h('erbjudande_visat', { kop: 'valpkorg', plats: 'knapp' }); }   // p1: knappen syns (en gång per speltillfälle)
     // s7: hundutställningen på lördagar (prick tills hunden är anmäld)
@@ -1096,7 +1132,7 @@ function kollaErbjudande(){
 function geSovplats(){ if(!S.st.sov) S.st.sov = { n: 1 }; else if(S.st.sov.n < D.STATIONER.sov.max) S.st.sov.n++; else mynt(1000, 'kop'); }
 function geSpa(){ for(const id of ['fon', 'pool']) if(!S.st[id]) S.st[id] = { n: 1 }; }
 function geAllaKlader(){ for(const t of D.KLADORDNING) for(const f of D.FARGORDNING) S.klader[t + ':' + f] = true; }
-P.kopKopplingar({
+const KOPGE = {
   ge(k){ const d = D.KOP[k]; if(!d) return false;
     if(d.once) S.kop[k] = true;
     if(k === 'tassbo'){ mynt(30000, 'kop'); geSpa(); geAllaKlader(); S.kop.skotare = true; S.kop.spa = true; S.kop.garderob = true; }
@@ -1105,12 +1141,14 @@ P.kopKopplingar({
     if(k === 'valpkorg'){ mynt(2000, 'kop'); geSovplats(); S.klader['halsband:rosa'] = true; const b = S.hundar.find((h) => h.namn === 'Bella'); if(b) b.klad.halsband = 'rosa'; }
     if(k === 'kakburk') mynt(5000, 'kop');
     // p7: Julkorgen – guldtomteluvan och polkagrishalsduken i Garderobens julflik, granen i lobbyn (går att ta bort i Inredning)
+    if(k === 'sasongspass') passKop();
     if(k === 'julkorg'){ mynt(2000, 'kop'); S.klader['luva:guld'] = true; S.klader['halsduk:polka'] = true; inred().gran = 'jul';
       toast(L(['New in the Wardrobe: the golden Santa hat and the candy cane scarf!', 'Nytt i Garderoben: guldtomteluvan och polkagrishalsduken!']), 'garderob'); }
     if(k === 'godis'){ mynt(1500, 'kop'); S.godisExtra = (S.godisExtra | 0) + 10; }
     spara(); fest(); ljud('kop'); flyg(C.W / 2, C.H / 2, 'mynt', 0, 8); return true; },
   harTx: (id) => S.tx.includes(id), sparaTx: (id) => { S.tx = [...S.tx.slice(-80), id]; spara(); }, agt: (k) => !!S.kop[k],
-});
+};
+P.kopKopplingar(KOPGE);
 
 // ---------- huvudloopen ----------
 let sist = performance.now(), sparTid = 0;
@@ -1143,7 +1181,7 @@ M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, mal
   vanskapSumma, antalRaser, tricks, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
   temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt,
   idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta, promenadHundar, promenadKlar, inred, inredOppen, inredAger, inredVal,
-  godisKanSkicka, bastaStamgast, godisKod, godisTaEmot });
+  godisKanSkicka, bastaStamgast, godisKod, godisTaEmot, sasong, passNu, passNiva, passKan, passRedo, passKanKopas, passHamta, passTassar });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
@@ -1176,5 +1214,5 @@ requestAnimationFrame(loop);
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
   cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
-  utstAnmal, utstPoang, utstIdag, promenadRedo, inredVal, godisKod, godisTaEmot, godisKanSkicka, halsning: H,
+  utstAnmal, utstPoang, utstIdag, promenadRedo, passTassar, passNu, geKop: (k) => KOPGE.ge(k), inredVal, godisKod, godisTaEmot, godisKanSkicka, halsning: H,
   spara, notiser: () => P.notisPlan(), rastLeksak, nyHund, rasordning: () => D.RASORDNING.slice(), betalning: (id) => betalning(T.dag.gaster.find((q) => q.id === id)), tricks: (id) => tricks(hund(id)), mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };

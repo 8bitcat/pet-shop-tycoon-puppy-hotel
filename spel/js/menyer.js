@@ -333,7 +333,7 @@ const TYPER = {
   // ---------- butiken (K24) ----------
   butik(m){
     const s = S(), rader = [];
-    const visas = (k) => { const d = D.KOP[k]; if(!P.finns(k)) return false; return !d.tema || s.kop[k] || C.T.tema === d.tema; };   // p7: nya köp bara när App Store har dem, temaköp under sin vecka
+    const visas = (k) => { const d = D.KOP[k]; if(!P.finns(k)) return false; if(d.pass) return F.passKanKopas(); return !d.tema || s.kop[k] || C.T.tema === d.tema; };   // p8: passet när guldraden kan låsas upp   // p7: nya köp bara när App Store har dem, temaköp under sin vecka
     const ordning = (F.startpaketAktivt() ? ['valpkorg', ...D.KOPORDNING.filter((k) => k !== 'valpkorg')] : D.KOPORDNING.filter((k) => k !== 'valpkorg' || s.kop.valpkorg)).filter(visas);
     for(const k of ordning){ const d = D.KOP[k], ager = d.once && (s.kop[k] || (s.kop.tassbo && ['skotare', 'spa', 'garderob'].includes(k)));
       const rh = Math.max(76, (d.marke ? 60 : 46) + radbryt(L(d.text), C.W - 36 - 168, 12).length * 14);
@@ -343,7 +343,8 @@ const TYPER = {
         stycke(L(d.text), x + 46, y + (d.marke ? 64 : 48), w - 166, { storlek: 12, farg: FARG.gra, rad: 14 });
         knapp('kop_' + k, x + w - 112, y + 14, 112, 44, ager ? '' : P.prisText(k), () => { if(ager){ ljud('nej'); return; } kopa(k, 'butik'); }, { farg: ager ? 'gra' : k === 'tassbo' ? 'gul' : 'gron', storlek: 15, ikon: ager ? 'ok' : null }); })); }
     // p6: fotraden säger att Kakburken och Godispåsen går att köpa flera gånger (de andra är engångsköp)
-    const fotT = L(['One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.', 'Engångsköp, utom Kakburken och Godispåsen som går att köpa flera gånger. Alla stationer går också att bygga för mynt.']);
+    const fotT = ordning.includes('sasongspass') ? L(['One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again, and the Season Pass, which lasts one season. Every station can also be built with coins.', 'Engångsköp, utom Kakburken och Godispåsen som går att köpa flera gånger och Säsongspasset som gäller en säsong. Alla stationer går också att bygga för mynt.'])
+      : L(['One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.', 'Engångsköp, utom Kakburken och Godispåsen som går att köpa flera gånger. Alla stationer går också att bygga för mynt.']);
     const fotR = radbryt(fotT, C.W - 36, 11).length;
     ark(L(['Shop', 'Butik']), 'butik', rader, { hog: true, fotH: 66 + fotR * 14, fot: (x, y, w) => {
       knapp('aterstall', x, y + 2, w, 40, L(['Restore purchases', 'Återställ köp']), async () => { const n = await P.aterstall(); toast(typeof n === 'number' ? L(['{0} purchases restored', '{0} köp återställda'], n) : L(['Restore works in the iPhone app.', 'Återställning fungerar i iPhone-appen.']), 'aterstall'); }, { farg: 'vit', storlek: 14 });
@@ -430,7 +431,7 @@ const TYPER = {
       knapp('gavaTa', x, y + 226, w, 48, klar ? L(['Collect', 'Hämta']) : L(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if(!klar){ ljud('nej'); return; }
         const gv = D.GAVOR[steg]; F.mynt(gv.mynt, 'gava'); if(gv.godis) s.godisExtra = (s.godisExtra | 0) + gv.godis;
         if(gv.klader){ const l = D.KLADORDNING.flatMap((t) => D.FARGORDNING.map((f) => [t, f])).filter(([t, f]) => !harKlad(t, f)); if(l.length){ const [t, f] = l[0]; s.klader[t + ':' + f] = true; toast(L(['New: {0} {1}', 'Nytt: {0} {1}'], L(D.FARGER[f].namn), L(D.KLADER[t]).toLowerCase()), 'garderob'); } }
-        s.gava = { senast: F.dagStr(), svit: steg }; P.h('gava', { dag: steg + 1 }); F.spara(); ljud('gava'); F.fest(C.W / 2, y + 120);
+        s.gava = { senast: F.dagStr(), svit: steg }; P.h('gava', { dag: steg + 1 }); F.passTassar(D.PASS.tassar.gava); F.spara(); ljud('gava'); F.fest(C.W / 2, y + 120);
         F.flyg(x + w / 2, y + 200, 'mynt', 0.1, 8); toast(L(['Gift collected!', 'Gåvan är hämtad!']), 'gava'); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: 'gava' }); }, 350);
   },
   // ---------- s1: välkommen tillbaka efter minst 3 dagar ----------
@@ -461,7 +462,7 @@ const TYPER = {
       knapp('temaOk', x, by + (stam ? 54 : 0), w, 44, L(['Lovely!', 'Härligt!']), () => stang(), { farg: 'gron' });
       if(jk) julkorgRad(m, x, by + (stam ? 54 : 0) + 52, w, 'tema'); }, 58 + th + 52 + (stam ? 54 : 0) + 60 + (jk ? 66 : 0)); },
   // ---------- s2: dagens temagåva (julklappen under granen) ----------
-  julklapp(m){ const id = C.T.tema; if(!id){ C.modal = null; return; } const t = D.TEMAN[id], klar = F.temaGavaKlar(), gv = F.temaGava(), dag = F.temaDag(id) + 1, n = F.temaDagar(id), jk = id === 'jul' && saljJulkorg();
+  julklapp(m){ const id = C.T.tema; if(!id){ C.modal = null; return; } const t = D.TEMAN[id], klar = F.temaGavaKlar(), gv = F.temaGava(), dag = F.temaDag(id) + 1, n = F.temaDagar(id), jk = id === 'jul' && saljJulkorg(), pa = !!F.passNu() && S().guide.klar;   // p8: säsongspasset nås härifrån under temaveckan
     ruta(L(t.gava), t.ikon, (x, y, w) => {
       text(L(['{0} · day {1} of {2}', '{0} · dag {1} av {2}'], L(t.namn), dag, n), x, y + 8, { storlek: 13, farg: FARG.gra, max: w });
       if(t.gran){ bild(G.julgran(Math.floor(C.t * 2.5)), x + w / 2 - 26, y + 24);   // granen med klapparna (1 bildpunkt = 2×2 som allt annat)
@@ -471,7 +472,45 @@ const TYPER = {
       text(klar ? inne : L(t.texter.oppnad), x + w / 2, y + 128, { just: 'center', storlek: 15, max: w, farg: klar ? FARG.text : FARG.gron });
       knapp('temaTa', x, y + 142, w, 48, klar ? L(['Open', 'Öppna']) : L(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if(!klar){ ljud('nej'); return; }
         const g = F.hamtaTemaGava(); if(!g) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + w / 2, y + 60, 'mynt', 0.1, 8); toast(L(t.texter.tack, tal(g.mynt)), t.ikon); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: t.ikon });
-      if(jk) julkorgRad(m, x, y + 198, w, 'julklapp'); }, 266 + (jk ? 66 : 0)); },
+      if(jk) julkorgRad(m, x, y + 198, w, 'julklapp');
+      if(pa) knapp('temaPass', x, y + 198 + (jk ? 66 : 0), w, 44, L(['Season pass', 'Säsongspasset']), () => oppna('pass'), { farg: 'vit', storlek: 14, ikon: 'pass', prick: F.passRedo() }); }, 266 + (jk ? 66 : 0) + (pa ? 52 : 0)); },
+  // ---------- p8: säsongspasset ----------
+  // Åtta steg med en gratisrad och en guldrad. Ett steg som nåtts lyser och hämtas med ett tryck. Guldraden visas bara när
+  // den är upplåst eller går att köpa (App Store har köpet, köp tillåtna), och köpknappen står i foten.
+  pass(m){ const ss = F.sasong(), ps = F.passNu(); if(!ss || !ps){ C.modal = null; return; }
+    const t = D.TEMAN[ps.tema], niva = F.passNiva(), salj = F.passKanKopas() && kopTillat() && P.finns('sasongspass'), guld = ps.kopt || salj, rader = [];
+    if(salj) visat(m, 'sasongspass', 'pass');
+    const forkl = L(['Paws: 1 for every happy dog, 3 for a task (5 for a theme task) and 2 for a daily gift. What you collect stays with you.', 'Tassar: 1 för varje glad hund, 3 för ett uppdrag (5 för ett temauppdrag) och 2 för en gåva. Det du hämtar blir kvar.']);
+    rader.push(R(14 + radbryt(forkl, C.W - 36, 12).length * 15, (x, y, w) => stycke(forkl, x, y + 16, w, { storlek: 12, farg: FARG.gra, rad: 15 })));
+    const cw = guld ? Math.floor((C.W - 36 - 50) / 2) : C.W - 36 - 46;
+    rader.push(R(26, (x, y) => { text(L(['Free', 'Gratis']), x + 46 + cw / 2, y + 20, { just: 'center', storlek: 13, farg: FARG.gron }); if(guld) text(L(['Gold', 'Guld']), x + 50 + cw + cw / 2, y + 20, { just: 'center', storlek: 13, farg: FARG.guld }); }));
+    const cell = (rad, i, x, y, w, h) => { const b = (rad === 'g' ? D.PASS.gratis : D.PASS.guld)[i], tagen = ps[rad].includes(i), kan = F.passKan(rad, i), last = rad === 'b' && !ps.kopt, nadd = i < niva;
+      C.g.fillStyle = kan ? `rgba(246,208,80,${(0.45 + 0.25 * Math.sin(C.t * 5)).toFixed(2)})` : tagen ? 'rgba(138,126,120,0.2)' : rad === 'b' ? 'rgba(246,208,80,0.2)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(x, y, w, h);
+      if(!nadd || last) C.g.globalAlpha = 0.55;
+      if(b.klad) kladIk(b.klad, ps.tema, x + 4, y + h / 2 - 16); else ikon(b.mynt ? 'mynt' : 'godis', x + 4, y + h / 2 - 16);
+      const l1 = b.klad ? L(D.KLADER[b.klad]) : b.mynt ? '+' + tal(b.mynt) : L(['+{0} treats', '+{0} godis'], b.godis), l2 = !b.klad && b.mynt && b.godis ? L(['+{0} treats', '+{0} godis'], b.godis) : null;
+      const mx = w - 44 - (tagen || last ? 26 : 0); text(l1, x + 40, y + (l2 ? 24 : 32), { storlek: 13, max: mx }); if(l2) text(l2, x + 40, y + 40, { storlek: 11, farg: FARG.gra, max: mx });
+      C.g.globalAlpha = 1;
+      if(tagen) ikon('ok', x + w - 30, y + 2); else if(last) ikon('las', x + w - 30, y + 2); else if(kan) text(L(['Collect', 'Hämta']), x + w - 4, y + h - 6, { just: 'right', storlek: 11, farg: FARG.gron });
+      kn('pass_' + rad + i, x, y, w, h, () => { if(kan){ const r = F.passHamta(rad, i); if(!r) return; ljud('gava'); F.flyg(x + w / 2, y + h / 2, r.mynt ? 'mynt' : 'hjarta', 0, r.mynt ? 5 : 1);
+          if(r.klad) toast(L(['New in the Wardrobe: {0}!', 'Nytt i Garderoben: {0}!'], L(D.TEMAKLAD[r.klad + ':' + ps.tema])), 'garderob'); }
+        else if(last && salj) kopa('sasongspass', 'pass'); else ljud('nej'); }); };
+    D.PASS.steg.forEach((n, i) => rader.push(R(64, (x, y, w) => { const nadd = i < niva;
+      C.g.fillStyle = nadd ? FARG.gron : 'rgba(156,122,72,0.35)'; C.g.fillRect(x + 4, y + 14, 34, 34);
+      text(tal(n), x + 21, y + 36, { just: 'center', storlek: n >= 100 ? 11 : 13, farg: nadd ? FARG.ljus : FARG.gra });
+      cell('g', i, x + 46, y + 4, cw, 56); if(guld) cell('b', i, x + 50 + cw, y + 4, cw, 56); })));
+    const huvud = (x, y, w) => { const nasta = D.PASS.steg[niva];
+      text(L(['{0} days left', '{0} dagar kvar'], ss.kvar), x, y + 18, { storlek: 13, farg: FARG.gra });
+      text(L(['{0} paws', '{0} tassar'], tal(ps.tassar)), x + w, y + 18, { just: 'right', storlek: 15, farg: FARG.text });
+      matare(x, y + 28, w, 10, nasta ? (ps.tassar - (D.PASS.steg[niva - 1] || 0)) / (nasta - (D.PASS.steg[niva - 1] || 0)) : 1, 'gul');
+      return 44; };
+    const fotTxt = L(['Only for this season: {0} days left. Rewards you collect stay with you.', 'Gäller bara den här säsongen: {0} dagar kvar. Det du hämtar blir kvar.'], ss.kvar);
+    const fotH = salj ? 58 + radbryt(fotTxt, C.W - 36, 11).length * 14 : ps.kopt ? 34 : 0;
+    ark(L(['Season pass: {0}', 'Säsongspass: {0}'], L(t.kort)), 'pass', rader, { hog: true, huvud, ...(fotH ? { fotH, fot: (x, y, w) => {
+      if(salj){ knapp('passKop', x, y + 2, w, 46, L(['Unlock the gold row · {0}', 'Lås upp guldraden · {0}'], P.prisText('sasongspass')), () => kopa('sasongspass', 'pass'), { farg: 'gul', ikon: 'kop_sasongspass', storlek: 14 });
+        stycke(fotTxt, x + w / 2, y + 66, w, { just: 'center', storlek: 11, rad: 14, farg: FARG.gra }); }
+      else text(L(['The gold row is unlocked until the season ends.', 'Guldraden är upplåst säsongen ut.']), x + w / 2, y + 22, { just: 'center', storlek: 12, farg: FARG.gron, max: w }); } } : {}) });
+  },
   // ---------- s7: hundutställningen på lördagar ----------
   utstInfo(){ const txt = L(['Every Saturday you can enter a regular. The judge gives points for clothes, friendship and fur. Dogs on the podium win the show rosette, which you can only get here.', 'Varje lördag kan du anmäla en stamgäst. Domaren ger poäng för kläder, vänskap och päls. Hundarna på prispallen vinner utställningsrosetten, som bara finns här.']);
     const th = radbryt(txt, Math.min(C.W - 28, 362) - 32, 14).length * 18;
@@ -611,7 +650,7 @@ const TYPER = {
     ark(L(['Today\'s tasks', 'Dagens uppdrag']), 'uppdrag', l.map((u, i) => R(84, (x, y, w) => { const v = Math.min(u.n, F.uppdragVarde(u)), klar = v >= u.n;
       if(u.tema){ C.g.fillStyle = 'rgba(76,138,54,0.16)'; C.g.fillRect(x, y + 2, w, 80); }   // s2: juluppdraget i grönt
       rad(x, y, w, 84, ik[u.typ], t(u), `${v}/${u.n} · ${L(['reward', 'belöning'])} ${tal(u.mynt)}`, u.tagen ? '✓' : klar ? L(['Collect', 'Hämta']) : null,
-        () => { if(u.tagen || !klar) return; u.tagen = true; P.h('uppdrag', { typ: u.typ, tema: u.tema ? 1 : 0 }); F.mynt(u.mynt); F.flyg(x + w - 40, y + 40, 'mynt', 0, 5); F.spara(); ljud('gava'); }, { id: 'uppdrag' + i, farg: 'gul', knappIkon: u.tagen ? null : 'mynt', knappAv: u.tagen });
+        () => { if(u.tagen || !klar) return; u.tagen = true; P.h('uppdrag', { typ: u.typ, tema: u.tema ? 1 : 0 }); F.mynt(u.mynt); F.passTassar(u.tema ? D.PASS.tassar.temauppdrag : D.PASS.tassar.uppdrag); F.flyg(x + w - 40, y + 40, 'mynt', 0, 5); F.spara(); ljud('gava'); }, { id: 'uppdrag' + i, farg: 'gul', knappIkon: u.tagen ? null : 'mynt', knappAv: u.tagen });
       matare(x + 46, y + 70, w - 160, 8, v / u.n, 'gron'); })), { huvud: (x, y, w) => { stycke(L(['New tasks every morning.', 'Nya uppdrag varje morgon.']), x, y + 14, w, { storlek: 13, farg: FARG.gra }); return 30; } });
   },
   // ---------- s12: godis till en kompis och hälsningskortet ----------

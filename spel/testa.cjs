@@ -284,6 +284,45 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     const ut = await p.evaluate(() => { const t = window.SPEL.datum(null), s = window.SPEL.S(); return { t, sett: Object.keys(s.temaSett), kl: ['rosett:strand', 'halsband:strand', 'rosett:regn'].map((k) => !!s.klader[k]) }; });
     console.log('efter temaveckorna:', JSON.stringify(ut)); if(ut.t || ut.kl.includes(false) || !ut.sett.includes('strand-2027-01-07') || !ut.sett.includes('regn-2027-03-04')) fel.push('efter temaveckorna: ' + JSON.stringify(ut)); }
 
+  // ---- p8: säsongspasset – säsonger kant i kant från 7 jan 2027, gratisrad och guldrad, köpet låser upp guldraden för säsongen,
+  //      det som inte hämtats hämtas åt spelaren när säsongen slutar, ett köp utan säsong sparas till nästa ----
+  { const ses = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; s.pass = null; s.passKredit = 0; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2027-01-05'); return n; });
+    await p.waitForTimeout(400); const fore = await p.evaluate(() => ({ pass: window.SPEL.passNu(), knapp: window.SPEL.kn().some((k) => k.id === 'sidPass') }));
+    if(fore.pass || fore.knapp) fel.push('säsongspasset finns före 7 januari: ' + JSON.stringify(fore));
+    await p.evaluate(() => { window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2027-01-09'); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.passTassar(30); });
+    for(let i = 0; i < 20 && (await S()).modal !== 'tema'; i++) await p.waitForTimeout(150);   // temarutan för veckan kommer en stund efter datumbytet
+    await stang(); await p.evaluate(() => { window.SPEL.T.ko.length = 0; }); const m0 = (await S()).mynt;
+    await tryck(/^sidTema$/, 500); await bild('pass-temagava'); if(!(await tryck(/^temaPass$/, 500))) fel.push('temagåvan har ingen knapp till säsongspasset');
+    await bild('pass-ark'); const k0 = await kn();
+    if(!k0.some((k) => k.id === 'passKop')) fel.push('säsongspasset: köpknappen saknas');
+    { const kk = k0.find((k) => k.id === 'passKop'); if(kk && kk.y + kk.h > p.viewportSize().height - 34) fel.push('säsongspasset: köpknappen hamnar under hemlinjen'); if(kk && kk.h < 44) fel.push('säsongspasset: köpknappen är för låg'); }
+    await tryck(/^pass_g0$/, 400);
+    const r1 = await p.evaluate(() => JSON.parse(JSON.stringify(window.SPEL.S().pass)));
+    const m1 = (await S()).mynt; console.log('säsongspasset före köpet:', JSON.stringify(r1), '+' + (m1 - m0), 'mynt');
+    if(r1.tema !== 'strand' || !r1.g.includes(0) || m1 - m0 < 150) fel.push('säsongspasset: gratissteg 1 gav inget ' + JSON.stringify(r1));
+    if(!r1.kopt && r1.b.length) fel.push('säsongspasset: guldsteg hämtat utan köp');
+    if(!r1.kopt) await tryck(/^passKop$/, 900); await bild('pass-kopt');
+    await tryck(/^pass_b1$/, 400); const r2 = await p.evaluate(() => { const s = window.SPEL.S(); return { kopt: s.pass.kopt, b: s.pass.b, troja: !!s.klader['troja:strand'], kop: window.SPEL.kn().some((k) => k.id === 'passKop') }; });
+    console.log('säsongspasset köpt:', JSON.stringify(r2)); if(!r2.kopt || !r2.troja || r2.kop) fel.push('säsongspasset: köpet låste inte upp guldraden ' + JSON.stringify(r2));
+    await stang(); await p.waitForTimeout(300);
+    // strandtröjan på en stamgäst (ränder i temats färg)
+    await tryck(/^navGarderob$/, 500); await tryck(/^del_tema_strand$/, 400); await tryck(/^tklad_troja_strand$/, 300); await bild('pass-strandtroja');
+    if((await p.evaluate(() => window.SPEL.S().hundar.find((q) => q.stamgast).klad.troja)) !== 'strand') fel.push('strandtröjan gick inte att ta på'); await stang();
+    // samma säsong efter temaveckan: knappen Pass i snabbraden
+    await p.evaluate(() => { window.SPEL.datum('2027-01-25'); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }); await p.waitForTimeout(500); await bild('pass-snabbrad');
+    if(!(await tryck(/^sidPass$/, 500))) fel.push('snabbraden saknar Pass utanför temaveckan'); await bild('pass-ark-efter-veckan'); await stang();
+    // ny säsong: det som nåtts hämtas åt spelaren, guldraden går att köpa igen
+    const m2 = (await S()).mynt; await p.evaluate(() => { window.SPEL.datum('2027-02-05'); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }); await p.waitForTimeout(400);
+    const r3 = await p.evaluate(() => { const s = window.SPEL.S(); return { pass: s.pass, kanKopa: !!window.SPEL.S().pass && !s.pass.kopt, godis: s.godisExtra }; }), m3 = (await S()).mynt;
+    console.log('ny säsong:', JSON.stringify(r3.pass), '+' + (m3 - m2), 'mynt hämtade åt spelaren');
+    if(r3.pass?.tema !== 'valp' || r3.pass.kopt || m3 - m2 < 500) fel.push('ny säsong: ' + JSON.stringify(r3) + ' +' + (m3 - m2));
+    // två köp i samma säsong: det andra sparas till nästa säsong
+    const r4 = await p.evaluate(() => { const S = window.SPEL.S; window.SPEL.geKop('sasongspass'); window.SPEL.geKop('sasongspass'); const a = { kopt: S().pass.kopt, kredit: S().passKredit };
+      window.SPEL.datum('2027-03-05'); return { a, b: { tema: S().pass.tema, kopt: S().pass.kopt, kredit: S().passKredit } }; });
+    console.log('två köp:', JSON.stringify(r4)); if(!r4.a.kopt || r4.a.kredit !== 1 || r4.b.tema !== 'regn' || !r4.b.kopt || r4.b.kredit !== 0) fel.push('säsongspassets kredit: ' + JSON.stringify(r4));
+    await p.evaluate((n) => { const s = window.SPEL.S(); s.sessioner = n; window.SPEL.datum(null); s.pass = null; s.passKredit = 0; s.hundar.find((q) => q.stamgast).klad.troja = null; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }, ses);
+    await p.waitForTimeout(300); }
+
   // ---- s7: hundutställningen på lördagar – rutan, anmälan, domaren, prispallen, belöningen och rosetten i Garderoben ----
   { await p.evaluate(() => { window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.T.tipsNu = null; window.SPEL.datum('2026-12-26'); });   // lördag, före julveckan
     for(let i = 0; i < 20 && (await S()).modal !== 'utstInfo'; i++) await p.waitForTimeout(150);

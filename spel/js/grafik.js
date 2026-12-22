@@ -1110,6 +1110,11 @@ const IK = {
       const k = Math.floor((x - 1) / 3.5) & 1, sk = dx > 2 ? 1 : 0; P.px(x, y, k ? [0xfff0a0, 0xf6d050][sk] : [0x5a90dc, 0x3d6cb8][sk]); }
     for(const x of [2, 6, 10, 14]) P.d[8 * P.w + x] = -1; P.px(8, 1, 0x7c4a2a); P.rect(8, 9, 1, 5, 0x7c4a2a); P.px(7, 14, 0x7c4a2a); P.px(6, 13, 0x7c4a2a); },
   julhalsduk: P => karta(P, 0, 0, HDUK_IK),
+  // p8: säsongspasset – en guldbiljett med urtag i kanterna, en tass och en perforering
+  pass: P => { const T = [0xfff0a0, 0xf6d050, 0xd8a030, 0xa87828];
+    for(let y = 3; y < 13; y++) for(let x = 1; x < 15; x++){ if((x === 1 || x === 14) && (y === 7 || y === 8)) continue; P.px(x, y, y === 3 ? T[0] : y === 12 || x === 14 ? T[2] : x === 1 ? T[0] : T[1]); }
+    for(let y = 4; y < 12; y += 2) P.px(11, y, T[3]); tassRit(P, 3, 4, 0xfff8ec, 0xf0e4cc); P.px(13, 5, 0xfff8ec); P.px(12, 10, T[0]); },
+  kop_sasongspass: P => IK.pass(P),
   // p7: Julkorgen – en flätad korg med granris, guldtomteluvan och en polkagris
   kop_julkorg: P => { const K = [0xe8b878, 0xc98e52, 0xa46a3a, 0x7c4a2a];
     for(let y = 9; y < 15; y++) for(let x = 2; x < 14; x++){ const k = (x + (y >> 1)) % 3 === 0; P.px(x, y, y === 9 ? K[0] : x > 11 || y === 14 ? K[2] : k ? K[2] : K[1]); }
