@@ -132,7 +132,8 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await tryck(/^navGarderob$/, 500); await tryck(/^del_tema_jul$/, 400); await tryck(/^tklad_luva$/, 300); await tryck(/^tklad_halsduk$/, 300); await bild('jul-garderob');
     const kl = await p.evaluate(() => { const h = window.SPEL.S().hundar.find((q) => q.stamgast); return h.klad.luva + '/' + h.klad.halsduk; }); console.log('julkläder på stamgästen:', kl);
     if(kl !== 'tomte/jul') fel.push('julkläderna gick inte att ta på: ' + kl); await stang();
-    await tryck(/^navOppna$/, 600); await p.evaluate(() => { window.SPEL.T.dag.gaster.forEach((q, i) => { q.kommer = 0.3 + i * 0.4; if(i % 2 === 0){ q.hund.klad.luva = 'tomte'; q.hund.klad.halsduk = 'jul'; } }); });
+    await tryck(/^navOppna$/, 600); for(let i = 0; i < 12 && !(await p.evaluate(() => !!window.SPEL.T.dag)); i++){ await p.waitForTimeout(250); if(i === 5){ await stang(); await tryck(/^navOppna$/, 600); } }   // temarutan kan ta första trycket
+    await p.evaluate(() => { window.SPEL.T.dag.gaster.forEach((q, i) => { q.kommer = 0.3 + i * 0.4; if(i % 2 === 0){ q.hund.klad.luva = 'tomte'; q.hund.klad.halsduk = 'jul'; } }); });
     await p.waitForTimeout(2600); await bild('jul-dag-sno'); await p.evaluate(() => window.SPEL.oppna('paus')); await p.waitForTimeout(300); await tryck(/^pausAvbryt$/, 400);
     for(let i = 0; i < 60 && (await S()).fas === 'kvall'; i++) await p.waitForTimeout(400); await p.waitForTimeout(500); if((await S()).modal === 'kvall') await tryck(/^kvallHamta$/, 1300); await stang();
     const efter = await p.evaluate(() => { const t = window.SPEL.datum(null), s = window.SPEL.S(); return { t, luva: !!s.klader['luva:tomte'], duk: !!s.klader['halsduk:jul'] }; });
@@ -140,7 +141,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
 
   // ---- p7: Julkorgen – säljs bara under julveckan (temarutan, julklappen, butiken), ger guldtomteluvan, polkagrishalsduken,
   //      granen i lobbyn (kvar efter julen, går att ta bort i Inredning) och 2 000 mynt. Engångsköp som visas som ägt efteråt. ----
-  { const ses = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2027-02-10'); return n; });
+  { const ses = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2027-02-20'); return n; });
     await tryck(/^navButik$/, 400); const utanfor = (await kn()).some((k) => k.id === 'kop_julkorg'); await stang();
     if(utanfor) fel.push('Julkorgen säljs utanför julveckan');
     await p.evaluate(() => { window.SPEL.datum('2026-12-29'); window.SPEL.T.ko.length = 0; window.SPEL.oppna('tema', { id: 'jul' }); }); await p.waitForTimeout(400); await bild('julkorg-temarutan');
@@ -161,7 +162,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     if((await p.evaluate(() => window.SPEL.oppna('tema', { id: 'jul' })), await p.waitForTimeout(300), (await kn()).some((k) => k.id === 'julkorg_tema_k'))) fel.push('Julkorgen säljs fast den är köpt'); await stang();
     await p.waitForTimeout(400); await bild('julkorg-lobby');
     // efter julen: granen står kvar, butiken visar köpet som ägt, och granen går att ta bort i Bygg → Inredning
-    await p.evaluate(() => { window.SPEL.datum('2027-02-10'); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }); await p.waitForTimeout(500); await bild('julkorg-efter-julen');
+    await p.evaluate(() => { window.SPEL.datum('2027-02-20'); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }); await p.waitForTimeout(500); await bild('julkorg-efter-julen');
     await tryck(/^navButik$/, 400); if(!(await kn()).some((k) => k.id === 'kop_julkorg')) fel.push('Julkorgen syns inte som köpt i butiken efter julen'); await stang(); await p.waitForTimeout(400);
     await tryck(/^navBygg$/, 600); await tryck(/^flik_inred$/, 500); await p.evaluate(() => { const m = window.SPEL.C.modal; if(m) m.sk = m.skMax; }); await p.waitForTimeout(400); await bild('julkorg-inredning');
     if(!(await tryck(/^inred_gran_ingen_k$/, 400))) fel.push('granen går inte att ta bort i Inredning');
