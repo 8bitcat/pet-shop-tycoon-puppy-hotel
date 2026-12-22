@@ -50,3 +50,47 @@ med en rad om varför.
 
 - Tre slingor (morgon, dag, kväll) och 25 effekter görs med ACE-Step och Stable Audio i GPU-kön (gpu:98). Saknas en
   fil spelas ett syntljud, så spelet låter alltid något.
+
+## Koll före inskick 1.0 (2026-12-22)
+
+Provkört med `spel/testa.cjs` (sv 390×844 med notch, de 430×932): guiden, alla menyer och rutor, en hel dag 2 med
+drag, kvällen och nivå 10 – «inga fel». `tools/i18n-koll.mjs`: 0 fel på alla 13 översättningar (279 texter).
+Servertestet godkänt. Grundreglerna 11–15 (händelse, Game Center, PPO, säsongspass, «vi saknar dig») är bonus efter 1.0.
+
+**Grundreglerna 0–10**
+- 0 ✓ 15 språk i spelet och i App Store-texterna (app/appstore-*.md, app/iap-*.json).
+- 1 ✓ Egna menyer i Drömgården-stilen (menyer.js, grafik.js), inga systemdialoger.
+- 2 ✓ Korta vägar: dra eller tryck hund → station, fem knappar i nedre listen.
+- 3 ✓ Musik (3) och 25 effekter med ACE-Step + Stable Audio lokalt (97561c4).
+- 4 ✓ Lokala notiser: morgon, bygge klart, stamgäst, gåva, 3 och 7 dagar.
+- 5 ✓ Servernotiser från puppyhotel.8bitcat.io (vänner, tack, tillbaka).
+- 6 ✓ Målrad överst och Mål-rutan: nästa nivå med siffror och stapel.
+- 7 ✓ Sju köp skickas med 1.0 (tabellen ovan).
+- 8 ✓ Betygsfrågan efter en 4–5-stjärnig kväll, först när alla rutor är stängda (K26).
+- 9 ✓ «Fler spel från 8bitcat» i menyn.
+- 10 ✓ stats8.js skickar händelser från första start; App Privacy får Usage Data/Product Interaction.
+
+**K1–K27**
+- K1 ✓ Alla knappar via kn() med minst 44×44; hundar och stationer är större. K2 ✓ Prövat med notch och 430×932.
+- K3 ✓ Alla ikonknappar har ett ord under sig. K4 ✓ Tyska och finska ryms (två rader vid behov; «Vaatekaa…» kortas i
+  nedre listen men ikonen säger det).
+- K5 ✓ Toasten ligger under HUD:en (toastY), inga knappar bakom andra. K6 ✓ Bygglistan tonas ut och visar «▼ 2 till».
+- K7 ✓ ✕ på alla rutor, «Hoppa över» i guiden. K8 ✓ Paus uppe till vänster under dagen (klockan stannar): Fortsätt,
+  Ljud, Musik, Språk, Guide, Meny, Stäng för i dag. Rättat i e75b360.
+- K9 ✓ En kö för rutor (koTick). K10 ✓ Kvällsrutan och HUD visar nästa mål. K11 ✓ Låsta stationer säger «Ab Level 3».
+- K12 ✓ Nya kläder har «Ta på», nya stationer «Bygg». K13 ✓ Guiden klar på ~18 s, första hjärtat inom ~10 s, snabbspolning
+  när ingen hund väntar.
+- K14 ✓ Guiden: mata, leka, bada, vänta, kvällen, bygga, gåvan. K15 ✓ Pekar-steg går vidare bara på rätt tryck, fel
+  tryck skakar målet.
+- K16 ✓ Rutor skalas in och tonas ut. K17 ✓ Hjärtan och mynt flyger till HUD:en; gåvan skakar inte före öppning
+  (mindre, till 1.0.1).
+- K18 ✓ Ny station: låset faller, pling och puff, kameran åker dit (e75b360). K19 ✓ Hundarna går, äter, leker, plaskar och sover.
+- K20 ✓ Rätt station: puff + vibration; fel station blinkar rött (e75b360). K21 ✓ Mätningen från första bygget.
+- K22 ✓ Kakburken när mynten inte räcker, Spa vid låst station, godispåsen när godiset är slut.
+- K23 ✓ Inga köp i första passet; valpkorgen visas i kvällsrutan efter en bra dag (e75b360).
+- K24 ✓ Butiken: prisstege $0.99–19.99, «Top-Preis»/«Am beliebtesten», Återställ köp. K25 ✓ Röda prickar på gåva,
+  uppdrag och Bygg.
+- K26 ✓ Notisfrågan efter guiden, betygsfrågan efter rutorna. K27 ✓ Fem App Store-bilder med rubrik på 15 språk,
+  den första visar dagiset med en hund på väg till badet.
+
+**Kvar till 1.0.1:** gåvan skakar före öppning (K17), egna rasporträtt i hundboken.
