@@ -66,8 +66,8 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   // ---- morgonen: skylten, snabbraden och bottenlisten ----
   await p.waitForTimeout(1200); await bild('morgon-efter-guiden');
   // tryck i glappen mellan knapparna i bottenlisten och snabbraden får inte gå igenom
-  for(const [a, b2] of [['navHundar', 'navBygg'], ['navGarderob', 'navButik'], ['sidGava', 'sidUppdrag']]){
-    const k = await kn(), A = k.find((q) => q.id === a), B = k.find((q) => q.id === b2);
+  for(const [a, b2] of [['navHundar', 'navBygg'], ['navGarderob', 'navButik'], ['sidGava', 'sid>']]){   // sid> = knappen till höger om Gåva (Pass eller temat ligger nu där)
+    const k = await kn(), A = k.find((q) => q.id === a), B = b2 === 'sid>' ? A && k.filter((q) => /^sid/.test(q.id || '') && q.x > A.x).sort((q, r) => q.x - r.x)[0] : k.find((q) => q.id === b2);
     if(A && B){ await p.mouse.click((A.x + A.w + B.x) / 2, A.y + A.h / 2); await p.waitForTimeout(400); const s = await S();
       if(s.modal || s.fas !== 'morgon'){ fel.push(`tryck mellan ${a} och ${b2} gick igenom: ${JSON.stringify(s)}`); await stang(); } }
   }
@@ -143,7 +143,11 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   //      granen i lobbyn (kvar efter julen, går att ta bort i Inredning) och 2 000 mynt. Engångsköp som visas som ägt efteråt. ----
   { const ses = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2027-02-20'); return n; });
     await tryck(/^navButik$/, 400); const utanfor = (await kn()).some((k) => k.id === 'kop_julkorg'); await stang();
-    if(utanfor) fel.push('Julkorgen säljs utanför julveckan');
+    if(utanfor) fel.push('Julkorgen säljs i februari');
+    // fix: Julkorgen säljs hela december (inte bara julveckan), så att den finns när 1.0.1 granskas
+    await p.evaluate(() => { window.SPEL.datum('2026-12-10'); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }); await p.waitForTimeout(400);
+    await tryck(/^navButik$/, 400); const dec = (await kn()).some((k) => k.id === 'kop_julkorg'); await bild('julkorg-butik-dec'); await stang();
+    if(!dec) fel.push('Julkorgen säljs inte i december före julveckan');
     await p.evaluate(() => { window.SPEL.datum('2026-12-29'); window.SPEL.T.ko.length = 0; window.SPEL.oppna('tema', { id: 'jul' }); }); await p.waitForTimeout(400); await bild('julkorg-temarutan');
     const iTema = (await kn()).find((k) => k.id === 'julkorg_tema_k'); if(!iTema) fel.push('Julkorgen syns inte i julveckans ruta');
     if(iTema && iTema.y + iTema.h > p.viewportSize().height - 34) fel.push('Julkorgen i temarutan hamnar under hemlinjen');
@@ -287,9 +291,10 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
 
   // ---- p8: säsongspasset – säsonger kant i kant från 7 jan 2027, gratisrad och guldrad, köpet låser upp guldraden för säsongen,
   //      det som inte hämtats hämtas åt spelaren när säsongen slutar, ett köp utan säsong sparas till nästa ----
-  { const ses = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; s.pass = null; s.passKredit = 0; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2027-01-05'); return n; });
-    await p.waitForTimeout(400); const fore = await p.evaluate(() => ({ pass: window.SPEL.passNu(), knapp: window.SPEL.kn().some((k) => k.id === 'sidPass') }));
-    if(fore.pass || fore.knapp) fel.push('säsongspasset finns före 7 januari: ' + JSON.stringify(fore));
+  { const ses = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; s.pass = null; s.passKredit = 0; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2026-12-15'); return n; });
+    await p.waitForTimeout(400); const fore = await p.evaluate(() => ({ tema: window.SPEL.passNu()?.tema, knapp: window.SPEL.kn().some((k) => k.id === 'sidPass') }));
+    console.log('säsongspasset 15 dec:', JSON.stringify(fore)); if(fore.tema !== 'regn' || !fore.knapp) fel.push('säsongspasset saknas före 7 januari (säsongerna ska räknas bakåt): ' + JSON.stringify(fore));   // fix: passet går alltid att köpa
+    if(fore.knapp){ await tryck(/^sidPass$/, 500); await bild('pass-dec'); if(!(await kn()).some((k) => k.id === 'passKop')) fel.push('säsongspasset i december: köpknappen saknas'); await stang(); }
     await p.evaluate(() => { window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.datum('2027-01-09'); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.passTassar(30); });
     for(let i = 0; i < 20 && (await S()).modal !== 'tema'; i++) await p.waitForTimeout(150);   // temarutan för veckan kommer en stund efter datumbytet
     await stang(); await p.evaluate(() => { window.SPEL.T.ko.length = 0; }); const m0 = (await S()).mynt;

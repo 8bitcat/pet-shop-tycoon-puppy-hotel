@@ -49,7 +49,7 @@ const temaTexter = (id) => (temaDef(id) || D.TEMAN.jul).texter;
 // temats plagg: de som är gratis under veckan (klader) och de som kommer med ett köp (extra: Julkorgen p7, säsongspasset p8)
 const temaPlagg = (id) => [...temaDef(id).klader, ...(temaDef(id).extra || [])];
 // p7: Julkorgen säljs under julveckan, när App Store har köpet och köp är tillåtna (K23)
-const saljJulkorg = () => C.T.tema === 'jul' && kopTillat() && P.finns('julkorg') && !S().kop.julkorg;
+const saljJulkorg = () => F.julkorgTid() && kopTillat() && P.finns('julkorg') && !S().kop.julkorg;
 // p7: en rad som säljer Julkorgen (temarutan, julklappen)
 const julkorgRad = (m, x, y, w, plats) => { visat(m, 'julkorg', plats); rad(x, y, w, 62, 'kop_julkorg', L(D.KOP.julkorg.namn), L(['Golden Santa hat, scarf, tree, 2,000 coins', 'Guldtomteluva, halsduk, gran, 2 000 mynt']), P.prisText('julkorg'), async () => { if(await kopa('julkorg', plats) === 'ok') C.modal = null; }, { id: 'julkorg_' + plats, farg: 'gul', markerad: true, bryt: true }); };
 // s12: hunden på ett hälsningskort (ur godiskoden) och vem det kom från (kompisens namn om koden finns i kompislistan)
@@ -333,7 +333,7 @@ const TYPER = {
   // ---------- butiken (K24) ----------
   butik(m){
     const s = S(), rader = [];
-    const visas = (k) => { const d = D.KOP[k]; if(!P.finns(k)) return false; if(d.pass) return F.passKanKopas(); return !d.tema || s.kop[k] || C.T.tema === d.tema; };   // p8: passet när guldraden kan låsas upp   // p7: nya köp bara när App Store har dem, temaköp under sin vecka
+    const visas = (k) => { const d = D.KOP[k]; if(!P.finns(k)) return false; if(d.pass) return F.passKanKopas(); return !d.tema || s.kop[k] || (k === 'julkorg' ? F.julkorgTid() : C.T.tema === d.tema); };   // p8: passet när guldraden kan låsas upp   // p7: nya köp bara när App Store har dem, temaköp under sin vecka
     const ordning = (F.startpaketAktivt() ? ['valpkorg', ...D.KOPORDNING.filter((k) => k !== 'valpkorg')] : D.KOPORDNING.filter((k) => k !== 'valpkorg' || s.kop.valpkorg)).filter(visas);
     for(const k of ordning){ const d = D.KOP[k], ager = d.once && (s.kop[k] || (s.kop.tassbo && ['skotare', 'spa', 'garderob'].includes(k)));
       const rh = Math.max(76, (d.marke ? 60 : 46) + radbryt(L(d.text), C.W - 36 - 168, 12).length * 14);

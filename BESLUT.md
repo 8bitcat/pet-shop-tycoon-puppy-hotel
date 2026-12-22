@@ -402,6 +402,14 @@ först när Apple har godkänt 1.0.
   en egen granskningsbild (`tools/storebilder.cjs iap pass`), skapat med `asc-iap.mjs allt sasongspass`.
   **Inskicket:** före 7 januari 2027 finns inget pass i spelet. Skickas 1.0.1 in före dess säger Review Note att
   enhetens datum ska vara 7 januari 2027 eller senare, annars väntar passet till nästa version.
+- **Fix för granskningen (p7, p8), ersätter «Inskicket» ovan:** ingen granskare byter datum, och 1.0.1 kan granskas före
+  27 dec. Julkorgen säljs därför hela december till och med 6 januari (i butiken, och under julveckan också i rutan och
+  vid julklappen). Julveckans gratisdelar är oförändrade. Säsongerna räknas nu bakåt också i 28-dagarsblock, så att
+  varje datum ligger i en säsong och passet alltid går att köpa. Det passar temasystemet utan nya plagg: blocket
+  10 dec–6 jan är regnsäsongen (ordningen strand, valp, regn baklänges), och förhandsvisningen visar regntröjan och
+  regnhalsduken. Temaveckorna börjar fortfarande 7 januari 2027. Review Notes för de två köpen är utbytta med
+  `asc-iap.mjs notnya julkorg sasongspass` (rör bara de nämnda köpen). Datumraden är borta, och noterna säger var köpen
+  finns: «Shop» → «Christmas Basket», «Pass» i översta raden → «Unlock the gold row» eller «Shop» → «Season Pass».
 
 **Byggen under granskningen av 1.0 (22 dec):** 1.0 står WAITING_FOR_REVIEW med bygge 1 och rörs inte.
 - Bygge 3 (job-000432): VALID, IN_BETA_TESTING, Carl INSTALLED. Innehåller 49 av 54 förslag (allt utom s5, p5, p7, p8).

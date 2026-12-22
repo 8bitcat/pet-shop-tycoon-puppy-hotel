@@ -8,6 +8,7 @@
 //                                         köp som inte nämns rörs inte alls (inga anrop som skriver)
 //   node asc/asc-iap.mjs bild <fil> [del av produkt-id]   byt/lägg granskningsbild (JPEG 1206×2622, APPLE-FEL)
 //   node asc/asc-iap.mjs not "<text>"     Review Notes på alla köp (ersätter)
+//   node asc/asc-iap.mjs notnya julkorg …   Review Notes ur PRODUKTER[].not, bara på de köp som nämns
 //   node asc/asc-iap.mjs versioner        köpens versioner och läge
 import fs from 'fs';
 import crypto from 'crypto';
@@ -54,10 +55,10 @@ const PRODUKTER = [
   { sku: PFX + 'tassbo', typ: 'NON_CONSUMABLE', usd: 19.99, loc: { 'en-US': ['Tassbo All-in-One', 'Carer, spa, wardrobe, coins, 2× pay'], sv: ['Tassbo allt-i-ett', 'Skötare, spa, garderob, mynt, 2× betalt'] } },
   // p7 (1.0.1): Julkorgen – egen granskningsbild (app/store/iap/julkorg.jpg, tools/storebilder.cjs iap julkorg) och egen Review Note
   { sku: PFX + 'julkorg', typ: 'NON_CONSUMABLE', usd: 1.99, bild: 'julkorg.jpg', loc: { 'en-US': ['Christmas Basket', 'Golden Santa hat, scarf, tree, 2,000 coins'], sv: ['Julkorgen', 'Guldtomteluva, halsduk, gran, 2 000 mynt'] },
-    not: 'The Christmas Basket is sold during the Christmas Week in the game, 27 December to 6 January (device date). Finish the short tutorial (or skip it), then open the game a second time: there are no purchase buttons in the very first session. During the Christmas Week the Christmas Basket is listed in "Shop" (bottom bar), in the Christmas Week window and under "Present" in the top row. It gives a golden Santa hat and a candy cane scarf (Wardrobe, tab Themes), a Christmas tree in the lobby (it can be taken down under Build, tab Decor) and 2,000 coins at once. It is a non-consumable and comes back with "Restore purchases" (Shop and Menu). Outside the Christmas Week it is only shown to players who already own it. Nothing has to be bought: the free Santa hat and Christmas scarf are in the Wardrobe all Christmas Week.' },
-  // p8 (1.0.1): Säsongspasset – förbrukningsbart, gäller den pågående säsongen (28 dagar, från 7 jan 2027)
+    not: 'The Christmas Basket is sold all of December and until 6 January. Finish the short tutorial (or skip it), then open the game a second time: there are no purchase buttons in the very first session. Where to find it: "Shop" (bottom bar) → "Christmas Basket" → the price button. From 27 December to 6 January it is also in the Christmas Week window and under "Present" in the top row. It gives a golden Santa hat and a candy cane scarf (Wardrobe, tab Themes), a Christmas tree in the lobby (it can be taken down under Build, tab Decor) and 2,000 coins at once. It is a non-consumable and comes back with "Restore purchases" (Shop and Menu). Nothing has to be bought: the free Santa hat and Christmas scarf are in the Wardrobe during the Christmas Week.' },
+  // p8 (1.0.1): Säsongspasset – förbrukningsbart, gäller den pågående säsongen (28-dagarsblock kant i kant, även bakåt i tiden)
   { sku: PFX + 'sasongspass', typ: 'CONSUMABLE', usd: 2.99, bild: 'pass.jpg', loc: { 'en-US': ['Season Pass', 'Gold rewards for the current season'], sv: ['Säsongspasset', 'Guldbelöningar för den pågående säsongen'] },
-    not: 'The Season Pass is sold from 7 January 2027 (device date). Seasons follow each other back to back (28 days each), so from that date it can always be bought. Finish the short tutorial (or skip it), then open the game a second time: there are no purchase buttons in the very first session. Tap "Pass" in the top row (during a theme week: the theme gift in the top row, then "Season pass") and tap "Unlock the gold row"; it is also listed in "Shop". The pass has a free row and a gold row with 8 rewards each (coins, treats, a sweater and a scarf). Every reward is shown before buying and nothing is random. Paws from happy dogs, tasks and the daily gift move the player along both rows. It is a consumable that lasts until the current season ends: collected rewards are kept, rewards reached but not collected are given automatically when the season ends, and a second purchase in the same season is saved for the next season, so no purchase is lost.' },
+    not: 'The Season Pass can always be bought: seasons are 28 days long and follow each other back to back. Finish the short tutorial (or skip it), then open the game a second time: there are no purchase buttons in the very first session. Where to find it: "Pass" in the top row → "Unlock the gold row", or "Shop" (bottom bar) → "Season Pass". During a theme week (and the Christmas Week) the top-row button is the theme gift instead: tap it → "Season pass" → "Unlock the gold row". The pass has a free row and a gold row with 8 rewards each (coins, treats, a sweater and a scarf). Every reward is shown before buying and nothing is random. Paws from happy dogs, tasks and the daily gift move the player along both rows. It is a consumable that lasts until the current season ends: collected rewards are kept, rewards reached but not collected are given automatically when the season ends, and a second purchase in the same season is saved for the next season, so no purchase is lost.' },
 ];
 // övriga språk: app/iap-<ASC-språk>.json { "<nyckel>": [namn, beskrivning] } (skrivs av spelsessionen med översättningarna)
 const IAPDIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'app');
@@ -151,6 +152,21 @@ if (cmd === 'not') {
   for (const iap of await befintliga()) {
     await call('PATCH', `/v2/inAppPurchases/${iap.id}`, { data: { type: 'inAppPurchases', id: iap.id, attributes: { reviewNote: text } } });
     console.log(`✓ Review Notes: ${iap.attributes.productId}`);
+  }
+}
+if (cmd === 'noter') {   // läser bara: början av varje köps Review Notes
+  for (const iap of await befintliga()) console.log(iap.attributes.productId.slice(PFX.length).padEnd(12), (iap.attributes.reviewNote || '–').slice(0, 110));
+}
+if (cmd === 'notnya') {   // notnya <nyckel …>: Review Notes från P.not, bara på de köp som nämns (inga andra anrop som skriver)
+  const nycklar = process.argv.slice(3);
+  if (!nycklar.length) throw new Error('ange köpen: node asc/asc-iap.mjs notnya julkorg sasongspass');
+  const ids = new Map((await befintliga()).map((i) => [i.attributes.productId, i.id]));
+  for (const k of nycklar) {
+    const P = PRODUKTER.find((q) => q.sku === PFX + k);
+    if (!P || !P.not) throw new Error(`okänt köp eller ingen egen not: ${k}`);
+    if (!ids.has(P.sku)) throw new Error(`köpet finns inte i ASC: ${P.sku}`);
+    await call('PATCH', `/v2/inAppPurchases/${ids.get(P.sku)}`, { data: { type: 'inAppPurchases', id: ids.get(P.sku), attributes: { reviewNote: P.not } } });
+    console.log(`✓ Review Notes: ${P.sku}`);
   }
 }
 if (cmd === 'allt') {

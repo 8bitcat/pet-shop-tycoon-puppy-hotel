@@ -195,7 +195,9 @@ export const raknaUppdrag = (typ, n = 1) => { if(S.du) S.du.st[typ] = (S.du.st[t
 // den pågående säsongen: { nyckel, tema, tassar, g: hämtade gratissteg, b: hämtade guldsteg, kopt }. S.passKredit = köp
 // som kom när ingen säsong pågick eller när guldraden redan var upplåst (t.ex. ett köp som godkändes senare): det låser
 // upp nästa säsong, så att inget köp går förlorat.
-export function sasong(){ const r = rullDag(idag()); if(r < 0) return null; const i = Math.floor(r / TRULL.steg), slut = rullStart(i + 1);
+// p8: säsongerna räknas bakåt också (28-dagarsblock), så att varje datum ligger i en säsong och passet alltid går att köpa.
+// Blocket före 7 jan 2027 (10 dec–6 jan) är regnsäsongen; temaveckorna (temaNu) börjar fortfarande 7 jan 2027.
+export function sasong(){ const r = rullDag(idag()); const i = Math.floor(r / TRULL.steg), slut = rullStart(i + 1);
   return { i, tema: rullTema(i), nyckel: rullTema(i) + '-' + dagStr(rullStart(i).getTime()), kvar: Math.max(1, Math.round((slut - midnatt(idag())) / 864e5)) }; }
 const passSteg = (ps) => ps ? D.PASS.steg.filter((n) => ps.tassar >= n).length : 0;
 function passGe(ps, rad, i){ const b = (rad === 'g' ? D.PASS.gratis : D.PASS.guld)[i];
@@ -211,6 +213,8 @@ export function passNu(){ const ss = sasong(); if(!ss){ if(S.pass) passAvsluta()
     if((S.passKredit | 0) > 0){ S.passKredit--; S.pass.kopt = true; } spara(); }
   return S.pass; }
 export const passNiva = () => passSteg(S.pass);
+// p7: Julkorgen säljs hela december till och med 6 januari (julveckans gratisdelar gäller som förut bara 27 dec–6 jan)
+export const julkorgTid = () => { const d = md(idag()); return d >= '12-01' || d <= '01-06'; };
 export const passKan = (rad, i) => { const ps = S.pass; return !!ps && i < passSteg(ps) && !ps[rad].includes(i) && (rad === 'g' || ps.kopt); };
 export const passRedo = () => !!passNu() && S.guide.klar && D.PASS.steg.some((_, i) => passKan('g', i) || passKan('b', i));
 export const passKanKopas = () => !!passNu() && !S.pass.kopt && !(S.passKredit | 0);
@@ -1181,7 +1185,7 @@ M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, mal
   vanskapSumma, antalRaser, tricks, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
   temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt,
   idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta, promenadHundar, promenadKlar, inred, inredOppen, inredAger, inredVal,
-  godisKanSkicka, bastaStamgast, godisKod, godisTaEmot, sasong, passNu, passNiva, passKan, passRedo, passKanKopas, passHamta, passTassar });
+  godisKanSkicka, bastaStamgast, godisKod, godisTaEmot, sasong, passNu, passNiva, passKan, passRedo, passKanKopas, passHamta, passTassar, julkorgTid });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
