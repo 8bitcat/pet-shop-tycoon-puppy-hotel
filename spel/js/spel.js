@@ -188,6 +188,7 @@ export function nastaNiva(tvinga = false){   // tvinga: bara testerna och butiks
 export function ko(typ, o = {}, forst = false){ if(T.ko.some((k) => k.typ === typ && JSON.stringify(k.o) === JSON.stringify(o))) return; if(forst) T.ko.unshift({ typ, o }); else T.ko.push({ typ, o }); }
 let autoRutor = 0;
 function koTick(){
+  if(T.koVanta && C.t < T.koVanta) return;   // m9: belöningen får synas innan nästa ruta kommer
   // K26: betygsfrågan efter ett glatt ögonblick, men aldrig ovanpå en ruta och aldrig mitt under dagen
   if(T.glad && !C.modal && !T.ko.length && !T.dag && S.guide.klar && !T.avtack){ P.gladtOgonblick(T.glad, S.speldagar.length); T.glad = null; }
   if(T.avtack && C.t - T.avtack.t < 1.4) return;   // K18: avtäckningen får spelas klart innan nivårutan kommer
@@ -695,7 +696,7 @@ function guideAvsluta(hoppa = false){
   S.guide.klar = true;
   if(!S.introKlar){ S.introKlar = true; P.h('intro_klar', { hoppade: hoppa ? 1 : 0 }); }
   spara();
-  if(P.kanFraga()) ko('notis');
+  if(P.kanFraga()){ ko('notis'); T.koVanta = C.t + 1.5; }   // m9: notisfrågan 1,5 s efter gåvan, så att mynten hinner fram
   setTimeout(() => tips('oppna', L(['Tap Open to start a new day. More dogs come every day!', 'Tryck på Öppna för att starta en ny dag. Fler hundar kommer varje dag!']), 'navOppna'), 1200);
 }
 export function guideHoppa(){ ljud('klick'); if(T.dag?.guide && T.dag.fas === 'dag'){ T.dag.guide = false; } guideAvsluta(true); }

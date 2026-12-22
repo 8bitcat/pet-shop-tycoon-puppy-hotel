@@ -160,3 +160,5 @@ först när Apple har godkänt 1.0.
   syns över skummet. Skummet ligger kvar i vattnet. Efter badet kliver hunden ur och skakar sig på golvet bakom karet
   (inte under kanten) med droppar runt sig, och går sedan därifrån till lobbyn. Dropparna syns också när en hund skakar
   sig i poolen.
+- **m9 (gåvan före notisfrågan):** kön för rutor väntar 1,5 s efter att guiden blivit klar (gåvan hämtad), så att
+  konfettin och mynten hinner fram innan notisfrågan öppnas.
