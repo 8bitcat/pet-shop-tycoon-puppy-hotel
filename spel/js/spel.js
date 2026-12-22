@@ -269,7 +269,11 @@ export function stationRekt(id){ const i = D.STATIONORDNING.indexOf(id); if(i < 
 const hojd = () => ST_Y0 + Math.ceil(D.STATIONORDNING.length / 2) * RAD_H + 4;
 function klampa(){ const vh = botY() - topY(); cam.y = Math.max(0, Math.min(Math.max(0, hojd() - vh), cam.y)); }
 const wy = (y) => jamn(y - cam.y + topY());   // världens y → skärmens y
-export function visaPa(y){ const vh = botY() - topY(); cam.y = y - topY() + cam.y - vh / 2; klampa(); }
+// a5: kameran glider dit på 0,4 s (in och ut mjukt) i stället för att hoppa. Ett drag med fingret tar över direkt.
+export function visaPa(y){ const vh = botY() - topY(), fran = cam.y; cam.y = y - topY() + cam.y - vh / 2; klampa(); const till = cam.y; cam.y = fran;
+  T.kam = Math.abs(till - fran) > 2 ? { fran, till, t0: C.t } : null; }
+function kamTick(){ const k = T.kam; if(!k) return; const a = Math.min(1, (C.t - k.t0) / 0.4), e = a < 0.5 ? 2 * a * a : 1 - (2 - 2 * a) ** 2 / 2;
+  cam.y = k.fran + (k.till - k.fran) * e; if(a >= 1) T.kam = null; }
 // lobbyns platser (fotpunkter i världen): högst fem hundar som behöver något, i en rad 58 punkter isär, så att
 // tryckytorna (56 breda) aldrig ligger över varandra. Resten väntar ute («+3 väntar» vid dörren). En hund som är klar
 // vilar vid väggen bakom raden (två rader om fem), utan tryckyta.
@@ -279,7 +283,7 @@ const DORR = { x: 38, y: 76 };
 const lobbyX = (x) => ox() + 8 + x;
 
 function ritaDagis(dt){
-  klampa();
+  kamTick(); klampa();
   const t0 = topY(), t1 = botY();
   g.save(); g.beginPath(); g.rect(0, t0 - 6, C.W, t1 - t0 + 12); g.clip();
   // golvet
@@ -501,7 +505,7 @@ export function oppnaDagen(){
     kommer: guide ? [0, 9999, 9999][['Bella', 'Otto', 'Kasper'].indexOf(o.h.namn)] ?? 0 : 1.5 + i * (sek * 0.5) / n, inne: false, ute: false, x: lobbyX(DORR.x), y: DORR.y, mal: null, dir: 1, glad: 0, skaka: 0, badad: false, lobbyPlats: -1, vila: -1, paStation: null })) };
   if(guide) T.dag.gaster.sort((a, b) => a.kommer - b.kommer);
   morgonCache = null; T.val = null; T.agare = []; T.sk = null;
-  ljud('dorr'); musik('dag'); cam.y = 0; P.h('dag_start', { dag: S.dag, n });
+  ljud('dorr'); musik('dag'); cam.y = 0; T.kam = null; P.h('dag_start', { dag: S.dag, n });
   spara();
 }
 const gast = (id) => T.dag?.gaster.find((q) => q.id === id);
@@ -671,7 +675,7 @@ function avslutaDag(){
 }
 // Efter kvällsrutan: ny morgon
 export function nyMorgon(){
-  T.dag = null; T.agare = []; T.sk = null; C.modal = null; musik('morgon'); cam.y = 0; spara();
+  T.dag = null; T.agare = []; T.sk = null; C.modal = null; musik('morgon'); cam.y = 0; T.kam = null; spara();
   if(!S.guide.klar && S.guide.steg === GS.KVALL) guideSteg(GS.BYGG);
   // K23: startpaketet en gång efter en bra dag, från pass 3, aldrig efter en dålig dag
   if(S.guide.klar && stamgaster().length && !S.tips.stam) tips('stam', L(['Happy dogs become regulars and come back on their own weekday. See them in Dogs.', 'Glada hundar blir stamgäster och kommer tillbaka på sin egen veckodag. Se dem under Hundar.']), 'navHundar');
@@ -774,7 +778,7 @@ export const kanBygga = () => D.STATIONORDNING.some((id) => stationOppen(id) && 
 // 4 hämta betalningen · 5 bygg en matskål till · 6 hämta dagens gåva
 const GS = { BELLA: 0, OTTO: 1, KASPER: 2, VANTA: 3, KVALL: 4, BYGG: 5, GAVA: 6 };
 export function guideStart(){
-  S.guide = { steg: GS.BELLA, klar: false }; S.dag = 1; T.dag = null; T.agare = []; C.modal = null; cam.y = 0;
+  S.guide = { steg: GS.BELLA, klar: false }; S.dag = 1; T.dag = null; T.agare = []; C.modal = null; cam.y = 0; T.kam = null;
   if(S.mynt < 150) S.mynt = 150;
   P.h('guide_steg_0'); spara(); oppnaDagen();
 }
@@ -880,9 +884,9 @@ cv.addEventListener('pointermove', (e) => {
   if(!ned.drag) return;
   if(T.drag){ T.drag.x = x; T.drag.y = y;
     // nära kanten rullar dagiset med
-    if(y > botY() - 30) { cam.y += 6; klampa(); } else if(y < topY() + 30){ cam.y -= 6; klampa(); } return; }
+    if(y > botY() - 30) { T.kam = null; cam.y += 6; klampa(); } else if(y < topY() + 30){ T.kam = null; cam.y -= 6; klampa(); } return; }
   if(ned.skroll) M.skroll?.(y - ned.y0);
-  else if(!C.modal){ cam.y = ned.camY - (y - ned.y0); klampa(); }
+  else if(!C.modal){ T.kam = null; cam.y = ned.camY - (y - ned.y0); klampa(); }
   ned.x = x; ned.y = y;
 });
 const slapp = (e) => {
@@ -901,7 +905,7 @@ const slapp = (e) => {
 };
 cv.addEventListener('pointerup', slapp);
 cv.addEventListener('pointercancel', () => { if(T.drag){ const gs = gast(T.drag.gid); if(gs) tillLobby(gs); } ned = null; C.tryck = null; T.drag = null; });
-cv.addEventListener('wheel', (e) => { if(C.modal) M.skroll?.(-e.deltaY, true); else { cam.y += e.deltaY; klampa(); } }, { passive: true });
+cv.addEventListener('wheel', (e) => { if(C.modal) M.skroll?.(-e.deltaY, true); else { T.kam = null; cam.y += e.deltaY; klampa(); } }, { passive: true });
 
 // ---------- erbjudandet (K23) ----------
 function kollaErbjudande(){
