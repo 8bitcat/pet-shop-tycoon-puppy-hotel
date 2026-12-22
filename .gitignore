@@ -1,5 +1,11 @@
 .vscode/
 node_modules/
 dist/
-ios/
-*.log
+build/
+*.ipa
+.secrets/
+app/www/
+app/ios/App/App/public/
+spel/bilder/
+.dev.vars
+server/.wrangler/
