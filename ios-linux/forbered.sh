@@ -25,7 +25,7 @@ mkdir -p "$UT"
 find "$UT" -mindepth 1 -maxdepth 1 ! -name .build ! -name xtool -exec rm -rf {} +
 for f in Package.swift xtool.yml Info.plist; do fyll "$MALL/$f" > "$UT/$f"; done
 grep -q '@[A-Z]*@' "$UT/Package.swift" "$UT/xtool.yml" "$UT/Info.plist" && { echo "mallen har kvar @…@"; exit 1; }
-# entitlements: app/ios/App/App/App.entitlements (aps-environment = production för push, 1.0); mallens tomma som reserv
+# entitlements: app/ios/App/App/App.entitlements (aps-environment = production för push, 1.0; Game Center 1.0.1); mallens tomma som reserv
 if [ -f "$IOS/App.entitlements" ]; then tr -d '\r' < "$IOS/App.entitlements" > "$UT/App.entitlements"; else tr -d '\r' < "$MALL/App.entitlements" > "$UT/App.entitlements"; fi
 
 mkdir -p "$UT/Sources/$APPNAMN"
@@ -35,6 +35,8 @@ tr -d '\r' < "$IOS/AppDelegate.swift" | sed -e 's/^@UIApplicationMain/@main/' \
   -e '/didFinishLaunchingWithOptions launchOptions/a\        _ = XtoolPluginer.klasser' > "$UT/Sources/$APPNAMN/AppDelegate.swift"
 grep -q 'XtoolPluginer.klasser' "$UT/Sources/$APPNAMN/AppDelegate.swift" || { echo "hittade inte didFinishLaunching i AppDelegate.swift"; exit 1; }
 cp "$MALL/XtoolPluginer.swift" "$UT/Sources/$APPNAMN/"
+# Game Center (s5, 1.0.1, grundregel 12): eget plugin i appens modul, så det läggs till i packageClassList här nedan
+tr -d '\r' < "$MALL/GameCenterPlugin.swift" > "$UT/Sources/$APPNAMN/GameCenterPlugin.swift"
 tr -d '\r' < "$IOS/SceneDelegate.swift" > "$UT/Sources/$APPNAMN/SceneDelegate.swift"
 
 mkdir -p "$UT/plugins"
@@ -50,4 +52,14 @@ done
 
 mkdir -p "$UT/res"
 rsync -a "$IOS/public" "$IOS/capacitor.config.json" "$IOS/config.xml" "$UT/res/"
+# cap sync skriver packageClassList ur npm-pluginerna; Game Center-pluginet finns bara i appen, så det läggs till här
+python3 - "$UT/res/capacitor.config.json" <<'PY2'
+import json, sys
+p = sys.argv[1]
+c = json.load(open(p))
+l = c.setdefault('packageClassList', [])
+if 'GameCenterPlugin' not in l: l.append('GameCenterPlugin')
+json.dump(c, open(p, 'w'), indent='\t')
+PY2
+grep -q '"GameCenterPlugin"' "$UT/res/capacitor.config.json" || { echo "GameCenterPlugin kom inte med i packageClassList"; exit 1; }
 echo "klart: $UT ($NAMN, $BUNDLE, version $VERSION, bygge $BUILD)"
