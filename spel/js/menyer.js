@@ -377,7 +377,11 @@ const TYPER = {
       D.GAVOR.forEach((gv, i) => { const cx = x + (i % 4) * (kw + 6), cy = y + 46 + Math.floor(i / 4) * 86, nu = i === steg, tagen = i < steg || (!klar && i === steg);
         C.g.fillStyle = nu && klar ? 'rgba(246,208,80,0.5)' : tagen ? 'rgba(138,126,120,0.2)' : 'rgba(156,122,72,0.15)'; C.g.fillRect(cx, cy, kw, 80);
         text(L(['Day {0}', 'Dag {0}'], i + 1), cx + kw / 2, cy + 16, { just: 'center', storlek: 12, farg: FARG.gra });
-        ikon(gv.klader ? 'rosett' : gv.godis ? 'godis' : 'mynt', cx + kw / 2 - 16, cy + 20); text('+' + tal(gv.mynt), cx + kw / 2, cy + 72, { just: 'center', storlek: 13 });
+        // a12/K17: dagens gåva lyser och skakar till med jämna mellanrum innan man trycker Hämta
+        if(nu && klar){ const fas = C.t % 1.3, sk = fas < 0.45 ? Math.round(Math.sin(fas * 42) * 1.5) * 2 : 0, hopp = fas < 0.45 ? Math.round(Math.abs(Math.sin(fas * 14))) * 2 : 0;
+          bild(G.glans(Math.floor(C.t * 3) % 2), cx + kw / 2 - 24, cy + 12); text(L(['Day {0}', 'Dag {0}'], i + 1), cx + kw / 2, cy + 16, { just: 'center', storlek: 12, farg: FARG.gra }); ikon('gava', cx + kw / 2 - 16 + sk, cy + 20 - hopp); }
+        else ikon(gv.klader ? 'rosett' : gv.godis ? 'godis' : 'mynt', cx + kw / 2 - 16, cy + 20);
+        text('+' + tal(gv.mynt), cx + kw / 2, cy + 72, { just: 'center', storlek: 13 });
         if(tagen) ikon('ok', cx + kw - 30, cy + 2); });
       // K17: gåvan öppnas och belöningen flyger
       knapp('gavaTa', x, y + 226, w, 48, klar ? L(['Collect', 'Hämta']) : L(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if(!klar){ ljud('nej'); return; }

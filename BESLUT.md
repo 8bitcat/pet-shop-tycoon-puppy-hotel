@@ -93,7 +93,7 @@ Servertestet godkänt. Grundreglerna 11–15 (händelse, Game Center, PPO, säso
 - K26 ✓ Notisfrågan efter guiden, betygsfrågan efter rutorna. K27 ✓ Fem App Store-bilder med rubrik på 15 språk,
   den första visar dagiset med en hund på väg till badet.
 
-**Kvar till 1.0.1:** gåvan skakar före öppning (K17), egna rasporträtt i hundboken.
+**Kvar till 1.0.1:** gåvan skakar före öppning (K17), egna rasporträtt i hundboken. (Båda gjorda 22 dec: a12, a13.)
 
 ## Bygge och inskick 1.0 (2026-12-22)
 
@@ -247,3 +247,6 @@ först när Apple har godkänt 1.0.
   hjärtmärke (ikonen, 16 bildpunkter) stiger upp över den med fyra gnistor som snurrar, 18 bitar konfetti flyger och den
   skäller glatt två gånger med ett pling. Ägaren väntar 1 s i stället för 0,5 s innan de går. I kvällsrutan ligger en
   guldplatta som pulserar bakom den nya stamgästens namn, med en gnista i hörnet. Ingen ny text.
+- **a12 (gåvan skakar och lyser, K17):** i Dagens gåva står dagens ruta som ett paket (ikonen `gava`) i stället för
+  mynten, med en glans bakom (`G.glans`: åtta strålar i gult som vrider sig, 3 bilder/s). Var 1,3:e sekund skakar
+  paketet och hoppar till i 0,45 s, tills man trycker Hämta. Övriga dagar visar belöningen som förut.

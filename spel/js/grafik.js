@@ -867,6 +867,11 @@ export function hand(fi){ const f = (fi | 0) & 1; return memo('hand' + f, () => 
 export function konfetti(i){ const k = ((i | 0) % 6 + 6) % 6; return memo('konf' + k, () => { const P = Pix(3, 3), c = [ROD[1], GUL[1], GRON[1], BLA[1], LILA[1], ROSA][k];
   if(k % 3 === 0) P.rect(0, 0, 3, 2, c); else if(k % 3 === 1){ P.rect(0, 0, 2, 3, c); } else { P.px(0, 0, c); P.px(1, 1, c); P.px(2, 2, c); P.px(1, 0, c); } P.px(0, 0, mix(c, 0xffffff, 0.5)); return P.canvas(); }); }
 export function smaMynt(fi){ const f = (fi | 0) & 3; return memo('sm' + f, () => { const P = Pix(7, 7), w = [3, 2, 1, 2][f]; P.ellips(3, 3, w, 3, GUL[3]); if(w > 1){ P.ellips(3, 3, w - 1, 2, GUL[1]); P.px(3 - w + 1, 2, GUL[0]); P.px(3, 4, GUL[2]); } else P.rect(3, 1, 1, 5, GUL[1]); return P.canvas(); }); }
+// a12: glansen bakom dagens gåva – åtta strålar i gult och gräddvitt som byter läge (fi 0–1), ingen kontur
+export function glans(fi){ const f = (fi | 0) & 1; return memo('glans' + f, () => { const P = Pix(24, 24), c = 11.5;
+  P.ellips(12, 12, 8, 8, GUL[1]); P.ellips(12, 12, 7, 7, GUL[0]); P.ellips(12, 12, 5, 5, 0xfff8ec);
+  for(let i = 0; i < 8; i++){ const v = (i * 45 + f * 22.5) * Math.PI / 180, lang = i & 1 ? 10 : 12; for(let r = 8; r <= lang; r++) P.px(Math.round(c + Math.cos(v) * r), Math.round(c + Math.sin(v) * r), r > lang - 2 ? GUL[1] : GUL[2]); }
+  return P.canvas(); }); }
 export function hjartaLiten(){ return memo('hjl', () => { const P = Pix(7, 7); karta(P, 0, 0, ['.RR.RR.', 'RPRRRRR', 'RPRRRRr', 'RRRRRRr', '.RRRRr.', '..RRr..', '...r...']); return P.canvas(); }); }
 export function puff(fi){ const f = (fi | 0) & 3; return memo('puff' + f, () => { const P = Pix(24, 16), R = [0xfff8ec, VITT[1], VITT[2]];
   const s = [2, 4, 6, 8][f], r = [3, 4, 3, 2][f];
