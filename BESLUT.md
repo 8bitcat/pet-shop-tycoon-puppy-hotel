@@ -201,3 +201,9 @@ först när Apple har godkänt 1.0.
 - **p2 (nytt speltillfälle):** kommer appen tillbaka efter minst 30 minuter i bakgrunden räknas `S.sessioner` upp,
   gränsen «högst en egen ruta per start» nollas och Valpkorgsknappen räknas som visad igen. Händelsen heter
   `ny_session {min, n}`. Kortare pauser än 30 min ändrar ingenting.
+- **p3 (bristrutan visar det som räcker, bygger på m20):** rutan får `varfor` från `betala` och byggknappen. Gäller
+  det trimbordet eller poolen och de inte är byggda visas Spa-avdelningen. Annars Godispåsen när det saknas högst
+  1 500 mynt, Kakburken upp till 5 000 och Tassbo allt-i-ett upp till 30 000 (inget köp över det, eftersom inget räcker).
+  Köpets innehåll står under knappen. Kakburkens text blev «5 000 mynt till nästa bygge.» (den gamla lovade en ny
+  station, men stationerna kostar mer längre fram). Inga priser ändrade. Beskrivningen av köpet i App Store Connect
+  kan stå kvar med den gamla texten. Den rör jag inte medan 1.0 granskas.

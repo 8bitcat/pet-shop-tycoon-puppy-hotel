@@ -127,7 +127,7 @@ export const KOP = {
   spa:      { usd: '$5.99',  kr: 59,  once: true, namn: ['Spa Wing', 'Spa-avdelningen'], text: ['The grooming table and the dog pool right away, and double pay for bathed dogs.', 'Trimbordet och hundpoolen direkt, och dubbel betalning för badade hundar.'] },
   garderob: { usd: '$3.99',  kr: 39,  once: true, namn: ['The Wardrobe', 'Garderoben'], text: ['All 30 bows, collars and sweaters for your dogs.', 'Alla 30 rosetter, halsband och tröjor till hundarna.'] },
   valpkorg: { usd: '$2.99',  kr: 29,  once: true, namn: ['Puppy Basket', 'Valpkorgen'], text: ['2,000 coins, an extra bed and a pink collar.', '2 000 mynt, en extra sovplats och ett rosa halsband.'], marke: ['Starter', 'Start'] },
-  kakburk:  { usd: '$2.99',  kr: 29,  namn: ['Biscuit Jar', 'Kakburken'], text: ['5,000 coins: enough for a new station.', '5 000 mynt: det räcker till en ny station.'] },
+  kakburk:  { usd: '$2.99',  kr: 29,  namn: ['Biscuit Jar', 'Kakburken'], text: ['5,000 coins for your next build.', '5 000 mynt till nästa bygge.'] },
   godis:    { usd: '$0.99',  kr: 10,  namn: ['Bag of Treats', 'Godispåsen'], text: ['1,500 coins and 10 treats.', '1 500 mynt och 10 godisbitar.'] },
 };
 export const KOPORDNING = ['tassbo', 'skotare', 'spa', 'garderob', 'valpkorg', 'kakburk', 'godis'];

@@ -264,7 +264,6 @@ export default {
   "2,000 coins, an extra bed and a pink collar.": "2 000 kolikkoa, lisäpeti ja pinkki kaulapanta.",
   "Starter": "Aloitus",
   "Biscuit Jar": "Keksipurkki",
-  "5,000 coins: enough for a new station.": "5 000 kolikkoa: riittää uuteen pisteeseen.",
   "Bag of Treats": "Herkkupussi",
   "1,500 coins and 10 treats.": "1 500 kolikkoa ja 10 herkkua.",
   "{0} d {1} h": "{0} pv {1} t",
@@ -303,5 +302,6 @@ export default {
   "Santa hat": "Tonttulakki",
   "Christmas scarf": "Joulukaulaliina",
   "{0} missed you!": "{0} on kaivannut sinua!",
-  "You were away for {0} days. Here is a welcome-back gift:": "Olit poissa {0} päivää. Tässä tervetulolahja:"
+  "You were away for {0} days. Here is a welcome-back gift:": "Olit poissa {0} päivää. Tässä tervetulolahja:",
+  "5,000 coins for your next build.": "5 000 kolikkoa seuraavaan rakennukseen."
 };

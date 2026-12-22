@@ -264,7 +264,6 @@ export default {
   "2,000 coins, an extra bed and a pink collar.": "2,000 syiling, katil tambahan dan kolar merah jambu.",
   "Starter": "Permulaan",
   "Biscuit Jar": "Balang Biskut",
-  "5,000 coins: enough for a new station.": "5,000 syiling: cukup untuk satu stesen baru.",
   "Bag of Treats": "Beg Snek",
   "1,500 coins and 10 treats.": "1,500 syiling dan 10 snek.",
   "{0} d {1} h": "{0} h {1} j",
@@ -303,5 +302,6 @@ export default {
   "Santa hat": "Topi Santa",
   "Christmas scarf": "Skarf Krismas",
   "{0} missed you!": "{0} rindukan kamu!",
-  "You were away for {0} days. Here is a welcome-back gift:": "Kamu tiada selama {0} hari. Ini hadiah selamat kembali:"
+  "You were away for {0} days. Here is a welcome-back gift:": "Kamu tiada selama {0} hari. Ini hadiah selamat kembali:",
+  "5,000 coins for your next build.": "5,000 syiling untuk binaan seterusnya."
 };

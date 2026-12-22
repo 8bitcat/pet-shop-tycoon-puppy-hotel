@@ -264,7 +264,6 @@ export default {
   "2,000 coins, an extra bed and a pink collar.": "2.000 mønter, en ekstra seng og et lyserødt halsbånd.",
   "Starter": "Start",
   "Biscuit Jar": "Kiksdåse",
-  "5,000 coins: enough for a new station.": "5.000 mønter: nok til en ny station.",
   "Bag of Treats": "Pose godbidder",
   "1,500 coins and 10 treats.": "1.500 mønter og 10 godbidder.",
   "{0} d {1} h": "{0} d {1} t",
@@ -303,5 +302,6 @@ export default {
   "Santa hat": "Nissehue",
   "Christmas scarf": "Julehalstørklæde",
   "{0} missed you!": "{0} har savnet dig!",
-  "You were away for {0} days. Here is a welcome-back gift:": "Du var væk i {0} dage. Her er en velkommen tilbage-gave:"
+  "You were away for {0} days. Here is a welcome-back gift:": "Du var væk i {0} dage. Her er en velkommen tilbage-gave:",
+  "5,000 coins for your next build.": "5.000 mønter til dit næste byggeri."
 };

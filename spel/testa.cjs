@@ -158,6 +158,20 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     if(r.kort || r.n1 !== r.n0) fel.push('10 min i bakgrunden räknades som nytt speltillfälle');
     if(!r.lang || r.n2 !== r.n0 + 1) fel.push('45 min i bakgrunden räknades inte som nytt speltillfälle'); }
 
+  // ---- p3: bristrutan visar det köp som räcker ----
+  { const ses = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; window.__fon = s.st.fon; delete s.st.fon; return n; });
+    const fall = [[1200, '', 'godis'], [4000, '', 'kakburk'], [12000, '', 'tassbo'], [800, 'bygg_fon', 'spa'], [40000, '', null]], fick = [];
+    for(const [saknas, varfor, vant] of fall){ const i0 = await p.evaluate(() => window.__h8.length);
+      await p.evaluate(([n, v]) => window.SPEL.oppna('brist', { saknas: n, varfor: v }), [saknas, varfor]); await p.waitForTimeout(300);
+      if(vant === 'kakburk' || vant === 'spa') await bild('brist-' + vant);
+      const k = await p.evaluate((i) => (window.__h8.slice(i).find(([a, o]) => a === 'erbjudande_visat' && o.plats === 'brist') || [])[1]?.kop || null, i0);
+      const ok = (await kn()).find((r) => r.id === 'bristOk'), kop = (await kn()).find((r) => r.id === 'bristKop');
+      if(ok && kop && ok.y < kop.y + kop.h + 14) fel.push('bristrutan: texten under köpknappen får inte plats (' + saknas + ')');
+      fick.push(saknas + (varfor ? '/' + varfor : '') + '→' + k); if(k !== vant) fel.push('bristrutan ' + saknas + ' ' + varfor + ': visade ' + k + ', väntade ' + vant);
+      await stang(); }
+    console.log('bristrutan:', fick.join(' '));
+    await p.evaluate((n) => { const s = window.SPEL.S(); s.sessioner = n; if(window.__fon) s.st.fon = window.__fon; }, ses); }
+
   // ---- p1: mätningen – erbjudande_visat när det syns, butik_oppnad med plats, de nya händelserna ----
   { const [ses, i0] = await p.evaluate(() => { const s = window.SPEL.S(), n = s.sessioner; s.sessioner = 3; return [n, window.__h8.length]; });
     await p.evaluate(() => window.SPEL.oppna('brist', { saknas: 1200 })); await p.waitForTimeout(300); await stang();

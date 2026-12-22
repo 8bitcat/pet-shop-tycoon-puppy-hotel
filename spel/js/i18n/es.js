@@ -264,7 +264,6 @@ export default {
   "2,000 coins, an extra bed and a pink collar.": "2.000 monedas, una cama extra y un collar rosa.",
   "Starter": "Inicial",
   "Biscuit Jar": "Galletero",
-  "5,000 coins: enough for a new station.": "5.000 monedas: suficiente para una zona nueva.",
   "Bag of Treats": "Bolsa de Premios",
   "1,500 coins and 10 treats.": "1.500 monedas y 10 premios.",
   "{0} d {1} h": "{0} d {1} h",
@@ -303,5 +302,6 @@ export default {
   "Santa hat": "Gorro de Papá Noel",
   "Christmas scarf": "Bufanda navideña",
   "{0} missed you!": "¡{0} te ha echado de menos!",
-  "You were away for {0} days. Here is a welcome-back gift:": "Has estado fuera {0} días. Aquí tienes un regalo de bienvenida:"
+  "You were away for {0} days. Here is a welcome-back gift:": "Has estado fuera {0} días. Aquí tienes un regalo de bienvenida:",
+  "5,000 coins for your next build.": "5.000 monedas para tu próxima obra."
 };

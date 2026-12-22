@@ -109,7 +109,7 @@ export function mynt(n, kalla){ S.mynt += n; if(n > 0 && kalla !== 'kop'){ S.tot
 let bristVisad = false;
 export function betala(n, varfor){
   if(S.mynt < n){ ljud('nej'); const saknas = Math.ceil(n - S.mynt);
-    if(S.guide.klar && !bristVisad){ bristVisad = true; P.h('pengar_racker_inte', { saknas, varfor: varfor || '' }); M.oppna('brist', { saknas }); }
+    if(S.guide.klar && !bristVisad){ bristVisad = true; P.h('pengar_racker_inte', { saknas, varfor: varfor || '' }); M.oppna('brist', { saknas, varfor }); }
     else toast(L(['Not enough coins', 'Inte tillräckligt med mynt']), 'mynt');
     return false; }
   S.mynt -= n; ljud('mynt'); return true;

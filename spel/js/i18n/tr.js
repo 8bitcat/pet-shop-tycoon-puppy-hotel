@@ -264,7 +264,6 @@ export default {
   "2,000 coins, an extra bed and a pink collar.": "2.000 altın, fazladan bir yatak ve pembe bir tasma.",
   "Starter": "Başlangıç",
   "Biscuit Jar": "Kurabiye Kabı",
-  "5,000 coins: enough for a new station.": "5.000 altın: yeni bir istasyon için yeterli.",
   "Bag of Treats": "İkram Torbası",
   "1,500 coins and 10 treats.": "1.500 altın ve 10 ikram.",
   "{0} d {1} h": "{0} g {1} sa",
@@ -303,5 +302,6 @@ export default {
   "Santa hat": "Noel Baba şapkası",
   "Christmas scarf": "Yılbaşı atkısı",
   "{0} missed you!": "{0} seni özledi!",
-  "You were away for {0} days. Here is a welcome-back gift:": "{0} gündür yoktun. İşte bir hoş geldin hediyesi:"
+  "You were away for {0} days. Here is a welcome-back gift:": "{0} gündür yoktun. İşte bir hoş geldin hediyesi:",
+  "5,000 coins for your next build.": "Bir sonraki inşaatın için 5.000 altın."
 };
