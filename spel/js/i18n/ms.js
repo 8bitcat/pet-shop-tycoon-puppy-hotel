@@ -383,4 +383,10 @@ export default {
   "Place {0}! +{1} coins and the show rosette": "Tempat {0}! +{1} syiling dan reben pameran",
   "Place {0}. +{1} coins. Try again next Saturday!": "Tempat {0}. +{1} syiling. Cuba lagi Sabtu depan!",
   "Put on the rosette": "Pakaikan reben",
+  "Walk": "Bersiar",
+  "Three dogs are waiting for the evening walk on the beach!": "Tiga ekor anjing menunggu bersiar petang di pantai!",
+  "Go home": "Balik",
+  "Tap sticks and shells in the sand. The dogs sniff them out and fetch them.": "Ketik ranting dan kulit kerang di pasir. Anjing akan menghidu dan mengambilnya.",
+  "Nice walk!": "Bersiar yang seronok!",
+  "The dogs found {0} things on the beach.": "Anjing-anjing menjumpai {0} barang di pantai.",
 };

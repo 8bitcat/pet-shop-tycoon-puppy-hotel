@@ -497,6 +497,80 @@ const TYPER = {
       else knapp('utstOk', x, by, w, 48, L(['OK', 'Okej']), () => stang(), { farg: 'gron' });
     }, 488, { las: !u.hamtad });
   },
+  // ---------- s10: kvällspromenaden längs stranden ----------
+  // Hela skärmen: himlen i solnedgång, havet och sanden som rullar förbi medan spelaren går åt höger med tre hundar i
+  // koppel. Trycker spelaren på en sak i sanden (pinne, snäcka, sjöstjärna) springer den närmaste lediga hunden dit,
+  // nosar och plockar upp den, och mynten flyger till räknaren. Efter D.PROMENAD.sek sekunder (eller Gå hem) kommer
+  // slutrutan, och mynten läggs till först när spelaren trycker Hämta.
+  promenad(m, dt){
+    const P0 = D.PROMENAD, W = C.W, H = C.H, g = C.g, j2 = (v) => Math.round(v / 2) * 2;
+    const yH = j2(Math.max(C.st + 130, H * 0.3)), yS = yH + 64, gang = j2(yS + (H - yS) * 0.36), gx = j2(W * 0.2);
+    const plats = (i) => ({ x: gx + 74 + [10, 58, 30][i % 3], y: gang + [-30, 4, 38][i % 3] });
+    if(!m.hundar){ m.hundar = F.promenadHundar().map((h, i) => ({ h, i, ...plats(i), mal: null, nos: 0, spar: 0, vand: false })); Object.assign(m, { saker: [], tid: 0, rull: 0, nasta: 0.5, mynt: 0, antal: 0, fly: [], spar: [], sid: 0 }); ljud('voff'); }
+    const slut = m.slut || m.tid >= P0.sek, yMin = yS + 30, yMax = H - C.sb - 44;
+    const vardet = (typ) => Math.round(P0.saker[typ].mynt * (1 + P0.perNiva * S().niva));
+    if(!slut && dt > 0){
+      m.tid += dt; m.rull += P0.fart * dt; m.nasta -= dt;
+      if(m.nasta <= 0){ const l = Object.entries(P0.saker), tot = l.reduce((a, [, s]) => a + s.vikt, 0); let r = Math.random() * tot, typ = l[0][0]; for(const [id, s] of l){ r -= s.vikt; if(r <= 0){ typ = id; break; } }
+        m.nasta = P0.var * (0.7 + Math.random() * 0.6); m.saker.push({ id: m.sid++, typ, wx: m.rull + W + 20, y: j2(yMin + Math.random() * (yMax - yMin)) }); }
+      for(const d of m.hundar){ let mx, my, fart;
+        if(d.nos > 0){ d.x -= P0.fart * dt; d.nos -= dt;
+          if(d.nos <= 0){ const s = d.mal, v = vardet(s.typ); m.saker = m.saker.filter((q) => q !== s); m.mynt += v; m.antal++; m.fly.push({ x: s.wx - m.rull, y: s.y - 10, t: 0, v }); ljud('mynt'); d.mal = null; }
+          continue; }
+        if(d.mal){ const s = d.mal, sx = s.wx - m.rull; if(sx < -16){ d.mal = null; s.hund = null; continue; }
+          const fran = d.x < sx; mx = sx + (fran ? -22 : 22); my = s.y; fart = 240;
+          if(Math.hypot(mx - d.x, my - d.y) < 8){ d.x = mx; d.y = my; d.vand = !fran; d.nos = 0.7; ljud('snark'); continue; } }
+        else { const p = plats(d.i); mx = p.x; my = p.y; fart = 150; }
+        const dx = mx - d.x, dy = my - d.y, L0 = Math.hypot(dx, dy), steg = Math.min(L0, fart * dt);
+        if(L0 > 0.5){ d.x += dx / L0 * steg; d.y += dy / L0 * steg; } d.vand = dx < -2 && L0 > 4;
+        d.spar -= dt; if(d.spar <= 0){ d.spar = 0.32; m.spar.push({ wx: d.x + m.rull + (d.vand ? 8 : -8), y: d.y }); } }
+      m.saker = m.saker.filter((s) => s.hund || s.wx - m.rull > -30); m.spar = m.spar.filter((p) => p.wx - m.rull > -16).slice(-80);
+    }
+    for(const f of m.fly) f.t += dt; m.fly = m.fly.filter((f) => f.t < 0.7);
+    kn('promBak', 0, 0, W, H, () => {});
+    // bakgrunden: himmel, hav och sanden som rullar
+    bild(G.himmel(Math.ceil(W / 2), yH / 2), 0, 0); bild(G.hav(Math.ceil(W / 2), 32, Math.floor(C.t * 2) % 2), 0, yH);
+    const sh = Math.ceil((H - yS) / 2), off = -j2(m.rull % 128); for(let x = off; x < W; x += 128) bild(G.sandRemsa(sh), x, yS);
+    for(const p of m.spar) bild(G.tassavtryck(), p.wx - m.rull - 5, p.y - 8);
+    // sakerna i sanden
+    for(const s of m.saker){ const sx = s.wx - m.rull, b = G.strandSak(s.typ); bildFot(b, sx, s.y);
+      if(((C.t + s.id * 0.37) % 1.6) < 0.16){ g.fillStyle = '#fff8ec'; g.fillRect(j2(sx - 2), j2(s.y - b.height * 2 - 6), 2, 6); g.fillRect(j2(sx - 4), j2(s.y - b.height * 2 - 4), 6, 2); }
+      if(!slut && !s.hund) kn('sak_' + s.id, sx - 26, s.y - 40, 52, 52, () => { const fria = m.hundar.filter((d) => !d.mal); if(!fria.length){ ljud('nej'); return; }
+        const d = fria.sort((a, b) => Math.hypot(a.x - sx, a.y - s.y) - Math.hypot(b.x - sx, b.y - s.y))[0]; d.mal = s; s.hund = d; m.forsta = true; ljud('voff'); }); }
+    // spelaren och hundarna, de bakre först
+    const fi = Math.floor(m.tid * 6) % 4, sAnim = slut ? 'sta' : 'walk';
+    const anim = (d) => (d.nos > 0 ? 'ata' : slut ? 'sitt' : d.mal ? 'springa' : 'walk'), dfi = (d) => Math.floor(C.t * (d.nos > 0 ? 4 : d.mal ? 10 : 8) + d.i) % 4;
+    const figurer = [{ y: gang, rita: () => bildFot(G.spelare(sAnim, fi), gx, gang) }, ...m.hundar.map((d) => ({ y: d.y, rita: () => bildFot(F.hundBild(d.h, { anim: anim(d), fi: dfi(d) }), j2(d.x), j2(d.y), d.vand) }))];
+    figurer.sort((a, b) => a.y - b.y).forEach((f) => f.rita());
+    // kopplen: från handen till halsbandet, med en båge som sträcks när hunden springer långt
+    const ha = G.spelareHand(sAnim, fi), hx = gx - 18 + ha[0] * 2, hy = gang - 64 + ha[1] * 2;
+    for(const d of m.hundar){ const hn = G.hundHals(d.h.ras, anim(d), dfi(d)), nx = j2(d.x) + (d.vand ? 32 - hn[0] * 2 : hn[0] * 2 - 32), ny = j2(d.y) - 52 + hn[1] * 2;
+      const L0 = Math.hypot(nx - hx, ny - hy), sag = Math.max(2, 34 - L0 * 0.22), cx = (hx + nx) / 2, cy = (hy + ny) / 2 + sag, n = Math.ceil(L0 / 2) + 2;
+      for(let i = 0; i <= n; i++){ const t = i / n, x = (1 - t) * (1 - t) * hx + 2 * (1 - t) * t * cx + t * t * nx, y = (1 - t) * (1 - t) * hy + 2 * (1 - t) * t * cy + t * t * ny;
+        g.fillStyle = '#5a2a20'; g.fillRect(j2(x), j2(y) + 2, 2, 2); g.fillStyle = '#b4502e'; g.fillRect(j2(x), j2(y), 2, 2); } }
+    // överst: mynten som hittats, tiden och Gå hem
+    const ty = C.st + 6, mx0 = 56;
+    panel(8, ty, j2(W - 16), 56, 'papper'); ikon('mynt', 18, ty + 12);
+    const mxt = tal(m.mynt); text(mxt, mx0, ty + 37, { storlek: 18 });
+    const bx0 = j2(mx0 + Math.max(56, bredd(mxt, 18) + 14)), bw = W - 8 - 126 - 12 - bx0;
+    ikon('klocka', bx0, ty + 12); matare(bx0 + 36, ty + 24, Math.max(30, bw - 36), 10, Math.max(0, 1 - m.tid / P0.sek), 'gul');
+    if(!slut) knapp('promHem', W - 8 - 126, ty + 6, 118, 44, L(['Go home', 'Gå hem']), () => { ljud('klick'); m.slut = true; }, { farg: 'brun', storlek: 14 });
+    for(const f of m.fly){ const a = Math.min(1, f.t / 0.6), e = a * a, x = f.x + (24 - f.x) * e, y = f.y + (ty + 26 - f.y) * e;
+      bild(G.smaMynt(Math.floor(C.t * 10) % 4), x - 7, y - 7); if(a < 0.8) text('+' + f.v, f.x, f.y - 26 - a * 24, { just: 'center', storlek: 15, farg: FARG.guld, skugga: FARG.mork }); }
+    // första gången: vad man ska göra, och handen pekar på den första saken
+    if(!m.forsta && !slut){ const txt = L(['Tap sticks and shells in the sand. The dogs sniff them out and fetch them.', 'Tryck på pinnar och snäckor i sanden. Hundarna nosar upp dem och hämtar dem.']), w = Math.min(W - 32, 330), rh = radbryt(txt, w - 24, 14).length * 18 + 20;
+      panel(j2((W - w) / 2), ty + 66, j2(w), j2(rh), 'papper'); stycke(txt, (W - w) / 2 + 12, ty + 88, w - 24, { storlek: 14, rad: 18 });
+      const s = m.saker.find((q) => !q.hund && q.wx - m.rull < W - 40 && q.wx - m.rull > 40); if(s) bild(G.hand(Math.floor(C.t * 3) % 2), s.wx - m.rull - 16, s.y - 74 + Math.round(Math.sin(C.t * 6) * 2) * 2); }
+    if(!slut) return;
+    // slutrutan
+    if(!m.slutLjud){ m.slutLjud = true; ljud('pling'); }
+    ruta(L(['Nice walk!', 'Härlig promenad!']), 'koppel', (x, y, w) => {
+      m.hundar.forEach((d, i) => bild(F.portratt(d.h), x + w / 2 - 84 + i * 60, y + 4));
+      const th = stycke(L(['The dogs found {0} things on the beach.', 'Hundarna hittade {0} saker på stranden.'], m.antal), x + w / 2, y + 78, w, { just: 'center', storlek: 14, rad: 18 });
+      text(L(['+{0} coins', '+{0} mynt'], tal(m.mynt)), x + w / 2, y + 86 + th, { just: 'center', storlek: 20, farg: FARG.gron });
+      knapp('promTa', x, y + 100 + th, w, 48, L(['Collect', 'Hämta']), () => { if(F.promenadKlar(m.mynt, m.antal)){ ljud('gava'); F.flyg(C.W / 2, y + 120, 'mynt', 0, 8); } C.modal = null; }, { farg: 'gul', ikon: 'mynt' });
+    }, 58 + 100 + 18 * 2 + 64, { las: true });
+  },
   // ---------- dagens uppdrag ----------
   uppdrag(){
     const s = S(), l = s.du.uppdrag;

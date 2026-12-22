@@ -325,3 +325,14 @@ först när Apple har godkänt 1.0.
   `utst`), som bara finns här. Den ligger sist i Garderobens temaflik (en egen flik gjorde fem flikar och klippta
   namn). «Sätt på rosetten» tar av tomteluvan, som annars döljer rosetten. Snabbraden tappar «Mål» när den har fler än
   sex knappar. Mätningen får `utstallning` och `utstallning_hamtad`. Prova med `?datum=2026-12-26`.
+- **s10 (kvällspromenaden):** när dagiset har stängt minst en gång under dagen (riktigt datum, `S.dagKlar`) får
+  snabbraden knappen «Promenad» (koppel) med prick, och ett engångstips säger «Tre hundar väntar på kvällspromenaden
+  längs stranden!». Promenaden går en gång om dagen och tar 45 sekunder (`D.PROMENAD`). Den visas på hela skärmen:
+  solnedgång i platta band, hav med solens spegling och skum, och sand som rullar förbi. Spelaren (samma keps och
+  förkläde som porträttet, `G.spelare`) går med tre hundar i koppel: stamgästerna med mest vänskap först. Kopplen ritas
+  från handen till halsen (`G.hundHals`) och sträcks när hunden springer. Spelaren trycker på pinnar, snäckor och
+  sjöstjärnor i sanden. Den närmaste lediga hunden springer dit, nosar (`ata`) och tar saken, och mynten flyger till
+  räknaren: 6, 10 och 25 mynt, +25 % per nivå. «Gå hem» avslutar tidigare. Mynten läggs till först när spelaren
+  trycker Hämta i slutrutan. Första gången visar en ruta vad man ska göra och handen pekar på en sak. Mätningen får
+  `promenad`. Notisen «Tre hundar väntar på kvällspromenaden» är inte inlagd, eftersom notiserna ligger i
+  `plattform.js` som Game Center-spåret ändrar just nu. Den får läggas till när det spåret är klart.

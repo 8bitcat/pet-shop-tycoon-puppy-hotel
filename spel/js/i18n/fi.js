@@ -383,4 +383,10 @@ export default {
   "Place {0}! +{1} coins and the show rosette": "Sija {0}! +{1} kolikkoa ja näyttelyruusuke",
   "Place {0}. +{1} coins. Try again next Saturday!": "Sija {0}. +{1} kolikkoa. Yritä taas ensi lauantaina!",
   "Put on the rosette": "Pue ruusuke",
+  "Walk": "Lenkki",
+  "Three dogs are waiting for the evening walk on the beach!": "Kolme koiraa odottaa iltalenkkiä rannalla!",
+  "Go home": "Kotiin",
+  "Tap sticks and shells in the sand. The dogs sniff them out and fetch them.": "Napauta keppejä ja simpukoita hiekassa. Koirat nuuskivat ne esiin ja hakevat ne.",
+  "Nice walk!": "Ihana lenkki!",
+  "The dogs found {0} things on the beach.": "Koirat löysivät rannalta {0} aarretta.",
 };

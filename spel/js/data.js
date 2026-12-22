@@ -190,6 +190,9 @@ export const TEMAKLAD = { 'luva:tomte': ['Santa hat', 'Tomteluva'], 'halsduk:jul
 export const UTST = { veckodag: 6, bas: 11, perNiva: 1.3, spridning: 8, palsDagar: 7, klader: [['rosett', 'utst']], kort: ['Dog show', 'Utställning'],
   pris: [{ mynt: 500, niva: 120 }, { mynt: 300, niva: 80 }, { mynt: 200, niva: 50 }, { mynt: 100, niva: 30 }],
   texter: { kvar: ['Only dogs on the podium win the show rosette.', 'Bara hundar på prispallen vinner utställningsrosetten.'] } };
+// s10: kvällspromenaden längs stranden, en gång om dagen efter att dagiset stängt. sek = promenadens längd, fart = hur
+// fort stranden rullar (punkter/s), var = sekunder mellan sakerna i sanden. Varje sak är värd mynt × (1 + perNiva × nivån).
+export const PROMENAD = { sek: 45, fart: 46, var: 1.4, perNiva: 0.25, hundar: 3, saker: { pinne: { mynt: 6, vikt: 5 }, snacka: { mynt: 10, vikt: 4 }, stjarna: { mynt: 25, vikt: 1 } } };
 
 // ---------- köpen ----------
 // usd = reservpris innan App Store svarat. kr = ungefärligt pris för statistiken. once = engångsköp.

@@ -383,4 +383,10 @@ export default {
   "Place {0}! +{1} coins and the show rosette": "{0}. sıra! +{1} altın ve şov rozeti",
   "Place {0}. +{1} coins. Try again next Saturday!": "{0}. sıra. +{1} altın. Gelecek cumartesi yine dene!",
   "Put on the rosette": "Rozeti tak",
+  "Walk": "Yürüyüş",
+  "Three dogs are waiting for the evening walk on the beach!": "Üç köpek sahilde akşam yürüyüşünü bekliyor!",
+  "Go home": "Eve dön",
+  "Tap sticks and shells in the sand. The dogs sniff them out and fetch them.": "Kumdaki çubuklara ve deniz kabuklarına dokun. Köpekler onları koklayıp getirir.",
+  "Nice walk!": "Harika bir yürüyüş!",
+  "The dogs found {0} things on the beach.": "Köpekler sahilde {0} şey buldu.",
 };

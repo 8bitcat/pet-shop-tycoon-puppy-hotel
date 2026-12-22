@@ -289,6 +289,13 @@ function kollaUtst(){
   if(utstIdag() && !utstGjord() && S.utstSett !== idagStr()){ S.utstSett = idagStr(); ko('utstInfo'); spara(); }
   if(S.utst && !S.utst.hamtad && S.guide.klar && !/^utst/.test(C.modal?.typ || '') && !T.ko.some((k) => k.typ === 'utstBedom')) ko('utstBedom', { direkt: S.utst.datum !== idagStr() });
 }
+// ---------- s10: kvällspromenaden längs stranden ----------
+// En gång om dagen (idag()), när dagiset har stängt minst en gång samma datum (S.dagKlar). Tre hundar följer med:
+// stamgästerna med mest vänskap först, sedan de senaste gästerna. Mynten läggs till när spelaren trycker Hämta.
+export const promenadRedo = () => S.guide.klar && S.hundar.length >= D.PROMENAD.hundar && S.dagKlar === idagStr() && S.promenad?.datum !== idagStr() && !T.dag;
+export const promenadHundar = () => [...S.hundar].sort((a, b) => (b.stamgast ? 1 : 0) - (a.stamgast ? 1 : 0) || (b.vanskap | 0) - (a.vanskap | 0) || b.id - a.id).slice(0, D.PROMENAD.hundar);
+export function promenadKlar(m, n){ if(S.promenad?.datum === idagStr()) return false; mynt(m, 'gava'); S.promenad = { datum: idagStr(), mynt: m, saker: n };
+  P.h('promenad', { mynt: m, saker: n }); spara(); return true; }
 export function hamtaTillbaka(){ const t = S.tillbaka; if(!t) return false; mynt(500, 'gava'); S.godisExtra = (S.godisExtra | 0) + 3; S.tillbaka = null; P.h('tillbaka_gava', { dagar: t.dagar }); spara(); return true; }
 
 // ---------- K14: engångstips med pil ----------
@@ -787,7 +794,7 @@ function avslutaDag(){
   if(res.perfekt){ S.tot.perfekt++; T.glad = 'perfekt'; }
   else if(res.betyg >= 4.5) T.glad = 'glad_dag';
   if(!S.forstaVinst && res.betyg >= 3.5){ S.forstaVinst = true; P.h('forsta_vinst'); }
-  S.tot.dagar++; P.h('dag_klar', { dag: S.dag, betyg: res.betyg, mynt: res.mynt, n });
+  S.tot.dagar++; S.dagKlar = idagStr(); P.h('dag_klar', { dag: S.dag, betyg: res.betyg, mynt: res.mynt, n });
   if(res.betyg >= 4 && kollaErbjudande()) res.erbjud = true;
   S.dag++; d.fas = 'klar'; spara(); P.tillServern();
   M.oppna('kvall', res);
@@ -796,6 +803,7 @@ function avslutaDag(){
 export function nyMorgon(){
   T.dag = null; T.agare = []; T.sk = null; C.modal = null; musik('morgon'); cam.y = 0; T.kam = null; spara();
   if(!S.guide.klar && S.guide.steg === GS.KVALL) guideSteg(GS.BYGG);
+  if(promenadRedo() && S.tips.stam) tips('promenad', L(['Three dogs are waiting for the evening walk on the beach!', 'Tre hundar väntar på kvällspromenaden längs stranden!']), 'sidPromenad');   // s10
   // K23: startpaketet en gång efter en bra dag, från pass 3, aldrig efter en dålig dag
   if(S.guide.klar && stamgaster().length && !S.tips.stam) tips('stam', L(['Happy dogs become regulars and come back on their own weekday. See them in Dogs.', 'Glada hundar blir stamgäster och kommer tillbaka på sin egen veckodag. Se dem under Hundar.']), 'navHundar');
 }
@@ -855,6 +863,8 @@ function ritaHud(){
     if(startpaketAktivt() && !T.erbKnapp){ T.erbKnapp = true; P.h('erbjudande_visat', { kop: 'valpkorg', plats: 'knapp' }); }   // p1: knappen syns (en gång per speltillfälle)
     // s7: hundutställningen på lördagar (prick tills hunden är anmäld)
     if(utstIdag() || (S.utst && !S.utst.hamtad)) lista.push(['sidUtst', 'pokal', L(['Dog show', 'Utställning']), !utstGjord(), () => M.oppna(S.utst && (utstGjord() || !S.utst.hamtad) ? 'utstBedom' : 'utst')]);
+    // s10: kvällspromenaden när dagiset har stängt för dagen (prick tills den är gjord)
+    if(promenadRedo()) lista.push(['sidPromenad', 'koppel', L(['Walk', 'Promenad']), true, () => M.oppna('promenad')]);
     if(startpaketAktivt()) lista.push(['sidErbjudande', 'kop_valpkorg', L(D.KOP.valpkorg.namn), false, () => M.oppna('erbjudande'), tidKort((S.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)]);
     // fler än sex knappar: Mål går bort ur raden (målraden ovanför öppnar samma sak)
     if(lista.length > 6) lista.splice(lista.findIndex(([id]) => id === 'sidMal'), 1);
@@ -1083,7 +1093,7 @@ M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, mal
   guideStart, guideHoppa, startpaketAktivt, stationKlar, stationOppen, platser, totalPlatser, byggerNu, nastaPris, nastaTid, stamgaster, maxVanskap,
   vanskapSumma, antalRaser, tricks, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
   temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt,
-  idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta });
+  idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta, promenadHundar, promenadKlar });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
@@ -1107,5 +1117,5 @@ requestAnimationFrame(loop);
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
   cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
-  utstAnmal, utstPoang, utstIdag,
+  utstAnmal, utstPoang, utstIdag, promenadRedo,
   spara, notiser: () => P.notisPlan(), rastLeksak, nyHund, rasordning: () => D.RASORDNING.slice(), betalning: (id) => betalning(T.dag.gaster.find((q) => q.id === id)), tricks: (id) => tricks(hund(id)), mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };

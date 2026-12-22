@@ -373,7 +373,12 @@ function hundRit(P, o, anim, f){
       if(P.get(Math.floor(x), Math.floor(y)) < 0){ P.px(x, y, VATTEN[0]); if(i & 1 && P.get(Math.floor(x), Math.floor(y) + 1) < 0) P.px(x, y + 1, VATTEN[1]); } } }
   if(simma){ for(let i = 20 * P.w; i < P.d.length; i++) P.d[i] = -1; let x0 = 99, x1 = -1; for(let x = 0; x < P.w; x++) if(P.get(x, 19) >= 0){ x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
     if(x1 >= 0){ const fa = f & 1; P.px(x0 - 2 - fa, 19, 0xffffff); P.px(x0 - 3 - fa, 19, VATTEN[0]); P.px(x1 + 2 + fa, 19, 0xffffff); P.px(x1 + 3 + fa, 19, VATTEN[0]); } }
+  HALS = hc ? [hc[0] - B.hr * 0.15, hc[1] + B.hr * 0.85] : null;
   return skugga; }
+// s10: var halsen sitter (bildpunkter i hundbilden), för kopplet på promenaden
+let HALS = null;
+export function hundHals(ras, anim, fi){ ras = HR[ras] ? ras : 'golden'; anim = HUNDFI[anim] ? anim : 'idle'; const n = HUNDFI[anim], f = (((fi | 0) % n) + n) % n;
+  return memo('hhals' + ras + anim + f, () => { hundRit(Pix(32, 26), { ras }, anim, f); return HALS || [22, 12]; }); }
 
 const HUNDFI = { idle: 4, walk: 4, glad: 4, sitt: 2, ata: 2, sova: 2, skaka: 4, leka: 4, springa: 4, simma: 2, tass: 2, rulla: 4 };   // tass och rulla: s6
 export const HUNDANIM = HUNDFI;
@@ -777,6 +782,41 @@ export function pall(){ return memo('pall', () => { const P = Pix(96, 24);
     const fx = x + 10, fy = y + 5, F = Math.min(2, Math.floor((hh - 6) / 5)); P.rect(fx - 1, fy - 1, 3 * F + 8, Math.min(hh - 6, 5 * F + 2), PAPPER[0]);
     SIFFRA[plats].forEach((r, j) => { for(let k = 0; k < 3; k++) if(r[k] === 'a') P.rect(fx + 3 + k * F, fy + j * F, F, F, plats === 1 ? GUL[2] : plats === 2 ? STAL[3] : 0xb4702e); }); }
   P.kontur(); return P.canvas(); }); }
+
+// s10: kvällspromenaden på stranden. Spelaren (samma keps och förkläde som porträttet), himlen i solnedgång i platta
+// band, havet med solens spegling och skum som rör sig, sanden som en ruta på 64 bildpunkter som upprepas när stranden
+// rullar förbi, och sakerna hundarna hittar (pinne, snäcka, sjöstjärna). Himmel, hav och sand är mark: ingen kontur.
+const SPELAREN = { hud: 0, har: 0x9a6a3e, typ: 'kort', jacka: 0xf4e4c4, byxa: 0x4a6a9c, keps: 0xb4502e, forklade: 0x67a63e };
+export function spelare(anim, fi){ const [a, f] = folkAnim(anim, fi); return memo('spl' + a + f, () => { const P = Pix(18, 32); manniska(P, SPELAREN, a, f); return ut(P, [8.5, 31, 6, 1]); }); }
+// var handen sitter (bildpunkter i figuren), för kopplet
+export const spelareHand = (anim, fi) => { const k = (fi | 0) & 3, w = anim === 'walk'; return [8.5 + (w ? [-2, 0, 2, 0][k] : 0), 20.5 + (w && !(k & 1) ? 1 : 0)]; };
+const HIMMEL = [0x6a5aa0, 0x8a5c9c, 0xb8648e, 0xe0786c, 0xf29a58, 0xf8bc6c, 0xffd88c];
+export function himmel(w, h){ w = Math.max(16, w | 0); h = Math.max(16, h | 0); return memo('himmel' + w + 'x' + h, () => { const P = Pix(w, h), n = HIMMEL.length, sx = Math.round(w * 0.68);
+  for(let y = 0; y < h; y++){ const b = Math.min(n - 1, Math.floor((y / h) ** 0.8 * n)); P.rect(0, y, w, 1, HIMMEL[b]); }
+  for(let y = h - 12; y < h; y++) for(let x = sx - 12; x <= sx + 12; x++){ const d = Math.hypot(x + 0.5 - sx, y + 0.5 - h - 2); if(d <= 11) P.px(x, y, d < 9 ? (x < sx - 3 && y < h - 7 ? 0xfff6c8 : 0xffe89c) : 0xfcd070); }
+  for(const [cx, cy, l] of [[0.18, 0.3, 22], [0.5, 0.18, 16], [0.86, 0.42, 18]]){ const x0 = Math.round(w * cx), y0 = Math.round(h * cy);
+    P.rect(x0, y0, l, 2, 0xf6b0a0); P.rect(x0 + 3, y0 - 1, l - 8, 1, 0xffd0bc); P.rect(x0 - 3, y0 + 2, l + 4, 1, 0xd8889a); }
+  for(const [x, y] of [[0.08, 0.08], [0.3, 0.05], [0.42, 0.12], [0.7, 0.07], [0.94, 0.14]]) P.px(Math.round(w * x), Math.round(h * y), 0xfff8ec);
+  return P.canvas(); }); }
+const HAV = [0x9ac4e4, 0x6a9cd0, 0x4a78b4, 0x34589a];
+export function hav(w, h, fi){ w = Math.max(16, w | 0); h = Math.max(12, h | 0); const f = (fi | 0) & 1; return memo('hav' + w + 'x' + h + f, () => { const P = Pix(w, h), sx = Math.round(w * 0.68);
+  for(let y = 0; y < h; y++) P.rect(0, y, w, 1, y < 2 ? HAV[0] : y < h * 0.4 ? HAV[1] : y < h * 0.75 ? HAV[2] : HAV[3]);
+  for(let i = 0; i < w * h / 40; i++){ const x = (hash(i, 3, 5) * w) | 0, y = 2 + ((hash(i, 4, 5) * (h - 8)) | 0), l = 2 + ((hash(i, 6, 5) * 4) | 0); P.rect(x + (f ? 1 : 0), y, l, 1, y < h * 0.4 ? HAV[0] : HAV[1]); }
+  for(let y = 1, i = 0; y < h - 6; y += 2, i++){ const l = Math.max(2, 14 - i * 1.4 + ((i + f) & 1) * 2); P.rect(Math.round(sx - l / 2), y, Math.round(l), 1, i < 3 ? 0xfff0a0 : 0xf8c870); }
+  for(let x = 0; x < w; x++){ const y = h - 4 + Math.round(Math.sin((x + f * 5) * 0.4) * 1.2); P.rect(x, y, 1, h - y, 0xfff8ec); P.px(x, y - 1, VITT[1]); }
+  return P.canvas(); }); }
+export function sandRemsa(h){ h = Math.max(8, h | 0); return memo('sandr' + h, () => { const P = Pix(64, h);
+  for(let y = 0; y < h; y++) P.rect(0, y, 64, 1, y < 4 ? SAND[2] : SAND[1]);
+  for(let i = 0; i < 64 * h / 18; i++){ const x = (hash(i, 9, 2) * 64) | 0, y = 4 + ((hash(i, 8, 2) * (h - 4)) | 0), t = hash(i, 7, 2); P.px(x, y, t < 0.5 ? SAND[0] : SAND[2]); if(t > 0.85 && x < 63) P.px(x + 1, y, SAND[2]); }
+  for(let x = 0; x < 64; x += 2) P.px(x + ((x >> 1) & 1), 4, SAND[1]);
+  return P.canvas(); }); }
+const STRANDSAK = {
+  pinne: ['.........uT', '......uTTt.', '..uTTTTt...', 'uTUt.......', 'Tt.........'],
+  snacka: ['...DDD...', '.DPDDDd..', 'DPDdDdDd.', 'DDdDdDdd.', '.DdDdDd..', '..dddd...', '...nn....'],
+  stjarna: ['....O....', '....O....', '...OOo...', 'OOOOOOOOo', '.oOOOOoo.', '..OOOOo..', '.OOo.OOo.', '.Oo...oo.'],
+};
+export function strandSak(id){ return memo('ssak' + id, () => { const k = STRANDSAK[id] || STRANDSAK.pinne, P = Pix(k[0].length + 2, k.length + 3); karta(P, 1, 1, k);
+  return ut(P, [(k[0].length + 1) / 2, k.length + 1, (k[0].length + 1) / 2, 1]); }); }
 // spelarens figur: glad person med rödbrun keps och grönt förkläde med en tass på
 export function agarePortratt(){ return memo('agp', () => { const P = Pix(24, 24), F = Pix(24, 24), K = PAPPER, H = PAL.hud[0], Kp = [0xd87048, 0xb4502e, 0x8c3a24], HAR = [0xc88c54, 0x9a6a3e, 0x74482c], Fk = [0x9ad070, 0x67a63e, 0x4c8a36];
   P.ellips(11.5, 11.5, 11, 11, K[4]); P.ellips(11.5, 11.5, 10, 10, K[1]); P.ellips(11, 11, 9, 9, K[0]); for(let x = 5; x < 19; x++) P.px(x, 21, K[2]);
@@ -977,6 +1017,10 @@ const IK = {
   // ---------- s7: pokalen (hundutställningen) ----------
   pokal: P => karta(P, 0, 0, ['................', '...YYYYYYYYYg...', '.GGYWGGGGGGGgGg.', 'G..YWGGGGGGGg..g', 'G..YGGGGGGGGg..g', '.G.YGGGGGGGgg.g.', '..GGYGGGGGGggg..',
     '....YGGGGGgg....', '.....YGGGgg.....', '......GGgg......', '.......Gg.......', '.......Gg.......', '.....YGGGgg.....', '....UTTTTTTt....', '....TTTTTTTt....', '....tttttttu....']),
+  // ---------- s10: kopplet (kvällspromenaden) ----------
+  // handtaget uppe till vänster, kopplet snett ner och ett halsband med en guldbricka längst ner
+  koppel: P => karta(P, 0, 0, ['................', '.PRRR...........', 'R...Rr..........', 'R...Rr..........', '.rrRr...........', '....rR..........', '.....rR.........',
+    '......rR........', '.......rS.......', '......BBsBB.....', '....BB.....Bb...', '...B.........b..', '...B.........b..', '....bb.....bb...', '......bbGbb.....', '........gg......']),
   // ---------- s9: de rullande temaveckornas gåvor ----------
   strandboll: P => { const S = [[0xfff8ec, 0xe0d4bc], [0xe8604c, 0xc23e3a], [0xf6d050, 0xd8a030], [0x5a90dc, 0x3d6cb8]];
     for(let y = 1; y < 16; y++) for(let x = 1; x < 15; x++){ const dx = x + 0.5 - 8, dy = y + 0.5 - 8.5, d = Math.hypot(dx, dy); if(d > 6.6) continue;

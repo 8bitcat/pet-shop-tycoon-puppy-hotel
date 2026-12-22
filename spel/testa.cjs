@@ -279,6 +279,23 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.evaluate(() => { window.SPEL.datum(null); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }); await p.waitForTimeout(400);
     if((await kn()).some((q) => q.id === 'sidUtst')) fel.push('knappen Utställning syns fast det inte är lördag'); }
 
+  // ---- s10: kvällspromenaden – knappen efter en stängd dag, hundarna hämtar saker, slutrutan och mynten ----
+  { const k0 = await kn(); if(k0.some((q) => q.id === 'sidPromenad') && !(await p.evaluate(() => window.SPEL.promenadRedo()))) fel.push('Promenad syns fast den inte är redo');
+    await p.evaluate(() => { const s = window.SPEL.S(), n = new Date(), z = (v) => String(v).padStart(2, '0'); s.dagKlar = `${n.getFullYear()}-${z(n.getMonth() + 1)}-${z(n.getDate())}`; s.promenad = null; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.T.tipsNu = null; });
+    await p.waitForTimeout(400); await bild('promenad-knapp');
+    if(!(await tryck(/^sidPromenad$/, 1800))) fel.push('knappen Promenad saknas efter en stängd dag');
+    await bild('promenad-start'); if((await S()).modal !== 'promenad') fel.push('Promenad öppnade inte promenaden');
+    const m0 = await p.evaluate(() => window.SPEL.S().mynt); let tryckt = 0;
+    for(let i = 0; i < 14; i++){ const s = (await kn()).filter((q) => /^sak_/.test(q.id) && q.x > 20 && q.x + q.w < 380); if(s.length){ await p.mouse.click(s[0].x + s[0].w / 2, s[0].y + s[0].h / 2); tryckt++; } await p.waitForTimeout(450); if(i === 3) await bild('promenad-hamtar'); }
+    await p.waitForTimeout(1500); const pm = await p.evaluate(() => { const m = window.SPEL.C.modal; return { mynt: m?.mynt, antal: m?.antal, hundar: m?.hundar?.length }; });
+    console.log('promenaden:', tryckt, 'tryck,', JSON.stringify(pm)); if(!pm.antal || !pm.mynt || pm.hundar !== 3) fel.push('promenaden: hundarna hämtade inget ' + JSON.stringify(pm));
+    await bild('promenad-mitt'); await tryck(/^promHem$/, 700); await bild('promenad-slut');
+    pm.mynt = await p.evaluate(() => window.SPEL.C.modal?.mynt);
+    await tryck(/^promTa$/, 600); const r = await p.evaluate(() => { const s = window.SPEL.S(); return { m: s.mynt, pr: s.promenad, modal: window.SPEL.C.modal?.typ || null, redo: window.SPEL.promenadRedo() }; });
+    console.log('promenaden hämtad: +' + Math.round(r.m - m0), 'mynt', JSON.stringify(r.pr));
+    if(Math.round(r.m - m0) !== pm.mynt || !r.pr || r.modal || r.redo) fel.push('promenadens belöning: ' + JSON.stringify([m0, pm, r]));
+    await p.waitForTimeout(300); if((await kn()).some((q) => q.id === 'sidPromenad')) fel.push('Promenad syns kvar efter dagens promenad'); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;

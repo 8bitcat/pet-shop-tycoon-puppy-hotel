@@ -383,4 +383,10 @@ export default {
   "Place {0}! +{1} coins and the show rosette": "Plaats {0}! +{1} munten en de showrozet",
   "Place {0}. +{1} coins. Try again next Saturday!": "Plaats {0}. +{1} munten. Volgende zaterdag opnieuw!",
   "Put on the rosette": "Rozet opdoen",
+  "Walk": "Wandeling",
+  "Three dogs are waiting for the evening walk on the beach!": "Drie honden wachten op de avondwandeling langs het strand!",
+  "Go home": "Naar huis",
+  "Tap sticks and shells in the sand. The dogs sniff them out and fetch them.": "Tik op takjes en schelpen in het zand. De honden snuffelen ze op en halen ze.",
+  "Nice walk!": "Fijne wandeling!",
+  "The dogs found {0} things on the beach.": "De honden vonden {0} dingen op het strand.",
 };
