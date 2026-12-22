@@ -1,4 +1,6 @@
 export default {
+  "Guide": "Uitleg",
+  "Thank-you offer · {0}": "Bedankaanbieding · {0}",
   "Built: {0}!": "Klaar: {0}!",
   "Not enough coins": "Te weinig munten",
   "Care for {0} dogs": "Verzorg {0} honden",
@@ -164,7 +166,6 @@ export default {
   "Sounds": "Geluid",
   "Notifications": "Meldingen",
   "Show the guide again": "Toon de uitleg opnieuw",
-  "Finish the day first.": "Maak eerst de dag af.",
   "Goals and the 10 levels": "Doelen en de 10 levels",
   "More games from 8bitcat": "Meer games van 8bitcat",
   "Share the game": "Deel de game",

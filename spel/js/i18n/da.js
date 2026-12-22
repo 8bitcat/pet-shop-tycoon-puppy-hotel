@@ -1,4 +1,6 @@
 export default {
+  "Guide": "Guide",
+  "Thank-you offer · {0}": "Takketilbud · {0}",
   "Built: {0}!": "Bygget: {0}!",
   "Not enough coins": "Ikke mønter nok",
   "Care for {0} dogs": "Pas {0} hunde",
@@ -164,7 +166,6 @@ export default {
   "Sounds": "Lyde",
   "Notifications": "Notifikationer",
   "Show the guide again": "Vis guiden igen",
-  "Finish the day first.": "Afslut dagen først.",
   "Goals and the 10 levels": "Mål og de 10 niveauer",
   "More games from 8bitcat": "Flere spil fra 8bitcat",
   "Share the game": "Del spillet",

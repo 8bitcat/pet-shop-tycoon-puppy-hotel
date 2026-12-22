@@ -1,4 +1,6 @@
 export default {
+  "Guide": "Rehber",
+  "Thank-you offer · {0}": "Teşekkür teklifi · {0}",
   "Built: {0}!": "Hazır: {0}!",
   "Not enough coins": "Yeterli altın yok",
   "Care for {0} dogs": "{0} köpeğe bak",
@@ -164,7 +166,6 @@ export default {
   "Sounds": "Sesler",
   "Notifications": "Bildirimler",
   "Show the guide again": "Rehberi tekrar göster",
-  "Finish the day first.": "Önce günü bitir.",
   "Goals and the 10 levels": "Hedefler ve 10 seviye",
   "More games from 8bitcat": "8bitcat'ten daha fazla oyun",
   "Share the game": "Oyunu paylaş",

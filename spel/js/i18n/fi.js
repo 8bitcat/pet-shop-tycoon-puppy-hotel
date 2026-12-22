@@ -1,4 +1,6 @@
 export default {
+  "Guide": "Opas",
+  "Thank-you offer · {0}": "Kiitostarjous · {0}",
   "Built: {0}!": "Valmis: {0}!",
   "Not enough coins": "Kolikot eivät riitä",
   "Care for {0} dogs": "Hoida {0} koiraa",
@@ -164,7 +166,6 @@ export default {
   "Sounds": "Äänet",
   "Notifications": "Ilmoitukset",
   "Show the guide again": "Näytä opas uudelleen",
-  "Finish the day first.": "Päivä on ensin lopetettava.",
   "Goals and the 10 levels": "Tavoitteet ja 10 tasoa",
   "More games from 8bitcat": "Lisää pelejä 8bitcatilta",
   "Share the game": "Jaa peli",

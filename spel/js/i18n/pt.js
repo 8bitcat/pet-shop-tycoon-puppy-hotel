@@ -1,4 +1,6 @@
 export default {
+  "Guide": "Guia",
+  "Thank-you offer · {0}": "Oferta de agradecimento · {0}",
   "Built: {0}!": "Pronto: {0}!",
   "Not enough coins": "Moedas insuficientes",
   "Care for {0} dogs": "Cuide de {0} cães",
@@ -164,7 +166,6 @@ export default {
   "Sounds": "Sons",
   "Notifications": "Avisos",
   "Show the guide again": "Ver o guia de novo",
-  "Finish the day first.": "Termine o dia primeiro.",
   "Goals and the 10 levels": "Metas e os 10 níveis",
   "More games from 8bitcat": "Mais jogos da 8bitcat",
   "Share the game": "Compartilhar o jogo",

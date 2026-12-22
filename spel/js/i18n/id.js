@@ -1,4 +1,6 @@
 export default {
+  "Guide": "Panduan",
+  "Thank-you offer · {0}": "Penawaran terima kasih · {0}",
   "Built: {0}!": "Selesai: {0}!",
   "Not enough coins": "Koin tidak cukup",
   "Care for {0} dogs": "Rawat {0} anjing",
@@ -164,7 +166,6 @@ export default {
   "Sounds": "Suara",
   "Notifications": "Notifikasi",
   "Show the guide again": "Tampilkan panduan lagi",
-  "Finish the day first.": "Selesaikan harinya dulu.",
   "Goals and the 10 levels": "Tujuan dan 10 level",
   "More games from 8bitcat": "Game lain dari 8bitcat",
   "Share the game": "Bagikan game",

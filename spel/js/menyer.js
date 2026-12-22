@@ -165,18 +165,20 @@ const TYPER = {
     const inst = installning();
     ruta(L(['Paused', 'Paus']), 'meny', (x, y, w) => {
       text(L(['The clock stands still.', 'Klockan står still.']), x, y + 8, { storlek: 13, farg: FARG.gra });
+      const h2 = w / 2 - 4, x2 = x + w / 2 + 4;
       knapp('pausFortsatt', x, y + 22, w, 48, L(['Continue', 'Fortsätt']), () => stang(), { farg: 'gron' });
-      knapp('pausLjud', x, y + 78, w / 2 - 4, 42, L(['Sounds: {0}', 'Ljud: {0}'], inst.effekter ? L(['on', 'på']) : L(['off', 'av'])), () => { sattLjud('effekter', !inst.effekter); }, { farg: 'vit', storlek: 13, ikon: 'ljud' });
-      knapp('pausMusik', x + w / 2 + 4, y + 78, w / 2 - 4, 42, L(['Music: {0}', 'Musik: {0}'], inst.musik ? L(['on', 'på']) : L(['off', 'av'])), () => { sattLjud('musik', !inst.musik); }, { farg: 'vit', storlek: 13, ikon: 'musik' });
-      knapp('pausSprak', x, y + 128, w / 2 - 4, 42, L(['Language', 'Språk']), () => oppna('sprak'), { farg: 'vit', storlek: 13, ikon: 'sprak' });
-      knapp('pausMeny', x + w / 2 + 4, y + 128, w / 2 - 4, 42, L(['Menu', 'Meny']), () => oppna('meny'), { farg: 'vit', storlek: 13, ikon: 'meny' });
-      knapp('pausAvbryt', x, y + 178, w, 44, L(['Close for today', 'Stäng för i dag']), () => F.avbrytDag(), { farg: 'brun', storlek: 14, ikon: 'kvall' }); }, 300);
+      knapp('pausLjud', x, y + 78, h2, 42, L(['Sounds: {0}', 'Ljud: {0}'], inst.effekter ? L(['on', 'på']) : L(['off', 'av'])), () => { sattLjud('effekter', !inst.effekter); }, { farg: 'vit', storlek: 13, ikon: 'ljud' });
+      knapp('pausMusik', x2, y + 78, h2, 42, L(['Music: {0}', 'Musik: {0}'], inst.musik ? L(['on', 'på']) : L(['off', 'av'])), () => { sattLjud('musik', !inst.musik); }, { farg: 'vit', storlek: 13, ikon: 'musik' });
+      knapp('pausSprak', x, y + 128, h2, 42, L(['Language', 'Språk']), () => oppna('sprak'), { farg: 'vit', storlek: 13, ikon: 'sprak' });
+      knapp('pausGuide', x2, y + 128, h2, 42, L(['Guide', 'Guide']), () => { C.modal = null; F.guideStart(); }, { farg: 'vit', storlek: 13, ikon: 'guide' });
+      knapp('pausMeny', x, y + 178, h2, 42, L(['Menu', 'Meny']), () => oppna('meny'), { farg: 'vit', storlek: 13, ikon: 'meny' });
+      knapp('pausAvbryt', x2, y + 178, h2, 42, L(['Close for today', 'Stäng för i dag']), () => F.avbrytDag(), { farg: 'brun', storlek: 13, ikon: 'kvall' }); }, 300);
   },
   // ---------- kvällen: dagens resultat ----------
   kvall(m){
     const s = S(), rader = m.rader || [], dt = C.t - (m.t0 || C.t);
-    const visaSkotare = m.vantade3 && kopTillat() && !F.harSkotare();
-    const hh = 300 + Math.min(4, rader.length) * 30 + (visaSkotare ? 64 : 0) + (m.perfekt ? 22 : 0);
+    const visaErbjud = m.erbjud && F.startpaketAktivt(), visaSkotare = !visaErbjud && m.vantade3 && kopTillat() && !F.harSkotare();
+    const hh = 300 + Math.min(4, rader.length) * 30 + (visaSkotare || visaErbjud ? 64 : 0) + (m.perfekt ? 22 : 0);
     if(m.dricks == null) m.dricks = Math.max(10, Math.round(m.mynt * 0.08 * Math.max(0.5, (m.betyg || 3) - 2)));
     ruta(L(['Day {0} done!', 'Dag {0} klar!'], m.dag), 'kvall', (x, y, w) => {
       // K17/K18: stjärnorna tänds en i taget, sedan listan
@@ -194,6 +196,8 @@ const TYPER = {
       ikon('mynt', x, yy - 4); text(L(['Paid today: {0}', 'Betalt i dag: {0}'], tal(m.mynt)), x + 40, yy + 18, { storlek: 16 });
       ikon('hjarta', x + w / 2 + 20, yy - 4); text('+' + tal(m.hjartan), x + w / 2 + 60, yy + 18, { storlek: 16 });
       yy += 40;
+      // K23: startpaketet en gång efter en bra dag, i resultatet och inte som egen ruta på startskärmen
+      if(visaErbjud){ rad(x, yy, w, 60, 'kop_valpkorg', L(D.KOP.valpkorg.namn), L(['Thank-you offer · {0}', 'Tackerbjudande · {0}'], tid((S().startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)), P.prisText('valpkorg'), () => kopa('valpkorg', 'kvall'), { id: 'kvallErbjud', farg: 'gul', markerad: true }); yy += 64; }
       if(visaSkotare){ rad(x, yy, w, 60, 'kop_skotare', L(D.KOP.skotare.namn), L(['Three dogs waited at once today.', 'Tre hundar väntade samtidigt i dag.']), P.prisText('skotare'), () => { P.h('erbjudande_visat', { kop: 'skotare', fran: 'kvall' }); kopa('skotare', 'kvall'); }, { id: 'kvallSkotare', farg: 'gul', markerad: true }); yy += 64; }
       // dricksen hämtas med en knapp och flyger till räknaren
       knapp('kvallHamta', x, yy, w, 50, m.tagen ? L(['Good night!', 'God natt!']) : L(['Collect tips +{0}', 'Hämta dricks +{0}'], tal(m.dricks)), () => {
@@ -353,7 +357,7 @@ const TYPER = {
     r2('menyLjud', 'ljud', L(['Sounds', 'Ljud']), inst.effekter ? L(['On', 'På']) : L(['Off', 'Av']), () => { sattLjud('effekter', !inst.effekter); ljud('klick'); });
     r2('menyNotis', 'notis', L(['Notifications', 'Notiser']), P.notisPa() ? L(['On', 'På']) : L(['Off', 'Av']), () => { P.satNotis(!P.notisPa()); ljud('klick'); });
     r2('menySprak', 'sprak', L(['Language', 'Språk']), langName(LANG), () => { ljud('klick'); oppna('sprak'); });
-    r2('menyGuide', 'guide', L(['Show the guide again', 'Visa guiden igen']), '', () => { ljud('klick'); if(C.T.dag?.fas === 'dag'){ toast(L(['Finish the day first.', 'Avsluta dagen först.']), 'guide'); return; } F.guideStart(); });
+    r2('menyGuide', 'guide', L(['Show the guide again', 'Visa guiden igen']), '', () => { ljud('klick'); C.modal = null; F.guideStart(); });
     r2('menyMal', 'stjarna', L(['Goals and the 10 levels', 'Målen och de 10 nivåerna']), '', () => { ljud('klick'); oppna('mal'); });
     r2('menyKompisar', 'kompisar', L(['Friends', 'Kompisar']), '', () => { ljud('klick'); oppna('kompisar'); });
     r2('menyFler', 'fler', L(['More games from 8bitcat', 'Fler spel från 8bitcat']), '', () => { ljud('klick'); oppna('fler'); });
