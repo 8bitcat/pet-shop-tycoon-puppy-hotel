@@ -36,7 +36,7 @@ let S, befintlig = false;
 try { const r = Q.has('ny') ? null : localStorage.getItem(KEY); if(r){ S = Object.assign(nyttSpel(), JSON.parse(r)); befintlig = true; } } catch { /* ok */ }
 if(!S) S = nyttSpel();
 const bortaSedan = befintlig ? S.sistSedd : 0;   // s1: när spelaren senast var här (före första sparningen)
-const T = { fx: [], flyg: [], ko: [], tipsNu: null, skak: 0, studs: 0, studsH: 0, dag: null, val: null, drag: null, agare: [], skotareT: 0, skotareX: 0 };
+const T = { fx: [], flyg: [], ko: [], tipsNu: null, skak: 0, studs: 0, studsH: 0, dag: null, val: null, drag: null, agare: [], skotareT: 0, sk: null };
 C.S = S; C.T = T; C.scen = 'dagis';
 export function spara(){ S.sistSedd = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* fullt */ } }
 
@@ -309,7 +309,7 @@ function ritaDagis(dt){
   // s2: julgranen står vid väggen där tavlorna hängde. Ett tryck på morgonen öppnar dagens julklapp.
   if(tm?.gran){ fig.push({ y: 86, rita: () => { const c = G.julgran(Math.floor(C.t * 2.5)), gx = lobbyX(100), gy = wy(86); bildFot(c, gx, gy);
     if(temaGavaKlar() && dagFas() === 'morgon' && S.guide.klar){ bild(G.prick(), gx + 18, gy - 80); kn('julgran', gx - 26, gy - 84, 52, 84, () => { ljud('oppna'); M.oppna('julklapp'); }); } } }); }
-  if(harSkotare()) fig.push({ y: 112, rita: () => ritaSkotare() });
+  if(harSkotare()) fig.push({ y: skotareNu().y, rita: () => ritaSkotare() });
   fig.sort((a, b) => a.y - b.y).forEach((f) => f.rita());
   if(dagFas() === 'morgon') ritaMorgonSkylt();
   // effekter i världen
@@ -428,9 +428,36 @@ function ritaAgare(a){
   bildFot(G.agare(a.v, anim, anim === 'vinka' ? Math.floor(C.t * 4) % 2 : fi), a.x, wy(a.y), a.dir < 0);
 }
 export const harSkotare = () => !!(S.kop.skotare || S.kop.tassbo);
+// m22/a6: Hundskötaren står vid disken. Hon går fram till en hund som är hungrig eller vill leka, följer med den till
+// rummet i hundens takt och går sedan tillbaka till disken. Läget är skärmens x och världens y, som hundarna i lobbyn.
+const SKOTARE_HEM = { x: 350, y: 112 };
+const skotareNu = () => T.sk || { fas: 'hemma', x: lobbyX(SKOTARE_HEM.x), y: SKOTARE_HEM.y, dir: 1 };
 function ritaSkotare(){
-  const x = lobbyX(T.skotareX || 350), y = wy(112), gar = T.skotareT > 0;
-  bildFot(G.skotare(gar ? 'walk' : 'stå', gar ? Math.floor(C.t * 7) % 4 : 0), x, y);
+  const k = skotareNu(), gar = k.fas !== 'hemma';
+  bildFot(G.skotare(gar ? 'walk' : 'stå', gar ? Math.floor(C.t * 7) % 4 : 0), k.x, wy(k.y), k.dir < 0);
+}
+function skotareTick(dt){
+  if(!harSkotare()) return;
+  const d = T.dag, k = T.sk || (T.sk = skotareNu());
+  const ga = (mx, my, fart) => { const dx = mx - k.x, dy = my - k.y, l = Math.hypot(dx, dy), f = fart * dt; if(Math.abs(dx) > 1) k.dir = dx < 0 ? -1 : 1;
+    if(l <= f){ k.x = mx; k.y = my; return true; } k.x += dx / l * f; k.y += dy / l * f; return false; };
+  const dagNu = d && d.fas === 'dag' && !d.guide, q = k.gid != null ? gast(k.gid) : null;
+  if(k.fas === 'hemma'){
+    if(!dagNu) return; T.skotareT -= dt; if(T.skotareT > 0) return; T.skotareT = 0;
+    const v = d.gaster.find((g) => g.inne && !g.ute && !g.paStation && g.behov.length && (g.behov[0] === 'mat' || g.behov[0] === 'lek') && !(g.mal && Math.hypot(g.mal.x - g.x, g.mal.y - g.y) > 2)
+      && ledig(D.BEHOV[g.behov[0]].station) >= 0 && T.val !== g.id && T.drag?.gid !== g.id);
+    if(v && Math.random() < dt * 0.6){ k.fas = 'hamta'; k.gid = v.id; }
+    return; }
+  if(k.fas === 'hamta'){
+    // hunden har redan fått hjälp av spelaren, eller rummet blev fullt: tillbaka till disken
+    if(!dagNu || !q || q.paStation || !q.behov.length || T.val === q.id || T.drag?.gid === q.id || ledig(D.BEHOV[q.behov[0]].station) < 0){ k.fas = 'hem'; return; }
+    if(ga(q.x + 28, q.y - 2, 170)){ k.dir = -1; if(skicka(q, D.BEHOV[q.behov[0]].station, true)){ q.ledd = true; k.fas = 'folj'; } else k.fas = 'hem'; }
+    return; }
+  if(k.fas === 'folj'){
+    // hon går bakom hunden tills den är framme i rummet
+    if(!q || !q.paStation || !q.malW){ k.fas = 'hem'; return; }
+    ga(q.sx - q.dir * 30, q.sy + cam.y - topY() - 2, 220); return; }
+  if(k.fas === 'hem' && ga(lobbyX(SKOTARE_HEM.x), SKOTARE_HEM.y, 170)){ k.fas = 'hemma'; k.gid = null; k.dir = 1; T.skotareT = 1.5; }
 }
 
 // =====================================================================================================================
@@ -468,7 +495,7 @@ export function oppnaDagen(){
   T.dag = { fas: 'dag', t: 0, guide, fart: 1, res: null, vantade3: false, gaster: blanda(lista).map((o, i) => ({ id: i + 1, hund: o.h, behov: o.beh.slice(), antal: o.beh.length, humor: D.HUMOR.start,
     kommer: guide ? [0, 9999, 9999][['Bella', 'Otto', 'Kasper'].indexOf(o.h.namn)] ?? 0 : 1.5 + i * (sek * 0.5) / n, inne: false, ute: false, x: lobbyX(DORR.x), y: DORR.y, mal: null, dir: 1, glad: 0, skaka: 0, badad: false, lobbyPlats: -1, vila: -1, paStation: null })) };
   if(guide) T.dag.gaster.sort((a, b) => a.kommer - b.kommer);
-  morgonCache = null; T.val = null; T.agare = [];
+  morgonCache = null; T.val = null; T.agare = []; T.sk = null;
   ljud('dorr'); musik('dag'); cam.y = 0; P.h('dag_start', { dag: S.dag, n });
   spara();
 }
@@ -530,6 +557,7 @@ export function geGodis(){
 
 function dagTick(dt){
   const d = T.dag; if(!d || C.modal) return;   // m18: dagen står still medan en ruta är öppen (Paus, Bygg, Butik …)
+  skotareTick(dt);   // m22: Hundskötaren går med hunden till rummet och tillbaka
   if(d.fas === 'dag'){
     const guideVantar = d.guide && S.guide.steg < GS.VANTA;
     const vantande = d.gaster.filter((q) => q.inne && !q.ute && !q.paStation && q.behov.length && !(q.mal && Math.hypot(q.mal.x - q.x, q.mal.y - q.y) > 2));
@@ -546,12 +574,9 @@ function dagTick(dt){
     const tak = d.guide ? 0 : S.dag <= 2 ? 0.5 : 1;
     for(const q of vantande){ q.humor = Math.max(0, q.humor - D.HUMOR.vantan * dt * tak); if(q.humor < 40 && Math.random() < dt * 0.05) ljud('gnall'); }
     if(vantande.length >= 3 && S.guide.klar) d.vantade3 = true;
-    // Hundskötaren: tar en hund som är hungrig eller vill leka till en ledig plats
-    if(harSkotare() && !d.guide){ T.skotareT -= dt; if(T.skotareT <= 0){ T.skotareT = 0; const q = vantande.find((v) => (v.behov[0] === 'mat' || v.behov[0] === 'lek') && ledig(D.BEHOV[v.behov[0]].station) >= 0 && T.val !== v.id);
-      if(q && Math.random() < dt * 0.6){ skicka(q, D.BEHOV[q.behov[0]].station, true); T.skotareT = 2.5; T.skotareX = 250 + Math.random() * 60; } } }
     // stationerna
     for(const q of d.gaster) if(q.paStation){
-      if(q.mal && q.malW){ const dx = q.mal.x - q.sx, dy = q.mal.y - q.sy, l = Math.hypot(dx, dy), f = 260 * dt; if(l <= f){ q.sx = q.mal.x; q.sy = q.mal.y; q.malW = false;
+      if(q.mal && q.malW){ const dx = q.mal.x - q.sx, dy = q.mal.y - q.sy, l = Math.hypot(dx, dy), f = (q.ledd ? 120 : 260) * dt; if(l <= f){ q.sx = q.mal.x; q.sy = q.mal.y; q.malW = false; q.ledd = false;
           // u2: första gången en hund står på en station visar en hand och en lapp att man kan hjälpa till
           if(!d.guide) tips('hjalp', L(['Tap the dog so it finishes faster!', 'Tryck på hunden så blir den klar fortare!']), /^hjalp_/); } else { q.sx += dx / l * f; q.sy += dy / l * f; } continue; }
       if(q.skaka > 0){ q.skaka -= dt; if(q.skaka <= 0) stationKlar2(q); continue; }
@@ -641,7 +666,7 @@ function avslutaDag(){
 }
 // Efter kvällsrutan: ny morgon
 export function nyMorgon(){
-  T.dag = null; T.agare = []; C.modal = null; musik('morgon'); cam.y = 0; spara();
+  T.dag = null; T.agare = []; T.sk = null; C.modal = null; musik('morgon'); cam.y = 0; spara();
   if(!S.guide.klar && S.guide.steg === GS.KVALL) guideSteg(GS.BYGG);
   // K23: startpaketet en gång efter en bra dag, från pass 3, aldrig efter en dålig dag
   if(S.guide.klar && stamgaster().length && !S.tips.stam) tips('stam', L(['Happy dogs become regulars and come back on their own weekday. See them in Dogs.', 'Glada hundar blir stamgäster och kommer tillbaka på sin egen veckodag. Se dem under Hundar.']), 'navHundar');

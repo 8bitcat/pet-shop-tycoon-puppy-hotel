@@ -215,3 +215,10 @@ först när Apple har godkänt 1.0.
   populärast). Fotraden säger nu «Engångsköp, utom Kakburken och Godispåsen som går att köpa flera gånger. Alla
   stationer går också att bygga för mynt.», på två rader, och fotens höjd räknas från radbrytningen så att texten får
   plats på alla språk.
+
+**Tredje omgången (22 dec, animationerna):**
+
+- **m22 + a6 (Hundskötaren går med hunden):** hon står vid disken tills en hungrig eller lekfull hund väntar och rummet
+  har plats. Då går hon fram till hunden, och hunden går till rummet i hennes takt (120 i stället för 260 punkter/s) med
+  henne bakom sig. När hunden är framme går hon tillbaka till disken och vilar 1,5 s. Tar spelaren hunden först (tryck
+  eller drag), blir rummet fullt eller blir det kväll går hon tillbaka direkt. Hon vänder sig åt det håll hon går.
