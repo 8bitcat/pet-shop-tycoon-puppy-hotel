@@ -309,3 +309,6 @@ först när Apple har godkänt 1.0.
   Hundarnas behov viktas efter veckan (`vikt`: strand fler simmare och lekar, valp fler sömniga och hungriga, regn fler
   leriga), så att hundpoolens text «Strandveckor ger fler simmare» stämmer. `temaSett` får nyckeln `strand-2027-01-07`
   (julen behåller `jul-2026`). Gåvorna är 300–900 mynt per dag, lite mindre än julens. Prova med `?datum=2027-01-08`.
+  Garderoben har nu en enda flik för temakläderna («Teman» när man har kläder från flera teman, annars temats namn),
+  med veckans tema först. Med fyra teman blev annars sju flikar för smala för texten. Temauppdraget räknas bara för
+  veckans egna kläder.
