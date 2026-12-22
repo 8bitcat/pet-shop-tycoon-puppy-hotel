@@ -98,6 +98,8 @@ function kontrollera() {
     if (sett.has(x.id)) fel.push(`id «${x.id}» finns två gånger (topplistor och prestationer delar namnrymd här)`);
     sett.add(x.id);
     if (!x.namn?.sv || !x.namn?.en) fel.push(`${slag} ${x.id}: namn.sv och namn.en behövs`);
+    // Apple: namnet högst 30 tecken (409 TOO_LONG, perfekt_vecka fr/it 22 dec)
+    for (const [k, v] of Object.entries(x.namn || {})) if ([...String(v)].length > 30) fel.push(`${slag} ${x.id}: namn.${k} är längre än 30 tecken`);
   }
   let summa = 0;
   for (const a of SPEC.achievements) {
