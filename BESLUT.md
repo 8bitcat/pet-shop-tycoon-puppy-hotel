@@ -207,3 +207,7 @@ först när Apple har godkänt 1.0.
   Köpets innehåll står under knappen. Kakburkens text blev «5 000 mynt till nästa bygge.» (den gamla lovade en ny
   station, men stationerna kostar mer längre fram). Inga priser ändrade. Beskrivningen av köpet i App Store Connect
   kan stå kvar med den gamla texten. Den rör jag inte medan 1.0 granskas.
+- **p4 (Tassbo allt-i-ett i nivårutan):** på nivå 5–8, när hundpoolen eller veterinärhörnan är nästa byggmål (öppnar
+  på den här eller nästa nivå och är inte byggd), får nivårutan en rad med Tassbo allt-i-ett («Nästa mål: Hundpool för
+  7 000 mynt.» och vad paketet ger). En gång per nivå (`S.tassboNiva`), bara när köp är tillåtna och Tassbo inte är
+  köpt. Samma pris. `erbjudande_visat {kop: 'tassbo', plats: 'niva'}` när raden syns.

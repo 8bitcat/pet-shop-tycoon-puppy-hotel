@@ -303,5 +303,7 @@ export default {
   "Christmas scarf": "Cachecol de Natal",
   "{0} missed you!": "{0} sentiu sua falta!",
   "You were away for {0} days. Here is a welcome-back gift:": "Você ficou fora {0} dias. Aqui está um presente de boas-vindas:",
-  "5,000 coins for your next build.": "5.000 moedas para sua próxima construção."
+  "5,000 coins for your next build.": "5.000 moedas para sua próxima construção.",
+  "Next goal: {0} for {1} coins.": "Próxima meta: {0} por {1} moedas.",
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 moedas na hora, mais a Ala Spa e O Cuidador de Cães."
 };

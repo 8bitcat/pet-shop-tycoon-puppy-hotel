@@ -303,5 +303,7 @@ export default {
   "Christmas scarf": "Kerstsjaal",
   "{0} missed you!": "{0} heeft je gemist!",
   "You were away for {0} days. Here is a welcome-back gift:": "Je was {0} dagen weg. Hier is een welkom-terug-cadeau:",
-  "5,000 coins for your next build.": "5.000 munten voor je volgende bouw."
+  "5,000 coins for your next build.": "5.000 munten voor je volgende bouw.",
+  "Next goal: {0} for {1} coins.": "Volgend doel: {0} voor {1} munten.",
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Meteen 30.000 munten, plus de Spa-vleugel en De Hondenoppas."
 };

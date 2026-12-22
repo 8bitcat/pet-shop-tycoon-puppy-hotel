@@ -303,5 +303,7 @@ export default {
   "Christmas scarf": "Yılbaşı atkısı",
   "{0} missed you!": "{0} seni özledi!",
   "You were away for {0} days. Here is a welcome-back gift:": "{0} gündür yoktun. İşte bir hoş geldin hediyesi:",
-  "5,000 coins for your next build.": "Bir sonraki inşaatın için 5.000 altın."
+  "5,000 coins for your next build.": "Bir sonraki inşaatın için 5.000 altın.",
+  "Next goal: {0} for {1} coins.": "Sıradaki hedef: {1} altına {0}.",
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Hemen 30.000 altın, ayrıca Spa Kanadı ve Köpek Bakıcısı."
 };

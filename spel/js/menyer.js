@@ -326,15 +326,24 @@ const TYPER = {
       text((klar ? L(['Done', 'Klar']) : nu ? L(['Now', 'Nu']) : L(['Locked', 'Låst'])) + (nya.length ? ' · ' + nya.join(', ') : ''), x + 48, y + 46, { storlek: 12, farg: FARG.gra, max: w - 60 }); })));
     ark(L(['Goals', 'Mål']), 'stjarna', rader, { hog: true });
   },
-  nyNiva(){
+  nyNiva(m){
     const s = S(), i = s.niva;
     const nya = [...D.STATIONORDNING.filter((b) => D.STATIONER[b].niva === i).map((b) => ['st_' + b, L(D.STATIONER[b].namn)]), ...D.RASORDNING.filter((r) => D.RASER[r].niva === i).map((r) => ['hund', L(D.RASER[r].namn)])];
     nya.push(['hund', L(['{0} dogs a day', '{0} hundar om dagen'], F.antalGaster())]);
+    // p4: på nivå 5–8, när poolen eller veterinärhörnan är nästa mål, visas Tassbo allt-i-ett en gång per nivå (samma pris)
+    if(m.tassbo === undefined){ m.tassbo = null;
+      const mal = ['pool', 'vet'].find((id) => (D.STATIONER[id].niva === i || D.STATIONER[id].niva === i + 1) && !F.stationKlar(id));
+      if(i >= 4 && i <= 7 && mal && kopTillat() && !s.kop.tassbo && s.tassboNiva !== i){ m.tassbo = mal; s.tassboNiva = i; F.spara(); } }
+    const tb = m.tassbo, rY = 62 + Math.ceil(Math.min(nya.length, 6) / 2) * 40, under = L(['30,000 coins right away, plus the Spa Wing and the Dog Carer.', '30 000 mynt direkt, plus Spa-avdelningen och Hundskötaren.']);
+    const kY = tb ? rY + 82 + radbryt(under, Math.min(C.W - 28, 362) - 32, 12).length * 15 + 6 : 186;
     ruta(L(['Level {0}!', 'Nivå {0}!'], i + 1), 'stjarna', (x, y, w) => { text(F.dagisNamn(), x, y + 14, { storlek: 18, farg: FARG.gron, max: w });
       if(i >= D.NIVAER.length - 1) stycke(L(['Tassbo Grand – the finest dog hotel in town! Keep making regulars happy and fill the dog book.', 'Tassbo Grand – stadens finaste hundhotell! Fortsätt göra stamgästerna glada och fyll hundboken.']), x, y + 44, w, { storlek: 14, rad: 18 });
       else stycke(L(['New at the daycare:', 'Nytt på dagiset:']), x, y + 44, w, { storlek: 14 });
       nya.slice(0, 6).forEach(([ik, t], j) => { ikon(ik, x + (j % 2) * (w / 2), y + 56 + Math.floor(j / 2) * 40); text(t, x + (j % 2) * (w / 2) + 38, y + 80 + Math.floor(j / 2) * 40, { storlek: 13, max: w / 2 - 40 }); });
-      knapp('nyNivaOk', x, y + 186, w, 46, L(['Let\'s go!', 'Kör!']), () => { C.modal = null; if(nya.some(([ik]) => ik.startsWith('st_'))) oppna('bygg'); }, { farg: 'gul', ikon: 'bygg' }); }, 300);
+      if(tb){ visat(m, 'tassbo', 'niva'); const d = D.STATIONER[tb];
+        rad(x, y + rY, w, 70, 'kop_tassbo', L(D.KOP.tassbo.namn), L(['Next goal: {0} for {1} coins.', 'Nästa mål: {0} för {1} mynt.'], L(d.namn), tal(d.pris[0])), P.prisText('tassbo'), async () => { if(await kopa('tassbo', 'niva') === 'ok') C.modal = null; }, { id: 'nivaTassbo', farg: 'gul', bryt: true });
+        stycke(under, x, y + rY + 86, w, { storlek: 12, rad: 15, farg: FARG.gra }); }
+      knapp('nyNivaOk', x, y + kY, w, 46, L(['Let\'s go!', 'Kör!']), () => { C.modal = null; if(nya.some(([ik]) => ik.startsWith('st_'))) oppna('bygg'); }, { farg: 'gul', ikon: 'bygg' }); }, kY + 114);
   },
   // ---------- dagens gåva (förlåtande svit) ----------
   gava(){

@@ -303,5 +303,7 @@ export default {
   "Christmas scarf": "Joulukaulaliina",
   "{0} missed you!": "{0} on kaivannut sinua!",
   "You were away for {0} days. Here is a welcome-back gift:": "Olit poissa {0} päivää. Tässä tervetulolahja:",
-  "5,000 coins for your next build.": "5 000 kolikkoa seuraavaan rakennukseen."
+  "5,000 coins for your next build.": "5 000 kolikkoa seuraavaan rakennukseen.",
+  "Next goal: {0} for {1} coins.": "Seuraava tavoite: {0}, {1} kolikkoa.",
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 kolikkoa heti, sekä Kylpyläsiipi ja Koirahoitaja."
 };

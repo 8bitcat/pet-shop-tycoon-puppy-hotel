@@ -303,5 +303,7 @@ export default {
   "Christmas scarf": "Skarf Krismas",
   "{0} missed you!": "{0} rindukan kamu!",
   "You were away for {0} days. Here is a welcome-back gift:": "Kamu tiada selama {0} hari. Ini hadiah selamat kembali:",
-  "5,000 coins for your next build.": "5,000 syiling untuk binaan seterusnya."
+  "5,000 coins for your next build.": "5,000 syiling untuk binaan seterusnya.",
+  "Next goal: {0} for {1} coins.": "Matlamat seterusnya: {0} dengan {1} syiling.",
+  "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30,000 syiling serta-merta, serta Sayap Spa dan Penjaga Anjing."
 };

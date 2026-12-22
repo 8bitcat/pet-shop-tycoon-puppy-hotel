@@ -188,6 +188,21 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     console.log('mätningen:', [...namn].sort().join(' '));
     if(saknas.length) fel.push('händelser som inte skickades: ' + saknas.join(' ')); if(medFran.length) fel.push('händelser med fältet fran: ' + medFran.join(' ')); }
 
+  // ---- p4: Tassbo allt-i-ett i nivårutan på nivå 5–8 när poolen eller veterinärhörnan är nästa mål, en gång per nivå ----
+  { const spar = await p.evaluate(() => { const s = window.SPEL.S(), o = { niva: s.niva, ses: s.sessioner, pool: s.st.pool, tb: s.tassboNiva };
+      s.sessioner = 3; delete s.st.pool; delete s.bygger.pool; delete s.tassboNiva; return o; });
+    const rad = async (niva) => { await p.evaluate((n) => { window.SPEL.S().niva = n; window.SPEL.oppna('nyNiva'); }, niva); await p.waitForTimeout(350);
+      const k = await kn(), r = !!k.find((q) => q.id === 'nivaTassbo_k'), ok = k.find((q) => q.id === 'nyNivaOk'); return { r, ok }; };
+    const i0 = await p.evaluate(() => window.__h8.length);
+    const a = await rad(5); await bild('niva6-tassbo');
+    if(!a.r) fel.push('nivå 6: Tassbo allt-i-ett syns inte fast poolen är nästa mål');
+    if(a.ok && a.ok.y + a.ok.h > 844 - 34) fel.push('nivå 6: Kör-knappen hamnar under hemlinjen');
+    await stang(); const b = await rad(5); await stang(); const c = await rad(2); await stang();
+    if(b.r) fel.push('nivå 6: Tassbo allt-i-ett visades två gånger på samma nivå'); if(c.r) fel.push('nivå 3: Tassbo allt-i-ett ska inte visas');
+    if(!(await p.evaluate((i) => window.__h8.slice(i).some(([n, o]) => n === 'erbjudande_visat' && o.kop === 'tassbo' && o.plats === 'niva'), i0))) fel.push('erbjudande_visat tassbo/niva skickades inte');
+    console.log('nivårutan med Tassbo:', JSON.stringify({ niva6: a.r, igen: b.r, niva3: c.r }));
+    await p.evaluate((o) => { const s = window.SPEL.S(); s.niva = o.niva; s.sessioner = o.ses; if(o.pool) s.st.pool = o.pool; s.tassboNiva = o.tb; }, spar); }
+
   // ---- nivåerna: hoppa upp nivå för nivå ----
   for(let i = 0; i < 9; i++){
     await p.evaluate(() => { const s = window.SPEL.S(); s.mynt += 2e6; window.SPEL.nastaNiva(true); window.SPEL.C.modal = null; });
