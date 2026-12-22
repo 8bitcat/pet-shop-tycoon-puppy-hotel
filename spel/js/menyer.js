@@ -45,6 +45,11 @@ const kladIk = (t, f, x, y) => { const b = kladBild(t, f); if(typeof b === 'stri
 // s7: utställningsrosetten ligger i temafliken i Garderoben (som ett eget «tema») när en hund vunnit den
 const temaDef = (id) => D.TEMAN[id] || (id === 'utst' ? D.UTST : null);
 const temaTexter = (id) => (temaDef(id) || D.TEMAN.jul).texter;
+// s12: hunden på ett hälsningskort (ur godiskoden) och vem det kom från (kompisens namn om koden finns i kompislistan)
+const kortHund = (k) => { const F2 = Object.keys(D.FARGER), f = (i) => F2[i - 1] || null;
+  return { namn: D.HUNDNAMN[k.namn] || L(['A regular', 'En stamgäst']), ras: Object.keys(D.RASER)[k.ras] || 'golden', v: k.v, vanskap: k.vanskap, klad: { rosett: f(k.rosett), halsband: f(k.halsband), troja: f(k.troja), luva: k.luva ? 'tomte' : null, halsduk: k.halsduk ? 'jul' : null } }; };
+const kortFran = (k) => { if(!k.kod) return L(['A friend', 'En kompis']); const kod = String(k.avs).padStart(6, '0'), f = (P.vanner.cachad()?.vanner || []).find((q) => q.kod === kod);
+  return f?.namn || L(['Friend {0}', 'Kompis {0}'], kod.replace(/(\d{3})(\d{3})/, '$1 $2')); };
 
 // ---------- skroll i arken ----------
 let skrollRegion = null;
@@ -597,9 +602,56 @@ const TYPER = {
         () => { if(u.tagen || !klar) return; u.tagen = true; P.h('uppdrag', { typ: u.typ, tema: u.tema ? 1 : 0 }); F.mynt(u.mynt); F.flyg(x + w - 40, y + 40, 'mynt', 0, 5); F.spara(); ljud('gava'); }, { id: 'uppdrag' + i, farg: 'gul', knappIkon: u.tagen ? null : 'mynt', knappAv: u.tagen });
       matare(x + 46, y + 70, w - 160, 8, v / u.n, 'gron'); })), { huvud: (x, y, w) => { stycke(L(['New tasks every morning.', 'Nya uppdrag varje morgon.']), x, y + 14, w, { storlek: 13, farg: FARG.gra }); return 30; } });
   },
+  // ---------- s12: godis till en kompis och hälsningskortet ----------
+  godisSkicka(){
+    const s = S(), kod = s.godisSkickad?.datum === F.idagStr() ? s.godisSkickad.kod : null, h = (kod && F.hund(s.godisSkickad.id)) || F.bastaStamgast();
+    const dela = (k) => { const t = L(['A treat for your dogs from my daycare in Pet Shop Tycoon: Puppy Hotel! Open Friends, tap Type code and enter: {0}', 'En godisbit till dina hundar från mitt dagis i Pet Shop Tycoon: Puppy Hotel! Öppna Kompisar, tryck Skriv in och skriv: {0}'], k);
+      let r = 'kopierad'; try { r = window.flerspel8 ? window.flerspel8.dela({ id: APP_STORE_ID, titel: 'Pet Shop Tycoon: Puppy Hotel', text: t }) : (navigator.clipboard?.writeText(t), 'kopierad'); } catch { /* ingen delning */ }
+      Promise.resolve(r).then((x) => { if(x === 'kopierad') toast(L(['The code is copied. Paste it to your friend.', 'Koden är kopierad. Klistra in den till din kompis.']), 'ok'); }).catch(() => {}); };
+    if(!kod){ const txt = L(['Pick a greeting. Your friend gets a treat and meets {0}.', 'Välj en hälsning. Kompisen får en godisbit och träffar {0}.'], h?.namn || ''), W2 = Math.min(C.W - 28, 362) - 32;
+      const th = Math.max(52, radbryt(txt, W2 - 58, 14).length * 18 + 8);
+      ruta(L(['Send a treat', 'Skicka godis']), 'godis', (x, y, w) => {
+        if(h) bild(F.portratt(h), x, y + 2);
+        stycke(txt, x + 58, y + 16, w - 58, { storlek: 14, rad: 18 });
+        D.HALSNINGAR.forEach((t, i) => knapp('godisH' + i, x, y + th + 8 + i * 52, w, 46, L(t), () => { if(!F.godisKod(i)) return; ljud('gava'); dela(F.godisKod(i)); }, { farg: 'vit', storlek: 13 }));
+      }, 58 + th + 8 + 4 * 52 + 12); return; }
+    const info = L(['Your friend opens Friends, taps Type code and gets a treat.', 'Kompisen öppnar Kompisar, trycker Skriv in och får en godisbit.']), ih = radbryt(info, Math.min(C.W - 28, 362) - 32, 13).length * 17;
+    ruta(L(['Treat sent!', 'Godisbiten är skickad!']), 'godis', (x, y, w) => {
+      if(h) bild(F.portratt(h), x + w / 2 - 24, y);
+      text(L(['Today\'s treat code', 'Dagens godiskod']), x + w / 2, y + 70, { just: 'center', storlek: 13, farg: FARG.gra });
+      text(kod, x + w / 2, y + 100, { just: 'center', storlek: 24, max: w });
+      stycke(info, x + w / 2, y + 128, w, { just: 'center', storlek: 13, rad: 17, farg: FARG.gra });
+      knapp('godisDela', x, y + 120 + ih, w, 46, L(['Share the code', 'Dela koden']), () => dela(kod), { farg: 'gul', ikon: 'dela' });
+      knapp('godisOk', x, y + 174 + ih, w, 40, L(['OK', 'Okej']), () => stang(), { farg: 'vit', storlek: 14 });
+    }, 58 + 174 + ih + 40 + 14);
+  },
+  halsning(m){ const k = m.kort; if(!k){ C.modal = null; return; } const h = kortHund(k), txt = L(D.HALSNINGAR[k.halsning] || D.HALSNINGAR[0]), W2 = Math.min(C.W - 28, 362) - 32, th = radbryt(txt, W2, 15).length * 19;
+    ruta(m.ny ? L(['A treat from a friend!', 'Godis från en kompis!']) : L(['Greeting', 'Hälsning']), 'godis', (x, y, w) => {
+      text(kortFran(k), x + w / 2, y + 8, { just: 'center', storlek: 13, farg: FARG.gra, max: w });
+      const b = G.hundByst({ ras: h.ras, v: h.v, rosett: F.hex(h.klad.rosett), halsband: F.hex(h.klad.halsband), troja: F.hex(h.klad.troja), luva: h.klad.luva || 0, halsduk: h.klad.halsduk || 0, tunga: true });
+      bild(b, x + w / 2 - b.width, y + 16);
+      text(h.namn, x + w / 2, y + 156, { just: 'center', storlek: 18, max: w }); text(L(D.RASER[h.ras].namn), x + w / 2, y + 174, { just: 'center', storlek: 12, farg: FARG.gra, max: w });
+      hjartRad(h.vanskap, x + w / 2 - 45, y + 182);
+      stycke(txt, x + w / 2, y + 222, w, { just: 'center', storlek: 15, rad: 19 });
+      text(L(['Their daycare: level {0}', 'Kompisens dagis: nivå {0}'], k.niva + 1), x + w / 2, y + 214 + th + 14, { just: 'center', storlek: 12, farg: FARG.gra, max: w });
+      if(m.ny){ ikon('godis', x + w / 2 - 52, y + 240 + th); text(L(['+1 treat', '+1 godis']), x + w / 2 - 14, y + 262 + th, { storlek: 16, farg: FARG.gron }); }
+      knapp('halsningOk', x, y + 240 + th + (m.ny ? 40 : 0), w, 46, L(['Thanks!', 'Tack!']), () => stang(), { farg: 'gron' });
+    }, 58 + 240 + th + (m.ny ? 40 : 0) + 46 + 14, { las: !!m.ny });
+  },
   // ---------- kompisar ----------
   kompisar(m){
     const v = P.vanner, kod = v.kod(), l = m.lista?.vanner || v.cachad()?.vanner || [];
+    // s12: godis till en kompis (en kod om dagen) och godiskoder man fått, utan server
+    const kan = F.godisKanSkicka(), hl = S().halsningar || [];
+    const godisRader = [R(76, (x, y, w) => rad(x, y, w, 72, 'godis', L(['A treat for a friend', 'Godis till en kompis']), kan ? L(['Once a day. Shows your best regular.', 'En gång om dagen. Visar din bästa stamgäst.']) : L(['Sent today. A new treat tomorrow!', 'Skickad i dag. Ny godisbit i morgon!']),
+        kan ? L(['Send', 'Skicka']) : L(['Show', 'Visa']), () => { ljud('oppna'); oppna('godisSkicka'); }, { id: 'godisSkicka', farg: kan ? 'gul' : 'vit', knappIkon: kan ? 'godis' : null, bryt: true })),
+      R(64, (x, y, w) => rad(x, y, w, 60, 'plus', L(['Got a treat code?', 'Har du fått en godiskod?']), '', L(['Type code', 'Skriv in']), () => {
+        const t = window.prompt(L(['Type the treat code from your friend', 'Skriv godiskoden från din kompis']) || ''); if(!t) return; const r = F.godisTaEmot(t);
+        if(r.kort){ ljud('gava'); oppna('halsning', { kort: r.kort, ny: true }); return; } ljud('nej');
+        toast(r.fel === 'egen' ? L(['That is your own code. Send it to a friend!', 'Det är din egen kod. Skicka den till en kompis!']) : r.fel === 'gammal' ? L(['That code is too old. Ask for a new one!', 'Koden är för gammal. Be om en ny!'])
+          : r.fel === 'anvand' ? L(['You have already used that code.', 'Den koden har du redan använt.']) : r.fel === 'max' ? L(['That is enough treats for today. Try again tomorrow!', 'Det räcker med godis för i dag. Försök igen i morgon!'])
+          : L(['The code is not right. Check the letters.', 'Koden stämmer inte. Kolla bokstäverna.']), 'godis'); }, { id: 'godisSkrivIn', farg: 'gron' })),
+      ...hl.slice(0, 5).map((k, i) => R(64, (x, y, w) => { const h = kortHund(k); rad(x, y, w, 60, F.portratt(h), kortFran(k) + ' · ' + h.namn, L(D.HALSNINGAR[k.halsning] || D.HALSNINGAR[0]), null, () => { ljud('oppna'); oppna('halsning', { kort: k }); }, { id: 'halsning_' + i, bryt: true }); }))];
     const rader = l.map((f) => R(56, (x, y, w) => rad(x, y, w, 56, f.inne ? 'hjarta' : 'kompisar', f.namn || f.kod, L(['Level {0}', 'Nivå {0}'], f.rang || 1) + (f.stjarnor ? ' · ' + L(['{0} dogs today', '{0} hundar i dag'], f.stjarnor) : '') + (f.inne ? ' · ' + L(['playing now', 'spelar nu']) : ''), null, null)));
     if(!l.length) rader.push(R(80, (x, y, w) => stycke(L(['No friends yet. Share your code and see whose daycare grows the fastest!', 'Inga kompisar än. Dela din kod och se vems dagis som växer fortast!']), x, y + 20, w, { storlek: 14, farg: FARG.gra })));
     // integritetssidan: «Reset my friend code» raderar allt på servern och ger en ny kod
@@ -607,6 +659,7 @@ const TYPER = {
       if(!m.nollFraga){ m.nollFraga = true; ljud('klick'); return; }
       m.nollFraga = false; const r = await v.nollstall(); m.lista = { vanner: [] };
       toast(r?.ok ? L(['New friend code: {0}', 'Ny kompiskod: {0}'], r.kod || '…') : L(['No connection. Try again later.', 'Ingen anslutning. Försök igen senare.']), 'kompisar'); }, { farg: m.nollFraga ? 'rod' : 'vit', storlek: 13 })));
+    rader.unshift(...godisRader);
     ark(L(['Friends', 'Kompisar']), 'kompisar', rader, { huvud: (x, y, w) => {
       text(L(['My code', 'Min kod']), x, y + 18, { storlek: 13, farg: FARG.gra }); text(kod ? kod.replace(/(\d{3})(\d{3})/, '$1 $2') : '…', x, y + 46, { storlek: 26 });
       knapp('vanDela', x + w - 132, y + 4, 132, 44, L(['Invite', 'Bjud in']), () => { const t = L(['Run a dog daycare with me in Pet Shop Tycoon: Puppy Hotel! My friend code: {0}', 'Driv hunddagis med mig i Pet Shop Tycoon: Puppy Hotel! Min kompiskod: {0}'], kod || ''); window.flerspel8 ? window.flerspel8.dela({ id: APP_STORE_ID, titel: 'Pet Shop Tycoon: Puppy Hotel', text: t }) : P.dela(); }, { farg: 'gul', ikon: 'dela', storlek: 14 });

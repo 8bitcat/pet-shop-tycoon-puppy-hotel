@@ -10,6 +10,7 @@ import { C, FARG, kn, traff, text, bredd, radbryt, stycke, ikon, bild, bildFot, 
 import * as M from './menyer.js';
 import { ljudStart, ljud, musik } from './ljud.js';
 import * as P from './plattform.js';
+import * as H from './halsning.js';
 
 const KEY = 'puppyhotel.spel';
 const Q = new URLSearchParams(location.search);
@@ -306,6 +307,31 @@ export function inredVal(kat, id){
   if(inredAger(kat, id)){ r[kat] = id; spara(); return 'valt'; }
   if(!betala(v.pris, 'inred_' + kat)) return null;
   r.agt[kat + ':' + id] = true; r[kat] = id; P.h('inredning', { kat, id, pris: v.pris }); spara(); return 'kopt';
+}
+// ---------- s12: godis och hälsningar till kompisar, utan server ----------
+// En godiskod om dagen (js/halsning.js) som delas med telefonens delningsruta. Kompisen skriver in den och får en
+// godisbit och ett kort med avsändarens bästa stamgäst. Avsändaren är kompiskoden från servern om den finns, annars ett
+// tal ur installationens id. Samma kod (avsändare och dag) går bara att ta emot en gång.
+export const godisKanSkicka = () => S.guide.klar && S.hundar.length > 0 && S.godisSkickad?.datum !== idagStr();
+export const bastaStamgast = () => [...S.hundar].sort((a, b) => (b.stamgast ? 1 : 0) - (a.stamgast ? 1 : 0) || (b.vanskap | 0) - (a.vanskap | 0) || (b.besok | 0) - (a.besok | 0))[0] || null;
+function minAvs(){ const k = P.vanner.kod(); if(k) return { kod: 1, avs: +k }; let h = 0; for(const c of P.vanner.id()) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return { kod: 0, avs: h & 0xfffff }; }
+export function godisKod(halsning){
+  if(!godisKanSkicka()) return S.godisSkickad?.kod || null; const h = bastaStamgast(); if(!h) return null;
+  const F = Object.keys(D.FARGER), fi = (f) => (f && F.indexOf(f) >= 0 && F.indexOf(f) < 15 ? F.indexOf(f) + 1 : 0), ni = D.HUNDNAMN.indexOf(h.namn), ri = Object.keys(D.RASER).indexOf(h.ras);
+  const kod = H.koda({ dag: H.dagnr(idagStr()), ...minAvs(), niva: S.niva, namn: ni >= 0 ? ni : 127, ras: Math.max(0, ri), v: h.v | 0, vanskap: h.vanskap | 0,
+    rosett: fi(h.klad.rosett), halsband: fi(h.klad.halsband), troja: fi(h.klad.troja), luva: h.klad.luva ? 1 : 0, halsduk: h.klad.halsduk ? 1 : 0, halsning: halsning | 0 });
+  S.godisSkickad = { datum: idagStr(), kod, id: h.id }; P.h('godis_skickad', { halsning: halsning | 0 }); spara(); return kod;
+}
+export function godisTaEmot(text){
+  const o = H.avkoda(text); if(!o) return { fel: 'kod' };
+  const jag = minAvs(), sedan = ((H.dagnr(idagStr()) - o.dag) % 4096 + 4096) % 4096, idag = idagStr();
+  if(o.kod === jag.kod && o.avs === jag.avs) return { fel: 'egen' };
+  if(sedan > D.GODISKOD.dagar && sedan < 4095) return { fel: 'gammal' };   // 4095 = i morgon hos kompisen (tidszonen)
+  const l = S.halsningar || (S.halsningar = []), nyck = `${o.kod}:${o.avs}:${o.dag}`;
+  if(l.some((q) => q.nyck === nyck)) return { fel: 'anvand' };
+  if(l.filter((q) => q.mottagen === idag).length >= D.GODISKOD.perDag) return { fel: 'max' };
+  const kort = { ...o, nyck, mottagen: idag }; S.halsningar = [kort, ...l].slice(0, D.GODISKOD.spara); S.godisExtra = (S.godisExtra | 0) + 1;
+  P.h('godis_mottagen', { halsning: o.halsning, niva: o.niva }); spara(); return { kort };
 }
 export function hamtaTillbaka(){ const t = S.tillbaka; if(!t) return false; mynt(500, 'gava'); S.godisExtra = (S.godisExtra | 0) + 3; S.tillbaka = null; P.h('tillbaka_gava', { dagar: t.dagar }); spara(); return true; }
 
@@ -816,6 +842,7 @@ function avslutaDag(){
 export function nyMorgon(){
   T.dag = null; T.agare = []; T.sk = null; C.modal = null; musik('morgon'); cam.y = 0; T.kam = null; spara();
   if(!S.guide.klar && S.guide.steg === GS.KVALL) guideSteg(GS.BYGG);
+  if(godisKanSkicka() && stamgaster().length && S.tips.stam && S.tot.dagar >= 3) tips('godis', L(['New under Friends: send a friend a treat once a day, with a greeting from your best regular.', 'Nytt under Kompisar: skicka en godisbit till en kompis en gång om dagen, med en hälsning från din bästa stamgäst.']), 'sidVanner');   // s12
   if(inredOppen() && S.tips.stam) tips('inred', L(['New in Build: Decor. Wallpaper, floors, rugs and lamps for your lobby.', 'Nytt i Bygg: Inredning. Tapeter, golv, mattor och lampor till lobbyn.']), 'navBygg');   // s11
   if(promenadRedo() && S.tips.stam) tips('promenad', L(['Three dogs are waiting for the evening walk on the beach!', 'Tre hundar väntar på kvällspromenaden längs stranden!']), 'sidPromenad');   // s10
   // K23: startpaketet en gång efter en bra dag, från pass 3, aldrig efter en dålig dag
@@ -869,7 +896,8 @@ function ritaHud(){
       ['sidGava', 'gava', L(['Gift', 'Gåva']), gavaKlar(), () => M.oppna('gava')],
       ['sidUppdrag', 'uppdrag', L(['Tasks', 'Uppdrag']), uppdragKlart() > 0, () => M.oppna('uppdrag')],
       ['sidMal', 'stjarna', L(['Goals', 'Mål']), nivaKlar(), () => M.oppna('mal')],
-      ['sidVanner', 'kompisar', L(['Friends', 'Kompisar']), false, () => M.oppna('kompisar')],
+      // s12: prick när dagens godisbit inte är skickad (för den som har kompisar eller har fått en kod)
+      ['sidVanner', 'kompisar', L(['Friends', 'Kompisar']), godisKanSkicka() && !!(S.halsningar?.length || P.vanner.cachad()?.vanner?.length), () => M.oppna('kompisar')],
     ];
     // s2: under ett tema (julveckan) en egen knapp för dagens temagåva, direkt efter Gåva
     if(T.tema) lista.splice(1, 0, ['sidTema', D.TEMAN[T.tema].ikon, L(D.TEMAN[T.tema].gava), temaGavaKlar(), () => M.oppna('julklapp')]);
@@ -1107,7 +1135,8 @@ M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, mal
   guideStart, guideHoppa, startpaketAktivt, stationKlar, stationOppen, platser, totalPlatser, byggerNu, nastaPris, nastaTid, stamgaster, maxVanskap,
   vanskapSumma, antalRaser, tricks, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
   temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt,
-  idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta, promenadHundar, promenadKlar, inred, inredOppen, inredAger, inredVal });
+  idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta, promenadHundar, promenadKlar, inred, inredOppen, inredAger, inredVal,
+  godisKanSkicka, bastaStamgast, godisKod, godisTaEmot });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
@@ -1131,5 +1160,5 @@ requestAnimationFrame(loop);
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
   cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
-  utstAnmal, utstPoang, utstIdag, promenadRedo, inredVal,
+  utstAnmal, utstPoang, utstIdag, promenadRedo, inredVal, godisKod, godisTaEmot, godisKanSkicka, halsning: H,
   spara, notiser: () => P.notisPlan(), rastLeksak, nyHund, rasordning: () => D.RASORDNING.slice(), betalning: (id) => betalning(T.dag.gaster.find((q) => q.id === id)), tricks: (id) => tricks(hund(id)), mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };

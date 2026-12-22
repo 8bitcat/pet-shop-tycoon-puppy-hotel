@@ -346,3 +346,14 @@ först när Apple har godkänt 1.0.
   Lamporna ritas ovanpå lobbyn (`G.lampor`). Varje val har en provbild i listan (`G.inredProv`). För lite mynt ger
   bristrutan, som för stationerna. Mätningen får `inredning`. På morgonen täcker lappen med dagens gäster mitten av
   väggen, så en del av lamporna och tapeten syns först när dagen börjar.
+- **s12 (godis och hälsningar till kompisar):** rapporten tänkte sig servern. Spelet har ingen egen server för detta och
+  ingen ny kostnad får tillkomma, så det byggdes utan server med en godiskod. I Kompisar finns «Godis till en kompis»:
+  spelaren väljer en av fyra hälsningar och får dagens kod (16 tecken, `XXXX-XXXX-XXXX-XXXX`, `spel/js/halsning.js`).
+  Koden bär hälsningen, spelarens kompiskod, nivån och den bästa stamgästen (namn, ras, vänskap och kläder) och har en
+  kontrollsumma, så att en felskriven kod nekas. «Dela koden» öppnar delningsrutan (annars kopieras koden). Kompisen
+  trycker «Skriv in» under «Har du fått en godiskod?», ser ett kort med stamgästen och hälsningen och får +1 godis.
+  Gränser: en kod om dagen att skicka, koden gäller i två dagar, högst fem koder om dagen kan tas emot, samma kod går
+  bara en gång och den egna koden nekas. De fem senaste hälsningarna står kvar i listan och kan öppnas igen. Det som
+  inte går utan server: koden måste skickas för hand (meddelande, chatt), avsändaren får inget tillbaka och ser inte
+  om kompisen tagit emot den, och kompisens stamgäst syns bara som den var när koden gjordes. Mätningen får
+  `godis_skickad` och `godis_mottagen`.

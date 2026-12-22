@@ -204,6 +204,11 @@ export const INREDNING = { niva: 3, ordning: ['tapet', 'golv', 'matta', 'lampa']
   lampa: { namn: ['Lamps', 'Lampor'], val: [{ id: 'ingen', namn: ['No lamps', 'Inga lampor'], pris: 0 }, { id: 'lykta', namn: ['Lanterns', 'Lyktor'], pris: 2000 },
     { id: 'klot', namn: ['Paper lamps', 'Papperslampor'], pris: 3500 }, { id: 'slinga', namn: ['String lights', 'Ljusslinga'], pris: 6000 }, { id: 'krona', namn: ['Chandelier', 'Ljuskrona'], pris: 15000 }] },
 } };
+// s12: godiskoden till en kompis (utan server, se js/halsning.js). En kod om dagen att skicka. Den som skriver in en kod
+// får en godisbit och ser avsändarens bästa stamgäst. Koden gäller i dagar dagar, och högst perDag koder tas emot om dagen.
+export const GODISKOD = { dagar: 2, perDag: 5, spara: 12 };
+export const HALSNINGAR = [['Woof! A treat for your dogs!', 'Voff! En godisbit till dina hundar!'], ['Greetings from my daycare!', 'Hälsningar från mitt dagis!'],
+  ['Come and meet my best regular!', 'Kom och hälsa på min bästa stamgäst!'], ['Have a waggy day!', 'Ha en viftande dag!']];
 export const PROMENAD = { sek: 45, fart: 46, var: 1.4, perNiva: 0.25, hundar: 3, saker: { pinne: { mynt: 6, vikt: 5 }, snacka: { mynt: 10, vikt: 4 }, stjarna: { mynt: 25, vikt: 1 } } };
 
 // ---------- köpen ----------

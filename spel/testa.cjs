@@ -316,6 +316,27 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.evaluate(() => { const r = window.SPEL.S().inred; r.tapet = 'bla'; r.golv = 'mork'; r.matta = 'bla'; r.lampa = 'lykta'; }); await p.waitForTimeout(300); await bild('inred-lobby-4');
     await p.evaluate((n) => { const s = window.SPEL.S(); s.niva = n; s.inred = { tapet: 'standard', golv: 'standard', matta: 'standard', lampa: 'ingen', agt: s.inred.agt }; }, n0); }
 
+  // ---- s12: godis till en kompis – skicka en kod, ta emot en kompis kod, kortet, och koder som inte ska gå ----
+  { await p.evaluate(() => { const s = window.SPEL.S(); s.godisSkickad = null; s.halsningar = []; window.SPEL.C.modal = null; window.SPEL.T.tipsNu = null; window.prompt = () => window.__svar || ''; });
+    await tryck(/^sidVanner$/, 600); await bild('godis-kompisar');
+    await tryck(/^godisSkicka_k$/, 500); await bild('godis-valj'); if((await S()).modal !== 'godisSkicka') fel.push('Skicka öppnade inte godisrutan');
+    await tryck(/^godisH1$/, 700); await bild('godis-skickad');
+    const sk = await p.evaluate(() => { const s = window.SPEL.S(); return { kod: s.godisSkickad?.kod, kan: window.SPEL.godisKanSkicka(), igen: window.SPEL.godisKod(2) }; });
+    console.log('godiskoden:', JSON.stringify(sk)); if(!/^[0-9A-Z]{4}(-[0-9A-Z]{4}){3}$/.test(sk.kod || '') || sk.kan || sk.igen !== sk.kod) fel.push('godiskoden: ' + JSON.stringify(sk));
+    const egen = await p.evaluate((k) => window.SPEL.godisTaEmot(k), sk.kod); if(egen.fel !== 'egen') fel.push('den egna godiskoden togs emot: ' + JSON.stringify(egen));
+    // en kompis kod: kompiskod 123456, nivå 6, en uppklädd husky med vänskap 4
+    const vk = await p.evaluate(() => { const H = window.SPEL.halsning, n = new Date(), z = (v) => String(v).padStart(2, '0'), d = H.dagnr(`${n.getFullYear()}-${z(n.getMonth() + 1)}-${z(n.getDate())}`);
+      return { ny: H.koda({ dag: d, kod: 1, avs: 123456, niva: 5, namn: 7, ras: 7, v: 0, vanskap: 4, rosett: 2, halsband: 1, troja: 3, luva: 0, halsduk: 0, halsning: 3 }), gammal: H.koda({ dag: d - 5, kod: 1, avs: 222222, niva: 1, namn: 1, ras: 1, halsning: 0 }) }; });
+    await tryck(/^godisOk$/, 300); await tryck(/^sidVanner$/, 500);
+    const g0 = await p.evaluate(() => window.SPEL.S().godisExtra | 0);
+    await p.evaluate((k) => { window.__svar = k.toLowerCase(); }, vk.ny); await tryck(/^godisSkrivIn_k$/, 700); await bild('godis-kort');
+    const ta = await p.evaluate(() => ({ m: window.SPEL.C.modal?.typ, g: window.SPEL.S().godisExtra | 0, l: window.SPEL.S().halsningar.length }));
+    console.log('godiskoden från en kompis:', JSON.stringify(ta)); if(ta.m !== 'halsning' || ta.g !== g0 + 1 || ta.l !== 1) fel.push('godiskoden från en kompis: ' + JSON.stringify([g0, ta]));
+    await tryck(/^halsningOk$/, 400);
+    const r2 = await p.evaluate((k) => [window.SPEL.godisTaEmot(k.ny).fel, window.SPEL.godisTaEmot(k.gammal).fel, window.SPEL.godisTaEmot('ABCD-EFGH-JKMN-PQRS').fel], vk);
+    console.log('godiskoder som inte ska gå:', r2.join(' ')); if(r2.join(' ') !== 'anvand gammal kod') fel.push('godiskoder som inte ska gå: ' + r2.join(' '));
+    await tryck(/^sidVanner$/, 500); await bild('godis-kompisar-efter'); await tryck(/^halsning_0$/, 500); await bild('godis-kort-igen'); await stang(); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;
