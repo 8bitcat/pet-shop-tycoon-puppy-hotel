@@ -305,5 +305,10 @@ export default {
   "Next goal: {0} for {1} coins.": "Nächstes Ziel: {0} für {1} Münzen.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Sofort 30.000 Münzen, dazu der Spa-Flügel und die Hundebetreuerin.",
   "Saves time": "Spart Zeit",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Einmalkäufe, außer Keksdose und Leckerli-Beutel, die du öfter kaufen kannst. Jede Station kann auch mit Münzen gebaut werden."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Einmalkäufe, außer Keksdose und Leckerli-Beutel, die du öfter kaufen kannst. Jede Station kann auch mit Münzen gebaut werden.",
+  "{0} slept well – the owner is waiting to pay.": "{0} hat gut geschlafen – der Besitzer wartet mit der Bezahlung.",
+  "{0} and {1}": "{0} und {1}",
+  "Sleeps over · pays tomorrow": "Übernachtet · zahlt morgen",
+  "{0} slept well!": "{0} hat gut geschlafen!",
+  "A night at the dog hotel! The owner has come and pays for the night.": "Eine Nacht im Hundehotel! Der Besitzer ist da und zahlt für die Nacht.",
 };

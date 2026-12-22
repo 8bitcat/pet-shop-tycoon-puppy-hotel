@@ -56,6 +56,9 @@ export const HUMOR = { start: 70, vantan: 1.1, fylld: 14, gladGrans: 80 };
 export const BETALNING = { bas: 30, perBehov: 14, badad: 1.3, klad: 0.15, vanskap: 0.06 };   // mynt per hund på kvällen
 export const GODIS = { perDag: 3, humor: 35 };   // godis gör en väntande hund glad direkt
 export const STAMGAST = { humor: 75, maxVanskap: 5 };   // humöret när ägaren hämtar som gör en ny hund till stamgäst
+// s4: övernattning – en eller två nöjda stamgäster sover kvar i sovrummet. Ägaren betalar dagens pris + tillägg nästa
+// morgon (riktigt datum), högst en natt i taget.
+export const NATT = { max: 2, tillagg: 0.5 };
 
 // ---------- stjärnnivåerna (TIO, från Gamla stallet till Tassbo Grand) ----------
 // mal: hundar (hundar omhändertagna totalt), hjartan (totalt), bygg (en station), platser (id: platser på en station,

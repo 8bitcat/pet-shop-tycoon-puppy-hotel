@@ -150,6 +150,28 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.evaluate(() => window.SPEL.kollaTillbaka(Date.now() - 1 * 864e5)); await p.waitForTimeout(600);
     if((await S()).modal === 'tillbaka') { fel.push('välkommen tillbaka efter bara en dag'); await stang(); } }
 
+  // ---- s4: övernattning – en eller två stamgäster sover kvar, ägaren betalar när datumet har bytts ----
+  { await p.evaluate(() => { const s = window.SPEL.S(); s.st.sov = { n: 2 }; delete s.bygger.sov; s.natt = null; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.oppnaDagen();
+      window.SPEL.T.dag.gaster.forEach((q) => { const h = q.hund; h.stamgast = true; if(h.veckodag < 0) h.veckodag = 1; h.vanskap = h.vanskap || 1; h.glada = h.glada || 1; q.behov = []; q.humor = 95; }); window.SPEL.startaKvall(); });
+    for(let i = 0; i < 80 && (await S()).fas === 'kvall'; i++){ if(i === 6) await bild('natt-kvall'); await p.waitForTimeout(300); }
+    await p.waitForTimeout(600); await bild('natt-kvallsrutan');
+    const r = await p.evaluate(() => { const s = window.SPEL.S(), m = window.SPEL.C.modal; return { natt: s.natt, rader: (m?.rader || []).filter((x) => x.natt).length, dag: m?.mynt }; });
+    console.log('övernattning:', JSON.stringify(r.natt), 'rader', r.rader);
+    if(!r.natt || r.natt.lista.length < 1 || r.natt.lista.length > 2) fel.push('ingen stamgäst sov över: ' + JSON.stringify(r.natt));
+    if(r.rader !== (r.natt?.lista.length || 0)) fel.push('kvällsrutan visar inte vem som sover över');
+    // notisen nästa morgon säger att hunden har sovit gott (en annan text än utan övernattning)
+    const nt = await p.evaluate(() => { const s = window.SPEL.S(), f = (l) => (l.find((n) => new Date(n.t).getHours() === 8) || {}).body, med = f(window.SPEL.notiser()), n0 = s.natt; s.natt = null; const utan = f(window.SPEL.notiser()); s.natt = n0; return { med, utan }; });
+    console.log('morgonnotisen:', nt.med); if(!nt.med || nt.med === nt.utan || !nt.med.includes(r.natt?.lista[0].namn)) fel.push('morgonnotisen nämner inte övernattningen: ' + JSON.stringify(nt));
+    if((await S()).modal === 'kvall') await tryck(/^kvallHamta$/, 1300); await stang(); await p.waitForTimeout(1500);
+    if((await S()).modal === 'natt') fel.push('rutan «har sovit gott» kom samma dag'); await bild('natt-morgon-sover');
+    const m0 = (await S()).mynt; await p.evaluate(() => { window.SPEL.S().natt.datum = '2000-01-01'; });
+    for(let i = 0; i < 20 && (await S()).modal !== 'natt'; i++) await p.waitForTimeout(150);
+    await p.waitForTimeout(300); await bild('natt-ruta'); if((await S()).modal !== 'natt') fel.push('rutan «har sovit gott» öppnades inte nästa morgon');
+    await tryck(/^nattTa$/, 700); const f1 = await p.evaluate(() => ({ m: window.SPEL.S().mynt, natt: window.SPEL.S().natt })), sum = r.natt ? r.natt.lista.reduce((a, x) => a + x.mynt, 0) : 0;
+    console.log('ägaren betalade:', Math.round(f1.m - m0), 'av', sum, f1.natt ? 'FEL (kvar)' : '✓');
+    if(Math.round(f1.m - m0) !== sum || f1.natt) fel.push('övernattningen betalades inte rätt: ' + JSON.stringify([m0, f1, sum]));
+    await p.waitForTimeout(1300); if((await S()).modal === 'natt') fel.push('rutan «har sovit gott» kom två gånger'); await stang(); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;

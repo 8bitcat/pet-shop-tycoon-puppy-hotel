@@ -305,5 +305,10 @@ export default {
   "Next goal: {0} for {1} coins.": "Sıradaki hedef: {1} altına {0}.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Hemen 30.000 altın, ayrıca Spa Kanadı ve Köpek Bakıcısı.",
   "Saves time": "Zaman kazandırır",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Kurabiye Kabı ve İkram Torbası dışında tek seferlik satın almalar; bu ikisi tekrar alınabilir. Her istasyon altınla da yapılabilir."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Kurabiye Kabı ve İkram Torbası dışında tek seferlik satın almalar; bu ikisi tekrar alınabilir. Her istasyon altınla da yapılabilir.",
+  "{0} slept well – the owner is waiting to pay.": "{0} iyi uyudu – sahibi ödemek için bekliyor.",
+  "{0} and {1}": "{0} ve {1}",
+  "Sleeps over · pays tomorrow": "Gece kalıyor · yarın ödeyecek",
+  "{0} slept well!": "{0} iyi uyudu!",
+  "A night at the dog hotel! The owner has come and pays for the night.": "Köpek otelinde bir gece! Sahibi geldi ve gecenin ücretini ödüyor.",
 };

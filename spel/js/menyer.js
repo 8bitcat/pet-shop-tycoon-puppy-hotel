@@ -231,8 +231,8 @@ const TYPER = {
           if(pu > 0.5) bild(G.mini('stjarna'), x + 50 + nw, yy - 6); }
         text(r.namn, x + 52, yy + 16, { storlek: 14, max: w - 150 });
         // m21: «Glad» bara när hunden fick ett hjärta, annars «Nöjd»
-        text(r.nyStam ? L(['New regular!', 'Ny stamgäst!']) : r.vanUpp ? L(['Friendship {0}', 'Vänskap {0}'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : r.glad === false ? L(['Satisfied', 'Nöjd']) : L(['Happy', 'Glad']), x + 52, yy + 32, { storlek: 11, farg: r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
-        text('+' + tal(r.mynt), x + w - 4, yy + 24, { just: 'right', storlek: 15 }); yy += RH; });
+        text(r.nyStam ? L(['New regular!', 'Ny stamgäst!']) : r.natt ? L(['Sleeps over · pays tomorrow', 'Sover över · betalar i morgon']) : r.vanUpp ? L(['Friendship {0}', 'Vänskap {0}'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : r.glad === false ? L(['Satisfied', 'Nöjd']) : L(['Happy', 'Glad']), x + 52, yy + 32, { storlek: 11, farg: r.natt ? FARG.bla : r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
+        text('+' + tal(r.mynt), x + w - 4, yy + 24, { just: 'right', storlek: 15, farg: r.natt ? FARG.gra : FARG.text }); yy += RH; });
       if(rader.length > 4) { text(L(['… and {0} more dogs', '… och {0} hundar till'], rader.length - 4), x + 52, yy + 12, { storlek: 12, farg: FARG.gra }); }
       yy += 26;
       ikon('mynt', x, yy - 4); text(L(['Paid today: {0}', 'Betalt i dag: {0}'], tal(m.mynt)), x + 40, yy + 18, { storlek: 16 });
@@ -399,6 +399,16 @@ const TYPER = {
       stycke(L(['You were away for {0} days. Here is a welcome-back gift:', 'Du var borta i {0} dagar. Här är en välkommen tillbaka-gåva:'], s.tillbaka.dagar), x + 112, y + 18, w - 112, { storlek: 14, rad: 18 });
       ikon('mynt', x + 112, y + 84); text('+500', x + 148, y + 106, { storlek: 16 }); ikon('godis', x + 212, y + 84); text('+3', x + 248, y + 106, { storlek: 16 });
       knapp('tillbakaTa', x, y + 136, w, 50, L(['Collect', 'Hämta']), () => { if(!F.hamtaTillbaka()) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + 160, y + 96, 'mynt', 0, 8); C.modal = null; }, { farg: 'gul', ikon: 'gava' }); }, 264, { las: true }); },
+  // ---------- s4: övernattningsgästen har sovit gott och ägaren betalar (nästa morgon) ----------
+  natt(){ const s = S(), l = s.natt?.lista || []; if(!l.length){ C.modal = null; return; }
+    const hs = l.map((n) => F.hund(n.id)).filter(Boolean), h = hs[0], sum = l.reduce((a, n) => a + n.mynt, 0);
+    const namn = l.length > 1 ? L(['{0} and {1}', '{0} och {1}'], l[0].namn, l[1].namn) : l[0].namn;
+    ruta(L(['{0} slept well!', '{0} har sovit gott!'], namn), 'st_sov', (x, y, w) => {
+      const c = G.hundByst(h ? { ras: h.ras, v: h.v, halsband: F.hex(h.klad.halsband), rosett: F.hex(h.klad.rosett), troja: F.hex(h.klad.troja), luva: h.klad.luva || 0, halsduk: h.klad.halsduk || 0, tunga: Math.floor(C.t * 1.6) % 2 } : { ras: 'tax', v: 0 });
+      bild(c, x, y + 4); if(hs[1]) bild(F.portratt(hs[1]), x + 60, y + 76);
+      stycke(L(['A night at the dog hotel! The owner has come and pays for the night.', 'En natt på hundhotellet! Ägaren har kommit och betalar för natten.']), x + 112, y + 18, w - 112, { storlek: 14, rad: 18 });
+      ikon('mynt', x + 112, y + 84); text('+' + tal(sum), x + 148, y + 106, { storlek: 16 });
+      knapp('nattTa', x, y + 136, w, 50, L(['Collect', 'Hämta']), () => { const n = F.hamtaNatt(); if(!n) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + 160, y + 96, 'mynt', 0, 8); C.modal = null; }, { farg: 'gul', ikon: 'gava' }); }, 264, { las: true }); },
   // ---------- s2: temat börjar (julveckan) ----------
   tema(m){ const t = D.TEMAN[m.id]; if(!t){ C.modal = null; return; } const stam = F.stamgaster().length > 0, th = radbryt(L(t.text), Math.min(C.W - 28, 362) - 32, 14).length * 18;
     ruta(L(t.namn), t.ikon, (x, y, w) => { const h = stycke(L(t.text), x, y + 10, w, { storlek: 14, rad: 18 });

@@ -150,11 +150,11 @@ const IDS = { morgon: 601, bygg: 602, stam: 603, gava: 604, tre: 605, sju: 606 }
 const tillat = (ms) => { const d = new Date(ms); if(d.getHours() >= 21){ d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); } else if(d.getHours() < 8) d.setHours(8, 30, 0, 0); return d.getTime(); };
 const kl = (dagar, t, m = 0) => { const d = new Date(); d.setDate(d.getDate() + dagar); d.setHours(t, m, 0, 0); return d.getTime(); };
 let lage = () => ({});
-// lage() → { stam: namnet på stamgästen som kommer i morgon | null, n: hundar per dag, bygg: { namn, t } | null }
+// lage() → { stam: namnet på stamgästen som kommer i morgon | null, natt: den som sover över (s4) | null, n: hundar per dag, bygg: { namn, t } | null }
 export function notisPlan(t = Date.now()){
   const s = lage(), ut = [], tim = Math.min(19, Math.max(8, N.timme | 0));
   if(s.bygg && s.bygg.t > t + 10 * 60e3) ut.push({ id: IDS.bygg, prio: 0, t: s.bygg.t, body: L(['{0} is ready! Room for more dogs.', '{0} är klar! Nu får fler hundar plats.'], s.bygg.namn) });
-  ut.push({ id: s.stam ? IDS.stam : IDS.morgon, prio: 1, t: kl(1, 8, 30), body: s.stam ? L(['{0} is coming today and is already wagging at the door!', '{0} kommer i dag och viftar redan på svansen vid dörren!'], s.stam)
+  ut.push({ id: s.stam ? IDS.stam : IDS.morgon, prio: 1, t: kl(1, 8, 30), body: s.natt ? L(['{0} slept well – the owner is waiting to pay.', '{0} har sovit gott – ägaren väntar med betalningen.'], s.natt) : s.stam ? L(['{0} is coming today and is already wagging at the door!', '{0} kommer i dag och viftar redan på svansen vid dörren!'], s.stam)
     : L(['{0} dogs are waiting at the door. Time to open the daycare!', '{0} hundar väntar vid dörren. Dags att öppna dagiset!'], s.n || 3) });
   ut.push({ id: IDS.gava, prio: 2, t: kl(2, tim, 5), body: L(['Your daily gift is waiting at the daycare.', 'Dagens gåva väntar på dig på dagiset.']) });
   const server = !!(N.token && !N.av);

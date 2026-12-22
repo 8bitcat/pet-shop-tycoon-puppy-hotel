@@ -305,5 +305,10 @@ export default {
   "Next goal: {0} for {1} coins.": "Prochain objectif : {0} pour {1} pièces.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 pièces tout de suite, plus l'Aile Spa et La Gardienne.",
   "Saves time": "Gain de temps",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Achats uniques, sauf le Pot à Biscuits et le Sac de Friandises, que tu peux racheter. Chaque poste peut aussi se construire avec des pièces."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Achats uniques, sauf le Pot à Biscuits et le Sac de Friandises, que tu peux racheter. Chaque poste peut aussi se construire avec des pièces.",
+  "{0} slept well – the owner is waiting to pay.": "{0} a bien dormi – son maître attend pour payer.",
+  "{0} and {1}": "{0} et {1}",
+  "Sleeps over · pays tomorrow": "Dort ici · paie demain",
+  "{0} slept well!": "{0} a bien dormi !",
+  "A night at the dog hotel! The owner has come and pays for the night.": "Une nuit à l'hôtel pour chiens ! Le maître est venu et paie la nuit.",
 };

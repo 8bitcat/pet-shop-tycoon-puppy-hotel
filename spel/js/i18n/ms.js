@@ -305,5 +305,10 @@ export default {
   "Next goal: {0} for {1} coins.": "Matlamat seterusnya: {0} dengan {1} syiling.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30,000 syiling serta-merta, serta Sayap Spa dan Penjaga Anjing.",
   "Saves time": "Jimat masa",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Pembelian sekali sahaja, kecuali Balang Biskut dan Beg Snek yang boleh dibeli lagi. Setiap stesen juga boleh dibina dengan syiling."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Pembelian sekali sahaja, kecuali Balang Biskut dan Beg Snek yang boleh dibeli lagi. Setiap stesen juga boleh dibina dengan syiling.",
+  "{0} slept well – the owner is waiting to pay.": "{0} tidur lena – pemiliknya menunggu untuk membayar.",
+  "{0} and {1}": "{0} dan {1}",
+  "Sleeps over · pays tomorrow": "Bermalam · bayar esok",
+  "{0} slept well!": "{0} tidur lena!",
+  "A night at the dog hotel! The owner has come and pays for the night.": "Semalam di hotel anjing! Pemiliknya sudah datang dan membayar untuk malam itu.",
 };

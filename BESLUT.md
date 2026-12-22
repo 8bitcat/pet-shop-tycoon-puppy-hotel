@@ -262,3 +262,15 @@ först när Apple har godkänt 1.0.
   komma ut genom öppningen), över det röda hindret i en båge 12 bildpunkter hög med skuggan kvar på gräset, och ner
   igen. Den börjar på den punkt av varvet som ligger närmast dess plats, så två hundar springer isär. Stapeln och
   «hjälp till»-ytan följer hunden. Förut sprang den fram och tillbaka på en rad framför hindren.
+
+**Fjärde omgången (22 dec, utbyggnaden):**
+
+- **s4 (övernattning):** när kvällen börjar väljs en eller två stamgäster som är nöjda (inga behov kvar) att sova över,
+  bara om sovrummet är byggt, guiden klar och ingen annan redan sover över (högst en natt i taget). Antalet är 1 eller 2
+  (slump), högst så många som sovrummet har platser. Ägaren kommer inte på kvällen: hunden springer till sin korg och
+  somnar, och kvällsrutan säger «Sover över · betalar i morgon» med beloppet i grått. Vänskap, hjärtan och hundboken
+  räknas samma kväll som vanligt. Betalningen är dagens pris + 50 % (`D.NATT`) och väntar i `S.natt` tills datumet har
+  bytts (riktigt datum, `idag()`, så att `?datum=` går att prova). Då kommer rutan «Bella har sovit gott!» först i kön på
+  morgonen, utan ✕, med «Hämta». Hunden sover i korgen på morgonskärmen tills dess och kommer inte som gäst. Morgonnotisen
+  kl. 8.30 säger «Bella har sovit gott – ägaren väntar med betalningen.» i stället för den vanliga. Mätningen får
+  `natt_start {n}` och `natt_betald {n, mynt}`.

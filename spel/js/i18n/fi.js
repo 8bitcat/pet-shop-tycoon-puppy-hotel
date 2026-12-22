@@ -305,5 +305,10 @@ export default {
   "Next goal: {0} for {1} coins.": "Seuraava tavoite: {0}, {1} kolikkoa.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 kolikkoa heti, sekä Kylpyläsiipi ja Koirahoitaja.",
   "Saves time": "Säästää aikaa",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Kertaostoksia, paitsi Keksipurkki ja Herkkupussi, jotka voi ostaa monta kertaa. Jokaisen pisteen voi rakentaa myös kolikoilla."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Kertaostoksia, paitsi Keksipurkki ja Herkkupussi, jotka voi ostaa monta kertaa. Jokaisen pisteen voi rakentaa myös kolikoilla.",
+  "{0} slept well – the owner is waiting to pay.": "{0} nukkui hyvin – omistaja odottaa maksamista.",
+  "{0} and {1}": "{0} ja {1}",
+  "Sleeps over · pays tomorrow": "Jää yöksi · maksaa huomenna",
+  "{0} slept well!": "{0} nukkui hyvin!",
+  "A night at the dog hotel! The owner has come and pays for the night.": "Yö koirahotellissa! Omistaja on tullut ja maksaa yöstä.",
 };

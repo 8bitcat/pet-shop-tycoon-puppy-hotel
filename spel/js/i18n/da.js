@@ -305,5 +305,10 @@ export default {
   "Next goal: {0} for {1} coins.": "Næste mål: {0} for {1} mønter.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 mønter med det samme, plus Spa-fløjen og Hundepasseren.",
   "Saves time": "Sparer tid",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Engangskøb, undtagen Kiksdåsen og Posen med godbidder, som kan købes flere gange. Alle stationer kan også bygges med mønter."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Engangskøb, undtagen Kiksdåsen og Posen med godbidder, som kan købes flere gange. Alle stationer kan også bygges med mønter.",
+  "{0} slept well – the owner is waiting to pay.": "{0} har sovet godt – ejeren venter med at betale.",
+  "{0} and {1}": "{0} og {1}",
+  "Sleeps over · pays tomorrow": "Sover over · betaler i morgen",
+  "{0} slept well!": "{0} har sovet godt!",
+  "A night at the dog hotel! The owner has come and pays for the night.": "En nat på hundehotellet! Ejeren er kommet og betaler for natten.",
 };
