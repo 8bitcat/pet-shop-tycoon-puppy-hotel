@@ -162,3 +162,7 @@ först när Apple har godkänt 1.0.
   sig i poolen.
 - **m9 (gåvan före notisfrågan):** kön för rutor väntar 1,5 s efter att guiden blivit klar (gåvan hämtad), så att
   konfettin och mynten hinner fram innan notisfrågan öppnas.
+- **m12 (stamgästerna kommer på sin dag):** dagens nya stamgäster får var sin veckodag i den ordning de hämtas (i
+  morgon, i övermorgon, dagen efter …), så guidens Bella, Otto och Kasper får tre olika dagar. Alla stamgäster som har
+  sin veckodag kommer, och dagen blir större om det behövs (alltid minst en ny hund också). Förut kom bara två fast tre
+  hade samma dag, och Hundboken lovade fel.

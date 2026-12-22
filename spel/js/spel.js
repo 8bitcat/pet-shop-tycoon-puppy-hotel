@@ -393,7 +393,9 @@ function morgonGaster(){
   if(morgonCache && morgonCache.dag === S.dag && morgonCache.wd === new Date().getDay()) return morgonCache;
   const wd = new Date().getDay(), n = antalGaster();
   const stam = blanda(stamgaster().filter((h) => h.veckodag === wd)), ovr = blanda(stamgaster().filter((h) => h.veckodag !== wd && Math.random() < 0.3));
-  morgonCache = { dag: S.dag, wd, n, stam: [...stam, ...ovr].slice(0, Math.max(0, n - 1)) };
+  // m12: alla stamgäster som har sin veckodag kommer (dagen blir större om det behövs), och minst en ny hund
+  const n2 = Math.max(n, stam.length + 1);
+  morgonCache = { dag: S.dag, wd, n: n2, stam: [...stam, ...ovr.slice(0, Math.max(0, n2 - 1 - stam.length))] };
   return morgonCache;
 }
 function behovFor(i){
@@ -569,7 +571,8 @@ function betalaHund(q){
   const glad = q.humor >= D.HUMOR.gladGrans && !q.behov.length;
   if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
   if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + 1; const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
-  else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1) % 7; h.glada = 1; h.vanskap = 1; rad.nyStam = true; }
+  // m12: dagens nya stamgäster får var sin veckodag (i morgon, i övermorgon …), så att de inte krockar
+  else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1 + d.res.rader.filter((r) => r.nyStam).length) % 7; h.glada = 1; h.vanskap = 1; rad.nyStam = true; }
   d.res.rader.push(rad);
 }
 function avslutaDag(){

@@ -53,6 +53,9 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   }
   if(!(await S()).klar) fel.push('guiden blev inte klar ' + JSON.stringify(await S()));
   console.log('efter guiden:', await S(), ((Date.now() - T0) / 1000).toFixed(1) + ' s');
+  // m12: guidens tre stamgäster har olika veckodagar
+  { const v = await p.evaluate(() => window.SPEL.S().hundar.filter((h) => h.stamgast).map((h) => h.namn + ':' + h.veckodag)); const d = new Set(v.map((x) => x.split(':')[1]));
+    console.log('stamgästernas veckodagar:', v.join(' ')); if(d.size < v.length) fel.push('stamgästerna fick samma veckodag: ' + v.join(' ')); }
   // m9: notisfrågan väntar 1,5 s efter gåvan
   { const t0 = Date.now(); while(Date.now() - t0 < 4000 && (await S()).modal !== 'notis') await p.waitForTimeout(100);
     const dt = Date.now() - t0; console.log('notisfrågan', (dt / 1000).toFixed(1), 's efter att guiden blev klar'); if(dt < 300) fel.push('notisfrågan kom direkt efter gåvan'); }
