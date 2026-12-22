@@ -456,5 +456,13 @@ export default {
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Baharu dalam Kawan: hantar snek kepada kawan sekali sehari, dengan ucapan daripada pelanggan tetap terbaik anda.",
   "Game Center": "Game Center",
   "Leaderboards and achievements": "Papan pendahulu dan pencapaian",
-  "Sign in to Game Center in the iPhone settings.": "Log masuk ke Game Center dalam tetapan iPhone."
+  "Sign in to Game Center in the iPhone settings.": "Log masuk ke Game Center dalam tetapan iPhone.",
+  "New in the Wardrobe: the golden Santa hat and the candy cane scarf!": "Baharu dalam Pakaian: topi Santa emas dan skarf gula-gula tongkat!",
+  "Golden Santa hat": "Topi Santa emas",
+  "Candy cane scarf": "Skarf gula-gula",
+  "Christmas tree": "Pokok Krismas",
+  "No tree": "Tiada pokok",
+  "Christmas Basket": "Bakul Krismas",
+  "A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.": "Topi Santa emas, skarf gula-gula tongkat, pokok Krismas untuk lobi dan 2,000 syiling.",
+  "Golden Santa hat, scarf, tree, 2,000 coins": "Topi Santa emas, skarf, pokok, 2,000 syiling"
 };

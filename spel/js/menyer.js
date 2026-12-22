@@ -37,14 +37,21 @@ async function kopa(k, plats){
 export const harKlad = (typ, f) => { const s = S(), n = D.kladLas(typ, f); if(D.TEMAKLAD[typ + ':' + f]) return !!s.klader[typ + ':' + f];   // temakläder: bara de man fått
   return !!(s.klader[typ + ':' + f] || s.kop.garderob || s.kop.tassbo || (n != null && F.vanskapSumma() >= n)); };
 // s2: temaflikarna i Garderoben – ett tema som spelaren har fått kläder från (de blir kvar efter veckan)
-const temaFlikar = () => [...D.TEMAORDNING, 'utst'].filter((id) => temaDef(id).klader.some(([t, f]) => S().klader[t + ':' + f]));   // s7: utställningsrosetten sist
+const temaFlikar = () => [...D.TEMAORDNING, 'utst'].filter((id) => temaPlagg(id).some(([t, f]) => S().klader[t + ':' + f]));   // s7: utställningsrosetten sist
 // s9: bilden för ett temaplagg (tomteluvan och julhalsduken har egna ikoner, temarosetterna och -halsbanden ritas i sin färg)
 // och temats egna texter (uppdrag, gåva, Garderoben)
-const kladBild = (t, f) => t === 'luva' ? 'tomteluva' : t === 'halsduk' ? 'julhalsduk' : G.kladIkon(t, F.hex(f));
+// p7/p8: Julkorgens guldtomteluva och polkagrishalsduk och säsongspassets tröjor och halsdukar ritas i sina färger
+const kladBild = (t, f) => t === 'luva' ? (f === 'tomte' ? 'tomteluva' : G.kladIkon('luva', f)) : t === 'halsduk' ? (f === 'jul' ? 'julhalsduk' : G.kladIkon('halsduk', f)) : G.kladIkon(t, F.hex(f));
 const kladIk = (t, f, x, y) => { const b = kladBild(t, f); if(typeof b === 'string') ikon(b, x, y); else bild(b, x, y); };
 // s7: utställningsrosetten ligger i temafliken i Garderoben (som ett eget «tema») när en hund vunnit den
 const temaDef = (id) => D.TEMAN[id] || (id === 'utst' ? D.UTST : null);
 const temaTexter = (id) => (temaDef(id) || D.TEMAN.jul).texter;
+// temats plagg: de som är gratis under veckan (klader) och de som kommer med ett köp (extra: Julkorgen p7, säsongspasset p8)
+const temaPlagg = (id) => [...temaDef(id).klader, ...(temaDef(id).extra || [])];
+// p7: Julkorgen säljs under julveckan, när App Store har köpet och köp är tillåtna (K23)
+const saljJulkorg = () => C.T.tema === 'jul' && kopTillat() && P.finns('julkorg') && !S().kop.julkorg;
+// p7: en rad som säljer Julkorgen (temarutan, julklappen)
+const julkorgRad = (m, x, y, w, plats) => { visat(m, 'julkorg', plats); rad(x, y, w, 62, 'kop_julkorg', L(D.KOP.julkorg.namn), L(['Golden Santa hat, scarf, tree, 2,000 coins', 'Guldtomteluva, halsduk, gran, 2 000 mynt']), P.prisText('julkorg'), async () => { if(await kopa('julkorg', plats) === 'ok') C.modal = null; }, { id: 'julkorg_' + plats, farg: 'gul', markerad: true, bryt: true }); };
 // s12: hunden på ett hälsningskort (ur godiskoden) och vem det kom från (kompisens namn om koden finns i kompislistan)
 const kortHund = (k) => { const F2 = Object.keys(D.FARGER), f = (i) => F2[i - 1] || null;
   return { namn: D.HUNDNAMN[k.namn] || L(['A regular', 'En stamgäst']), ras: Object.keys(D.RASER)[k.ras] || 'golden', v: k.v, vanskap: k.vanskap, klad: { rosett: f(k.rosett), halsband: f(k.halsband), troja: f(k.troja), luva: k.luva ? 'tomte' : null, halsduk: k.halsduk ? 'jul' : null } }; };
@@ -193,13 +200,13 @@ const TYPER = {
     const rader = [R(56, (x, y, w) => { const bw = Math.floor(w / flikar.length); flikar.forEach(([d, namn], i) => knapp('del_' + d, x + i * bw, y + 6, bw - 6, 44, namn, () => { m.del = d; ljud('klick'); }, { farg: d === typ ? 'gul' : 'vit', storlek: 13 })); })];
     // s2: temafliken – temats kläder (tomteluvan, julhalsduken) som stora rutor med bild och namn (s7: och utställningsrosetten)
     if(typ.startsWith('tema_')){ const ord = [tsel, ...tf.filter((id) => id !== tsel)].filter((id) => temaDef(id)), tid0 = tsel;
-      const l2 = ord.flatMap((id) => temaDef(id).klader.map(([t, f]) => [t, f, id])).filter(([t, f]) => harKlad(t, f));
+      const l2 = ord.flatMap((id) => temaPlagg(id).map(([t, f], j) => [t, f, id, j < temaDef(id).klader.length])).filter(([t, f]) => harKlad(t, f));
       for(let i = 0; i < l2.length; i += 2) rader.push(R(112, (x, y, w) => { const cw = Math.floor(w / 2);
-        l2.slice(i, i + 2).forEach(([t, f, id], j) => { const cx = x + j * cw, vald = h.klad[t] === f;
+        l2.slice(i, i + 2).forEach(([t, f, id, bas], j) => { const cx = x + j * cw, vald = h.klad[t] === f;
           C.g.fillStyle = vald ? 'rgba(246,208,80,0.45)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(cx + 2, y + 4, cw - 4, 104);
           kladIk(t, f, cx + cw / 2 - 16, y + 30);
           text(L(D.TEMAKLAD[t + ':' + f]), cx + cw / 2, y + 96, { just: 'center', storlek: 13, max: cw - 10 });
-          kn('tklad_' + t + (id === tid0 ? '' : '_' + f), cx, y + 4, cw, 104, () => { ljud('klick'); h.klad[t] = vald ? null : f; if(!vald){ ljud('voff'); if(id === C.T.tema) F.raknaUppdrag('temaklad'); P.h('klader', { typ: t, farg: f }); } F.spara(); }); }); }));
+          kn('tklad_' + t + (id === tid0 && bas ? '' : '_' + f), cx, y + 4, cw, 104, () => { ljud('klick'); h.klad[t] = vald ? null : f; if(!vald){ ljud('voff'); if(id === C.T.tema) F.raknaUppdrag('temaklad'); P.h('klader', { typ: t, farg: f }); } F.spara(); }); }); }));
       const kvar = ord.length > 1 ? [L(['Theme clothes stay in the Wardrobe after their week.', 'Temakläderna blir kvar i Garderoben efter sin vecka.']), ...(ord.includes('utst') ? [L(D.UTST.texter.kvar)] : [])].join(' ') : L(temaTexter(tid0).kvar);
       rader.push(R(16 + radbryt(kvar, C.W - 36, 12).length * 15, (x, y, w) => stycke(kvar, x, y + 20, w, { storlek: 12, farg: FARG.gra, rad: 15 })));
       ark(L(['Wardrobe', 'Garderob']), 'garderob', rader, { huvud, hog: true }); return; }
@@ -288,12 +295,13 @@ const TYPER = {
   bygg(m){
     const s = S(), rader = [];
     // s11: fliken Inredning (tapet, golv, matta, lampor) från nivå 4
-    const flikar = F.inredOppen() ? [['st', L(['Stations', 'Stationer'])], ['inred', L(['Decor', 'Inredning'])]] : null;
+    // p7: med Julkorgen finns fliken även före nivå 4, då bara med granen
+    const flikar = F.inredOppen() || s.kop.julkorg ? [['st', L(['Stations', 'Stationer'])], ['inred', L(['Decor', 'Inredning'])]] : null;
     if(flikar && m.flik === 'inred'){ const r = F.inred();
       rader.push(R(40, (x, y, w) => stycke(L(['Make the lobby your own. Everything you buy stays, and you can switch back any time.', 'Gör lobbyn till din egen. Det du köper blir kvar, och du kan byta tillbaka när du vill.']), x, y + 16, w, { storlek: 12, farg: FARG.gra })));
-      for(const kat of D.INREDNING.ordning){ const k = D.INREDNING.kat[kat];
+      for(const kat of [...(F.inredOppen() ? D.INREDNING.ordning : []), ...(s.kop.julkorg ? ['gran'] : [])]){ const k = D.INREDNING.kat[kat];   // p7: granen sist
         rader.push(R(34, (x, y) => text(L(k.namn), x + 4, y + 26, { storlek: 16, farg: FARG.text })));
-        for(const v of k.val){ const ager = F.inredAger(kat, v.id), vald = r[kat] === v.id;
+        for(const v of k.val){ const ager = F.inredAger(kat, v.id), vald = (r[kat] || k.val[0].id) === v.id;
           rader.push(R(60, (x, y, w) => rad(x, y, w, 58, G.inredProv(kat, v.id), L(v.namn), vald ? L(['In use', 'Används']) : ager ? L(['Yours', 'Din']) : '', vald ? '✓' : ager ? L(['Use', 'Använd']) : tal(v.pris),
             () => { if(vald) return; const res = F.inredVal(kat, v.id); if(res){ ljud(res === 'kopt' ? 'kop' : 'klick'); if(res === 'kopt'){ F.fest(C.W / 2, C.H / 3); toast(L(['New in the lobby: {0}!', 'Nytt i lobbyn: {0}!'], L(v.namn)), 'bygg'); } } },
             { id: 'inred_' + kat + '_' + v.id, markerad: vald, farg: ager ? 'gron' : 'gul', knappIkon: ager ? null : 'mynt', knappAv: !ager && s.mynt < v.pris,
@@ -325,7 +333,8 @@ const TYPER = {
   // ---------- butiken (K24) ----------
   butik(m){
     const s = S(), rader = [];
-    const ordning = F.startpaketAktivt() ? ['valpkorg', ...D.KOPORDNING.filter((k) => k !== 'valpkorg')] : D.KOPORDNING.filter((k) => k !== 'valpkorg' || s.kop.valpkorg);
+    const visas = (k) => { const d = D.KOP[k]; if(!P.finns(k)) return false; return !d.tema || s.kop[k] || C.T.tema === d.tema; };   // p7: nya köp bara när App Store har dem, temaköp under sin vecka
+    const ordning = (F.startpaketAktivt() ? ['valpkorg', ...D.KOPORDNING.filter((k) => k !== 'valpkorg')] : D.KOPORDNING.filter((k) => k !== 'valpkorg' || s.kop.valpkorg)).filter(visas);
     for(const k of ordning){ const d = D.KOP[k], ager = d.once && (s.kop[k] || (s.kop.tassbo && ['skotare', 'spa', 'garderob'].includes(k)));
       const rh = Math.max(76, (d.marke ? 60 : 46) + radbryt(L(d.text), C.W - 36 - 168, 12).length * 14);
       rader.push(R(rh, (x, y, w) => { C.g.fillStyle = m.markera === k ? 'rgba(246,208,80,0.35)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(x, y + 2, w, rh - 4);
@@ -445,12 +454,14 @@ const TYPER = {
       knapp('nattTa', x, y + 136, w, 50, L(['Collect', 'Hämta']), () => { const n = F.hamtaNatt(); if(!n) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + 160, y + 96, 'mynt', 0, 8); C.modal = null; }, { farg: 'gul', ikon: 'gava' }); }, 264, { las: true }); },
   // ---------- s2: temat börjar (julveckan) ----------
   tema(m){ const t = D.TEMAN[m.id]; if(!t){ C.modal = null; return; } const stam = F.stamgaster().length > 0, th = radbryt(L(t.text), Math.min(C.W - 28, 362) - 32, 14).length * 18;
+    const jk = m.id === 'jul' && saljJulkorg();   // p7: Julkorgen i julveckans ruta
     ruta(L(t.namn), t.ikon, (x, y, w) => { const h = stycke(L(t.text), x, y + 10, w, { storlek: 14, rad: 18 });
       kladIk(...t.klader[0], x + w / 2 - 76, y + h + 6); kladIk(...t.klader[1], x + w / 2 - 16, y + h + 6); ikon(t.ikon, x + w / 2 + 44, y + h + 6, 2);
       const by = y + h + 52; if(stam) knapp('temaGarderob', x, by, w, 46, L(['Dress up a regular', 'Klä upp en stamgäst']), () => oppna('garderob', { del: 'tema_' + m.id }), { farg: 'gul', ikon: 'garderob' });
-      knapp('temaOk', x, by + (stam ? 54 : 0), w, 44, L(['Lovely!', 'Härligt!']), () => stang(), { farg: 'gron' }); }, 58 + th + 52 + (stam ? 54 : 0) + 60); },
+      knapp('temaOk', x, by + (stam ? 54 : 0), w, 44, L(['Lovely!', 'Härligt!']), () => stang(), { farg: 'gron' });
+      if(jk) julkorgRad(m, x, by + (stam ? 54 : 0) + 52, w, 'tema'); }, 58 + th + 52 + (stam ? 54 : 0) + 60 + (jk ? 66 : 0)); },
   // ---------- s2: dagens temagåva (julklappen under granen) ----------
-  julklapp(){ const id = C.T.tema; if(!id){ C.modal = null; return; } const t = D.TEMAN[id], klar = F.temaGavaKlar(), gv = F.temaGava(), dag = F.temaDag(id) + 1, n = F.temaDagar(id);
+  julklapp(m){ const id = C.T.tema; if(!id){ C.modal = null; return; } const t = D.TEMAN[id], klar = F.temaGavaKlar(), gv = F.temaGava(), dag = F.temaDag(id) + 1, n = F.temaDagar(id), jk = id === 'jul' && saljJulkorg();
     ruta(L(t.gava), t.ikon, (x, y, w) => {
       text(L(['{0} · day {1} of {2}', '{0} · dag {1} av {2}'], L(t.namn), dag, n), x, y + 8, { storlek: 13, farg: FARG.gra, max: w });
       if(t.gran){ bild(G.julgran(Math.floor(C.t * 2.5)), x + w / 2 - 26, y + 24);   // granen med klapparna (1 bildpunkt = 2×2 som allt annat)
@@ -459,7 +470,8 @@ const TYPER = {
       const inne = [L(['+{0} coins', '+{0} mynt'], tal(gv.mynt)), ...(gv.godis ? [L(['+{0} treats', '+{0} godis'], gv.godis)] : [])].join(' · ');
       text(klar ? inne : L(t.texter.oppnad), x + w / 2, y + 128, { just: 'center', storlek: 15, max: w, farg: klar ? FARG.text : FARG.gron });
       knapp('temaTa', x, y + 142, w, 48, klar ? L(['Open', 'Öppna']) : L(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if(!klar){ ljud('nej'); return; }
-        const g = F.hamtaTemaGava(); if(!g) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + w / 2, y + 60, 'mynt', 0.1, 8); toast(L(t.texter.tack, tal(g.mynt)), t.ikon); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: t.ikon }); }, 266); },
+        const g = F.hamtaTemaGava(); if(!g) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + w / 2, y + 60, 'mynt', 0.1, 8); toast(L(t.texter.tack, tal(g.mynt)), t.ikon); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: t.ikon });
+      if(jk) julkorgRad(m, x, y + 198, w, 'julklapp'); }, 266 + (jk ? 66 : 0)); },
   // ---------- s7: hundutställningen på lördagar ----------
   utstInfo(){ const txt = L(['Every Saturday you can enter a regular. The judge gives points for clothes, friendship and fur. Dogs on the podium win the show rosette, which you can only get here.', 'Varje lördag kan du anmäla en stamgäst. Domaren ger poäng för kläder, vänskap och päls. Hundarna på prispallen vinner utställningsrosetten, som bara finns här.']);
     const th = radbryt(txt, Math.min(C.W - 28, 362) - 32, 14).length * 18;

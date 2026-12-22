@@ -456,5 +456,13 @@ export default {
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Novità in Amici: invia un premio a un amico una volta al giorno, con un saluto dal tuo miglior habitué.",
   "Game Center": "Game Center",
   "Leaderboards and achievements": "Classifiche e obiettivi",
-  "Sign in to Game Center in the iPhone settings.": "Accedi a Game Center nelle impostazioni dell'iPhone."
+  "Sign in to Game Center in the iPhone settings.": "Accedi a Game Center nelle impostazioni dell'iPhone.",
+  "New in the Wardrobe: the golden Santa hat and the candy cane scarf!": "Novità nel guardaroba: il cappello dorato di Babbo Natale e la sciarpa bastoncino di zucchero!",
+  "Golden Santa hat": "Cappello dorato",
+  "Candy cane scarf": "Sciarpa a righe",
+  "Christmas tree": "Albero di Natale",
+  "No tree": "Niente albero",
+  "Christmas Basket": "Cesto di Natale",
+  "A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.": "Un cappello dorato di Babbo Natale, una sciarpa bastoncino di zucchero, un albero di Natale per l'ingresso e 2.000 monete.",
+  "Golden Santa hat, scarf, tree, 2,000 coins": "Cappello dorato, sciarpa, albero, 2.000 monete"
 };

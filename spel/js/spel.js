@@ -301,9 +301,10 @@ export function promenadKlar(m, n){ if(S.promenad?.datum === idagStr()) return f
 // S.inred: valet i varje sort (tapet, golv, matta, lampa) och det som är köpt (agt). Det första valet i varje sort är gratis.
 export const inred = () => S.inred || (S.inred = { tapet: 'standard', golv: 'standard', matta: 'standard', lampa: 'ingen', agt: {} });
 export const inredOppen = () => S.guide.klar && S.niva >= D.INREDNING.niva;
-export const inredAger = (kat, id) => { const v = D.INREDNING.kat[kat]?.val.find((q) => q.id === id); return !!v && (!v.pris || !!inred().agt[kat + ':' + id]); };
+export const inredAger = (kat, id) => { const v = D.INREDNING.kat[kat]?.val.find((q) => q.id === id); return !!v && (v.kop ? !!S.kop[v.kop] : !v.pris || !!inred().agt[kat + ':' + id]); };   // p7: julgranen ägs med Julkorgen
 export function inredVal(kat, id){
-  const v = D.INREDNING.kat[kat]?.val.find((q) => q.id === id); if(!v || !inredOppen()) return null; const r = inred();
+  const v = D.INREDNING.kat[kat]?.val.find((q) => q.id === id); if(!v || !(inredOppen() || (kat === 'gran' && S.kop.julkorg))) return null; const r = inred();
+  if(v.kop && !S.kop[v.kop]) return null;
   if(inredAger(kat, id)){ r[kat] = id; spara(); return 'valt'; }
   if(!betala(v.pris, 'inred_' + kat)) return null;
   r.agt[kat + ':' + id] = true; r[kat] = id; P.h('inredning', { kat, id, pris: v.pris }); spara(); return 'kopt';
@@ -388,7 +389,9 @@ function ritaDagis(dt){
   // lobbyn och dörren
   const ly = wy(0);
   const tm = T.tema ? D.TEMAN[T.tema] : null, dl = dagFas() === 'kvall' || dagFas() === 'klar' ? 'kvall' : dagFas() === 'dag' ? 'oppen' : 'stangd';
-  bild(G.lobby(187, !!tm?.gran, ri.tapet, ri.golv, ri.matta), lobbyX(0), ly);
+  // p7: Julkorgens gran (guldglitter och fler klappar) står kvar efter julveckan tills spelaren tar bort den (Bygg → Inredning)
+  const lyxGran = !!S.kop.julkorg && ri.gran === 'jul', gran = !!tm?.gran || lyxGran;
+  bild(G.lobby(187, gran, ri.tapet, ri.golv, ri.matta), lobbyX(0), ly);
   if(ri.lampa && ri.lampa !== 'ingen') bild(G.lampor(187, ri.lampa, Math.floor(C.t * 1.5)), lobbyX(0), ly);
   // a10: på morgonen slås dörren upp i två bilder, och på kvällen tonas kvällshimlen in med ljuset (kvallAndel)
   const du = T.dorrT != null ? C.t - T.dorrT : 9, dd = dl === 'oppen' && du < 0.2 ? (du < 0.1 ? 'glipa' : 'halv') : dl, ka0 = kvallAndel();
@@ -414,8 +417,8 @@ function ritaDagis(dt){
     else fig.push({ y: gs.y, rita: () => ritaGast(gs, dt) }); }
   for(const a of T.agare) fig.push({ y: a.y, rita: () => ritaAgare(a) });
   // s2: julgranen står vid väggen där tavlorna hängde. Ett tryck på morgonen öppnar dagens julklapp.
-  if(tm?.gran){ fig.push({ y: 86, rita: () => { const c = G.julgran(Math.floor(C.t * 2.5)), gx = lobbyX(100), gy = wy(86); bildFot(c, gx, gy);
-    if(temaGavaKlar() && dagFas() === 'morgon' && S.guide.klar){ bild(G.prick(), gx + 18, gy - 80); kn('julgran', gx - 26, gy - 84, 52, 84, () => { ljud('oppna'); M.oppna('julklapp'); }); } } }); }
+  if(gran){ fig.push({ y: 86, rita: () => { const c = G.julgran(Math.floor(C.t * 2.5), lyxGran), gx = lobbyX(100), gy = wy(86); bildFot(c, gx, gy);
+    if(tm?.gran && temaGavaKlar() && dagFas() === 'morgon' && S.guide.klar){ bild(G.prick(), gx + 18, gy - 80); kn('julgran', gx - 26, gy - 84, 52, 84, () => { ljud('oppna'); M.oppna('julklapp'); }); } } }); }
   if(harSkotare()) fig.push({ y: skotareNu().y, rita: () => ritaSkotare() });
   fig.sort((a, b) => a.y - b.y).forEach((f) => f.rita());
   if(dagFas() === 'morgon') ritaMorgonSkylt();
@@ -1101,6 +1104,9 @@ P.kopKopplingar({
     if(k === 'garderob') geAllaKlader();
     if(k === 'valpkorg'){ mynt(2000, 'kop'); geSovplats(); S.klader['halsband:rosa'] = true; const b = S.hundar.find((h) => h.namn === 'Bella'); if(b) b.klad.halsband = 'rosa'; }
     if(k === 'kakburk') mynt(5000, 'kop');
+    // p7: Julkorgen – guldtomteluvan och polkagrishalsduken i Garderobens julflik, granen i lobbyn (går att ta bort i Inredning)
+    if(k === 'julkorg'){ mynt(2000, 'kop'); S.klader['luva:guld'] = true; S.klader['halsduk:polka'] = true; inred().gran = 'jul';
+      toast(L(['New in the Wardrobe: the golden Santa hat and the candy cane scarf!', 'Nytt i Garderoben: guldtomteluvan och polkagrishalsduken!']), 'garderob'); }
     if(k === 'godis'){ mynt(1500, 'kop'); S.godisExtra = (S.godisExtra | 0) + 10; }
     spara(); fest(); ljud('kop'); flyg(C.W / 2, C.H / 2, 'mynt', 0, 8); return true; },
   harTx: (id) => S.tx.includes(id), sparaTx: (id) => { S.tx = [...S.tx.slice(-80), id]; spara(); }, agt: (k) => !!S.kop[k],

@@ -1,6 +1,7 @@
 // Skärmbilder till App Store ur det riktiga spelet (aldrig startbilden, APPLE-FEL B 2.3.3), stående, med en rubrik ovanför (K27).
 //   node tools/storebilder.cjs [en|sv|de…|alla]   → app/store/skarmbilder/<spelspråk>/iphone69-N.png (1320×2868)
 //   node tools/storebilder.cjs iap                → app/store/iap/granskning.jpg (butiken med köpen, 1206×2622)
+//   node tools/storebilder.cjs iap julkorg|pass   → app/store/iap/julkorg.jpg / pass.jpg (granskningsbilden för de nya köpen p7/p8)
 // Bara 6,9" behövs: Apple skalar ner till 6,5" (UIDeviceFamily [1], ingen iPad).
 // Dagiset byggs upp med spelets egna funktioner (nivå 6, stationer, stamgäster med kläder) innan bilderna tas.
 // Bilderna: 1 dagiset mitt på dagen med en hund på väg (kärnmomentet), 2 badet och stationerna, 3 kvällen när ägarna
@@ -9,7 +10,7 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('D:/Qisy/QISYFrontend/QISYFrontend-1/node_modules/playwright');
 const ROT = path.resolve(__dirname, '..'), SPEL = path.join(ROT, 'spel');
 const ALLA = ['en', 'sv', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'da', 'nb', 'fi', 'pl', 'tr', 'id', 'ms'];
-const IAP = process.argv[2] === 'iap';
+const IAP = process.argv[2] === 'iap', IAPK = IAP ? process.argv[3] || '' : '';
 const SPRAK = IAP ? ['en'] : process.argv[2] === 'alla' ? ALLA : process.argv[2] ? [process.argv[2]] : ['en', 'sv'];
 const VP = IAP ? { w: 402, h: 874 } : { w: 440, h: 956 };   // × 3 = 1206×2622 / 1320×2868
 const TYP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.json': 'application/json', '.m4a': 'audio/mp4', '.ttf': 'font/ttf' };
@@ -66,6 +67,15 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
     const stang = () => ev(() => { window.SPEL.C.modal = null; });
     const tryck = async (re) => { const k = (await ev(() => window.SPEL.kn())).filter((k) => re.test(k.id || '')).pop(); if (!k) { fel.push(`${lang}: ingen tryckyta ${re}`); return; } await pg.mouse.click(k.x + k.w / 2, k.y + k.h / 2); await pg.waitForTimeout(600); };
     await pg.waitForTimeout(1200); await byggDagis(pg); await stang(); await pg.waitForTimeout(400);
+    if (IAP && IAPK) {
+      // p7: Julkorgen i butiken under julveckan · p8: säsongspasset under en säsong (granskaren ser var köpet finns)
+      const mapp = path.join(ROT, 'app', 'store', 'iap'); fs.mkdirSync(mapp, { recursive: true });
+      await ev((k) => { const SP = window.SPEL; SP.datum(k === 'julkorg' ? '2026-12-28' : '2027-01-08'); SP.T.ko.length = 0; SP.C.modal = null; if(k === 'pass'){ SP.passTassar(60); } }, IAPK);
+      await pg.waitForTimeout(500); await ev((k) => { const SP = window.SPEL; SP.T.ko.length = 0; if(k === 'julkorg') SP.oppna('butik', { markera: 'julkorg', plats: 'meny' }); else SP.oppna('pass'); }, IAPK);
+      await pg.waitForTimeout(700); await ev(() => { const SP = window.SPEL; SP.C.toast.length = 0; SP.T.fx.length = 0; SP.T.flyg.length = 0; }); await pg.waitForTimeout(80);
+      const fil = path.join(mapp, IAPK + '.jpg'); await pg.screenshot({ path: fil, type: 'jpeg', quality: 92 });
+      console.log('✓ app/store/iap/' + IAPK + '.jpg'); await pg.close(); continue;
+    }
     if (IAP) {
       const mapp = path.join(ROT, 'app', 'store', 'iap'); fs.mkdirSync(mapp, { recursive: true });
       await tryck(/^navButik$/); await pg.waitForTimeout(600); await ev(() => { window.SPEL.C.toast.length = 0; }); await pg.waitForTimeout(80);

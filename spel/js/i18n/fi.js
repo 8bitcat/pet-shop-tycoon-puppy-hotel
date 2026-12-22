@@ -456,5 +456,13 @@ export default {
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Uutta Ystävissä: lähetä ystävälle herkku kerran päivässä parhaan vakkarisi tervehdyksen kera.",
   "Game Center": "Game Center",
   "Leaderboards and achievements": "Tulostaulut ja saavutukset",
-  "Sign in to Game Center in the iPhone settings.": "Kirjaudu Game Centeriin iPhonen asetuksissa."
+  "Sign in to Game Center in the iPhone settings.": "Kirjaudu Game Centeriin iPhonen asetuksissa.",
+  "New in the Wardrobe: the golden Santa hat and the candy cane scarf!": "Uutta vaatekaapissa: kultainen tonttulakki ja karkkitankokaulaliina!",
+  "Golden Santa hat": "Kultatonttulakki",
+  "Candy cane scarf": "Karkkikaulaliina",
+  "Christmas tree": "Joulukuusi",
+  "No tree": "Ei kuusta",
+  "Christmas Basket": "Joulukori",
+  "A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.": "Kultainen tonttulakki, karkkitankokaulaliina, joulukuusi aulaan ja 2 000 kolikkoa.",
+  "Golden Santa hat, scarf, tree, 2,000 coins": "Kultalakki, kaulaliina, kuusi, 2 000 kolikkoa"
 };

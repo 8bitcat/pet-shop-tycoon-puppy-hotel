@@ -137,6 +137,7 @@ export const TEMAN = {
     text: ['It\'s snowing outside and the tree is up in the lobby! Until 6 January: a Christmas present and a Christmas task every day, and the Santa hat and the Christmas scarf are free in the Wardrobe.',
       'Det snöar ute och granen står i lobbyn! Till 6 januari: en julklapp och ett juluppdrag varje dag, och tomteluvan och julhalsduken är gratis i Garderoben.'],
     klader: [['luva', 'tomte'], ['halsduk', 'jul']],
+    extra: [['luva', 'guld'], ['halsduk', 'polka']],   // p7: Julkorgens plagg (bara med köpet), i samma flik i Garderoben
     uppdrag: ['godis', 'temaklad', 'glada'],
     texter: { godis: ['Give Christmas treats to {0} dogs', 'Ge julgodis till {0} hundar'], klad: ['Dress a regular for Christmas', 'Klä en stamgäst i julkläder'],
       oppnad: ['Opened! A new present tomorrow.', 'Öppnad! En ny julklapp i morgon.'], tack: ['Merry Christmas! +{0} coins', 'God jul! +{0} mynt'],
@@ -175,6 +176,7 @@ export const TEMAORDNING = ['jul', 'strand', 'valp', 'regn'];
 // s9: de rullande temaveckorna: första börjar 7 januari 2027, sedan en ny var fjärde vecka (steg dagar), 7 dagar var
 export const TEMARULL = { start: '2027-01-07', steg: 28, dagar: 7, ordning: ['strand', 'valp', 'regn'] };
 export const TEMAKLAD = { 'luva:tomte': ['Santa hat', 'Tomteluva'], 'halsduk:jul': ['Christmas scarf', 'Julhalsduk'],
+  'luva:guld': ['Golden Santa hat', 'Guldtomteluva'], 'halsduk:polka': ['Candy cane scarf', 'Polkagrishalsduk'],
   'rosett:strand': ['Beach bow', 'Strandrosett'], 'halsband:strand': ['Beach collar', 'Strandhalsband'],
   'rosett:valp': ['Puppy bow', 'Valprosett'], 'halsband:valp': ['Puppy collar', 'Valphalsband'],
   'rosett:regn': ['Rainy day bow', 'Regnrosett'], 'halsband:regn': ['Rainy day collar', 'Regnhalsband'],
@@ -203,6 +205,8 @@ export const INREDNING = { niva: 3, ordning: ['tapet', 'golv', 'matta', 'lampa']
     { id: 'mossa', namn: ['Leaf rug', 'Lövmatta'], pris: 2500 }, { id: 'randig', namn: ['Rainbow rug', 'Regnbågsmatta'], pris: 4000 }, { id: 'ben', namn: ['Bone rug', 'Benmatta'], pris: 6000 }] },
   lampa: { namn: ['Lamps', 'Lampor'], val: [{ id: 'ingen', namn: ['No lamps', 'Inga lampor'], pris: 0 }, { id: 'lykta', namn: ['Lanterns', 'Lyktor'], pris: 2000 },
     { id: 'klot', namn: ['Paper lamps', 'Papperslampor'], pris: 3500 }, { id: 'slinga', namn: ['String lights', 'Ljusslinga'], pris: 6000 }, { id: 'krona', namn: ['Chandelier', 'Ljuskrona'], pris: 15000 }] },
+  // p7: julgranen från Julkorgen (inte i ordning: listas bara för den som äger köpet, kop = köpet som äger valet)
+  gran: { namn: ['Christmas tree', 'Julgran'], val: [{ id: 'ingen', namn: ['No tree', 'Ingen gran'], pris: 0 }, { id: 'jul', namn: ['Christmas tree', 'Julgran'], kop: 'julkorg' }] },
 } };
 // s12: godiskoden till en kompis (utan server, se js/halsning.js). En kod om dagen att skicka. Den som skriver in en kod
 // får en godisbit och ser avsändarens bästa stamgäst. Koden gäller i dagar dagar, och högst perDag koder tas emot om dagen.
@@ -222,5 +226,8 @@ export const KOP = {
   valpkorg: { usd: '$2.99',  kr: 29,  once: true, namn: ['Puppy Basket', 'Valpkorgen'], text: ['2,000 coins, an extra bed and a pink collar.', '2 000 mynt, en extra sovplats och ett rosa halsband.'], marke: ['Starter', 'Start'] },
   kakburk:  { usd: '$2.99',  kr: 29,  namn: ['Biscuit Jar', 'Kakburken'], text: ['5,000 coins for your next build.', '5 000 mynt till nästa bygge.'] },
   godis:    { usd: '$0.99',  kr: 10,  namn: ['Bag of Treats', 'Godispåsen'], text: ['1,500 coins and 10 treats.', '1 500 mynt och 10 godisbitar.'] },
+  // p7 (1.0.1): nya köp visas bara när App Store har svarat med köpet (ny: true, plattform.finns), på webben med ?testkop=1.
+  // Julkorgen säljs bara under julveckan (tema), men den som äger den ser den alltid i butiken (och kan återställa den).
+  julkorg:  { usd: '$1.99',  kr: 19,  once: true, ny: true, tema: 'jul', namn: ['Christmas Basket', 'Julkorgen'], text: ['A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.', 'En guldtomteluva, en polkagrishalsduk, en julgran i lobbyn och 2 000 mynt.'], marke: ['Christmas', 'Jul'] },
 };
-export const KOPORDNING = ['tassbo', 'skotare', 'spa', 'garderob', 'valpkorg', 'kakburk', 'godis'];
+export const KOPORDNING = ['tassbo', 'skotare', 'spa', 'garderob', 'valpkorg', 'julkorg', 'kakburk', 'godis'];

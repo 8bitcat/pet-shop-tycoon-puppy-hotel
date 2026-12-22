@@ -456,5 +456,13 @@ export default {
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Novo em Amigos: mande um petisco a um amigo uma vez por dia, com uma saudação do seu melhor habitual.",
   "Game Center": "Game Center",
   "Leaderboards and achievements": "Placares e conquistas",
-  "Sign in to Game Center in the iPhone settings.": "Entre no Game Center nos ajustes do iPhone."
+  "Sign in to Game Center in the iPhone settings.": "Entre no Game Center nos ajustes do iPhone.",
+  "New in the Wardrobe: the golden Santa hat and the candy cane scarf!": "Novidade nas roupas: o gorro dourado de Papai Noel e o cachecol de bengala doce!",
+  "Golden Santa hat": "Gorro dourado",
+  "Candy cane scarf": "Cachecol listrado",
+  "Christmas tree": "Árvore de Natal",
+  "No tree": "Sem árvore",
+  "Christmas Basket": "Cesta de Natal",
+  "A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.": "Um gorro dourado de Papai Noel, um cachecol de bengala doce, uma árvore de Natal para o saguão e 2.000 moedas.",
+  "Golden Santa hat, scarf, tree, 2,000 coins": "Gorro dourado, cachecol, árvore, 2.000 moedas"
 };

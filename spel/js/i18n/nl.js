@@ -456,5 +456,13 @@ export default {
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Nieuw bij Vrienden: stuur een vriend één keer per dag een snoepje, met een groet van je beste stamgast.",
   "Game Center": "Game Center",
   "Leaderboards and achievements": "Ranglijsten en prestaties",
-  "Sign in to Game Center in the iPhone settings.": "Log in bij Game Center in de iPhone-instellingen."
+  "Sign in to Game Center in the iPhone settings.": "Log in bij Game Center in de iPhone-instellingen.",
+  "New in the Wardrobe: the golden Santa hat and the candy cane scarf!": "Nieuw in de kast: de gouden kerstmuts en de zuurstoksjaal!",
+  "Golden Santa hat": "Gouden kerstmuts",
+  "Candy cane scarf": "Zuurstoksjaal",
+  "Christmas tree": "Kerstboom",
+  "No tree": "Geen boom",
+  "Christmas Basket": "Kerstpakket",
+  "A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.": "Een gouden kerstmuts, een zuurstoksjaal, een kerstboom voor de lobby en 2.000 munten.",
+  "Golden Santa hat, scarf, tree, 2,000 coins": "Gouden muts, sjaal, boom, 2.000 munten"
 };

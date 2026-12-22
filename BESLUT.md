@@ -375,6 +375,20 @@ först när Apple har godkänt 1.0.
   Läget 22 dec kl. 19.45: 2 topplistor och 10 prestationer i ASC (PREPARE_FOR_SUBMISSION), 15 språk var, 150 av 150
   prestationsbilder COMPLETE (`koll` exit 0). GAME_CENTER påslagen på App ID:t 17.16, efter att bygge 2 blev VALID.
 
+**Sjätte omgången (22 dec, nya köp):**
+
+- **p7 (Julkorgen, $1.99, engångsköp `julkorg`):** tomteluvan och julhalsduken är redan gratis under julveckan (s2), så
+  korgen ger egna julfärgade varianter i stället: guldtomteluvan (`luva:guld`) och polkagrishalsduken (`halsduk:polka`,
+  röd och vit), plus en julgran med guldglitter och 2 000 mynt. Plaggen ligger i Garderobens temaflik under julen. Granen
+  står kvar i lobbyn efter julen och kan tas bort eller sättas tillbaka i Bygg → Inredning (egen rad «Julgran» sist,
+  fliken finns för den som äger korgen även före nivå 4). Korgen säljs bara under julveckan: i julveckans ruta, vid
+  julklappen och i butiken. Efteråt syns den i butiken bara för den som äger den, och den kommer tillbaka med Återställ köp.
+  Nya köp visas först när App Store har svarat med dem (`P.finns`, `ny: true` i `D.KOP`), så att självuppdateringen kan gå
+  ut innan Apple har godkänt köpet. På webben syns de med `?testkop=1`. I ASC: READY_TO_SUBMIT med 15 språk, $1.99,
+  174 länder utan Kina och en egen granskningsbild (`tools/storebilder.cjs iap julkorg`), skapad med
+  `asc-iap.mjs allt julkorg`, som bara rör de köp som nämns. **Inskicket:** granskaren hittar korgen bara 27 dec–6 jan
+  (Review Note säger det). Skickas 1.0.1 in efter 6 januari tas korgen inte med, utan väntar till nästa jul.
+
 **Byggen under granskningen av 1.0 (22 dec):** 1.0 står WAITING_FOR_REVIEW med bygge 1 och rörs inte.
 - Bygge 3 (job-000432): VALID, IN_BETA_TESTING, Carl INSTALLED. Innehåller 49 av 54 förslag (allt utom s5, p5, p7, p8).
 - Bygge 4 (job-000434): Game Center (s5) och notisen för kvällspromenaden (s10), bara för TestFlight.

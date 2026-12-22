@@ -4,6 +4,8 @@
 // den skrivs aldrig ut. Verktyget skickar aldrig in något (köpen följer med 1.0 i samma reviewSubmission: node asc/asc-app.mjs skicka).
 //   node asc/asc-iap.mjs lista            vad som finns: produkter, språk, pris, länder, bild
 //   node asc/asc-iap.mjs allt             skapa det som saknas: produkter, språk, pris, länder, bild, Review Notes
+//   node asc/asc-iap.mjs allt julkorg …   bara de köp som nämns (nyckeln efter PFX). Används för nya köp medan andra granskas:
+//                                         köp som inte nämns rörs inte alls (inga anrop som skriver)
 //   node asc/asc-iap.mjs bild <fil> [del av produkt-id]   byt/lägg granskningsbild (JPEG 1206×2622, APPLE-FEL)
 //   node asc/asc-iap.mjs not "<text>"     Review Notes på alla köp (ersätter)
 //   node asc/asc-iap.mjs versioner        köpens versioner och läge
@@ -50,6 +52,9 @@ const PRODUKTER = [
   { sku: PFX + 'skotare', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['The Dog Carer', 'A helper who feeds and plays'], sv: ['Hundskötaren', 'En medhjälpare som matar och leker'] } },
   { sku: PFX + 'spa', typ: 'NON_CONSUMABLE', usd: 5.99, loc: { 'en-US': ['Spa Wing', 'Grooming table, pool, double bath pay'], sv: ['Spa-avdelningen', 'Trimbord, pool och dubbelt för bad'] } },
   { sku: PFX + 'tassbo', typ: 'NON_CONSUMABLE', usd: 19.99, loc: { 'en-US': ['Tassbo All-in-One', 'Carer, spa, wardrobe, coins, 2× pay'], sv: ['Tassbo allt-i-ett', 'Skötare, spa, garderob, mynt, 2× betalt'] } },
+  // p7 (1.0.1): Julkorgen – egen granskningsbild (app/store/iap/julkorg.jpg, tools/storebilder.cjs iap julkorg) och egen Review Note
+  { sku: PFX + 'julkorg', typ: 'NON_CONSUMABLE', usd: 1.99, bild: 'julkorg.jpg', loc: { 'en-US': ['Christmas Basket', 'Golden Santa hat, scarf, tree, 2,000 coins'], sv: ['Julkorgen', 'Guldtomteluva, halsduk, gran, 2 000 mynt'] },
+    not: 'The Christmas Basket is sold during the Christmas Week in the game, 27 December to 6 January (device date). Finish the short tutorial (or skip it), then open the game a second time: there are no purchase buttons in the very first session. During the Christmas Week the Christmas Basket is listed in "Shop" (bottom bar), in the Christmas Week window and under "Present" in the top row. It gives a golden Santa hat and a candy cane scarf (Wardrobe, tab Themes), a Christmas tree in the lobby (it can be taken down under Build, tab Decor) and 2,000 coins at once. It is a non-consumable and comes back with "Restore purchases" (Shop and Menu). Outside the Christmas Week it is only shown to players who already own it. Nothing has to be bought: the free Santa hat and Christmas scarf are in the Wardrobe all Christmas Week.' },
 ];
 // övriga språk: app/iap-<ASC-språk>.json { "<nyckel>": [namn, beskrivning] } (skrivs av spelsessionen med översättningarna)
 const IAPDIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'app');
@@ -115,6 +120,8 @@ async function laddaUppBild(id, fil) {
 }
 
 const cmd = process.argv[2] || 'lista';
+const BARA = cmd === 'allt' ? process.argv.slice(3) : [];   // allt <nyckel …>: bara de här köpen
+for (const k of BARA) if (!PRODUKTER.some((P) => P.sku === PFX + k)) throw new Error(`okänt köp: ${k}`);
 if (cmd === 'lista') {
   const list = await befintliga();
   for (const iap of list) console.log(await status(iap));
@@ -146,10 +153,10 @@ if (cmd === 'not') {
 if (cmd === 'allt') {
   const list = await befintliga();
   const terr = (await alla('/v1/territories?limit=200')).filter((t) => t.id !== 'CHN');   // utom Kina (se APPSTORE-AUTOMATION.md)
-  for (const P of PRODUKTER) {
+  for (const P of PRODUKTER.filter((P) => !BARA.length || BARA.includes(P.sku.slice(PFX.length)))) {
     let iap = list.find((x) => x.attributes.productId === P.sku);
     if (!iap) {
-      const attributes = { name: P.namn, productId: P.sku, inAppPurchaseType: P.typ, ...(REVIEW ? { reviewNote: REVIEW } : {}) };
+      const attributes = { name: P.namn, productId: P.sku, inAppPurchaseType: P.typ, ...((P.not || REVIEW) ? { reviewNote: P.not || REVIEW } : {}) };
       iap = (await call('POST', '/v2/inAppPurchases', { data: { type: 'inAppPurchases', attributes, relationships: { app: { data: { type: 'apps', id: APP } } } } })).data;
       console.log(`+ skapad: ${P.sku} (${iap.id}, ${P.typ})`);
     } else console.log(`✓ finns: ${P.sku} (${iap.id})`);

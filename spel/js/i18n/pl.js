@@ -456,5 +456,13 @@ export default {
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Nowość w Znajomych: raz dziennie wyślij znajomemu smakołyk z pozdrowieniem od najlepszego stałego gościa.",
   "Game Center": "Game Center",
   "Leaderboards and achievements": "Rankingi i osiągnięcia",
-  "Sign in to Game Center in the iPhone settings.": "Zaloguj się do Game Center w ustawieniach iPhone'a."
+  "Sign in to Game Center in the iPhone settings.": "Zaloguj się do Game Center w ustawieniach iPhone'a.",
+  "New in the Wardrobe: the golden Santa hat and the candy cane scarf!": "Nowość w szafie: złota czapka Mikołaja i szalik w paski jak cukrowa laska!",
+  "Golden Santa hat": "Złota czapka",
+  "Candy cane scarf": "Szalik w paski",
+  "Christmas tree": "Choinka",
+  "No tree": "Bez choinki",
+  "Christmas Basket": "Świąteczny kosz",
+  "A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.": "Złota czapka Mikołaja, szalik w paski jak cukrowa laska, choinka do holu i 2000 monet.",
+  "Golden Santa hat, scarf, tree, 2,000 coins": "Złota czapka, szalik, choinka, 2000 monet"
 };

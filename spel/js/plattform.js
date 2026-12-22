@@ -29,6 +29,9 @@ const NP = () => plug('NativePurchases');
 export const kanKopa = () => !!NP() || TESTKOP;
 const priser = {};
 export const prisText = (k) => priser[k] || PRODUKTER[k].usd;
+// p7/p8: ett nytt köp (ny: true) visas bara när App Store har svarat med det (granskat och godkänt), eller med ?testkop=1.
+// De sju köpen från 1.0 visas som förut.
+export const finns = (k) => !!PRODUKTER[k] && (!PRODUKTER[k].ny || TESTKOP || !!priser[k]);
 let ge = () => false, harTx = () => false, sparaTx = () => {}, agt = () => false;
 // spel.js talar om hur ett köp ges, vilka transaktioner som redan bokförts och vilka engångsköp spelaren äger
 export function kopKopplingar(o){ ge = o.ge; harTx = o.harTx; sparaTx = o.sparaTx; agt = o.agt; }

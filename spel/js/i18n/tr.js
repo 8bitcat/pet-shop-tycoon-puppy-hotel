@@ -456,5 +456,13 @@ export default {
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Dostlar'da yeni: günde bir kez arkadaşına en iyi müdavimin selamıyla bir ikram gönder.",
   "Game Center": "Game Center",
   "Leaderboards and achievements": "Liderlik tabloları ve başarılar",
-  "Sign in to Game Center in the iPhone settings.": "iPhone ayarlarından Game Center'a giriş yap."
+  "Sign in to Game Center in the iPhone settings.": "iPhone ayarlarından Game Center'a giriş yap.",
+  "New in the Wardrobe: the golden Santa hat and the candy cane scarf!": "Gardıropta yeni: altın Noel Baba şapkası ve baston şeker atkısı!",
+  "Golden Santa hat": "Altın Noel şapkası",
+  "Candy cane scarf": "Baston şeker atkısı",
+  "Christmas tree": "Yılbaşı ağacı",
+  "No tree": "Ağaç yok",
+  "Christmas Basket": "Yılbaşı Sepeti",
+  "A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.": "Altın bir Noel Baba şapkası, baston şeker atkısı, lobi için bir yılbaşı ağacı ve 2.000 altın.",
+  "Golden Santa hat, scarf, tree, 2,000 coins": "Altın şapka, atkı, ağaç, 2.000 altın"
 };

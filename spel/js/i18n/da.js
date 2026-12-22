@@ -456,5 +456,13 @@ export default {
   "New under Friends: send a friend a treat once a day, with a greeting from your best regular.": "Nyt under Venner: send en ven en godbid én gang om dagen med en hilsen fra din bedste stamgæst.",
   "Game Center": "Game Center",
   "Leaderboards and achievements": "Topliste og præstationer",
-  "Sign in to Game Center in the iPhone settings.": "Log ind på Game Center under Indstillinger på iPhone."
+  "Sign in to Game Center in the iPhone settings.": "Log ind på Game Center under Indstillinger på iPhone.",
+  "New in the Wardrobe: the golden Santa hat and the candy cane scarf!": "Nyt i garderoben: guldnissehuen og slikstokhalstørklædet!",
+  "Golden Santa hat": "Guldnissehue",
+  "Candy cane scarf": "Slikstokhalstørklæde",
+  "Christmas tree": "Juletræ",
+  "No tree": "Intet træ",
+  "Christmas Basket": "Julekurven",
+  "A golden Santa hat, a candy cane scarf, a Christmas tree for the lobby and 2,000 coins.": "En guldnissehue, et slikstokhalstørklæde, et juletræ til lobbyen og 2.000 mønter.",
+  "Golden Santa hat, scarf, tree, 2,000 coins": "Guldnissehue, halstørklæde, træ, 2.000 mønter"
 };
