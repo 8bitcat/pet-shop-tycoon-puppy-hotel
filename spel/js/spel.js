@@ -99,6 +99,9 @@ export function nyHund(o = {}){
   const engang = S.hundar.filter((x) => !x.stamgast); if(engang.length > 30) S.hundar = S.hundar.filter((x) => x.stamgast || engang.indexOf(x) >= engang.length - 30);
   return h;
 }
+// s6: de tricks stamgästen kan (vid vänskap 2 och 4), i den ordning de lärs in
+export const tricks = (h) => { if(!h?.stamgast) return []; const o = D.TRICKORDNING, i = h.id % o.length, n = D.TRICKVANSKAP.filter((v) => (h.vanskap | 0) >= v).length; return [o[i], o[(i + 1) % o.length]].slice(0, n); };
+const TRICK_TID = 1.5;   // så länge tricket visas när ägaren hämtar (sekunder)
 export const kladd = (h) => !!(h.klad.halsband || h.klad.rosett || h.klad.troja || h.klad.luva || h.klad.halsduk);
 export const hex = (f) => (f && D.FARGER[f] ? D.FARGER[f].hex : null);
 export const hundBild = (h, o = {}) => G.hund({ ras: h.ras, v: h.v, halsband: hex(h.klad.halsband), rosett: hex(h.klad.rosett), troja: hex(h.klad.troja), luva: h.klad.luva || 0, halsduk: h.klad.halsduk || 0, anim: 'idle', fi: 0, ...o });
@@ -330,6 +333,7 @@ function ritaDagis(dt){
     if(f.typ === 'mynt'){ bild(G.smaMynt(Math.floor(f.t * 10) % 4), f.x - 22, yy - 12); text('+' + tal(f.v), f.x - 4, yy, { storlek: 16, farg: FARG.guld, skugga: FARG.mork }); }
     if(f.typ === 'puff'){ const c = G.puff(Math.min(3, Math.floor(f.t * 6))); bild(c, f.x - c.width, wy(f.y) - c.height * 2); }
     if(f.typ === 'hjartaUpp'){ bild(G.hjartaLiten(), f.x - 7, wy(f.y) - f.t * 50); }
+    if(f.typ === 'trick') text(f.txt, f.x, wy(f.y) - Math.min(f.t, 0.3) * 30, { just: 'center', storlek: 14, farg: FARG.guld, skugga: FARG.mork });   // s6: tricket står över hunden
     if(f.typ === 'stam'){ const hy = wy(f.y) - 92 - Math.min(1, f.t / 0.3) * 14, pop = f.t < 0.12 ? 0 : 1;   // a11: hjärtmärket över den nya stamgästen
       if(pop){ ikon('hjarta', f.x - 16, hy); for(let i = 0; i < 4; i++){ const v = f.t * 4 + i * Math.PI / 2; bild(G.mini('stjarna'), f.x - 9 + Math.round(Math.cos(v) * 15) * 2, hy + 7 + Math.round(Math.sin(v) * 11) * 2); } } else bild(G.mini('hjarta'), f.x - 9, hy + 8); }
     g.globalAlpha = 1; }
@@ -407,7 +411,9 @@ function ritaGast(gs, dt){
   const gar = gs.mal && Math.hypot(gs.mal.x - gs.x, gs.mal.y - gs.y) > 2, vilar = gs.vila >= 0 && !gs.behov.length;
   if(gs.natt && gs.hamtas && !gar){ ritaSovNatt(gs.hund, sx, sy, gs.id); return; }   // s4: sover i sin korg över natten
   let anim = gs.hopp > 0 ? 'glad' : gar ? 'walk' : gs.glad > 0 ? 'glad' : gs.skaka > 0 ? 'skaka' : gs.behov.length ? 'sitt' : vilar && T.dag?.fas === 'dag' ? 'sova' : 'idle';
-  const fi = Math.floor(C.t * (gs.hopp > 0 ? 12 : anim === 'walk' || anim === 'glad' || anim === 'skaka' ? 8 : 3) + gs.id) % (anim === 'sitt' ? 2 : 4);
+  let fi = Math.floor(C.t * (gs.hopp > 0 ? 12 : anim === 'walk' || anim === 'glad' || anim === 'skaka' ? 8 : 3) + gs.id) % (anim === 'sitt' ? 2 : 4);
+  // s6: tricket för ägaren – sitt, ge tass (tassen upp och ner) eller rulla runt (mage, rygg, sprattel, rygg, mage)
+  const tt = gs.trick ? C.t - gs.trickT : 9; if(tt < TRICK_TID && !gar && !(gs.hopp > 0)){ anim = gs.trick; fi = gs.trick === 'rulla' ? [0, 1, 2, 1, 3][Math.min(4, Math.floor(tt / TRICK_TID * 5))] : Math.floor(tt * 3) % 2; }
   if(T.val === gs.id) bild(G.ring(30), sx - 30, sy - 6);
   // a3: efter ett rum hoppar hunden två gånger på stället och viftar fort, med ett hjärta ovanför, innan den går tillbaka
   if(gs.hopp > 0){ const u = 1 - gs.hopp / HOPP, upp = Math.round(Math.abs(Math.sin(u * Math.PI * 2)) * 5) * 2, b = [14, 18, 22][D.RASER[gs.hund.ras]?.storlek ?? 1];
@@ -689,7 +695,9 @@ function kvallTick(dt){
     else if(q){ q.hamtas = true; const v = q.hund.id % 8; T.agare.push({ gid: q.id, v, x: lobbyX(DORR.x), y: DORR.y + 4, dir: 1, fas: 'in', vinka: 0 }); ljud('dorr'); d.kvallT = 1.0; } }
   for(const a of T.agare){ const q = gast(a.gid); if(!q) continue;
     if(a.fas === 'in'){ const mx = q.x - 26, my = q.y; const dx = mx - a.x, dy = my - a.y, l = Math.hypot(dx, dy), f = 140 * dt * fart; a.dir = dx < 0 ? -1 : 1;
-      if(l <= f){ a.x = mx; a.y = my; a.fas = 'mote'; a.vinka = 0.5; q.glad = 0.6; ljud('voff'); betalaHund(q); if(q.nyStam) a.vinka = 1.0; } else { a.x += dx / l * f; a.y += dy / l * f; } }
+      if(l <= f){ a.x = mx; a.y = my; a.fas = 'mote'; a.vinka = 0.5; q.glad = 0.6; ljud('voff'); const rd = betalaHund(q); if(q.nyStam) a.vinka = 1.0;
+        // s6: en stamgäst som kan tricks visar ett för ägaren (det nya om den just lärt sig ett), och ägaren väntar tills det är klart
+        const tr = tricks(q.hund); if(tr.length){ q.trick = rd.nyTrick || slump(tr); q.trickT = C.t; q.glad = 0; a.vinka = TRICK_TID + 0.2; fx({ typ: 'trick', x: q.x + 40, y: q.y - 30, txt: L(D.TRICKS[q.trick]) + '!', liv: 1.6 }); setTimeout(() => ljud('voff'), 300); } } else { a.x += dx / l * f; a.y += dy / l * f; } }
     else if(a.fas === 'mote'){ a.vinka -= dt * fart; if(a.vinka <= 0){ a.fas = 'ut'; q.mal = { x: lobbyX(DORR.x) + 10, y: DORR.y + 2 }; } }
     else if(a.fas === 'ut'){ const mx = lobbyX(DORR.x), my = DORR.y + 4; const dx = mx - a.x, dy = my - a.y, l = Math.hypot(dx, dy), f = 140 * dt * fart; a.dir = dx < 0 ? -1 : 1;
       if(l <= f){ a.klar = true; q.ute = true; } else { a.x += dx / l * f; a.y += dy / l * f; } } }
@@ -702,6 +710,7 @@ export function betalning(q){
   if(q.badad) m *= b.badad * ((S.kop.spa || S.kop.tassbo) ? 2 : 1);
   if(kladd(h)) m *= 1 + b.klad;
   m *= 1 + b.vanskap * (h.vanskap | 0);
+  m *= 1 + b.trick * tricks(h).length;   // s6: lite extra dricks för hundar som kan tricks
   if(S.kop.tassbo) m *= 2;
   return Math.round(m);
 }
@@ -714,13 +723,13 @@ function betalaHund(q){
   if(!S.raser[h.ras]) S.raser[h.ras] = {}; if(!S.raser[h.ras][h.v]){ S.raser[h.ras][h.v] = true; rad.nyRas = true; }
   const glad = q.humor >= D.HUMOR.gladGrans && !q.behov.length;
   if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; raknaUppdrag('glada'); flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
-  if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + (q.favorit ? 2 : 1); const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; P.h('vanskap_upp', { niva: ny }); if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
+  if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + (q.favorit ? 2 : 1); const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; P.h('vanskap_upp', { niva: ny }); if(D.TRICKVANSKAP.includes(ny)){ rad.nyTrick = tricks(h).slice(-1)[0]; P.h('trick', { trick: rad.nyTrick }); } if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
   // m12: dagens nya stamgäster får var sin veckodag (i morgon, i övermorgon …), så att de inte krockar
   else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1 + d.res.rader.filter((r) => r.nyStam).length) % 7; h.glada = q.favorit ? 2 : 1; h.vanskap = 1; rad.nyStam = true; P.h('ny_stamgast', { ras: h.ras, antal: stamgaster().length });
     // a11: fest för en ny stamgäst – hunden hoppar, ett hjärtmärke med gnistor stiger upp, konfetti och ett glatt skall
     q.hopp = HOPP * 1.5; q.nyStam = true; fx({ typ: 'stam', x: q.x, y: q.y, liv: 1.8 }); ljud('pling'); ljud('voff'); setTimeout(() => ljud('voff'), 220);
     for(let i = 0; i < 18; i++) T.fx.push({ typ: 'konf', x: q.x, y: wy(q.y) - 40, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 260 - 60, i, t: 0, liv: 1.6 }); }
-  d.res.rader.push(rad);
+  d.res.rader.push(rad); return rad;
 }
 function avslutaDag(){
   const d = T.dag, res = d.res, n = d.gaster.length;
@@ -1021,7 +1030,7 @@ S.sessioner++; dagen(); temaTick();
 P.startaStats(befintlig);
 M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, malText, malKlara, nivaKlar, nastaNiva, dagisNamn, uppdragVarde,
   guideStart, guideHoppa, startpaketAktivt, stationKlar, stationOppen, platser, totalPlatser, byggerNu, nastaPris, nastaTid, stamgaster, maxVanskap,
-  vanskapSumma, antalRaser, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
+  vanskapSumma, antalRaser, tricks, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
   temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
@@ -1046,4 +1055,4 @@ requestAnimationFrame(loop);
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
   cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
-  spara, notiser: () => P.notisPlan(), rastLeksak, mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };
+  spara, notiser: () => P.notisPlan(), rastLeksak, betalning: (id) => betalning(T.dag.gaster.find((q) => q.id === id)), tricks: (id) => tricks(hund(id)), mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };

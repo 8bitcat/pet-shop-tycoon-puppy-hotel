@@ -314,4 +314,9 @@ export default {
   "Loves the rubber duck": "Dol op de badeend",
   "Loves the chew bone": "Dol op het kauwbot",
   "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Elke hond heeft een lievelingsspeeltje (zie de ballon). Ligt het vrij in de speelweide, dan krijg je een extra hartje!",
+  "Sit": "Zit",
+  "Give paw": "Pootje geven",
+  "Roll over": "Rollen",
+  "Tricks: {0}": "Kunstjes: {0}",
+  "New trick: {0}!": "Nieuw kunstje: {0}!",
 };

@@ -314,4 +314,9 @@ export default {
   "Loves the rubber duck": "Rakastaa kumiankkaa",
   "Loves the chew bone": "Rakastaa purulua",
   "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Jokaisella koiralla on lempilelu (katso kupla). Jos se on vapaana leikkikentällä, saat ylimääräisen sydämen!",
+  "Sit": "Istu",
+  "Give paw": "Anna tassu",
+  "Roll over": "Pyöri",
+  "Tricks: {0}": "Temput: {0}",
+  "New trick: {0}!": "Uusi temppu: {0}!",
 };

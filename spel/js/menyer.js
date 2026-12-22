@@ -142,6 +142,8 @@ const TYPER = {
       for(const h of l) rader.push(R(104, (x, y, w) => {
         rad(x, y, w, 84, F.portratt(h), h.namn, `${rasNamn(h)} · ${L(D.VECKODAG[h.veckodag] || D.VECKODAG[0])}`, L(['Dress up', 'Klä upp']), () => oppna('garderob', { id: h.id }), { id: 'bok_' + h.id, farg: 'bla' });
         hjartRad(h.vanskap | 0, x + 62, y + 62);
+        // s6: tricken stamgästen kan, bredvid hjärtana
+        const tr = F.tricks(h); if(tr.length) text(L(['Tricks: {0}', 'Trick: {0}'], tr.map((t) => L(D.TRICKS[t])).join(', ')), x + 62 + D.STAMGAST.maxVanskap * 18 + 6, y + 75, { storlek: 12, farg: FARG.gron, max: w - 74 - D.STAMGAST.maxVanskap * 18 });
         // s3: favoritleksaken på kortet (raden under hjärtana)
         C.g.fillStyle = 'rgba(156,122,72,0.12)'; C.g.fillRect(x, y + 82, w, 20);
         const lk = G.leksak(h.leksak, 0); bild(lk, x + 62, y + 92 - lk.height); text(L(D.LEKSAKER[h.leksak] || D.LEKSAKER.boll), x + 66 + lk.width * 2, y + 96, { storlek: 12, farg: FARG.gra, max: w - 76 - lk.width * 2 }); }));
@@ -234,7 +236,7 @@ const TYPER = {
           if(pu > 0.5) bild(G.mini('stjarna'), x + 50 + nw, yy - 6); }
         text(r.namn, x + 52, yy + 16, { storlek: 14, max: w - 150 });
         // m21: «Glad» bara när hunden fick ett hjärta, annars «Nöjd»
-        text(r.nyStam ? L(['New regular!', 'Ny stamgäst!']) : r.natt ? L(['Sleeps over · pays tomorrow', 'Sover över · betalar i morgon']) : r.vanUpp ? L(['Friendship {0}', 'Vänskap {0}'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : r.glad === false ? L(['Satisfied', 'Nöjd']) : L(['Happy', 'Glad']), x + 52, yy + 32, { storlek: 11, farg: r.natt ? FARG.bla : r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
+        text(r.nyStam ? L(['New regular!', 'Ny stamgäst!']) : r.natt ? L(['Sleeps over · pays tomorrow', 'Sover över · betalar i morgon']) : r.nyTrick ? L(['New trick: {0}!', 'Nytt trick: {0}!'], L(D.TRICKS[r.nyTrick])) : r.vanUpp ? L(['Friendship {0}', 'Vänskap {0}'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : r.glad === false ? L(['Satisfied', 'Nöjd']) : L(['Happy', 'Glad']), x + 52, yy + 32, { storlek: 11, farg: r.natt ? FARG.bla : r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
         text('+' + tal(r.mynt), x + w - 4, yy + 24, { just: 'right', storlek: 15, farg: r.natt ? FARG.gra : FARG.text }); yy += RH; });
       if(rader.length > 4) { text(L(['… and {0} more dogs', '… och {0} hundar till'], rader.length - 4), x + 52, yy + 12, { storlek: 12, farg: FARG.gra }); }
       yy += 26;

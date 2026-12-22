@@ -176,6 +176,7 @@ function hundPose(anim, f){ const p = { ben: [[0, 1], [0, 1], [0, 1], [0, 1]], s
       p.ben = S.b; p.tilt = S.t; p.hop = S.h; p.ora = 'bak'; p.svA = 14; p.sw = [0.3, -0.3, 0, 0.3][k]; p.tunga = k === 2; break; }
     case 'simma': p.simma = 1; p.by = f & 1; p.sw = f & 1 ? 1 : -1; p.svA = 42; break;
     case 'sitt': p.sitt = 1; p.sw = f & 1 ? 1 : -1; break;
+    case 'tass': p.sitt = 1; p.tass = f & 1; p.sw = f & 1 ? 1 : -1; p.tunga = f & 1; p.ora = f & 1 ? 'upp' : undefined; break;   // s6: ge tass
     default: p.sw = [1, 0, -1, 0][k]; p.blink = k === 3; p.andas = k === 1 || k === 2 ? 0.4 : 0;
   }
   return p; }
@@ -240,6 +241,11 @@ function halsdukRit(P, innan, hc, hr){ let b = null;
 function rosettRit(P, x, y, R, q = 1){ const M = ['aa.aa', 'abcba', 'bb.bb'], F = { a: R[0], b: R[1], c: R[2] }; x = Math.round(x - 2.5 * q); y = Math.round(y - 1.5 * q);
   M.forEach((r, j) => { for(let i = 0; i < 5; i++) if(F[r[i]] !== undefined) P.rect(x + i * q, y + j * q, q, q, F[r[i]]); }); if(q > 1){ P.rect(x, y, q, 1, mix(R[0], 0xffffff, 0.5)); P.rect(x + 3 * q, y, q, 1, mix(R[0], 0xffffff, 0.5)); } }
 
+// svansen som ligger längs marken bakom en liggande hund (korta och raka svansar; S.k > 40 = ringlad, ritas för sig)
+function liggSvans(P, B, K, a, r, w, fl){ const S = B.sv, gy = 26; if(S.k > 40) return;
+  const l = Math.min(S.l, w * 2), t0 = [a[0] - r * 0.75, gy - 2.2], t1 = [t0[0] + l * 0.55, gy - 1.2], t2 = [t0[0] + l, gy - 1.3];
+  kap(P, t0, S.r0, t1, (S.r0 + S.r1) / 2, (ton, tf, of) => K.svans(ton, tf * 0.5, -of)); kap(P, t1, (S.r0 + S.r1) / 2, t2, S.r1, (ton, tf, of) => K.svans(ton, 0.5 + tf * 0.5, -of));
+  if(S.typ === 'tofs') oval(P, t2[0], t2[1] - 0.6, 1.9 * fl, 1.9 * fl, ton => K.L[ton]); }
 // hela hunden. Ritar i P (med kontur) och ger markskuggan [mitt-x, halv bredd] eller null
 function hundRit(P, o, anim, f){
   const B = HR[o.ras], K = hundPals(o.ras, o.v & 1, !!o.vat), fl = o.vat ? 0.7 : 1, troja = o.troja ? ramp(hex(o.troja)) : null, rb = (B.rh + B.rc) / 2;
@@ -254,15 +260,28 @@ function hundRit(P, o, anim, f){
     hc = [b[0] + B.hr * 0.55, gy - B.hr * 0.8];
     // framtassen under hakan och svansen som ligger runt kroppen
     P.rect(Math.round(hc[0] + B.hr * 0.3), gy - 1, 4, 1, K.ben(1, 9, 9, false, false)); P.px(Math.round(hc[0] + B.hr * 0.3) + 4, gy - 1, K.ben(2, 9, 9, false, false));
-    if(S.k <= 40){ const l = Math.min(S.l, w * 2), t0 = [a[0] - r * 0.75, gy - 2.2], t1 = [t0[0] + l * 0.55, gy - 1.2], t2 = [t0[0] + l, gy - 1.3];
-      kap(P, t0, S.r0, t1, (S.r0 + S.r1) / 2, (ton, tf, of) => K.svans(ton, tf * 0.5, -of)); kap(P, t1, (S.r0 + S.r1) / 2, t2, S.r1, (ton, tf, of) => K.svans(ton, 0.5 + tf * 0.5, -of));
-      if(S.typ === 'tofs') oval(P, t2[0], t2[1] - 0.6, 1.9 * fl, 1.9 * fl, ton => K.L[ton]); }
+    liggSvans(P, B, K, a, r, w, fl);
     innan = P.d.slice(); hundHuvud(P, B, K, hc, { slut: 1 }, 20, fl); skugga = [ox + 1, w + r + 3];
+  } else if(anim === 'rulla'){
+    // s6: rulla runt – på magen (0 och 3) och på rygg med tassarna i luften och en ljus mage (1 och 2, tassarna sprattlar)
+    const rygg = f === 1 || f === 2, r = rb * 0.92, w = Math.max(2.2, B.L * 0.8), ox = B.ox - 2, gy = 26, a = [ox - w, gy - r], b = [ox + w * 0.7, gy - r * 0.95], S = B.sv;
+    Bpt = (tf, of) => [a[0] + (b[0] - a[0]) * tf, gy - r - of * r * 0.9];
+    const benUpp = (far) => { if(!rygg) return; for(const [tf, bak] of [[0.12, true], [0.9, false]]){ const s0 = Bpt(tf, 0.7), st = [s0[0] - (far ? 1.2 : 0), s0[1]], sv = (f === 1 ? 1 : -1) * (bak ? 1 : -1) * (far ? -0.8 : 0.8);
+      const e = [st[0] + sv, st[1] - Math.max(2.5, B.ll * 0.8) - 1], Ll = Math.hypot(e[0] - st[0], e[1] - st[1]) || 1; ben(P, st, e, B.lw, (ton, t, of, tl) => K.ben(ton, tl, Ll, bak, far), far ? 1 : 0); } };
+    if(S.k > 40 && !rygg) hundSvans(P, B, K, [a[0] - r * 0.5, gy - r * 1.5], S.a + (f === 3 ? 20 : 0), S.k, fl, 1);
+    benUpp(true);
+    kap(P, a, r, b, r * 0.95, kroppFn);
+    if(rygg && !troja) oval(P, (a[0] + b[0]) / 2, gy - r * 1.4, w * 0.95, r * 0.42, t => K.L[Math.min(3, t)]);
+    benUpp(false);
+    hc = [b[0] + B.hr * 0.55, gy - B.hr * (rygg ? 0.72 : 0.85)];
+    if(rygg || S.k <= 40) liggSvans(P, B, K, a, r, w, fl);
+    innan = P.d.slice(); hundHuvud(P, B, K, hc, { tunga: rygg || f === 3 ? 1 : 0, ora: rygg ? 'bak' : undefined }, rygg ? -34 : 8, fl); skugga = [ox + 1, w + r + 3];
   } else {
     const p = hundPose(anim, f), cy0 = -(B.ll + rb), aY = rb * 0.45, len = -(cy0 + aY) + (p.lyft ? 1 : 0);
     let L = B.L, tilt = p.tilt || 0, bn = p.ben;
     if(p.buga) tilt = deg(Math.asin(kl(0.8 * len / (2 * L), 0, 0.72)));
-    if(p.sitt){ L *= 0.8; tilt = -deg(Math.asin(kl((len + aY - B.rh) / (2 * L), 0.1, 0.82))); bn = [[82, 0.55], [0, 0], [76, 0.55], [0, 0]]; }
+    if(p.sitt){ L *= 0.8; tilt = -deg(Math.asin(kl((len + aY - B.rh) / (2 * L), 0.1, 0.82))); bn = [[82, 0.55], [0, 0], [76, 0.55], [0, 0]];
+      if(p.tass != null) bn[1] = p.tass ? [74, 0.62] : [24, 0.86]; }   // s6: närmaste framtassen sträcks fram
     if(p.ata) tilt = 4;
     const th = rad(tilt), co = Math.cos(th), si = Math.sin(th), rot = (x, y) => [x * co - y * si, cy0 + x * si + y * co], hind = rot(-L, 0), chest = rot(L, 0);
     const lo = Math.max(2, B.lw - 1) + (B.gap > 1 ? 1 : 0), lx = [-L - B.rh * 0.3, L + B.rc * 0.25, -L - B.rh * 0.3 + lo, L + B.rc * 0.25 - lo];
@@ -316,7 +335,7 @@ function hundRit(P, o, anim, f){
     if(x1 >= 0){ const fa = f & 1; P.px(x0 - 2 - fa, 19, 0xffffff); P.px(x0 - 3 - fa, 19, VATTEN[0]); P.px(x1 + 2 + fa, 19, 0xffffff); P.px(x1 + 3 + fa, 19, VATTEN[0]); } }
   return skugga; }
 
-const HUNDFI = { idle: 4, walk: 4, glad: 4, sitt: 2, ata: 2, sova: 2, skaka: 4, leka: 4, springa: 4, simma: 2 };
+const HUNDFI = { idle: 4, walk: 4, glad: 4, sitt: 2, ata: 2, sova: 2, skaka: 4, leka: 4, springa: 4, simma: 2, tass: 2, rulla: 4 };   // tass och rulla: s6
 export const HUNDANIM = HUNDFI;
 export function hund(o){ o = o || {}; const ras = HR[o.ras] ? o.ras : 'golden', anim = HUNDFI[o.anim] ? o.anim : 'idle', n = HUNDFI[anim], fi = (((o.fi | 0) % n) + n) % n;
   return memo('hu' + [ras, o.v & 1, anim, fi, o.halsband || 0, o.rosett || 0, o.troja || 0, o.luva || 0, o.halsduk || 0, o.smutsig ? 1 : 0, o.vat ? 1 : 0, o.luft ? 1 : 0].join('|'), () => { const P = Pix(32, 26), sk = hundRit(P, Object.assign({}, o, { ras }), anim, fi), c = P.canvas(); if(!sk || o.luft) return c;   // luft: utan markskugga (hunden är i luften, skuggan ritas för sig)

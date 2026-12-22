@@ -314,4 +314,9 @@ export default {
   "Loves the rubber duck": "Le encanta el patito de goma",
   "Loves the chew bone": "Le encanta el hueso",
   "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Cada perro tiene un juguete favorito (mira su burbuja). Si está libre en el parque, ¡ganas un corazón extra!",
+  "Sit": "Sentado",
+  "Give paw": "Dar la pata",
+  "Roll over": "Rodar",
+  "Tricks: {0}": "Trucos: {0}",
+  "New trick: {0}!": "¡Truco nuevo: {0}!",
 };

@@ -34,9 +34,10 @@ rad('på gräs'); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.hund
 rad('på golvet'); { const L = [[golvet(16 * 34, 48), 0, 0]]; RASORDNING.forEach((ras, i) => { for(const v of [0, 1]) L.push([G.hund({ ras, v, anim: v ? 'sitt' : 'idle', fi: 0 }), 4 + (i * 2 + v) * 33, 14]); }); duk(16 * 34, 48, L, 'idle och sitt på G.golv'); }
 rad('i rad ×3'); { const L = []; RASORDNING.forEach((ras, i) => L.push([G.hund({ ras, v: 0, anim: 'idle', fi: 0 }), i * 30, 0])); duk(8 * 30 + 4, 26, L, 'siluetterna bredvid varandra', 3); }
 
-sek('2 · G.hund – animationerna (idle 4, walk 4, glad 4, sitt 2, ata 2, sova 2, skaka 4, leka 4, springa 4, simma 2)');
+sek('2 · G.hund – animationerna (idle 4, walk 4, glad 4, sitt 2, ata 2, sova 2, skaka 4, leka 4, springa 4, simma 2, s6: tass 2, rulla 4)');
 const AN = Object.entries(G.HUNDANIM);
 for(const ras of RASORDNING) for(const v of [0, 1]){ if(v && !['tax', 'beagle', 'husky'].includes(ras)) continue; rad(ras + ' ' + v); for(const [a, n] of AN) for(let fi = 0; fi < n; fi++) vis(G.hund({ ras, v, anim: a, fi }), a + ' ' + fi); }
+rad('s6: tricken ×4'); for(const ras of ['golden', 'tax', 'mops', 'dalmatiner']){ vis(G.hund({ ras, v: 0, anim: 'sitt', fi: 0 }), ras + ' sitt', 4); for(let fi = 0; fi < 2; fi++) vis(G.hund({ ras, v: 0, anim: 'tass', fi }), 'tass ' + fi, 4); for(let fi = 0; fi < 4; fi++) vis(G.hund({ ras, v: 0, anim: 'rulla', fi, halsband: hx('rod') }), 'rulla ' + fi, 4); }
 
 sek('3 · G.hundPorträtt (24×24) – alla raser och varianter, med kläder och okänd');
 rad(); for(const ras of RASORDNING) for(const v of [0, 1]) vis(G.hundPortratt({ ras, v }), ras + ' ' + v);

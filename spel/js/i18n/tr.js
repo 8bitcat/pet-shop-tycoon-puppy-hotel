@@ -314,4 +314,9 @@ export default {
   "Loves the rubber duck": "Lastik ördeği çok sever",
   "Loves the chew bone": "Çiğneme kemiğini çok sever",
   "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Her köpeğin favori bir oyuncağı var (balona bak). O oyuncak oyun alanında boştaysa ekstra bir kalp kazanırsın!",
+  "Sit": "Otur",
+  "Give paw": "Pati ver",
+  "Roll over": "Yuvarlan",
+  "Tricks: {0}": "Numaralar: {0}",
+  "New trick: {0}!": "Yeni numara: {0}!",
 };

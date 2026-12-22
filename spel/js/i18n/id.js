@@ -314,4 +314,9 @@ export default {
   "Loves the rubber duck": "Suka bebek karet",
   "Loves the chew bone": "Suka tulang kunyah",
   "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Setiap anjing punya mainan favorit (lihat gelembungnya). Kalau mainan itu bebas di taman main, kamu dapat hati tambahan!",
+  "Sit": "Duduk",
+  "Give paw": "Beri kaki",
+  "Roll over": "Berguling",
+  "Tricks: {0}": "Trik: {0}",
+  "New trick: {0}!": "Trik baru: {0}!",
 };

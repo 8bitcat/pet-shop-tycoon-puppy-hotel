@@ -284,3 +284,10 @@ först när Apple har godkänt 1.0.
   börjar räkningen på 2). Ett engångstips pekar på rastgården första gången en hund vill leka efter guiden. Repet är blått
   och vitt så att det inte ser ut som en rosett. Mätningen får `favoritleksak {leksak}`. De gamla texterna «rubber duck»
   och «chew bone» är borttagna ur översättningarna (de användes aldrig).
+- **s6 (tricks):** en stamgäst lär sig ett trick vid vänskap 2 och ett till vid vänskap 4 (`D.TRICKVANSKAP`). Vilka två
+  beror på hundens id (sitt, ge tass, rulla runt i tur och ordning, `D.TRICKORDNING`), så att olika hundar kan olika
+  saker. När ägaren hämtar visar hunden ett trick i 1,5 sekunder (det nya om den lärde sig det samma kväll, annars ett av
+  dem den kan) med «Sitt!» i guld bredvid sig, och ägaren väntar tills det är klart. Nya animationer i `G.hund`: `tass`
+  (sitter och lyfter framtassen) och `rulla` (magen, ryggen med tassarna i luften, magen). Varje trick ger 8 % mer betalt
+  (`BETALNING.trick`). Kortet i Hundboken visar «Trick: Sitt, Ge tass» bredvid hjärtana, och kvällsrutan säger «Nytt
+  trick: Ge tass!». Mätningen får `trick {trick}` när ett nytt trick lärs in.

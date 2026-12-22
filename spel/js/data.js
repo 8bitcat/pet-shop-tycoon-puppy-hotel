@@ -57,9 +57,14 @@ export const STATIONORDNING = ['mat', 'rast', 'bad', 'sov', 'fon', 'agility', 'p
 export const DAG = { sek: 150, oppnar: 7, stanger: 18 };
 // Humöret (0–100) sjunker långsamt medan en hund väntar på något, och stiger när ett behov fylls.
 export const HUMOR = { start: 70, vantan: 1.1, fylld: 14, gladGrans: 80 };
-export const BETALNING = { bas: 30, perBehov: 14, badad: 1.3, klad: 0.15, vanskap: 0.06 };   // mynt per hund på kvällen
+export const BETALNING = { bas: 30, perBehov: 14, badad: 1.3, klad: 0.15, vanskap: 0.06, trick: 0.08 };   // mynt per hund på kvällen (trick: per trick hunden kan, s6)
 export const GODIS = { perDag: 3, humor: 35 };   // godis gör en väntande hund glad direkt
 export const STAMGAST = { humor: 75, maxVanskap: 5 };   // humöret när ägaren hämtar som gör en ny hund till stamgäst
+// s6: tricks – vid vänskap 2 och 4 lär sig en stamgäst ett trick. Vilka två beror på hunden (id), så att olika hundar
+// kan olika saker. Tricket visas när ägaren hämtar och ger lite extra dricks (BETALNING.trick per trick).
+export const TRICKS = { sitt: ['Sit', 'Sitt'], tass: ['Give paw', 'Ge tass'], rulla: ['Roll over', 'Rulla runt'] };
+export const TRICKORDNING = ['sitt', 'tass', 'rulla'];
+export const TRICKVANSKAP = [2, 4];
 // s4: övernattning – en eller två nöjda stamgäster sover kvar i sovrummet. Ägaren betalar dagens pris + tillägg nästa
 // morgon (riktigt datum), högst en natt i taget.
 export const NATT = { max: 2, tillagg: 0.5 };

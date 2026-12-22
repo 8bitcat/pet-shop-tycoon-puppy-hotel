@@ -192,6 +192,30 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.evaluate(() => { window.SPEL.S().natt = null; window.SPEL.T.ko.length = 0; window.SPEL.T.tipsNu = null; }); await p.waitForTimeout(400);
     await tryck(/^navHundar$/, 600); await bild('leksak-hundboken'); await stang(); }
 
+  // ---- s6: tricks – en stamgäst med vänskap 4 kan två tricks och visar ett för ägaren, en annan lär sig sitt första ----
+  { const t0 = await p.evaluate(() => { const s = window.SPEL.S(); window.SPEL._sov = s.st.sov; delete s.st.sov; s.natt = null; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.oppnaDagen();
+      const g = window.SPEL.T.dag.gaster; g.forEach((q, i) => { const h = q.hund; h.stamgast = i < 2; if(h.veckodag < 0) h.veckodag = 1; q.behov = []; q.humor = 95; });
+      Object.assign(g[0].hund, { vanskap: 4, glada: 10 }); Object.assign(g[1].hund, { vanskap: 1, glada: 2 });
+      const h0 = g[0].hund, b1 = window.SPEL.betalning(g[0].id); h0.stamgast = false; const b0 = window.SPEL.betalning(g[0].id); h0.stamgast = true;
+      return { t0: window.SPEL.tricks(g[0].hund.id), t1: window.SPEL.tricks(g[1].hund.id), kvot: b1 / b0, id1: g[1].hund.id, namn1: g[1].hund.namn }; });
+    console.log('tricks:', JSON.stringify(t0));
+    if(t0.t0.length !== 2 || t0.t1.length !== 0) fel.push('fel antal tricks: ' + JSON.stringify(t0));
+    if(Math.abs(t0.kvot - 1.16) > 0.02) fel.push('tricken gav inte extra dricks: ' + t0.kvot);
+    await p.evaluate(() => window.SPEL.startaKvall()); let sett = [], bildad = false;
+    for(let i = 0; i < 160 && (await S()).fas === 'kvall'; i++){
+      const v = await p.evaluate(() => (window.SPEL.T.dag?.gaster || []).filter((q) => q.trick && window.SPEL.C.t - q.trickT < 1.5).map((q) => q.hund.namn + ':' + q.trick));
+      for(const x of v) if(!sett.includes(x)) sett.push(x);
+      if(v.length && !bildad){ await p.waitForTimeout(250); await bild('trick-visas'); bildad = true; } else await p.waitForTimeout(150); }
+    await p.waitForTimeout(600); await bild('trick-kvallsrutan');
+    const r = await p.evaluate((id) => ({ rader: (window.SPEL.C.modal?.rader || []).filter((x) => x.nyTrick).map((x) => x.namn + ':' + x.nyTrick), t1: window.SPEL.tricks(id) }), t0.id1);
+    console.log('tricken visades:', sett.join(', '), '· nytt trick:', r.rader.join(', '));
+    if(sett.length < 2) fel.push('tricken visades inte för ägaren: ' + JSON.stringify(sett));
+    if(r.t1.length !== 1 || !r.rader.includes(t0.namn1 + ':' + r.t1[0])) fel.push('stamgästen lärde sig inget nytt trick: ' + JSON.stringify(r));
+    if(!sett.includes(t0.namn1 + ':' + r.t1[0])) fel.push('det nya tricket var inte det som visades: ' + JSON.stringify(sett));
+    if((await S()).modal === 'kvall') await tryck(/^kvallHamta$/, 1300); await stang();
+    await p.evaluate(() => { const s = window.SPEL.S(); s.st.sov = window.SPEL._sov; s.natt = null; window.SPEL.T.ko.length = 0; window.SPEL.T.tipsNu = null; }); await p.waitForTimeout(400);
+    await tryck(/^navHundar$/, 600); await bild('trick-hundboken'); await stang(); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;
