@@ -374,3 +374,10 @@ först när Apple har godkänt 1.0.
   6) `asc-app.mjs skicka`. Topplistor och prestationer granskas första gången tillsammans med appversionen.
   Läget 22 dec kl. 19.45: 2 topplistor och 10 prestationer i ASC (PREPARE_FOR_SUBMISSION), 15 språk var, 150 av 150
   prestationsbilder COMPLETE (`koll` exit 0). GAME_CENTER påslagen på App ID:t 17.16, efter att bygge 2 blev VALID.
+
+**Byggen under granskningen av 1.0 (22 dec):** 1.0 står WAITING_FOR_REVIEW med bygge 1 och rörs inte.
+- Bygge 3 (job-000432): VALID, IN_BETA_TESTING, Carl INSTALLED. Innehåller 49 av 54 förslag (allt utom s5, p5, p7, p8).
+- Bygge 4 (job-000434): Game Center (s5) och notisen för kvällspromenaden (s10), bara för TestFlight.
+- Väntar på att 1.0 godkänns: självuppdateringen 1.0.1 (`tools/slapp.mjs`), 1.0.1 med Game Center som nytt bygge och inskick,
+  julkorgen (p7) och säsongspasset (p8) som nya köp, PPO och framhävda köp (p5), Kakburkens nya beskrivning, och
+  julveckans In-App Event (s2).
