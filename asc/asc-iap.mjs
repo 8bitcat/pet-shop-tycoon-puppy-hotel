@@ -1,6 +1,6 @@
 // Pet Shop Tycoon: Puppy Hotel köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
 // Hospital Tycoon 2026-12-21. Köpen = spelets butik (spel/js/plattform.js PRODUKTER), betalplanen i KONCEPT.md
-// och grundreglerna G1–G7: ett köp ≤ $0.99 (Morotspåsen) och ett ≥ $19.99 (Mästargården), inga slumplådor. Nyckelfilen läses bara här för att signera anropen –
+// och grundreglerna G1–G7: ett köp ≤ $0.99 (Godispåsen) och ett ≥ $19.99 (Tassbo allt-i-ett), inga slumplådor. Nyckelfilen läses bara här för att signera anropen –
 // den skrivs aldrig ut. Verktyget skickar aldrig in något (köpen följer med 1.0 i samma reviewSubmission: node asc/asc-app.mjs skicka).
 //   node asc/asc-iap.mjs lista            vad som finns: produkter, språk, pris, länder, bild
 //   node asc/asc-iap.mjs allt             skapa det som saknas: produkter, språk, pris, länder, bild, Review Notes
@@ -16,7 +16,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6850639732';   // Pet Shop Tycoon: Puppy Hotel
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 1206×2622 (tools/storebilder.cjs iap)
-const REVIEW = 'Finish the short tutorial (or skip it), then tap "Shop" in the bottom bar. All six purchases are listed there: Master Ranch Pack, Saga the Fjord Horse, Show Wardrobe, Rider Pack, Hay Loft and Bag of Carrots. Purchase buttons are hidden during the very first session; open the game a second time to see them. Each purchase is delivered at once (coins at the top, Saga moves into a stall, wardrobe colours under Show → Dress up, extra stalls on the farm). The non-consumables come back with "Restore purchases" (in the Shop and in the Menu). Nothing has to be bought: coins come from training, shows and riding lessons.';
+const REVIEW = 'Finish the short tutorial (or skip it), then tap "Shop" in the bottom bar. All seven purchases are listed there: Tassbo All-in-One, The Dog Carer, Spa Wing, The Wardrobe, Puppy Basket, Biscuit Jar and Bag of Treats. Purchase buttons are hidden during the very first session; open the game a second time to see them. Each purchase is delivered at once (coins at the top, the Dog Carer appears in the lobby and sends hungry and playful dogs on her own, the grooming table and pool are built at once, all clothes appear under Wardrobe). The non-consumables come back with "Restore purchases" (in the Shop and in the Menu). Nothing has to be bought: every dog pays in the evening and every station can be built with coins.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -43,12 +43,13 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 const PFX = 'io.eightbitcat.petshoptycoonpuppyhotel.';
 // { sku: PFX + '<nyckel>', typ: 'CONSUMABLE' | 'NON_CONSUMABLE', usd: 0.99, loc: { 'en-US': [namn ≤ 30, beskrivning ≤ 45], sv: [...] } }
 const PRODUKTER = [
-  { sku: PFX + 'morotspase', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Bag of Carrots', '1,500 coins and 10 extra carrots'], sv: ['Morotspåse', '1 500 mynt och 10 extra morötter'] } },
-  { sku: PFX + 'ryttarpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Rider Pack', '3,000 coins, saddle pad, extra stall'], sv: ['Ryttarpaket', '3 000 mynt, schabrak och en extra box'] } },
-  { sku: PFX + 'hoskulle', typ: 'CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Hay Loft', '5,000 coins'], sv: ['Höskulle', '5 000 mynt'] } },
-  { sku: PFX + 'saga', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Saga the Fjord Horse', 'A unique silver dun fjord horse'], sv: ['Fjordhästen Saga', 'En unik fjordhäst i silverblack'] } },
-  { sku: PFX + 'garderob', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['Show Wardrobe', 'All 12 colours for tack and rider'], sv: ['Tävlingsgarderob', 'Alla 12 färger till häst och ryttare'] } },
-  { sku: PFX + 'mastargard', typ: 'NON_CONSUMABLE', usd: 19.99, loc: { 'en-US': ['Master Ranch Pack', 'Coins, Saga, wardrobe and two stalls'], sv: ['Mästargården', 'Mynt, Saga, garderob och två boxar'] } },
+  { sku: PFX + 'godis', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Bag of Treats', '1,500 coins and 10 treats'], sv: ['Godispåsen', '1 500 mynt och 10 godisbitar'] } },
+  { sku: PFX + 'valpkorg', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Puppy Basket', '2,000 coins, a bed and a pink collar'], sv: ['Valpkorgen', '2 000 mynt, sovplats och rosa halsband'] } },
+  { sku: PFX + 'kakburk', typ: 'CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Biscuit Jar', '5,000 coins'], sv: ['Kakburken', '5 000 mynt'] } },
+  { sku: PFX + 'garderob', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['The Wardrobe', 'All 30 bows, collars and sweaters'], sv: ['Garderoben', 'Alla 30 rosetter, halsband och tröjor'] } },
+  { sku: PFX + 'skotare', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['The Dog Carer', 'A helper who feeds and plays'], sv: ['Hundskötaren', 'En medhjälpare som matar och leker'] } },
+  { sku: PFX + 'spa', typ: 'NON_CONSUMABLE', usd: 5.99, loc: { 'en-US': ['Spa Wing', 'Grooming table, pool, double bath pay'], sv: ['Spa-avdelningen', 'Trimbord, pool och dubbelt för bad'] } },
+  { sku: PFX + 'tassbo', typ: 'NON_CONSUMABLE', usd: 19.99, loc: { 'en-US': ['Tassbo All-in-One', 'Carer, spa, wardrobe, coins, 2× pay'], sv: ['Tassbo allt-i-ett', 'Skötare, spa, garderob, mynt, 2× betalt'] } },
 ];
 // övriga språk: app/iap-<ASC-språk>.json { "<nyckel>": [namn, beskrivning] } (skrivs av spelsessionen med översättningarna)
 const IAPDIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'app');

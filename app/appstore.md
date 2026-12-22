@@ -1,60 +1,58 @@
-# Horse Stable: Pixel Ranch – den svenska App Store-sidan (sv)
+# Pet Shop Tycoon: Puppy Hotel – den svenska App Store-sidan (sv)
 
 Läses av `node asc/asc-app.mjs` (kodblocken under varje fet rubrik). Den engelska sidan är `app/appstore-en.md`.
 Inget prisord (gratis, free …) någonstans i texterna (APPLE-FEL.md).
 
 **Name** (max 30)
 ```
-Horse Stable: Pixel Ranch
+Pet Shop Tycoon: Puppy Hotel
 ```
 
 **Subtitle** (max 30)
 ```
-Sköt, rid och föd upp ponnyer
+Mata, bada och lek med valpar
 ```
 
 **Promotional Text** (max 170)
 ```
-Ta över ett litet stall med ponnyn Kanel. Ge hö, borsta och mocka, hoppa på träningsbanan, vinn rosetter på tävlingar och bygg ut två boxar till Mästargården.
+Öppna ett hunddagis i ett gammalt stall. Dra hundarna till matskålen, rastgården och badkaret, gör dem glada och bygg ut Tassbo till stadens finaste hundhotell.
 ```
 
 **Description** (max 4,000)
 ```
-Mormors gamla stall har två boxar, en lerig hage och en kanelbrun ponny som heter Kanel. Ta över tömmarna och bygg ut det, box för box, till den finaste gården i dalen.
+Det gamla stallet står tomt, men varje morgon knackar det på dörren: en hungrig tax, en golden som vill leka och en mops som har rullat sig i leran. Välkommen till Tassbo, ditt eget hunddagis.
 
-SKÖT OM DINA HÄSTAR
-Gå in i boxen och sköt om hästen själv. Fyll krubban med hö, ge en krispig morot, fyll på vattenhinken, borsta bort leran ur pälsen och mocka med grepen. En mätt, ren och glad häst gnäggar när du kommer in – och hoppar bättre.
+DRA HUNDEN DIT DEN VILL
+Varje hund visar vad den behöver i en liten bubbla. Dra den till matskålarna, rastgården eller badkaret – eller tryck på hunden och sedan på stationen. Hunden äter, jagar bollen eller får ett skumbad och skakar av sig vattnet. Ju fortare den får hjälp, desto gladare blir den.
 
-HOPPA PÅ BANAN
-Rid ut på träningsbanan och tryck i rätt ögonblick för att hoppa över kryss, oxrar, murar och vattengravar. Perfekta avsprång ger stjärnor för fart, hopp och lydnad, och hästen blir bättre för varje runda.
+GLADA HUNDAR BLIR STAMGÄSTER
+På kvällen kommer ägarna och hämtar sina hundar. Glada hundar ger mer betalt och lite dricks. En hund som går hem glad blir stamgäst och kommer tillbaka på sin egen veckodag – Bella på tisdagar, Otto på fredagar. Ju fler glada besök, desto starkare vänskap.
 
-VINN ROSETTER PÅ TÄVLINGAR
-Ställ upp i klasser från ponnyklassen till Grand Prix mot andra ryttare. Blå, röda och gula rosetter fyller rosettväggen, och varje lördag och söndag har Helgcupen en egen bana och en regnbågsrosett.
+BYGG UT DAGISET
+Fler matskålar, fler korgar i sovrummet och fler platser i rastgården låter fler hundar komma samtidigt. Varje nivå öppnar nya stationer:
+• Matskålar, rastgård och badkar
+• Sovrum med hundkorgar
+• Trimbord med föning och rosett
+• Agilitybana med tunnel och hinder
+• Hundpool och veterinärhörna
 
-FÖD UPP FÖL OCH FYLL PÄLSBOKEN
-Bygg fölstallet, välj två hästar och ett föl föds i en pälsfärg från föräldrarna – eller en helt ny. Fölen växer upp på riktigt i hagen. Fux, brun, skimmel, palomino, black, isabell, skäck, tigrerad och den sällsynta rödskimmeln: kan du fylla hela pälsboken?
+ÅTTA RASER ATT LÄRA KÄNNA
+Tax, mops, golden retriever, beagle, västgötaspets, pudel, dalmatiner och husky, i två färger var. Fyll hundboken med alla sexton.
 
-TIO NIVÅER FRÅN TVÅ BOXAR TILL MÄSTARGÅRDEN
-Varje nivå öppnar nya boxar, nya byggnader och nya raser:
-• Ponnyer, fjordhästar, araber, kallblod och varmblod
-• Sadelkammare, betesmark, ridhus och fölstall
-• Hästbassäng och tävlingsarena
-• Upp till åtta boxar i två stallbyggnader
+KLÄ UPP STAMGÄSTERNA
+Rosetter, halsband och tröjor i tio färger. Vänskapen med stamgästerna låser upp nya färger, och en uppklädd hund betalar lite mer.
 
-KLÄ UPP TILL TÄVLINGEN
-Schabrak, hjälmar, flätor och benlindor i tolv färger. Vinn rosetter för att låsa upp nya färger. En häst i full färgsättning får en liten bonus på tävlingen.
+TIO NIVÅER FRÅN GAMLA STALLET TILL TASSBO GRAND
+Varje nivå har tre mål: ta hand om fler hundar, få hjärtan, bygg nya stationer och vinn stamgäster. En gåva väntar varje dag och det kommer nya uppdrag varje morgon. Korta pass, en hand, stående läge. Lägg till kompisar med en sexsiffrig kod och se vems dagis som växer fortast.
 
-EN LUGN PLATS ATT KOMMA TILLBAKA TILL
-Glada hästar går ridlektioner medan du är borta, en gåva väntar varje dag och det kommer nya uppdrag varje morgon. Korta pass, en hand, stående läge. Lägg till kompisar med en sexsiffrig kod och se vem som vinner flest rosetter.
+Handritad pixelgrafik, ukulele och gitarr, och ett glatt voff när en hund blir nöjd.
 
-Handritad pixelgrafik, akustisk gitarr och fiol i stallet, och lite bluegrass när du rider.
-
-Ingen reklam, inga slumplådor och ingen spårning. Alla tio nivåerna går att nå utan att betala. Valfria köp: Mästargården, Fjordhästen Saga, Tävlingsgarderob, Ryttarpaket, Höskulle och Morotspåse.
+Ingen reklam, inga slumplådor och ingen spårning. Alla tio nivåerna går att nå utan att betala. Valfria köp: Tassbo allt-i-ett, Hundskötaren, Spa-avdelningen, Garderoben, Valpkorgen, Kakburken och Godispåsen.
 
 Finns på 15 språk.
 ```
 
 **Keywords** (max 100)
 ```
-häst,hästar,ridning,ponny,stall,hästspel,hoppning,gård,föl,djur,mysig,simulator,tävling,ridskola
+hund,hundar,valp,hunddagis,djur,husdjur,hundspel,mysig,simulator,bad,trimning,tycoon,dagis,kennel
 ```
