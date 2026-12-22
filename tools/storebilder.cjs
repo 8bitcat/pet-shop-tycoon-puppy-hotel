@@ -2,8 +2,9 @@
 //   node tools/storebilder.cjs [en|sv|de…|alla]   → app/store/skarmbilder/<spelspråk>/iphone69-N.png (1320×2868)
 //   node tools/storebilder.cjs iap                → app/store/iap/granskning.jpg (butiken med köpen, 1206×2622)
 // Bara 6,9" behövs: Apple skalar ner till 6,5" (UIDeviceFamily [1], ingen iPad).
-// Gården byggs upp med spelets egna funktioner (nivå 6, sex hästar, föl, byggnader) innan bilderna tas.
-// Bilderna: 1 gården med stallet och hagen (kärnmomentet), 2 skötseln i boxen, 3 hoppet på banan, 4 pälsboken, 5 garderoben.
+// Dagiset byggs upp med spelets egna funktioner (nivå 6, stationer, stamgäster med kläder) innan bilderna tas.
+// Bilderna: 1 dagiset mitt på dagen med en hund på väg (kärnmomentet), 2 badet och stationerna, 3 kvällen när ägarna
+// hämtar, 4 hundboken, 5 garderoben.
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('D:/Qisy/QISYFrontend/QISYFrontend-1/node_modules/playwright');
 const ROT = path.resolve(__dirname, '..'), SPEL = path.join(ROT, 'spel');
@@ -16,42 +17,39 @@ setTimeout(() => { console.error('tidsgräns'); process.exit(2); }, 1500000);
 
 // rubrikerna (K27), en per bild och språk
 const RUBRIK = {
-  en: ['Run your own horse ranch', 'Feed, brush and muck out', 'Jump the course, win rosettes', 'Breed foals in rare colours', 'Dress up for the show'],
-  sv: ['Driv din egen hästgård', 'Ge hö, borsta och mocka', 'Hoppa banan, vinn rosetter', 'Föd upp föl i sällsynta färger', 'Klä upp till tävlingen'],
-  de: ['Führe deinen eigenen Pferdehof', 'Füttern, putzen, ausmisten', 'Spring den Parcours, hol Schleifen', 'Züchte Fohlen in seltenen Farben', 'Mach dich schick fürs Turnier'],
-  fr: ['Dirige ton propre ranch', 'Nourris, brosse et cure le box', 'Saute le parcours, gagne des flots', 'Fais naître des poulains rares', 'Fais-toi belle pour le concours'],
-  es: ['Dirige tu propio rancho', 'Da heno, cepilla y limpia', 'Salta el recorrido, gana escarapelas', 'Cría potros de colores raros', 'Ponte elegante para el concurso'],
-  it: ['Gestisci il tuo ranch di cavalli', 'Dai il fieno, striglia e pulisci', 'Salta il percorso, vinci coccarde', 'Alleva puledri dai colori rari', 'Fatti bella per la gara'],
-  pt: ['Cuide do seu próprio rancho', 'Dê feno, escove e limpe a baia', 'Salte o percurso e ganhe rosetas', 'Crie potros de cores raras', 'Arrume-se para a competição'],
-  nl: ['Run je eigen paardenranch', 'Hooi geven, borstelen, uitmesten', 'Spring het parcours, win rozetten', 'Fok veulens in zeldzame kleuren', 'Kleed je mooi aan voor de wedstrijd'],
-  da: ['Driv din egen hestegård', 'Giv hø, strigl og muk ud', 'Spring banen, vind rosetter', 'Opdræt føl i sjældne farver', 'Klæd dig fint på til stævnet'],
-  nb: ['Driv din egen hestegård', 'Gi høy, børst og møkk ut', 'Hopp banen, vinn rosetter', 'Avl føll i sjeldne farger', 'Pynt deg til stevnet'],
-  fi: ['Pyöritä omaa hevostilaa', 'Ruoki, harjaa ja siivoa karsina', 'Hyppää rata, voita ruusukkeita', 'Kasvata varsoja harvinaisissa väreissä', 'Pukeudu hienosti kisoihin'],
-  pl: ['Prowadź własne ranczo koni', 'Karm, czesz i sprzątaj boks', 'Skacz przez przeszkody, zdobywaj rozety', 'Hoduj źrebaki w rzadkich maściach', 'Wystrój się na zawody'],
-  tr: ['Kendi at çiftliğini yönet', 'Saman ver, tımarla, ahırı temizle', 'Parkuru atla, rozet kazan', 'Nadir renklerde tay yetiştir', 'Yarışma için şıklaş'],
-  id: ['Kelola peternakan kudamu sendiri', 'Beri jerami, sikat, bersihkan kandang', 'Lompati rintangan, menangkan roset', 'Ternakkan anak kuda warna langka', 'Tampil keren untuk lomba'],
-  ms: ['Uruskan ladang kuda anda sendiri', 'Beri jerami, berus dan bersihkan', 'Lompat halangan, menang roset', 'Biakkan anak kuda warna jarang', 'Bergaya untuk pertandingan'],
+  en: ['Run your own dog daycare', 'Feed, bathe and play', 'Happy dogs come back', 'Eight breeds to meet', 'Dress up your regulars'],
+  sv: ['Driv ditt eget hunddagis', 'Mata, bada och lek', 'Glada hundar kommer tillbaka', 'Åtta raser att lära känna', 'Klä upp stamgästerna'],
+  de: ['Führe deine eigene Hundetagesstätte', 'Füttern, baden und spielen', 'Glückliche Hunde kommen wieder', 'Acht Rassen kennenlernen', 'Style deine Stammgäste'],
+  fr: ['Dirige ta propre garderie canine', 'Nourris, baigne et joue', 'Les chiens heureux reviennent', 'Huit races à découvrir', 'Habille tes habitués'],
+  es: ['Dirige tu propia guardería canina', 'Alimenta, baña y juega', 'Los perros felices vuelven', 'Ocho razas por conocer', 'Viste a tus clientes fijos'],
+  it: ['Gestisci il tuo asilo per cani', 'Nutri, lava e gioca', 'I cani felici tornano', 'Otto razze da conoscere', 'Vesti i tuoi clienti fissi'],
+  pt: ['Cuide da sua creche de cães', 'Alimente, dê banho e brinque', 'Cães felizes voltam', 'Oito raças para conhecer', 'Vista seus clientes fiéis'],
+  nl: ['Run je eigen hondenopvang', 'Voeren, wassen en spelen', 'Blije honden komen terug', 'Acht rassen om te leren kennen', 'Kleed je vaste gasten aan'],
+  da: ['Driv din egen hundepasning', 'Fodr, bad og leg', 'Glade hunde kommer igen', 'Otte racer at lære at kende', 'Klæd stamgæsterne ud'],
+  nb: ['Driv din egen hundebarnehage', 'Mat, bad og lek', 'Glade hunder kommer tilbake', 'Åtte raser å bli kjent med', 'Kle opp stamgjestene'],
+  fi: ['Pyöritä omaa koirapäiväkotia', 'Ruoki, kylvetä ja leiki', 'Iloiset koirat palaavat', 'Kahdeksan rotua tutustuttavaksi', 'Pue vakioasiakkaasi'],
+  pl: ['Prowadź własne przedszkole dla psów', 'Karm, kąp i baw się', 'Szczęśliwe psy wracają', 'Osiem ras do poznania', 'Przebierz stałych gości'],
+  tr: ['Kendi köpek kreşini yönet', 'Besle, yıka ve oyna', 'Mutlu köpekler geri gelir', 'Tanışacak sekiz ırk', 'Müdavimlerini giydir'],
+  id: ['Kelola penitipan anjingmu sendiri', 'Beri makan, mandikan, bermain', 'Anjing bahagia kembali lagi', 'Delapan ras untuk dikenal', 'Dandani pelanggan setiamu'],
+  ms: ['Uruskan taska anjing anda sendiri', 'Beri makan, mandi dan bermain', 'Anjing gembira datang semula', 'Lapan baka untuk dikenali', 'Hias pelanggan tetap anda'],
 };
 
-// bygger en gård på nivå 6 med spelets egna funktioner (i sidan)
-async function byggGard(pg) {
+// bygger ett dagis på nivå 6 med spelets egna funktioner (i sidan)
+async function byggDagis(pg) {
   await pg.evaluate(async () => {
     const sp = await import('./js/spel.js'), SP = window.SPEL, S = SP.S();
-    S.guide = { steg: 6, klar: true }; S.introKlar = true; S.startpaket.visad = 1; S.sessioner = 30;
+    S.guide = { steg: 6, klar: true }; S.introKlar = true; S.startpaket.visad = 1; S.sessioner = 30; S.tips = { oppna: 1, stam: 1 };
     for (let i = 0; i < 5; i++) { S.mynt = 1e7; SP.nastaNiva(true); SP.C.modal = null; }
-    S.boxar = 6; for (const id of ['sadel', 'bete', 'ridhus', 'folstall']) S.bygg[id] = { klar: Date.now() - 1000 };
-    S.bygg.bassang = { klar: Date.now() + 3 * 3600e3 };
-    const k = S.hastar[0]; k.ut = { schabrak: 'rod', flator: 'gul', lindor: 'bla' }; k.rosetter = 7;
-    for (const [ras, pals] of [['fjord', 'black'], ['arab', 'skimmel'], ['ponny', 'palomino'], ['kallblod', 'skack'], ['arab', 'tigrerad']]) { const h = sp.nyHast({ ras, pals }); h.behov = { mat: 70 + (h.id * 7) % 30, ren: 60 + (h.id * 11) % 40, glad: 75 }; h.rosetter = h.id % 4; }
-    sp.nyHast({ ras: 'ponny', pals: 'isabell', fol: true, vuxen: Date.now() + 9 * 3600e3 });
-    for (const p of ['fux', 'brun', 'svart', 'skimmel', 'palomino', 'black', 'skack', 'tigrerad', 'isabell']) S.pals[p] = true;
-    for (const f of ['rod', 'bla', 'gron', 'gul', 'lila', 'rosa', 'turkos']) S.farger[f] = true;
-    S.rosetter = { tot: 23, bla: 11, rod: 7, gul: 4, regnbage: 1 }; for (const h of S.hastar) h.t = Date.now();
-    k.behov = { mat: 92, ren: 55, glad: 88 }; k.smuts = [1, 0, 1, 0, 1, 0, 0, 1];
-    S.mynt = 18450; S.gava.senast = ''; SP.spara();
+    for (const [id, n] of [['mat', 3], ['rast', 2], ['bad', 2], ['sov', 3], ['fon', 1], ['agility', 1], ['pool', 1]]) S.st[id] = { n };
+    S.bygger = {};
+    const klad = [['rosa', 'rod', null], [null, 'gul', 'bla'], ['bla', null, 'rod'], ['gron', 'lila', null], ['rod', 'rosa', 'gron'], [null, 'bla', null]];
+    [['Bella', 'tax', 0], ['Otto', 'golden', 0], ['Kasper', 'mops', 1], ['Molly', 'beagle', 0], ['Sixten', 'vallhund', 1], ['Luna', 'pudel', 0]].forEach(([namn, ras, v], i) => {
+      const h = sp.nyHund({ namn, ras, v }); h.stamgast = true; h.veckodag = (new Date().getDay() + i) % 7; h.vanskap = 5 - (i % 4); h.glada = 10;
+      const [ha, ro, tr] = klad[i]; h.klad = { halsband: ha, rosett: ro, troja: tr }; });
+    for (const r of ['tax', 'mops', 'golden', 'beagle', 'vallhund', 'pudel']) S.raser[r] = { 0: true, 1: r !== 'pudel' };
+    S.hjartan = 412; S.betyg = 4.6; S.tot.hundar = 96; S.mynt = 18450; S.gava.senast = ''; SP.spara();
   });
 }
-
 const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(SPEL) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); }
   s.writeHead(200, { 'Content-Type': TYP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); }).listen(0, '127.0.0.1', async () => {
   const port = srv.address().port, fel = [];
@@ -67,7 +65,7 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
     const ev = (f, a) => pg.evaluate(f, a);
     const stang = () => ev(() => { window.SPEL.C.modal = null; });
     const tryck = async (re) => { const k = (await ev(() => window.SPEL.kn())).filter((k) => re.test(k.id || '')).pop(); if (!k) { fel.push(`${lang}: ingen tryckyta ${re}`); return; } await pg.mouse.click(k.x + k.w / 2, k.y + k.h / 2); await pg.waitForTimeout(600); };
-    await pg.waitForTimeout(1200); await byggGard(pg); await stang(); await pg.waitForTimeout(400);
+    await pg.waitForTimeout(1200); await byggDagis(pg); await stang(); await pg.waitForTimeout(400);
     if (IAP) {
       const mapp = path.join(ROT, 'app', 'store', 'iap'); fs.mkdirSync(mapp, { recursive: true });
       await tryck(/^navButik$/); await pg.waitForTimeout(600); await ev(() => { window.SPEL.C.toast.length = 0; }); await pg.waitForTimeout(80);
@@ -77,26 +75,32 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
     const mapp = path.join(ROT, 'app', 'store', 'skarmbilder', lang); fs.mkdirSync(mapp, { recursive: true });
     for (const f of fs.readdirSync(mapp)) if (f.startsWith('iphone69-')) fs.unlinkSync(path.join(mapp, f));
     const raa = []; const bild = async (vanta) => { await pg.waitForTimeout(vanta); await ev(() => { window.SPEL.C.toast.length = 0; }); await pg.waitForTimeout(60); raa.push(await pg.screenshot()); };
-    await pg.waitForTimeout(6000); await stang();                                    // hästarna strövar ut i hagen
-    await bild(200);                                                                 // 1 gården
-    await tryck(/^box0$/); await pg.waitForTimeout(500); await tryck(/^verk_borste$/);           // 2 borsta Kanel
-    { const k = (await ev(() => window.SPEL.kn())).find((q) => q.id === 'hastStor'); if (k) { await pg.mouse.move(k.x + k.w * 0.3, k.y + k.h * 0.45); await pg.mouse.down(); await pg.mouse.move(k.x + k.w * 0.55, k.y + k.h * 0.5, { steps: 8 }); await bild(150); await pg.mouse.up(); } else await bild(200); }
-    await tryck(/^tillbaka$/); await pg.waitForTimeout(400);
-    // 3 hoppet: hoppa i rätt ögonblick och ta bilden mitt i luften
-    await ev(() => { const S = window.SPEL.S(); for (const h of S.hastar) h.behov = { mat: 100, ren: 100, glad: 100 }; window.SPEL.startLopp('tav', null, 'b'); });
-    await ev(() => new Promise((klar) => { const T = window.SPEL.T; let n = 0; const steg = () => { const L = T.lopp; if (!L) return klar(); const o = L.hinder.find((q) => !q.res);
-      if (o && !L.hopp && L.start <= 0 && o.x - L.x <= L.v * L.J / 2 + 4) { window.SPEL.hoppa(); n++; }
-      if (L.hopp && n >= 2 && L.hopp.t > L.J * 0.45) return klar(); requestAnimationFrame(steg); }; requestAnimationFrame(steg); }));
-    await bild(0);
-    await ev(() => { window.SPEL.C.modal = null; const C = window.SPEL.C; window.SPEL.T.lopp = null; C.scen = 'gard'; }); await pg.waitForTimeout(400);
-    await ev(() => window.SPEL.oppna('palsbok')); await bild(500); await stang();                     // 4 pälsboken
-    await ev(() => window.SPEL.oppna('garderob', { id: 1 })); await bild(500); await stang();           // 5 garderoben
+    // 1 dagiset mitt på dagen: alla hundar inne, några på stationerna, en dras till badkaret
+    await ev(() => { const SP = window.SPEL; SP.oppnaDagen(); const d = SP.T.dag; for (const q of d.gaster) q.kommer = 0;
+      // behoven väljs så att bilden visar många stationer
+      const beh = [['bad'], ['mat'], ['lek'], ['sov'], ['bad', 'fon'], ['spring'], ['mat'], ['sim'], ['lek']];
+      d.gaster.forEach((q, i) => { q.behov = beh[i % beh.length].slice(); q.antal = q.behov.length; q.humor = 62 + (i * 13) % 35; }); });
+    await pg.waitForTimeout(2500);
+    await ev(() => { const SP = window.SPEL, d = SP.T.dag; d.gaster.slice(1, 6).forEach((q) => SP.skicka(q.id, { mat: 'mat', lek: 'rast', sov: 'sov', spring: 'agility', sim: 'pool' }[q.behov[0]] || 'mat')); });
+    await pg.waitForTimeout(1800);
+    { const g = await ev(() => window.SPEL.gaster()), k = await ev(() => window.SPEL.kn()), q = g.find((x) => x.inne && !x.st && x.behov[0] === 'bad');
+      const a = q && k.find((x) => x.id === 'hund_' + q.namn), st = k.find((x) => x.id === 'st_bad');
+      if (a && st) { await pg.mouse.move(a.x + a.w / 2, a.y + a.h / 2); await pg.mouse.down(); await pg.mouse.move((a.x + st.x + st.w / 2) / 2 + 20, (a.y + st.y + st.h / 2) / 2, { steps: 10 }); await bild(150); await pg.mouse.up(); } else await bild(200); }
+    // 2 badet och stationerna: skrolla så att badkaret, sovrummet och poolen syns
+    await ev(() => { const SP = window.SPEL, d = SP.T.dag; for (const q of d.gaster) if (!q.st && q.behov[0] === 'bad') SP.skicka(q.id, 'bad'); SP.cam.y = 150; });
+    await pg.waitForTimeout(1600); await bild(0);
+    // 3 kvällen: ägarna hämtar och mynten flyger
+    await ev(() => { const SP = window.SPEL; SP.cam.y = 0; for (const q of SP.T.dag.gaster) { q.behov = []; q.humor = 90; } SP.startaKvall(); });
+    await pg.waitForTimeout(3400); await bild(0);
+    await ev(() => { window.SPEL.T.dag = null; window.SPEL.C.modal = null; }); await pg.waitForTimeout(300);
+    await ev(() => window.SPEL.oppna('hundbok', { flik: 'raser' })); await bild(500); await stang();     // 4 hundboken
+    await ev(() => window.SPEL.oppna('garderob', { del: 'rosett' })); await bild(500); await stang();   // 5 garderoben
     // rubriken ovanför bilden: spelbilden förminskas till 84 % och ramas in i spelets färger
     const rub = RUBRIK[lang] || RUBRIK.en;
     const sida = await br.newPage({ viewport: { width: VP.w, height: VP.h }, deviceScaleFactor: 3 });
     for (let i = 0; i < raa.length; i++) {
       await sida.setContent(`<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Pix;src:url(${font})}
-        html,body{margin:0;width:${VP.w}px;height:${VP.h}px;background:#7fae4e;overflow:hidden}
+        html,body{margin:0;width:${VP.w}px;height:${VP.h}px;background:#c98a5a;overflow:hidden}
         .r{position:absolute;left:0;right:0;top:34px;height:104px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;
           font:28px/1.15 Pix,monospace;color:#fff8ec;text-shadow:2px 2px 0 #2a1c1e}
         img{position:absolute;left:${Math.round(VP.w * 0.08)}px;top:152px;width:${Math.round(VP.w * 0.84)}px;border:4px solid #2a1c1e;border-radius:18px;image-rendering:pixelated}
