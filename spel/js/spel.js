@@ -324,6 +324,8 @@ function ritaDagis(dt){
     if(f.typ === 'mynt'){ bild(G.smaMynt(Math.floor(f.t * 10) % 4), f.x - 22, yy - 12); text('+' + tal(f.v), f.x - 4, yy, { storlek: 16, farg: FARG.guld, skugga: FARG.mork }); }
     if(f.typ === 'puff'){ const c = G.puff(Math.min(3, Math.floor(f.t * 6))); bild(c, f.x - c.width, wy(f.y) - c.height * 2); }
     if(f.typ === 'hjartaUpp'){ bild(G.hjartaLiten(), f.x - 7, wy(f.y) - f.t * 50); }
+    if(f.typ === 'stam'){ const hy = wy(f.y) - 92 - Math.min(1, f.t / 0.3) * 14, pop = f.t < 0.12 ? 0 : 1;   // a11: hjärtmärket över den nya stamgästen
+      if(pop){ ikon('hjarta', f.x - 16, hy); for(let i = 0; i < 4; i++){ const v = f.t * 4 + i * Math.PI / 2; bild(G.mini('stjarna'), f.x - 9 + Math.round(Math.cos(v) * 15) * 2, hy + 7 + Math.round(Math.sin(v) * 11) * 2); } } else bild(G.mini('hjarta'), f.x - 9, hy + 8); }
     g.globalAlpha = 1; }
   // kvällsljus
   const ka = kvallAndel(); if(ka > 0){ g.fillStyle = `rgba(240,150,80,${(0.14 * ka).toFixed(3)})`; g.fillRect(0, t0, C.W, t1 - t0); }
@@ -642,7 +644,7 @@ function kvallTick(dt){
     if(q){ q.hamtas = true; const v = q.hund.id % 8; T.agare.push({ gid: q.id, v, x: lobbyX(DORR.x), y: DORR.y + 4, dir: 1, fas: 'in', vinka: 0 }); ljud('dorr'); d.kvallT = 1.0; } }
   for(const a of T.agare){ const q = gast(a.gid); if(!q) continue;
     if(a.fas === 'in'){ const mx = q.x - 26, my = q.y; const dx = mx - a.x, dy = my - a.y, l = Math.hypot(dx, dy), f = 140 * dt * fart; a.dir = dx < 0 ? -1 : 1;
-      if(l <= f){ a.x = mx; a.y = my; a.fas = 'mote'; a.vinka = 0.5; q.glad = 0.6; ljud('voff'); betalaHund(q); } else { a.x += dx / l * f; a.y += dy / l * f; } }
+      if(l <= f){ a.x = mx; a.y = my; a.fas = 'mote'; a.vinka = 0.5; q.glad = 0.6; ljud('voff'); betalaHund(q); if(q.nyStam) a.vinka = 1.0; } else { a.x += dx / l * f; a.y += dy / l * f; } }
     else if(a.fas === 'mote'){ a.vinka -= dt * fart; if(a.vinka <= 0){ a.fas = 'ut'; q.mal = { x: lobbyX(DORR.x) + 10, y: DORR.y + 2 }; } }
     else if(a.fas === 'ut'){ const mx = lobbyX(DORR.x), my = DORR.y + 4; const dx = mx - a.x, dy = my - a.y, l = Math.hypot(dx, dy), f = 140 * dt * fart; a.dir = dx < 0 ? -1 : 1;
       if(l <= f){ a.klar = true; q.ute = true; } else { a.x += dx / l * f; a.y += dy / l * f; } } }
@@ -667,7 +669,10 @@ function betalaHund(q){
   if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; raknaUppdrag('glada'); flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
   if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + 1; const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; P.h('vanskap_upp', { niva: ny }); if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
   // m12: dagens nya stamgäster får var sin veckodag (i morgon, i övermorgon …), så att de inte krockar
-  else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1 + d.res.rader.filter((r) => r.nyStam).length) % 7; h.glada = 1; h.vanskap = 1; rad.nyStam = true; P.h('ny_stamgast', { ras: h.ras, antal: stamgaster().length }); }
+  else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1 + d.res.rader.filter((r) => r.nyStam).length) % 7; h.glada = 1; h.vanskap = 1; rad.nyStam = true; P.h('ny_stamgast', { ras: h.ras, antal: stamgaster().length });
+    // a11: fest för en ny stamgäst – hunden hoppar, ett hjärtmärke med gnistor stiger upp, konfetti och ett glatt skall
+    q.hopp = HOPP * 1.5; q.nyStam = true; fx({ typ: 'stam', x: q.x, y: q.y, liv: 1.8 }); ljud('pling'); ljud('voff'); setTimeout(() => ljud('voff'), 220);
+    for(let i = 0; i < 18; i++) T.fx.push({ typ: 'konf', x: q.x, y: wy(q.y) - 40, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 260 - 60, i, t: 0, liv: 1.6 }); }
   d.res.rader.push(rad);
 }
 function avslutaDag(){

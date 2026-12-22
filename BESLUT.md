@@ -243,3 +243,7 @@ först när Apple har godkänt 1.0.
 - **a10 (dörren och kvällsljuset):** när dagen öppnas slås dörren upp i två bilder (`G.dorr('glipa')` och `'halv'`,
   bladen 8 och 5 bildpunkter breda och snett sedda, 0,1 s var) innan den står öppen. På kvällen tonas kvällshimlen i
   dörren in samtidigt som det orange ljuset och klockan (a7), på 1 s. Bilderna finns i proof-arket (avsnitt 7).
+- **a11 (fest för ny stamgäst):** när ägaren hämtar en hund som blir stamgäst hoppar hunden 0,9 s (a3:s hopp), ett
+  hjärtmärke (ikonen, 16 bildpunkter) stiger upp över den med fyra gnistor som snurrar, 18 bitar konfetti flyger och den
+  skäller glatt två gånger med ett pling. Ägaren väntar 1 s i stället för 0,5 s innan de går. I kvällsrutan ligger en
+  guldplatta som pulserar bakom den nya stamgästens namn, med en gnista i hörnet. Ingen ny text.

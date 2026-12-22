@@ -226,6 +226,9 @@ const TYPER = {
       if(m.perfekt){ text(L(['A perfect day! Every dog went home happy.', 'En perfekt dag! Alla hundar gick hem glada.']), x + w / 2, y + 52, { just: 'center', storlek: 13, farg: FARG.gron, max: w }); if(!m.fest){ m.fest = true; F.fest(C.W / 2, y + 20); } }
       let yy = y + (m.perfekt ? 74 : 54);
       rader.slice(0, 4).forEach((r) => { const h = F.hund(r.hund); if(h) bild(F.portratt(h), x, yy - 6);
+        // a11: en ny stamgästs namn glöder (en guldplatta som pulserar, med en gnista i hörnet)
+        if(r.nyStam){ const nw = Math.min(w - 150, bredd(r.namn, 14)), pu = (Math.sin(C.t * 5) + 1) / 2; C.g.fillStyle = `rgba(246,208,80,${(0.25 + 0.35 * pu).toFixed(2)})`; C.g.fillRect(x + 48, yy + 1, Math.round((nw + 10) / 2) * 2, 20);
+          if(pu > 0.5) bild(G.mini('stjarna'), x + 50 + nw, yy - 6); }
         text(r.namn, x + 52, yy + 16, { storlek: 14, max: w - 150 });
         // m21: «Glad» bara när hunden fick ett hjärta, annars «Nöjd»
         text(r.nyStam ? L(['New regular!', 'Ny stamgäst!']) : r.vanUpp ? L(['Friendship {0}', 'Vänskap {0}'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : r.glad === false ? L(['Satisfied', 'Nöjd']) : L(['Happy', 'Glad']), x + 52, yy + 32, { storlek: 11, farg: r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
