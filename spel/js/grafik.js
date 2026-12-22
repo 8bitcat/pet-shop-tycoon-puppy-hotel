@@ -835,6 +835,8 @@ const IK = {
     P.rect(3, 3, 10, 2, ROD[1]); P.rect(3, 3, 10, 1, ROD[0]); P.rect(7, 2, 2, 1, ROD[2]); P.px(5, 6, 0xffffff); },
   kop_godis: P => { for(let j = 0; j < 9; j++) P.rect(3, 6 + j, 10, 1, j === 0 ? PAPPER[1] : j > 6 ? PAPPER[3] : PAPPER[2]); P.rect(3, 6, 1, 9, PAPPER[1]); P.rect(12, 6, 1, 9, PAPPER[4]); P.rect(5, 9, 6, 4, 0xfff8ec); karta(P, 5, 10, ['T.TT.T', 'TTTTTT']);
     for(const [x, c] of [[4, 0], [7, 1], [10, 0]]){ P.rect(x, 4 - c, 3, 2 + c, 0xe0a860); P.px(x, 4 - c, 0xf4c888); P.px(x + 2, 5, 0xb87c3c); } },
+  // s5: Game Center-knappen i Menyn (en pokal)
+  pokal: P => karta(P, 0, 0, ['................', '...YGGGGGGGGg...', '.GgYGGGGGGGGgGg.', 'G..YGGGGGGGGg..g', 'G..YGGGGGGGGg..g', '.G.YGGGGGGGGg.g.', '..gYYGGGGGGggg..', '....YGGGGGGg....', '.....YGGGGg.....', '......YGgg......', '.......Gg.......', '.......Gg.......', '.....UTTTTt.....', '....UTTTTTTt....', '....tttttttt....', '................']),
   // ---------- s2: julveckan ----------
   julklapp: P => { bx(P, 2, 7, 12, 8, R3(GRON)); bx(P, 1, 5, 14, 3, R3(GRON)); P.rect(7, 5, 2, 10, ROD[1]); P.rect(7, 5, 1, 10, ROD[0]); P.rect(8, 8, 1, 7, ROD[2]);
     karta(P, 3, 1, ['.RR....RR.', 'RPRr..RPRr', '.RRRrrRRr.', '...rRRr...']); for(const [x, y] of [[3, 9], [11, 11], [4, 13], [12, 8]]) P.px(x, y, 0xfff8ec); },

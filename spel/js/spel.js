@@ -631,7 +631,8 @@ function avslutaDag(){
   res.betyg = Math.round(Math.max(1, Math.min(5, snitt / 20)) * 10) / 10; S.betyg = res.betyg;
   res.perfekt = d.gaster.every((q) => !q.behov.length && q.humor >= D.HUMOR.gladGrans);
   if(res.perfekt){ res.betyg = 5; S.betyg = 5; }   // u6: en perfekt dag är fem stjärnor, också i betyget överst
-  if(res.perfekt){ S.tot.perfekt++; T.glad = 'perfekt'; }
+  if(res.perfekt){ S.tot.perfekt++; T.glad = 'perfekt';
+    const v = P.gcVecka(); if(S.pv?.v !== v) S.pv = { v, n: 0 }; S.pv.n++; }   // s5: perfekta dagar den här veckan (Game Center-topplistan)
   else if(res.betyg >= 4.5) T.glad = 'glad_dag';
   if(!S.forstaVinst && res.betyg >= 3.5){ S.forstaVinst = true; P.h('forsta_vinst'); }
   S.tot.dagar++; P.h('dag_klar', { dag: S.dag, betyg: res.betyg, mynt: res.mynt, n });
@@ -931,6 +932,15 @@ P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, s
   return { stam: st ? st.namn : null, n: antalGaster(), bygg: b ? { namn: L(D.STATIONER[b[0]].namn), t: b[1].klar } : null }; },
   serverInfo: () => ({ stjarnor: S.niva + 1, svit: S.gava.svit | 0, idag: S.du?.st.hundar | 0 }), oppnad: () => {} });
 P.startaUppdatering();
+// s5 (1.0.1): Game Center – tyst inloggning när guiden och notisfrågan är klara, sedan topplistor och prestationer ur
+// sparfilen. Id:na (utan puppyhotel.) står i app/gamecenter.json. Gör ingenting på webben eller i 1.0 (inget plugin).
+P.startaGC(() => ({
+  redo: S.guide.klar && C.modal?.typ !== 'notis' && !T.ko.some((k) => k.typ === 'notis'),
+  mal: { forsta_dagen: [S.tot.dagar, 1], forsta_stamgasten: [stamgaster().length, 1], forsta_perfekta: [S.tot.perfekt, 1], perfekt_10: [S.tot.perfekt, 10],
+    hundar_100: [S.tot.hundar, 100], bad_100: [S.tot.bad, 100], hundhotellet: [S.niva + 1, 5], hundboken: [antalRaser(), D.RASORDNING.length],
+    vanner_5: [S.hundar.filter((h) => h.stamgast && (h.vanskap | 0) >= 5).length, 5], tassbo_grand: [S.niva + 1, D.NIVAER.length] },
+  lb: { hundar: S.tot.hundar, perfekt_vecka: S.pv?.v === P.gcVecka() ? S.pv.n : 0 },
+}));
 if(!S.guide.klar) guideStart(); else kollaTillbaka(bortaSedan);
 // p2: kommer appen tillbaka efter minst 30 min i bakgrunden räknas det som ett nytt speltillfälle (sessioner, egna rutor, erbjudandeknappen)
 function aterkomst(sedan){

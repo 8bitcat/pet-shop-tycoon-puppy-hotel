@@ -305,5 +305,8 @@ export default {
   "Next goal: {0} for {1} coins.": "Volgend doel: {0} voor {1} munten.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Meteen 30.000 munten, plus de Spa-vleugel en De Hondenoppas.",
   "Saves time": "Bespaart tijd",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Eenmalige aankopen, behalve de Koekjespot en de Zak snoepjes, die je vaker kunt kopen. Elk onderdeel kun je ook met munten bouwen."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Eenmalige aankopen, behalve de Koekjespot en de Zak snoepjes, die je vaker kunt kopen. Elk onderdeel kun je ook met munten bouwen.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Ranglijsten en prestaties",
+  "Sign in to Game Center in the iPhone settings.": "Log in bij Game Center in de iPhone-instellingen."
 };

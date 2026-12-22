@@ -305,5 +305,8 @@ export default {
   "Next goal: {0} for {1} coins.": "Seuraava tavoite: {0}, {1} kolikkoa.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 kolikkoa heti, sekä Kylpyläsiipi ja Koirahoitaja.",
   "Saves time": "Säästää aikaa",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Kertaostoksia, paitsi Keksipurkki ja Herkkupussi, jotka voi ostaa monta kertaa. Jokaisen pisteen voi rakentaa myös kolikoilla."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Kertaostoksia, paitsi Keksipurkki ja Herkkupussi, jotka voi ostaa monta kertaa. Jokaisen pisteen voi rakentaa myös kolikoilla.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Tulostaulut ja saavutukset",
+  "Sign in to Game Center in the iPhone settings.": "Kirjaudu Game Centeriin iPhonen asetuksissa."
 };

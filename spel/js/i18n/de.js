@@ -305,5 +305,8 @@ export default {
   "Next goal: {0} for {1} coins.": "Nächstes Ziel: {0} für {1} Münzen.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "Sofort 30.000 Münzen, dazu der Spa-Flügel und die Hundebetreuerin.",
   "Saves time": "Spart Zeit",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Einmalkäufe, außer Keksdose und Leckerli-Beutel, die du öfter kaufen kannst. Jede Station kann auch mit Münzen gebaut werden."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Einmalkäufe, außer Keksdose und Leckerli-Beutel, die du öfter kaufen kannst. Jede Station kann auch mit Münzen gebaut werden.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Bestenlisten und Erfolge",
+  "Sign in to Game Center in the iPhone settings.": "Melde dich in den iPhone-Einstellungen bei Game Center an."
 };

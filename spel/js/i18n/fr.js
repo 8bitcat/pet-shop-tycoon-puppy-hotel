@@ -305,5 +305,8 @@ export default {
   "Next goal: {0} for {1} coins.": "Prochain objectif : {0} pour {1} pièces.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 pièces tout de suite, plus l'Aile Spa et La Gardienne.",
   "Saves time": "Gain de temps",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Achats uniques, sauf le Pot à Biscuits et le Sac de Friandises, que tu peux racheter. Chaque poste peut aussi se construire avec des pièces."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Achats uniques, sauf le Pot à Biscuits et le Sac de Friandises, que tu peux racheter. Chaque poste peut aussi se construire avec des pièces.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Classements et succès",
+  "Sign in to Game Center in the iPhone settings.": "Connecte-toi à Game Center dans les réglages de l'iPhone."
 };

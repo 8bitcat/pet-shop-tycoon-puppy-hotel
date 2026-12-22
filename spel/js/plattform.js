@@ -232,3 +232,77 @@ export function startaUppdatering(){
   setTimeout(leta, 3000);
   document.addEventListener('visibilitychange', () => { if(!document.hidden) leta(); });
 }
+
+// ---------- Game Center (s5, 1.0.1, grundregel 12) ----------
+// Eget GameKit-plugin (ios-linux/mall/GameCenterPlugin.swift, jsName GameCenter, från Eat a Brainrot). Topplistorna och
+// prestationerna skapas i App Store Connect med asc/asc-gamecenter.mjs ur app/gamecenter.json – samma id:n som här
+// (puppyhotel.<id>). Byt aldrig ett id.
+//   • Tyst inloggning först när guiden och notisfrågan är klara. Spelet väntar aldrig på Game Center: utan plugin,
+//     inloggning eller nät händer ingenting, och inget här kastar.
+//   • En vakt var 5:e sekund: en prestation skickas när procenten ökat, en topplista när värdet blivit bättre.
+//   • Knappen «Game Center» i Menyn syns bara när pluginet finns (appen från 1.0.1). På webben gör allt ingenting.
+//   ?testgc=1   låtsasplugin (proven): anropen hamnar i window.__gcLogg
+const GC_PFX = 'puppyhotel.', GCK = 'puppyhotel.gc';
+// topplistan perfekt_vecka börjar om måndag 00:00 svensk tid (app/gamecenter.json recurring.start = 2026-12-27T23:00:00Z)
+export const GC_VECKA0 = Date.UTC(2026, 11, 27, 23);
+export const gcVecka = (t = Date.now()) => Math.floor((t - GC_VECKA0) / (7 * DAG));
+function testGC(){
+  const logg = window.__gcLogg = [], ok = (n) => async (a) => { logg.push([n, a || {}]); return n === 'signIn' ? { inloggad: true } : { ok: true }; };
+  return { signIn: ok('signIn'), show: ok('show'), submitScore: ok('submitScore'), reportAchievement: ok('reportAchievement') };
+}
+const GCP = () => {
+  try {
+    if(window.__gcTest) return window.__gcTest;
+    if(Q.has('testgc')) return (window.__gcTest = testGC());
+    if(!native() || window.Capacitor.isPluginAvailable?.('GameCenter') === false) return null;
+    return window.Capacitor.Plugins?.GameCenter || null;
+  } catch { return null; }
+};
+export const harGC = () => !!GCP();
+const GL = (() => { try { return JSON.parse(localStorage.getItem(GCK) || '{}') || {}; } catch { return {}; } })();
+GL.ach = GL.ach || {}; GL.lb = GL.lb || {};
+const sparaGL = () => { try { localStorage.setItem(GCK, JSON.stringify(GL)); } catch { /* fullt */ } };
+let gcInne = false, gcUpptagen = false, gcForsok = 0, gcVila = 0, gcLage = () => null;
+// varje anrop till pluginet har en tidsgräns och blir null vid fel
+const gcAnrop = (f, ms = 8000) => new Promise((res) => { const t = setTimeout(() => res(null), ms);
+  try { Promise.resolve(f()).then((v) => { clearTimeout(t); res(v); }, () => { clearTimeout(t); res(null); }); } catch { clearTimeout(t); res(null); } });
+async function gcLoggaIn(){ const g = GCP(); if(!g?.signIn) return; gcForsok = Date.now(); gcInne = !!(await gcAnrop(() => g.signIn(), 10000))?.inloggad; }
+// lage() → { redo, mal: { id: [värde, mål] }, lb: { id: värde } }
+export async function gcTick(){
+  const g = GCP(); if(!g || gcUpptagen || Date.now() < gcVila) return;
+  let s = null; try { s = gcLage(); } catch { return; }
+  if(!s?.redo) return;
+  gcUpptagen = true;
+  try {
+    if(!gcInne){ if(Date.now() - gcForsok < 5 * 60e3) return; await gcLoggaIn(); if(!gcInne) return; }
+    for(const [id, [v, mal]] of Object.entries(s.mal || {})){
+      const p = Math.max(0, Math.min(100, Math.floor(100 * (Number(v) || 0) / mal)));
+      if(!(p > (GL.ach[id] | 0))) continue;
+      const r = await gcAnrop(() => g.reportAchievement({ id: GC_PFX + id, percent: p }));
+      if(!r?.ok){ gcVila = Date.now() + 60e3; return; }   // nät borta eller utloggad: vänta en minut
+      GL.ach[id] = p; sparaGL();
+    }
+    for(const [id, v0] of Object.entries(s.lb || {})){
+      const v = Math.floor(Number(v0) || 0), nyckel = id === 'perfekt_vecka' ? id + ':' + gcVecka() : id;
+      if(v < 1 || !(v > (GL.lb[nyckel] | 0)) || (id === 'perfekt_vecka' && gcVecka() < 0)) continue;
+      const r = await gcAnrop(() => g.submitScore({ leaderboardId: GC_PFX + id, score: v }));
+      if(!r?.ok){ gcVila = Date.now() + 60e3; return; }
+      for(const k of Object.keys(GL.lb)) if(k.startsWith(id + ':') && k !== nyckel) delete GL.lb[k];   // förra veckan
+      GL.lb[nyckel] = v; sparaGL();
+    }
+  } catch { /* Game Center får aldrig stoppa spelet */ } finally { gcUpptagen = false; }
+}
+// knappen i Menyn: Game Center-panelen, eller Apples inloggningsruta om spelaren inte är inloggad.
+// → false om inget gick att visa (då säger menyn var man loggar in)
+export async function visaGC(){
+  const g = GCP(); if(!g?.show) return false;
+  const r = await gcAnrop(() => g.show(), 4000);
+  setTimeout(() => { gcForsok = 0; gcVila = 0; gcLoggaIn().then(gcTick).catch(() => {}); }, 4000);   // spelaren kan ha loggat in i Apples ruta
+  return !!r?.ok;
+}
+export function startaGC(lage){
+  gcLage = lage;
+  if(!GCP()) return;
+  setInterval(() => { gcTick().catch(() => {}); }, 5000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && !gcInne){ gcForsok = 0; gcTick().catch(() => {}); } });
+}

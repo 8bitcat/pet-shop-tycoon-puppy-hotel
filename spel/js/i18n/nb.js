@@ -305,5 +305,8 @@ export default {
   "Next goal: {0} for {1} coins.": "Neste mål: {0} for {1} mynter.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30 000 mynter med en gang, pluss Spa-fløyen og Hundepasseren.",
   "Saves time": "Sparer tid",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Engangskjøp, unntatt Kjeksboksen og Godbitposen, som kan kjøpes flere ganger. Alle stasjoner kan også bygges med mynter."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Engangskjøp, unntatt Kjeksboksen og Godbitposen, som kan kjøpes flere ganger. Alle stasjoner kan også bygges med mynter.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Topplister og prestasjoner",
+  "Sign in to Game Center in the iPhone settings.": "Logg inn i Game Center under Innstillinger på iPhone."
 };

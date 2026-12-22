@@ -433,6 +433,9 @@ const TYPER = {
     r2('menyGuide', 'guide', L(['Show the guide again', 'Visa guiden igen']), '', () => { ljud('klick'); C.modal = null; F.guideStart(); });
     r2('menyMal', 'stjarna', L(['Goals and the 10 levels', 'Målen och de 10 nivåerna']), '', () => { ljud('klick'); oppna('mal'); });
     r2('menyKompisar', 'kompisar', L(['Friends', 'Kompisar']), '', () => { ljud('klick'); oppna('kompisar'); });
+    // s5: Game Center (bara i appen från 1.0.1, när pluginet finns)
+    if(P.harGC()) r2('menyGC', 'pokal', L(['Game Center', 'Game Center']), L(['Leaderboards and achievements', 'Topplistor och prestationer']), async () => { ljud('klick');
+      if(!(await P.visaGC())) toast(L(['Sign in to Game Center in the iPhone settings.', 'Logga in i Game Center under Inställningar på iPhone.']), 'pokal'); });
     r2('menyFler', 'fler', L(['More games from 8bitcat', 'Fler spel från 8bitcat']), '', () => { ljud('klick'); oppna('fler'); });
     r2('menyDela', 'dela', L(['Share the game', 'Dela spelet']), '', () => { ljud('klick'); P.dela(); });
     r2('menyBetyg', 'betyg', L(['Rate the game', 'Betygsätt spelet']), '', () => { ljud('klick'); P.betygKnapp(); });

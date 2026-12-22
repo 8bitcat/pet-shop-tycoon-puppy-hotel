@@ -305,5 +305,8 @@ export default {
   "Next goal: {0} for {1} coins.": "Próxima meta: {0} por {1} moedas.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 moedas na hora, mais a Ala Spa e O Cuidador de Cães.",
   "Saves time": "Economiza tempo",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Compras únicas, exceto o Pote e o Saco de Petiscos, que você pode comprar de novo. Toda estação também pode ser construída com moedas."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Compras únicas, exceto o Pote e o Saco de Petiscos, que você pode comprar de novo. Toda estação também pode ser construída com moedas.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Placares e conquistas",
+  "Sign in to Game Center in the iPhone settings.": "Entre no Game Center nos ajustes do iPhone."
 };

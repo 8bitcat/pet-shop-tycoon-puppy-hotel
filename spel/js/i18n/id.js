@@ -305,5 +305,8 @@ export default {
   "Next goal: {0} for {1} coins.": "Target berikutnya: {0} seharga {1} koin.",
   "30,000 coins right away, plus the Spa Wing and the Dog Carer.": "30.000 koin langsung, plus Sayap Spa dan Si Perawat Anjing.",
   "Saves time": "Hemat waktu",
-  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Pembelian sekali bayar, kecuali Toples Biskuit dan Kantong Camilan yang bisa dibeli lagi. Setiap pos juga bisa dibangun dengan koin."
+  "One-time purchases, except the Biscuit Jar and the Bag of Treats, which you can buy again. Every station can also be built with coins.": "Pembelian sekali bayar, kecuali Toples Biskuit dan Kantong Camilan yang bisa dibeli lagi. Setiap pos juga bisa dibangun dengan koin.",
+  "Game Center": "Game Center",
+  "Leaderboards and achievements": "Papan peringkat dan pencapaian",
+  "Sign in to Game Center in the iPhone settings.": "Masuk ke Game Center di pengaturan iPhone."
 };
