@@ -86,8 +86,11 @@ function rad(x, y, w, h, ik, rubrik, under, knappText, fn, o = {}){
   if(o.bakgrund !== false){ C.g.fillStyle = o.markerad ? 'rgba(246,208,80,0.28)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(x, y + 2, w, h - 4); }
   if(typeof ik === 'string') ikon(ik, x + 6, y + h / 2 - 16); else if(ik) bild(ik, x + 4, y + h / 2 - ik.height);
   const kw = knappText ? Math.max(84, Math.min(150, bredd(knappText, 14) + (o.knappIkon ? 56 : 24))) : 0, tx = x + (ik ? (typeof ik === 'string' ? 46 : ik.width * 2 + 12) : 10);
-  text(rubrik, tx, y + (under ? h / 2 - 3 : h / 2 + 6), { storlek: 16, max: x + w - tx - kw - 8, farg: o.av ? FARG.gra : FARG.text });
-  if(under) text(under, tx, y + h / 2 + 15, { storlek: 13, farg: o.underFarg || FARG.gra, max: x + w - tx - kw - 8 });
+  // o.bryt: en lång underrad bryts på två rader i stället för att klippas (u6, u7)
+  const um = x + w - tx - kw - 8, ur = under && o.bryt ? radbryt(under, um, 13).slice(0, 2) : null, tva = !!(ur && ur.length > 1);
+  text(rubrik, tx, y + (under ? h / 2 - 3 - (tva ? 8 : 0) : h / 2 + 6), { storlek: 16, max: um, farg: o.av ? FARG.gra : FARG.text });
+  if(tva) ur.forEach((r, i) => text(r, tx, y + h / 2 + 8 + i * 14, { storlek: 13, farg: o.underFarg || FARG.gra, max: um }));
+  else if(under) text(under, tx, y + h / 2 + 15, { storlek: 13, farg: o.underFarg || FARG.gra, max: um });
   const bock = knappText === '✓';
   if(knappText) knapp(o.id ? o.id + '_k' : 'radk', x + w - kw, y + h / 2 - 21, kw, 42, bock ? '' : knappText, fn, { farg: o.farg || 'gron', av: o.knappAv, storlek: 14, ikon: bock ? 'ok' : o.knappIkon });
   else if(o.id) kn(o.id, x, y + 2, w, h - 4, fn || (() => {}));
@@ -178,27 +181,29 @@ const TYPER = {
   kvall(m){
     const s = S(), rader = m.rader || [], dt = C.t - (m.t0 || C.t);
     const visaErbjud = m.erbjud && F.startpaketAktivt(), visaSkotare = !visaErbjud && m.vantade3 && kopTillat() && !F.harSkotare();
-    const hh = 300 + Math.min(4, rader.length) * 30 + (visaSkotare || visaErbjud ? 64 : 0) + (m.perfekt ? 22 : 0);
+    // u6: raderna är 50 höga så att porträtten (48) inte ligger över varandra, och höjden räknas exakt (inget tomt papper)
+    const RH = 50, hh = 244 + Math.min(4, rader.length) * RH + (visaSkotare || visaErbjud ? 64 : 0) + (m.perfekt ? 20 : 0);
     if(m.dricks == null) m.dricks = Math.max(10, Math.round(m.mynt * 0.08 * Math.max(0.5, (m.betyg || 3) - 2)));
     ruta(L(['Day {0} done!', 'Dag {0} klar!'], m.dag), 'kvall', (x, y, w) => {
       // K17/K18: stjärnorna tänds en i taget, sedan listan
-      const st = Math.round(m.betyg || 0);
+      const st = m.perfekt ? 5 : Math.round(m.betyg || 0);   // u6: en perfekt dag ger fem stjärnor
       for(let i = 0; i < 5; i++){ const tand = dt > 0.2 + i * 0.18 && i < st; if(dt > 0.2 + i * 0.18 && !m['lj' + i] && i < st){ m['lj' + i] = true; ljud('pling'); }
         C.g.globalAlpha = tand ? 1 : 0.25; ikon('stjarna', x + w / 2 - 90 + i * 38, y); C.g.globalAlpha = 1; }
       if(m.perfekt){ text(L(['A perfect day! Every dog went home happy.', 'En perfekt dag! Alla hundar gick hem glada.']), x + w / 2, y + 52, { just: 'center', storlek: 13, farg: FARG.gron, max: w }); if(!m.fest){ m.fest = true; F.fest(C.W / 2, y + 20); } }
       let yy = y + (m.perfekt ? 74 : 54);
       rader.slice(0, 4).forEach((r) => { const h = F.hund(r.hund); if(h) bild(F.portratt(h), x, yy - 6);
-        text(r.namn, x + 52, yy + 14, { storlek: 14, max: w - 150 });
-        text(r.nyStam ? L(['New regular!', 'Ny stamgäst!']) : r.vanUpp ? L(['Friendship {0}', 'Vänskap {0}'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : L(['Happy', 'Glad']), x + 52, yy + 28, { storlek: 11, farg: r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
-        text('+' + tal(r.mynt), x + w - 4, yy + 20, { just: 'right', storlek: 15 }); yy += 30; });
+        text(r.namn, x + 52, yy + 16, { storlek: 14, max: w - 150 });
+        // m21: «Glad» bara när hunden fick ett hjärta, annars «Nöjd»
+        text(r.nyStam ? L(['New regular!', 'Ny stamgäst!']) : r.vanUpp ? L(['Friendship {0}', 'Vänskap {0}'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : r.glad === false ? L(['Satisfied', 'Nöjd']) : L(['Happy', 'Glad']), x + 52, yy + 32, { storlek: 11, farg: r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
+        text('+' + tal(r.mynt), x + w - 4, yy + 24, { just: 'right', storlek: 15 }); yy += RH; });
       if(rader.length > 4) { text(L(['… and {0} more dogs', '… och {0} hundar till'], rader.length - 4), x + 52, yy + 12, { storlek: 12, farg: FARG.gra }); }
       yy += 26;
       ikon('mynt', x, yy - 4); text(L(['Paid today: {0}', 'Betalt i dag: {0}'], tal(m.mynt)), x + 40, yy + 18, { storlek: 16 });
       ikon('hjarta', x + w / 2 + 20, yy - 4); text('+' + tal(m.hjartan), x + w / 2 + 60, yy + 18, { storlek: 16 });
       yy += 40;
       // K23: startpaketet en gång efter en bra dag, i resultatet och inte som egen ruta på startskärmen
-      if(visaErbjud){ rad(x, yy, w, 60, 'kop_valpkorg', L(D.KOP.valpkorg.namn), L(['Thank-you offer · {0}', 'Tackerbjudande · {0}'], tid((S().startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)), P.prisText('valpkorg'), () => kopa('valpkorg', 'kvall'), { id: 'kvallErbjud', farg: 'gul', markerad: true }); yy += 64; }
-      if(visaSkotare){ rad(x, yy, w, 60, 'kop_skotare', L(D.KOP.skotare.namn), L(['Three dogs waited at once today.', 'Tre hundar väntade samtidigt i dag.']), P.prisText('skotare'), () => { P.h('erbjudande_visat', { kop: 'skotare', fran: 'kvall' }); kopa('skotare', 'kvall'); }, { id: 'kvallSkotare', farg: 'gul', markerad: true }); yy += 64; }
+      if(visaErbjud){ rad(x, yy, w, 60, 'kop_valpkorg', L(D.KOP.valpkorg.namn), L(['Thank-you offer · {0}', 'Tackerbjudande · {0}'], tid((S().startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)), P.prisText('valpkorg'), () => kopa('valpkorg', 'kvall'), { id: 'kvallErbjud', farg: 'gul', markerad: true, bryt: true }); yy += 64; }
+      if(visaSkotare){ rad(x, yy, w, 60, 'kop_skotare', L(D.KOP.skotare.namn), L(['Three dogs waited at once today.', 'Tre hundar väntade samtidigt i dag.']), P.prisText('skotare'), () => { P.h('erbjudande_visat', { kop: 'skotare', fran: 'kvall' }); kopa('skotare', 'kvall'); }, { id: 'kvallSkotare', farg: 'gul', markerad: true, bryt: true }); yy += 64; }
       // dricksen hämtas med en knapp och flyger till räknaren
       knapp('kvallHamta', x, yy, w, 50, m.tagen ? L(['Good night!', 'God natt!']) : L(['Collect tips +{0}', 'Hämta dricks +{0}'], tal(m.dricks)), () => {
         if(!m.tagen){ m.tagen = true; F.mynt(m.dricks); F.flyg(x + w / 2, yy, 'mynt', 0, 6); ljud('gava'); F.spara(); setTimeout(() => { if(C.modal === m) F.nyMorgon(); }, 900); return; }

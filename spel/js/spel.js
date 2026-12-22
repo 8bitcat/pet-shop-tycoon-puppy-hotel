@@ -540,12 +540,12 @@ export function betalning(q){
   return Math.round(m);
 }
 function betalaHund(q){
-  const d = T.dag, h = q.hund, m = betalning(q), rad = { hund: h.id, namn: h.namn, mynt: m, humor: Math.round(q.humor), nyStam: false, vanUpp: false, kvar: q.behov.length };
+  const d = T.dag, h = q.hund, m = betalning(q), rad = { hund: h.id, namn: h.namn, mynt: m, humor: Math.round(q.humor), nyStam: false, vanUpp: false, kvar: q.behov.length, glad: false };
   mynt(m); d.res.mynt += m; flyg(q.x, wy(q.y) - 30, 'mynt', 0, 3); fx({ typ: 'mynt', x: q.x, y: q.y - 50, v: m, liv: 1.4 });
   h.besok++; S.tot.hundar++; S.du.st.hundar++;
   if(!S.raser[h.ras]) S.raser[h.ras] = {}; if(!S.raser[h.ras][h.v]){ S.raser[h.ras][h.v] = true; rad.nyRas = true; }
   const glad = q.humor >= D.HUMOR.gladGrans && !q.behov.length;
-  if(glad){ S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
+  if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
   if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + 1; const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
   else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1) % 7; h.glada = 1; h.vanskap = 1; rad.nyStam = true; }
   d.res.rader.push(rad);
@@ -555,6 +555,7 @@ function avslutaDag(){
   const snitt = d.gaster.reduce((a, q) => a + q.humor, 0) / Math.max(1, n);
   res.betyg = Math.round(Math.max(1, Math.min(5, snitt / 20)) * 10) / 10; S.betyg = res.betyg;
   res.perfekt = d.gaster.every((q) => !q.behov.length && q.humor >= D.HUMOR.gladGrans);
+  if(res.perfekt){ res.betyg = 5; S.betyg = 5; }   // u6: en perfekt dag är fem stjärnor, också i betyget överst
   if(res.perfekt){ S.tot.perfekt++; T.glad = 'perfekt'; }
   else if(res.betyg >= 4.5) T.glad = 'glad_dag';
   if(!S.forstaVinst && res.betyg >= 3.5){ S.forstaVinst = true; P.h('forsta_vinst'); }
@@ -699,7 +700,7 @@ function guideMal(){
   if(n === GS.OTTO) return peka('Otto', 'rast', L(['Otto wants to play. Drag him to the play yard.', 'Otto vill leka. Dra honom till rastgården.']));
   if(n === GS.KASPER) return peka('Kasper', 'bad', L(['Kasper is muddy! Drag him to the bathtub.', 'Kasper är lerig! Dra honom till badkaret.']));
   if(n === GS.VANTA) return { text: L(['Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.', 'Fint! Varje hund visar vad den behöver i en bubbla. När alla är nöjda blir det kväll.']), ingen: true, liten: true };
-  if(n === GS.KVALL){ if(C.modal?.typ === 'kvall') return { id: /^kvallHamta$/, text: L(['Happy dogs pay more, and the owners left a tip. Collect it!', 'Glada hundar betalar mer, och ägarna lämnade dricks. Hämta den!']), liten: true };
+  if(n === GS.KVALL){ if(C.modal?.typ === 'kvall') return { id: /^kvallHamta$/, hal: 'ruta', text: L(['Happy dogs pay more, and the owners left a tip. Collect it!', 'Glada hundar betalar mer, och ägarna lämnade dricks. Hämta den!']), liten: true };
     return { text: L(['The owners are coming to pick up their dogs…', 'Ägarna kommer och hämtar sina hundar…']), ingen: true, liten: true }; }
   if(n === GS.BYGG){ if(C.modal?.typ === 'bygg') return { id: /^bygg_mat_k$/, text: L(['A second food bowl lets two dogs eat at once. Build it!', 'En matskål till låter två hundar äta samtidigt. Bygg den!']), liten: true };
     return { id: /^navBygg$/, text: L(['More dogs come every day. Tap Build!', 'Fler hundar kommer varje dag. Tryck på Bygg!']) }; }
@@ -717,7 +718,9 @@ function ritaGuide(){
   if(!m.ingen){
     g.fillStyle = 'rgba(42,28,30,0.55)';
     if(mal){ const pad = 6, x = mal.x - pad + skak, y = mal.y - pad, w = mal.w + pad * 2, h = mal.h + pad * 2;
-      g.beginPath(); g.rect(0, 0, C.W, C.H); g.rect(x + w, y, -w, h);
+      // m7: i kvällsrutan lyses hela rutan upp (stjärnorna, hundarna och lönen), och ramen pulserar runt knappen
+      const hal = m.hal ? C.KN.filter((k) => k.id === m.hal).pop() : null;
+      g.beginPath(); g.rect(0, 0, C.W, C.H); if(hal) g.rect(hal.x + hal.w, hal.y, -hal.w, hal.h); else g.rect(x + w, y, -w, h);
       if(mal2){ g.rect(mal2.x + mal2.w + 4, mal2.y - 4, -mal2.w - 8, mal2.h + 8); }
       g.fill('evenodd');
       g.strokeStyle = skak ? '#e8604c' : Math.sin(C.t * 8) > 0 ? '#f6d050' : '#fff8ec'; g.lineWidth = 4; g.strokeRect(x, y, w, h);

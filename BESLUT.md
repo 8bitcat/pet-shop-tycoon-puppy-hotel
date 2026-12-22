@@ -138,3 +138,9 @@ först när Apple har godkänt 1.0.
   knapp. Erbjudandeknappen heter «Valpkorgen» (köpets namn, så att det matchar butiken) och tiden står i en röd lapp på
   ikonen («68 h»). Stjärnan har ordet «i betyg» efter siffran. Målradens stapel står till vänster om «236/260». Lapparna
   lägger sig ovanför ett tips i stället för över det.
+- **u6 + m7 + m21 (kvällsrutan):** en perfekt dag ger fem stjärnor och betyget 5,0 (också överst och i dricksen;
+  förut gav humöret 84 betyget 4,2 under «En perfekt dag!»). Raderna är 50 höga så att porträtten inte ligger över
+  varandra, och rutans höjd räknas exakt (inget tomt papper under knappen). Erbjudandets underrad bryts på två rader.
+  I guiden lyses hela kvällsrutan upp och ramen pulserar runt «Hämta dricks». Guidens text står ovanför rutan (u3)
+  och inte under knappen som förslaget sa: under knappen finns inte plats på 390×844 utan att täcka bottenlisten.
+  En hund som går hem utan hjärta står som «Nöjd», inte «Glad».

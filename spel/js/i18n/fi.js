@@ -281,5 +281,6 @@ export default {
   "Tap the dog so it finishes faster!": "Napauta koiraa, niin se on nopeammin valmis!",
   "{0} h": "{0} t",
   "{0} min": "{0} min",
-  "rating": "arvio"
+  "rating": "arvio",
+  "Satisfied": "Tyytyväinen"
 };

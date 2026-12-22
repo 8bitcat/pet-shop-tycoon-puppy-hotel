@@ -281,5 +281,6 @@ export default {
   "Tap the dog so it finishes faster!": "Tryk på hunden, så bliver den hurtigere færdig!",
   "{0} h": "{0} t",
   "{0} min": "{0} min",
-  "rating": "bedømmelse"
+  "rating": "bedømmelse",
+  "Satisfied": "Tilfreds"
 };

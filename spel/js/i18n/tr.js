@@ -281,5 +281,6 @@ export default {
   "Tap the dog so it finishes faster!": "Köpeğe dokun, daha çabuk bitsin!",
   "{0} h": "{0} sa",
   "{0} min": "{0} dk",
-  "rating": "puan"
+  "rating": "puan",
+  "Satisfied": "Memnun"
 };

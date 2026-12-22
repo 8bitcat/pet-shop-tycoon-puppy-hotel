@@ -281,5 +281,6 @@ export default {
   "Tap the dog so it finishes faster!": "Ketuk anjingnya agar lebih cepat selesai!",
   "{0} h": "{0} j",
   "{0} min": "{0} mnt",
-  "rating": "nilai"
+  "rating": "nilai",
+  "Satisfied": "Puas"
 };
