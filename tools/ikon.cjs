@@ -9,7 +9,7 @@ const SIDA = `<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,
 import * as G from './js/grafik.js';
 const stor = (c, k, W, bg) => { const d = document.createElement('canvas'); d.width = d.height = W; const g = d.getContext('2d'); g.imageSmoothingEnabled = false;
   g.fillStyle = bg; g.fillRect(0, 0, W, W); const w = c.width * k, h = c.height * k; g.drawImage(c, Math.round((W - w) / 2), Math.round((W - h) / 2), w, h); return d.toDataURL('image/png'); };
-window.__ut = { appicon: () => stor(G.appikon(), 16, 1024, (G.SPLASHBG || "#c98a5a")), splash: () => stor(G.appikon(), 20, 2732, (G.SPLASHBG || "#c98a5a")) };
+window.__ut = { appicon: () => stor(G.appikon(), 16, 1024, "#fff6e6"), splash: () => stor(G.appikon(), 20, 2732, "#fff6e6") };
 </script>`;
 const srv = http.createServer((q, s) => { const u = decodeURIComponent(q.url.split('?')[0]);
   if(u === '/__ikon.html'){ s.writeHead(200, { 'Content-Type': TYP['.html'] }); return s.end(SIDA); }

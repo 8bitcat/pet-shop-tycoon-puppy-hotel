@@ -2,13 +2,13 @@
   "appId": "io.eightbitcat.petshoptycoonpuppyhotel",
   "appName": "Puppy Hotel",
   "webDir": "www",
-  "backgroundColor": "#7fae4e",
+  "backgroundColor": "#fff6e6",
   "ios": {
     "contentInset": "never",
     "scrollEnabled": false,
     "allowsLinkPreview": false,
     "preferredContentMode": "mobile",
-    "backgroundColor": "#7fae4e"
+    "backgroundColor": "#fff6e6"
   },
   "plugins": {
     "CapacitorUpdater": {
