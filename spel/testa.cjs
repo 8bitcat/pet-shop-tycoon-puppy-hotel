@@ -1,13 +1,13 @@
 // Spelar igenom Pet Shop Tycoon: Puppy Hotel som en ny spelare i iPhone-storlek (390×844, notch) och tar bilder av alla skärmar.
 // node spel/testa.cjs [--lang sv] [--snabb] [--stor]   → bilderna hamnar i spel/bilder/test/ (git ignorerar dem).
-// Guiden spelas genom att trycka på de riktiga tryckytorna (window.SPEL.guideMal()), inte på fasta koordinater.
+// Guiden spelas genom att dra och trycka på de riktiga tryckytorna (window.SPEL.guideMal()), inte på fasta koordinater.
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('D:/Qisy/QISYFrontend/QISYFrontend-1/node_modules/playwright');
 const ROT = __dirname, UT = path.join(ROT, 'bilder', 'test');
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const LANG = arg('--lang') || 'sv', SNABB = process.argv.includes('--snabb'), STOR = process.argv.includes('--stor');   // --stor = 430×932
 const TYP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.json': 'application/json', '.m4a': 'audio/mp4', '.ttf': 'font/ttf' };
-setTimeout(() => { console.error('tidsgräns'); process.exit(2); }, 420000);
+setTimeout(() => { console.error('tidsgräns'); process.exit(2); }, 480000);
 const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComponent(q.url.split('?')[0])); if(!f.startsWith(ROT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ s.writeHead(404); return s.end(); }
   s.writeHead(200, { 'Content-Type': TYP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); }).listen(0, '127.0.0.1', async () => {
   const port = srv.address().port; fs.mkdirSync(UT, { recursive: true });
@@ -25,75 +25,85 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     if(!k){ fel.push(`hittar ingen tryckyta ${re} (finns: ${(await kn()).map(k => k.id).join(', ')})`); return false; }
     await p.mouse.click(k.x + k.w / 2, k.y + k.h / 2); await p.waitForTimeout(vant); return true;
   };
-  const S = () => p.evaluate(() => { const s = window.SPEL.S(), C = window.SPEL.C; return { steg: s.guide.steg, klar: s.guide.klar, mynt: Math.floor(s.mynt), niva: s.niva, hastar: s.hastar.length, boxar: s.boxar, rosetter: s.rosetter.tot, scen: C.scen, modal: C.modal?.typ || null }; });
+  const dra = async (a, b2) => { await p.mouse.move(a.x + a.w / 2, a.y + a.h / 2); await p.mouse.down(); await p.mouse.move(b2.x + b2.w / 2, b2.y + b2.h / 2, { steps: 16 }); await p.mouse.up(); };
+  const S = () => p.evaluate(() => { const s = window.SPEL.S(), T = window.SPEL.T, C = window.SPEL.C; return { steg: s.guide.steg, klar: s.guide.klar, mynt: Math.floor(s.mynt), niva: s.niva, dag: s.dag, hjartan: s.hjartan, stam: s.hundar.filter((h) => h.stamgast).length, fas: T.dag?.fas || 'morgon', modal: C.modal?.typ || null }; });
   const stang = async () => { await p.evaluate(() => { window.SPEL.C.modal = null; }); await p.waitForTimeout(250); };
 
-  // ---- guiden som ny spelare: tryck alltid på det guiden pekar på ----
-  await p.waitForTimeout(1200); await bild('guide-0-valkommen');
-  const steg0 = (await S()).steg; await p.mouse.click(30, 420); await p.waitForTimeout(300);
+  // ---- guiden som ny spelare: gör alltid det guiden pekar på ----
+  await p.waitForTimeout(1500); await bild('guide-0-valkommen');
+  const steg0 = (await S()).steg; await p.mouse.click(30, 200); await p.waitForTimeout(300);
   console.log('tryck utanför under guiden:', (await S()).steg === steg0 ? 'ignorerat ✓' : 'FEL (steg ändrades)');
   const gm = () => p.evaluate(() => window.SPEL.guideMal());
-  let senast = '', T0 = Date.now();
-  while(Date.now() - T0 < 120000){
+  let senast = '', T0 = Date.now(), forstaDrag = true;
+  while(Date.now() - T0 < 150000){
     const s = await S(); if(s.klar) break;
     const m = await gm();
-    if(!m || !m.mal){ await p.waitForTimeout(150); continue; }   // t.ex. i banan innan handen visas
+    if(!m || !m.mal){ await p.waitForTimeout(200); continue; }   // hundarna jobbar eller ägarna kommer
     const namn = 'guide-' + s.steg + '-' + m.mal.id;
-    if(namn !== senast){ await bild(namn); senast = namn; console.log(((Date.now() - T0) / 1000).toFixed(1) + ' s', 'steg', s.steg, '→', m.mal.id, '|', m.text.slice(0, 70)); }
-    const k = m.mal;
-    if(m.drag){   // borsta: dra fingret fram och tillbaka över hela pälsen
-      for(let r = 0; r < 6; r++){ const y = k.y + k.h * (0.2 + r * 0.12); await p.mouse.move(k.x + 4, y); await p.mouse.down(); await p.mouse.move(k.x + k.w - 4, y, { steps: 14 }); await p.mouse.up(); }
-      await p.waitForTimeout(400);
-    } else { await p.mouse.click(k.x + k.w / 2, k.y + k.h / 2); await p.waitForTimeout(k.id === 'hoppa' ? 120 : 600); }
+    if(namn !== senast){ await bild(namn); senast = namn; console.log(((Date.now() - T0) / 1000).toFixed(1) + ' s', 'steg', s.steg, '→', m.mal.id, m.mal2 ? '→ ' + m.mal2 : '', '|', m.text.slice(0, 70)); }
+    if(m.drag && m.mal2){
+      const st = (await kn()).filter((k) => k.id === m.mal2).pop();
+      if(forstaDrag){ forstaDrag = false; await dra(m.mal, st); }   // första hunden dras
+      else { await p.mouse.click(m.mal.x + m.mal.w / 2, m.mal.y + m.mal.h / 2); await p.waitForTimeout(300); const m2 = await gm(); if(m2?.mal) await p.mouse.click(m2.mal.x + m2.mal.w / 2, m2.mal.y + m2.mal.h / 2); }   // de andra med tryck
+      await p.waitForTimeout(700);
+    } else { await p.mouse.click(m.mal.x + m.mal.w / 2, m.mal.y + m.mal.h / 2); await p.waitForTimeout(600); }
   }
   if(!(await S()).klar) fel.push('guiden blev inte klar ' + JSON.stringify(await S()));
   console.log('efter guiden:', await S(), ((Date.now() - T0) / 1000).toFixed(1) + ' s');
-  await p.waitForTimeout(600); await bild('notisfragan');
+  await p.waitForTimeout(800); await bild('notisfragan');
   if((await S()).modal === 'notis') await tryck(/^notisJa$/, 500);
   await stang();
 
-  // ---- gården, boxen och bottenlisten ----
-  await p.waitForTimeout(1500); await bild('gard-efter-guiden');
-  // tryck i glappen mellan knapparna i bottenlisten och snabbraden får inte gå igenom till gården
-  for(const [a, b2] of [['navHastar', 'navTrana'], ['navTavla', 'navBygg'], ['sidGava', 'sidUppdrag']]){
+  // ---- morgonen: skylten, snabbraden och bottenlisten ----
+  await p.waitForTimeout(1200); await bild('morgon-efter-guiden');
+  // tryck i glappen mellan knapparna i bottenlisten och snabbraden får inte gå igenom
+  for(const [a, b2] of [['navHundar', 'navBygg'], ['navGarderob', 'navButik'], ['sidGava', 'sidUppdrag']]){
     const k = await kn(), A = k.find((q) => q.id === a), B = k.find((q) => q.id === b2);
     if(A && B){ await p.mouse.click((A.x + A.w + B.x) / 2, A.y + A.h / 2); await p.waitForTimeout(400); const s = await S();
-      if(s.modal || s.scen !== 'gard'){ fel.push(`tryck mellan ${a} och ${b2} gick igenom: ${JSON.stringify(s)}`); await stang(); await p.evaluate(() => { window.SPEL.C.scen = 'gard'; }); } }
+      if(s.modal || s.fas !== 'morgon'){ fel.push(`tryck mellan ${a} och ${b2} gick igenom: ${JSON.stringify(s)}`); await stang(); } }
   }
-  await tryck(/^box0$/, 700); await bild('box-kanel');
-  await tryck(/^verk_vatten$/, 500); await tryck(/^verk_grep$/, 400); await bild('box-grep');
-  await tryck(/^kla$/, 500); await bild('ruta-garderob'); await stang();
-  await tryck(/^tillbaka$/, 600);
-  for(const [id, namn] of [['navHastar', 'hastar'], ['navTrana', 'trana'], ['navTavla', 'tavla'], ['navBygg', 'bygg'], ['navButik', 'butik']]){
+  for(const [id, namn] of [['navHundar', 'hundbok'], ['navBygg', 'bygg'], ['navGarderob', 'garderob'], ['navButik', 'butik']]){
     await tryck(new RegExp('^' + id + '$'), 600); await bild('meny-' + namn);
-    if(namn === 'hastar'){ await tryck(/^flik_kop$/, 400); await bild('meny-hastar-kop'); await tryck(/^flik_folf$/, 400); await bild('meny-hastar-fol'); }
-    if(namn === 'tavla'){ await tryck(/^flik_helg$/, 400); await bild('meny-tavla-helg'); }
-    await stang(); await p.evaluate(() => { const C = window.SPEL.C; if(C.scen !== 'gard'){ C.scen = 'gard'; } }); await p.waitForTimeout(200);
+    if(namn === 'hundbok'){ await tryck(/^flik_raser$/, 400); await bild('meny-hundbok-raser'); }
+    await stang();
   }
   await tryck(/^meny$/, 500); await bild('meny-meny'); await stang();
-  for(const m of ['sprak', 'fler', 'kompisar', 'gava', 'uppdrag', 'palsbok', 'mal', 'erbjudande', 'saga', 'brist', 'nyBox', 'paus', 'nyNiva']){
-    await p.evaluate((m) => { try { window.SPEL.oppna(m, m === 'brist' ? { saknas: 1200 } : {}); } catch(e){ console.error('oppna ' + m + ': ' + e); } }, m); await p.waitForTimeout(350); await bild('ruta-' + m);
+  for(const m of ['sprak', 'fler', 'kompisar', 'gava', 'uppdrag', 'mal', 'erbjudande', 'brist', 'godisSlut', 'stationInfo', 'lastStation', 'paus', 'nyNiva']){
+    await p.evaluate((m) => { try { window.SPEL.oppna(m, m === 'brist' ? { saknas: 1200 } : m === 'stationInfo' ? { id: 'bad' } : m === 'lastStation' ? { id: 'fon' } : {}); } catch(e){ console.error('oppna ' + m + ': ' + e); } }, m); await p.waitForTimeout(350); await bild('ruta-' + m);
     await stang();
   }
 
-  // ---- en tävling i ponnyklassen ----
-  await p.evaluate(() => { const s = window.SPEL.S(); for(const h of s.hastar) h.behov = { mat: 100, ren: 100, glad: 100 }; });
-  await p.evaluate(() => window.SPEL.startLopp('tav', null, 'c')); await p.waitForTimeout(1500); await bild('bana-tavling');
-  for(let i = 0; i < 60 && (await S()).scen === 'bana' && !(await S()).modal; i++){ await p.keyboard.press('Space'); await p.waitForTimeout(450); }
-  await p.waitForTimeout(1500); await bild('resultat-tavling'); console.log('efter tävlingen:', await S());
-  await stang(); await p.evaluate(() => { window.SPEL.C.scen = 'gard'; });
+  // ---- dag 2: öppna, dra varje hund till rätt station, kvällen ----
+  await tryck(/^navOppna$/, 800);
+  let tid0 = Date.now(), dragna = 0;
+  while(Date.now() - tid0 < 90000){
+    const s = await S(); if(s.fas !== 'dag') break;
+    const g = await p.evaluate(() => window.SPEL.gaster());
+    const BEH = { mat: 'mat', lek: 'rast', bad: 'bad', sov: 'sov', fon: 'fon', spring: 'agility', sim: 'pool', vet: 'vet' };
+    const k = await kn();
+    for(const q of g.filter((q) => q.inne && !q.st && q.behov.length)){
+      const a = k.find((x) => x.id === 'hund_' + q.namn), st = k.find((x) => x.id === 'st_' + BEH[q.behov[0]]);
+      if(a && st){ await dra(a, st); dragna++; await p.waitForTimeout(250); if(dragna === 2) await bild('dag-hund-pa-station'); break; }
+    }
+    if(dragna === 1) await bild('dag-lobbyn');
+    await p.waitForTimeout(400);
+  }
+  console.log('drog', dragna, 'hundar');
+  for(let i = 0; i < 60 && (await S()).fas === 'kvall'; i++){ if(i === 3) await bild('kvall-agarna'); await p.waitForTimeout(500); }
+  await p.waitForTimeout(800); await bild('kvall-resultat'); console.log('efter dag 2:', await S());
+  if((await S()).modal === 'kvall'){ await tryck(/^kvallHamta$/, 1200); }
+  await stang();
 
   // ---- nivåerna: hoppa upp nivå för nivå ----
   for(let i = 0; i < 9; i++){
     await p.evaluate(() => { const s = window.SPEL.S(); s.mynt += 2e6; window.SPEL.nastaNiva(true); window.SPEL.C.modal = null; });
     await p.waitForTimeout(300);
   }
-  await p.evaluate(() => { const s = window.SPEL.S(); s.boxar = 8; for(const id of ['sadel', 'bete', 'ridhus', 'folstall', 'bassang', 'arena']) s.bygg[id] = { klar: Date.now() - 1000 }; });
+  await p.evaluate(() => { const s = window.SPEL.S(); for(const [id, n] of [['mat', 3], ['rast', 3], ['bad', 2], ['sov', 4], ['fon', 2], ['agility', 2], ['pool', 2], ['vet', 2]]) s.st[id] = { n }; s.bygger = {}; });
   await p.waitForTimeout(1500); await bild('niva-10');
-  await p.mouse.move(195, 300); await p.mouse.down(); await p.mouse.move(195, 700, { steps: 10 }); await p.mouse.up(); await p.waitForTimeout(400);
+  await tryck(/^navOppna$/, 2500); await bild('niva-10-dag');
+  await p.mouse.move(195, 400); await p.mouse.down(); await p.mouse.move(195, 150, { steps: 10 }); await p.mouse.up(); await p.waitForTimeout(400);
   await bild('niva-10-skrollad');
-  await p.mouse.move(195, 700); await p.mouse.down(); await p.mouse.move(195, 100, { steps: 10 }); await p.mouse.up(); await p.waitForTimeout(400);
-  await bild('niva-10-nere');
 
   console.log('slut:', await S());
   console.log(fel.length ? 'FEL:\n' + fel.join('\n') : 'inga fel');
