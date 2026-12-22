@@ -172,6 +172,26 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     if(Math.round(f1.m - m0) !== sum || f1.natt) fel.push('övernattningen betalades inte rätt: ' + JSON.stringify([m0, f1, sum]));
     await p.waitForTimeout(1300); if((await S()).modal === 'natt') fel.push('rutan «har sovit gott» kom två gånger'); await stang(); }
 
+  // ---- s3: favoritleksaken – bubblan, platsen med hundens egen leksak, ett extra hjärta och kortet i hundboken ----
+  { await p.evaluate(() => { const s = window.SPEL.S(); s.st.rast = { n: 3 }; delete s.bygger.rast; window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.oppnaDagen();
+      const g = window.SPEL.T.dag.gaster, R = window.SPEL.rastLeksak, ute = ['boll', 'rep', 'anka', 'ben'].find((k) => ![0, 1, 2].some((i) => R(i) === k));
+      g.forEach((q, i) => { q.kommer = 0.2 + i * 0.3; q.behov = i < 2 ? ['lek'] : []; q.antal = q.behov.length; q.humor = 90; });
+      g[0].hund.leksak = R(2); g[1].hund.leksak = ute; });
+    await p.waitForTimeout(1800); await bild('leksak-bubbla');
+    const a = await p.evaluate(() => { const g = window.SPEL.T.dag.gaster, h0 = window.SPEL.S().hjartan; window.SPEL.skicka(g[0].id, 'rast'); window.SPEL.skicka(g[1].id, 'rast');
+      return { h0, p0: g[0].plats, r0: !!g[0].ratLek, p1: g[1].plats, r1: !!g[1].ratLek }; });
+    await p.waitForTimeout(1600); await bild('leksak-leker');
+    await p.evaluate(() => window.SPEL.T.dag.gaster.slice(0, 2).forEach((q) => { q.kvar = 0.1; }));
+    for(let i = 0; i < 20 && await p.evaluate(() => window.SPEL.T.dag.gaster.slice(0, 2).some((q) => q.paStation)); i++) await p.waitForTimeout(150);
+    const b = await p.evaluate(() => { const g = window.SPEL.T.dag.gaster; return { h: window.SPEL.S().hjartan, f0: !!g[0].favorit, f1: !!g[1].favorit }; });
+    console.log('favoritleksaken:', JSON.stringify({ ...a, hjartan: b.h - a.h0, f0: b.f0, f1: b.f1 }));
+    if(a.p0 !== 2 || !a.r0) fel.push('hunden fick inte platsen med sin egen leksak: ' + JSON.stringify(a)); if(a.r1) fel.push('fel leksak räknades som rätt');
+    if(b.h - a.h0 !== 3 || !b.f0 || b.f1) fel.push('favoritleksaken gav inte ett extra hjärta: ' + JSON.stringify([a, b]));
+    await p.evaluate(() => window.SPEL.startaKvall()); for(let i = 0; i < 80 && (await S()).fas === 'kvall'; i++) await p.waitForTimeout(300);
+    await p.waitForTimeout(600); if((await S()).modal === 'kvall') await tryck(/^kvallHamta$/, 1300); await stang();
+    await p.evaluate(() => { window.SPEL.S().natt = null; window.SPEL.T.ko.length = 0; window.SPEL.T.tipsNu = null; }); await p.waitForTimeout(400);
+    await tryck(/^navHundar$/, 600); await bild('leksak-hundboken'); await stang(); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;

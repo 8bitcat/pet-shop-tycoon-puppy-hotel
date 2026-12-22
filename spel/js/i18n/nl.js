@@ -195,8 +195,6 @@ export default {
   "Brown spots": "Bruine vlekken",
   "Husky": "Husky",
   "Grey": "Grijs",
-  "rubber duck": "badeendje",
-  "chew bone": "kauwbot",
   "Sunday": "Zondag",
   "Monday": "Maandag",
   "Tuesday": "Dinsdag",
@@ -311,4 +309,9 @@ export default {
   "Sleeps over · pays tomorrow": "Blijft slapen · betaalt morgen",
   "{0} slept well!": "{0} heeft goed geslapen!",
   "A night at the dog hotel! The owner has come and pays for the night.": "Een nacht in het hondenhotel! Het baasje is er en betaalt voor de nacht.",
+  "Loves the ball": "Dol op de bal",
+  "Loves the rope toy": "Dol op het touw",
+  "Loves the rubber duck": "Dol op de badeend",
+  "Loves the chew bone": "Dol op het kauwbot",
+  "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Elke hond heeft een lievelingsspeeltje (zie de ballon). Ligt het vrij in de speelweide, dan krijg je een extra hartje!",
 };

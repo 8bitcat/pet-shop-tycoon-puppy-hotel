@@ -195,8 +195,6 @@ export default {
   "Brown spots": "Bintik coklat",
   "Husky": "Husky",
   "Grey": "Kelabu",
-  "rubber duck": "itik getah",
-  "chew bone": "tulang kunyah",
   "Sunday": "Ahad",
   "Monday": "Isnin",
   "Tuesday": "Selasa",
@@ -311,4 +309,9 @@ export default {
   "Sleeps over · pays tomorrow": "Bermalam · bayar esok",
   "{0} slept well!": "{0} tidur lena!",
   "A night at the dog hotel! The owner has come and pays for the night.": "Semalam di hotel anjing! Pemiliknya sudah datang dan membayar untuk malam itu.",
+  "Loves the ball": "Suka bola",
+  "Loves the rope toy": "Suka tali mainan",
+  "Loves the rubber duck": "Suka itik getah",
+  "Loves the chew bone": "Suka tulang kunyah",
+  "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Setiap anjing ada mainan kegemaran (lihat gelembungnya). Jika mainan itu kosong di taman main, anda dapat hati tambahan!",
 };

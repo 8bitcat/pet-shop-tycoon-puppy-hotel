@@ -195,8 +195,6 @@ export default {
   "Brown spots": "Manchas marrons",
   "Husky": "Husky",
   "Grey": "Cinza",
-  "rubber duck": "patinho",
-  "chew bone": "osso",
   "Sunday": "Domingo",
   "Monday": "Segunda",
   "Tuesday": "Terça",
@@ -311,4 +309,9 @@ export default {
   "Sleeps over · pays tomorrow": "Dorme cá · paga amanhã",
   "{0} slept well!": "{0} dormiu bem!",
   "A night at the dog hotel! The owner has come and pays for the night.": "Uma noite no hotel para cães! O dono chegou e paga a noite.",
+  "Loves the ball": "Adora a bola",
+  "Loves the rope toy": "Adora a corda",
+  "Loves the rubber duck": "Adora o patinho de borracha",
+  "Loves the chew bone": "Adora o osso de roer",
+  "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Cada cão tem um brinquedo favorito (vê o balão). Se estiver livre no pátio, ganhas um coração extra!",
 };

@@ -195,8 +195,6 @@ export default {
   "Brown spots": "Ruskeat täplät",
   "Husky": "Husky",
   "Grey": "Harmaa",
-  "rubber duck": "kumiankka",
-  "chew bone": "puruluu",
   "Sunday": "Sunnuntai",
   "Monday": "Maanantai",
   "Tuesday": "Tiistai",
@@ -311,4 +309,9 @@ export default {
   "Sleeps over · pays tomorrow": "Jää yöksi · maksaa huomenna",
   "{0} slept well!": "{0} nukkui hyvin!",
   "A night at the dog hotel! The owner has come and pays for the night.": "Yö koirahotellissa! Omistaja on tullut ja maksaa yöstä.",
+  "Loves the ball": "Rakastaa palloa",
+  "Loves the rope toy": "Rakastaa köyttä",
+  "Loves the rubber duck": "Rakastaa kumiankkaa",
+  "Loves the chew bone": "Rakastaa purulua",
+  "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Jokaisella koiralla on lempilelu (katso kupla). Jos se on vapaana leikkikentällä, saat ylimääräisen sydämen!",
 };

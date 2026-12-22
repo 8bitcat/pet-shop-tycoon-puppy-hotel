@@ -16,7 +16,11 @@ export const RASER = {
   husky:      { namn: ['Husky', 'Husky'],                   storlek: 2, niva: 7, v: [['Grey', 'Grå'], ['Red', 'Röd']] },
 };
 export const RASORDNING = ['tax', 'mops', 'golden', 'beagle', 'vallhund', 'pudel', 'dalmatiner', 'husky'];
-export const LEKSAKER = { boll: ['ball', 'bollen'], rep: ['rope', 'repet'], anka: ['rubber duck', 'gummiankan'], ben: ['chew bone', 'tuggbenet'] };
+// s3: varje hund har en favoritleksak (sparas i hunden). Texten står på stamgästens kort i hundboken.
+export const LEKSAKER = { boll: ['Loves the ball', 'Älskar bollen'], rep: ['Loves the rope toy', 'Älskar repet'], anka: ['Loves the rubber duck', 'Älskar gummiankan'], ben: ['Loves the chew bone', 'Älskar tuggbenet'] };
+// Rastgårdens platser har var sin leksak, i den här ordningen och förskjuten ett steg varje dag (S.dag), så att det
+// lönar sig att skicka hunden när dess egen leksak är ledig. Rätt leksak = ett extra hjärta och vänskap dubbelt så fort.
+export const LEKORDNING = ['boll', 'rep', 'anka', 'ben'];
 // namnen på gästhundarna (översätts inte). Bella, Otto och Kasper kommer första dagen.
 export const HUNDNAMN = ['Bella', 'Otto', 'Kasper', 'Molly', 'Sixten', 'Luna', 'Charlie', 'Elsa', 'Ludde', 'Maja', 'Rufus', 'Nova', 'Bamse',
   'Stella', 'Milo', 'Selma', 'Max', 'Frasse', 'Ronja', 'Tyson', 'Lilly', 'Svea', 'Zorro', 'Doris', 'Pixie', 'Hugo', 'Vilma', 'Sigge',

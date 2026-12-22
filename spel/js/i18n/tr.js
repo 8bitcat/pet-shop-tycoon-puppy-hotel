@@ -195,8 +195,6 @@ export default {
   "Brown spots": "Kahve benekli",
   "Husky": "Husky",
   "Grey": "Gri",
-  "rubber duck": "lastik ördek",
-  "chew bone": "kemik",
   "Sunday": "Pazar",
   "Monday": "Pazartesi",
   "Tuesday": "Salı",
@@ -311,4 +309,9 @@ export default {
   "Sleeps over · pays tomorrow": "Gece kalıyor · yarın ödeyecek",
   "{0} slept well!": "{0} iyi uyudu!",
   "A night at the dog hotel! The owner has come and pays for the night.": "Köpek otelinde bir gece! Sahibi geldi ve gecenin ücretini ödüyor.",
+  "Loves the ball": "Topu çok sever",
+  "Loves the rope toy": "Oyuncak ipi çok sever",
+  "Loves the rubber duck": "Lastik ördeği çok sever",
+  "Loves the chew bone": "Çiğneme kemiğini çok sever",
+  "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Her köpeğin favori bir oyuncağı var (balona bak). O oyuncak oyun alanında boştaysa ekstra bir kalp kazanırsın!",
 };

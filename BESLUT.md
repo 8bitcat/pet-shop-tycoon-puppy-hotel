@@ -274,3 +274,13 @@ först när Apple har godkänt 1.0.
   morgonen, utan ✕, med «Hämta». Hunden sover i korgen på morgonskärmen tills dess och kommer inte som gäst. Morgonnotisen
   kl. 8.30 säger «Bella har sovit gott – ägaren väntar med betalningen.» i stället för den vanliga. Mätningen får
   `natt_start {n}` och `natt_betald {n, mynt}`.
+- **s3 (favoritleksaken):** favoritleksaken (boll, rep, gummianka, tuggben, sparad i hunden sedan 1.0) syns i bubblan när
+  hunden vill leka (egna glyfer `lek_rep`, `lek_anka`, `lek_ben`; bollen är den gamla) och på stamgästens kort i
+  Hundboken («Älskar bollen» med leksaken ritad, en rad under hjärtana). För att «rätt leksak» ska vara ett val har
+  rastgårdens platser var sin leksak (`D.LEKORDNING`, förskjuten ett steg varje speldag), och leksaken ligger på marken
+  tills en hund leker med den (`G.leksak`, i stället för de fasta bollarna i stationsbilden). Hunden går till platsen med
+  sin egen leksak om den är ledig (även med Hundskötaren). Då syns ett hjärta över den medan den leker, det blir ett
+  extra hjärta när leken är klar, och på kvällen räknas besöket som två glada besök för vänskapen (för en ny stamgäst
+  börjar räkningen på 2). Ett engångstips pekar på rastgården första gången en hund vill leka efter guiden. Repet är blått
+  och vitt så att det inte ser ut som en rosett. Mätningen får `favoritleksak {leksak}`. De gamla texterna «rubber duck»
+  och «chew bone» är borttagna ur översättningarna (de användes aldrig).

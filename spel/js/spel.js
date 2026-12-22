@@ -366,6 +366,8 @@ function ritaStation(id, p){
     const n = platser(id), fi = Math.floor(C.t * 5) % 4;
     bild(G.station(id, n, fi), x, y);
     const pl = G.platser(id, n), hundar = T.dag ? T.dag.gaster.filter((q) => q.paStation === id) : [];
+    // s3: leksaken ligger på sin plats tills en hund leker med den
+    if(id === 'rast') pl.forEach(([px, py], i) => { if(hundar.some((q) => q.plats === i && !q.malW)) return; const c = G.leksak(rastLeksak(i), 0), lx = Math.min(px + 8, 89 - c.width); bild(G.hundSkugga(c.width - 2), x + (lx + 1) * 2, y + (py - 2) * 2); bild(c, x + lx * 2, y + (py - c.height + 1) * 2); });
     for(const q of hundar){ const [px, py] = pl[q.plats] || pl[0]; ritaPaStation(q, id, x + px * 2, y + py * 2, x, y); }
     // s4: på morgonen sover övernattningsgästerna kvar i sina korgar tills ägaren har betalat
     if(id === 'sov' && S.natt && !T.dag) S.natt.lista.forEach((nh, i) => { const h = hund(nh.id), [px, py] = pl[i % pl.length]; if(h) bildFot(hundBild(h, { anim: 'sova', fi: Math.floor(C.t * 1.5 + i) % 2 }), x + px * 2, y + py * 2); });
@@ -415,7 +417,7 @@ function ritaGast(gs, dt){
   if(gs.skaka > 0){ const c = G.droppar(Math.floor(C.t * 10) % 4); bild(c, sx - c.width, sy - 46); }
   // behovet i en bubbla, och humöret som en liten stapel
   if(!gar && gs.behov.length && !gs.ute){ const arg = gs.humor < 40, sk = arg ? Math.round(Math.sin(C.t * 30) * 1) * 2 : 0, bx = sx + 4 + sk, by = sy - 70 + Math.round(Math.sin(C.t * 4 + gs.id) * 1) * 2;
-    bild(G.bubbla(gs.behov[0], arg), bx, by);
+    bild(G.bubbla(gs.behov[0] === 'lek' ? 'lek_' + gs.hund.leksak : gs.behov[0], arg), bx, by);   // s3: den som vill leka visar sin favoritleksak
     if(gs.behov.length > 1) bild(G.bubblaFler(gs.behov.length - 1), bx + 24, by - 6); }   // m13: «+1» = vill en sak till efter det här
   else if(!gar && !gs.behov.length && Math.sin(C.t * 0.8 + gs.id * 2) > 0.9) bild(G.bubbla('hjarta'), sx + 4, sy - 70);
   if(vilar) return;   // vilar vid väggen: inget namn, ingen stapel och ingen tryckyta
@@ -462,7 +464,8 @@ function ritaStationOvan(q, id, px, py){
   if(id === 'bad' && !(q.skaka > 0)){ const c = G.skum(f4); bild(c, px - c.width, py - 30); }   // skummet ligger kvar i vattnet
   if(q.skaka > 0){ const c = G.droppar(Math.floor(C.t * 10) % 4); bild(c, x - c.width, y - 46); }
   if(id === 'sov'){ const c = G.zzz(f4); bild(c, x + 10, y - 50 - (f4 * 2)); }
-  if(id === 'rast'){ const c = G.boll(f4); bild(c, x + 26, y - 14 - Math.abs(Math.sin(C.t * 6)) * 20); }
+  if(id === 'rast'){ const c = G.leksak(rastLeksak(q.plats), f4); bild(c, x + 26, y - 14 - Math.abs(Math.sin(C.t * 6)) * 20);
+    if(q.ratLek) bild(G.mini('hjarta'), x - 9, y - 84 + Math.round(Math.sin(C.t * 5)) * 2); }   // s3: favoritleksaken
   if(id === 'fon'){ const c = G.luft(f4); bild(c, x - 44, y - 34); }
   // hur länge till: en liten stapel ovanför
   const d = D.STATIONER[id].tid; matare(x - 22, y - 62, 44, 6, 1 - q.kvar / d, 'gul');
@@ -560,6 +563,9 @@ const RULL = 1.0;
 function kvallAndel(){ const d = T.dag; if(!d || d.fas === 'dag') return 0; if(d.fas !== 'kvall' || !d.rull) return 1; const a = Math.min(1, (C.t - d.rull.t0) / RULL); return a * a * (3 - 2 * a); }
 const klockT = () => { const d = T.dag; return d.fas === 'kvall' && d.rull ? d.rull.fran + (d.t - d.rull.fran) * kvallAndel() : d.t; };
 const vantarUte = () => (T.dag?.fas === 'dag' ? T.dag.gaster.filter((q) => !q.inne && q.vantarUte).length : 0);
+// s3: leksaken på rastgårdens plats i i dag, och en ledig plats med hundens egen leksak om det finns
+export const rastLeksak = (i) => D.LEKORDNING[(i + S.dag) % D.LEKORDNING.length];
+function ledigLek(lek){ const n = platser('rast'), tagna = new Set(T.dag ? T.dag.gaster.filter((q) => q.paStation === 'rast').map((q) => q.plats) : []); for(let i = 0; i < n; i++) if(!tagna.has(i) && rastLeksak(i) === lek) return i; return ledig('rast'); }
 export function ledig(id){ const n = platser(id), tagna = new Set(T.dag ? T.dag.gaster.filter((q) => q.paStation === id).map((q) => q.plats) : []); for(let i = 0; i < n; i++) if(!tagna.has(i)) return i; return -1; }
 
 // Skicka en hund till en station (från drag, tryck eller Hundskötaren)
@@ -569,9 +575,9 @@ export function skicka(gs, id, avSkotare = false){
   if(!stationKlar(id)){ ljud('nej'); T.skak = C.t; return false; }
   if(ratt !== id){ ljud('nej'); T.skak = C.t; gs.fel = C.t; T.felSt = { id, t: C.t };
     toast(L(['{0} doesn\'t need that – {1}!', '{0} behöver inte det – {1}!'], gs.hund.namn, L(D.BEHOV[beh].namn).toLowerCase()), 'st_' + ratt); return false; }
-  const pl = ledig(id); if(pl < 0){ ljud('nej'); if(!avSkotare) P.h('station_full', { st: id }); toast(L(['{0} is full. Wait a moment or build more places.', '{0} är full. Vänta lite eller bygg fler platser.'], L(D.STATIONER[id].namn)), 'st_' + id); return false; }
+  const pl = id === 'rast' ? ledigLek(gs.hund.leksak) : ledig(id); if(pl < 0){ ljud('nej'); if(!avSkotare) P.h('station_full', { st: id }); toast(L(['{0} is full. Wait a moment or build more places.', '{0} är full. Vänta lite eller bygg fler platser.'], L(D.STATIONER[id].namn)), 'st_' + id); return false; }
   const r = stationRekt(id), [px, py] = G.platser(id, platser(id))[pl];
-  gs.paStation = id; gs.plats = pl; gs.kvar = D.STATIONER[id].tid; if(gs.behov.length <= 1) gs.lobbyPlats = -1;   // fler behov: platsen i raden väntar på hunden
+  gs.paStation = id; gs.plats = pl; gs.kvar = D.STATIONER[id].tid; gs.ratLek = id === 'rast' && rastLeksak(pl) === gs.hund.leksak; if(gs.behov.length <= 1) gs.lobbyPlats = -1;   // fler behov: platsen i raden väntar på hunden
   // hunden går från där den står (eller från fingret) till platsen, i skärmkoordinater inne i stationen
   const fran = T.drag?.gid === gs.id ? { x: T.drag.x, y: T.drag.y } : { x: gs.x, y: wy(gs.y) };
   gs.sx = fran.x; gs.sy = fran.y; gs.mal = { x: r.x + px * 2, y: r.y + py * 2 }; gs.malW = true; gs.dir = gs.mal.x >= gs.sx ? 1 : -1;
@@ -624,6 +630,8 @@ function dagTick(dt){
     const tak = d.guide ? 0 : S.dag <= 2 ? 0.5 : 1;
     for(const q of vantande){ q.humor = Math.max(0, q.humor - D.HUMOR.vantan * dt * tak); if(q.humor < 40 && Math.random() < dt * 0.05) ljud('gnall'); }
     if(vantande.length >= 3 && S.guide.klar) d.vantade3 = true;
+    // s3: första gången en hund vill leka efter guiden: favoritleksaken finns i rastgården
+    if(!d.guide && S.guide.klar && !S.tips.leksak && !T.tipsNu && stationKlar('rast') && vantande.some((q) => q.behov[0] === 'lek')) tips('leksak', L(['Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!', 'Varje hund har en favoritleksak (se bubblan). Ligger den ledig i rastgården blir det ett extra hjärta!']), 'st_rast');
     // stationerna
     for(const q of d.gaster) if(q.paStation){
       if(q.mal && q.malW){ const dx = q.mal.x - q.sx, dy = q.mal.y - q.sy, l = Math.hypot(dx, dy), f = (q.ledd ? 120 : 260) * dt; if(l <= f){ q.sx = q.mal.x; q.sy = q.mal.y; q.malW = false; q.ledd = false;
@@ -649,6 +657,8 @@ function stationKlar2(q){
   S.hjartan++; S.du.st.hjartan++; d.hjartan = (d.hjartan || 0) + 1;
   const r = stationRekt(id), [px, py] = G.platser(id, platser(id))[q.plats] || [46, 44];
   flyg(r.x + px * 2, r.y + py * 2 - 40, 'hjarta', 0, 1); ljud('hjarta');
+  // s3: lekte hunden med sin favoritleksak blir det ett hjärta till, och besöket räknas dubbelt för vänskapen i kväll
+  if(q.ratLek){ q.ratLek = false; q.favorit = true; S.hjartan++; S.du.st.hjartan++; d.hjartan++; flyg(r.x + px * 2 + 16, r.y + py * 2 - 44, 'hjarta', 0.15, 1); P.h('favoritleksak', { leksak: q.hund.leksak }); }
   // tillbaka till lobbyn: från skärmens station-koordinat till världens
   q.paStation = null; q.x = q.ritadX ?? r.x + px * 2; q.y = (q.ritadY ?? r.y + py * 2) + cam.y - topY(); q.ritadX = q.ritadY = null; tillLobby(q);
   if(!q.behov.length){ ljud('voff'); }
@@ -704,9 +714,9 @@ function betalaHund(q){
   if(!S.raser[h.ras]) S.raser[h.ras] = {}; if(!S.raser[h.ras][h.v]){ S.raser[h.ras][h.v] = true; rad.nyRas = true; }
   const glad = q.humor >= D.HUMOR.gladGrans && !q.behov.length;
   if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; raknaUppdrag('glada'); flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
-  if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + 1; const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; P.h('vanskap_upp', { niva: ny }); if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
+  if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + (q.favorit ? 2 : 1); const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; P.h('vanskap_upp', { niva: ny }); if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
   // m12: dagens nya stamgäster får var sin veckodag (i morgon, i övermorgon …), så att de inte krockar
-  else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1 + d.res.rader.filter((r) => r.nyStam).length) % 7; h.glada = 1; h.vanskap = 1; rad.nyStam = true; P.h('ny_stamgast', { ras: h.ras, antal: stamgaster().length });
+  else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1 + d.res.rader.filter((r) => r.nyStam).length) % 7; h.glada = q.favorit ? 2 : 1; h.vanskap = 1; rad.nyStam = true; P.h('ny_stamgast', { ras: h.ras, antal: stamgaster().length });
     // a11: fest för en ny stamgäst – hunden hoppar, ett hjärtmärke med gnistor stiger upp, konfetti och ett glatt skall
     q.hopp = HOPP * 1.5; q.nyStam = true; fx({ typ: 'stam', x: q.x, y: q.y, liv: 1.8 }); ljud('pling'); ljud('voff'); setTimeout(() => ljud('voff'), 220);
     for(let i = 0; i < 18; i++) T.fx.push({ typ: 'konf', x: q.x, y: wy(q.y) - 40, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 260 - 60, i, t: 0, liv: 1.6 }); }
@@ -1036,4 +1046,4 @@ requestAnimationFrame(loop);
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
   cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
-  spara, notiser: () => P.notisPlan(), mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };
+  spara, notiser: () => P.notisPlan(), rastLeksak, mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };

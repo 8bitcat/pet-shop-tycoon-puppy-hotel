@@ -518,8 +518,8 @@ const STN = {
   rast(M, P, n, f){ grasYta(M, 1, 3, SW - 2, 47, 3); for(const [x, y, c] of [[20, 14, ROSA], [50, 10, 0xfff8ec], [34, 30, GUL[1]], [80, 34, ROSA], [10, 36, 0xfff8ec]]){ M.px(x, y, c); M.px(x, y + 1, GRAS[3]); }
     // vattenskålen och ett tuggben
     P.rect(40, 12, 9, 4, BLA[1]); P.rect(40, 12, 9, 1, BLA[0]); P.rect(41, 15, 7, 1, BLA[2]); P.px(40, 15, -1); P.px(48, 15, -1); P.rect(41, 12, 7, 1, VATTEN[1]); P.px(42, 12, 0xffffff);
-    const C = [[0xe8f060, 0xc0d840, 0x90a830], [ROD[0], ROD[1], ROD[2]], [BLA[0], BLA[1], BLA[2]]];
-    for(const [i, [x, y]] of platser('rast', n).entries()){ M.rect(x + 8, y - 1, 6, 2, 0x1e1a14, 0.16); bollRit(P, x + 9, y - 4, C[i % 3]); } },
+    // s3: leksakerna på platserna ritas av spelet (G.leksak), eftersom de byts varje dag och följer med hunden som leker
+    void n; },
   bad(M, P, n, f){ kakel(M, [0xe6f6f8, 0xc4e6f0, 0xa8d4e4]);
     // hyllan med schampo och handduken över staketet
     bx(P, 60, 12, 24, 3, TR); for(const [x, c, h] of [[62, ROSA, 6], [68, 0x86c04a, 5], [74, 0xa874d0, 7], [79, 0xf6d050, 4]]){ P.rect(x, 12 - h, 3, h, c); P.rect(x, 12 - h, 1, h, mix(c, 0xffffff, 0.45)); P.px(x + 1, 11 - h, STAL[2]); }
@@ -716,8 +716,13 @@ const GLYF = {
   godis: ['..........', '..........', '.UU....UU.', '.UUT..UUT.', '.UUUUUUUT.', '.TUUUUUTt.', '.UTt..UTt.', '.Tt....tt.'],
   hjarta: ['..........', '.RR...RR..', 'RPRR.RRRR.', 'RPRRRRRRR.', 'RRRRRRRRr.', '.RRRRRRr..', '..RRRRr...', '...RRr....', '....r.....'],
   utrop: ['....RR....', '....RR....', '....RR....', '....RR....', '....RR....', '....rr....', '..........', '....RR....', '....rr....'],
+  // s3: favoritleksaken i bubblan när hunden vill leka (lek_boll = lek)
+  lek_rep: ['..........', '.BB.......', 'BCBB......', 'BBBbW.....', '.bbWBW....', '....WBWB..', '.....BWCB.', '......BBBb', '.......bb.'],
+  lek_anka: ['..........', '.....GG...', '....GYGG..', '....GKGOO.', '.G..GGGoo.', 'GYG.GGGg..', 'GYGGGGGGg.', '.GGGGGGGg.', '..gggggg..'],
+  lek_ben: ['..........', '..........', '.vv....vv.', 'vWWv..vWWv', 'vWWWWWWWwv', 'vWwwwwwwwv', 'vwwv..vwwv', '.vv....vv.', '..........'],
   las: ['...SSSS...', '..S....S..', '..S....s..', '.GGGGGGGG.', '.GYGGGGGg.', '.GGGKKGGg.', '.GGGKKGGg.', '.GGGGGGGg.', '.gggggggg.'],
 };
+GLYF.lek_boll = GLYF.lek;
 export const bubblaNamn = Object.keys(GLYF);
 export function bubbla(namn, arg){ return memo('bub' + namn + (arg ? 1 : 0), () => { const P = Pix(18, 18), k = arg ? ROD[1] : undefined;
   platta(P, 2, 1, 14, 12, [0xfffaec, 0xfff8ec, VITT[1]], k); P.rect(3, 12, 12, 1, arg ? ROD[1] : VITT[2]); P.rect(7, 13, 4, 1, arg ? ROD[1] : 0xfff8ec); P.rect(8, 13, 2, 1, 0xfff8ec); P.rect(8, 14, 2, 1, arg ? ROD[1] : 0xfff8ec); if(!arg) P.px(8, 15, VITT[1]);
@@ -736,6 +741,15 @@ export function zzz(fi){ const f = (fi | 0) & 3; return memo('zzz' + f, () => { 
   if(f < 2) karta(P, 1 + f, 8 - f * 2, s); else { karta(P, 4 + (f - 2), 3 - (f - 2) * 2, b); karta(P, 1 + (f - 2), 8 - (f - 2) * 2, s); } return ut(P); }); }
 export function boll(fi){ const f = (fi | 0) & 3; return memo('boll' + f, () => { const P = Pix(6, 6); bollRit(P, 1, 1, [0xe8f060, 0xc0d840, 0x90a830]); P.px(3, 2, 0xc0d840);
   for(const [x, y] of [[[2, 1], [1, 2]], [[3, 1], [4, 2]], [[4, 3], [3, 4]], [[1, 3], [2, 4]]][f]) P.px(x, y, 0xfff8ec); return ut(P); }); }
+// s3: favoritleksakerna på rastgårdens platser (och på hundbokens kort): bollen, repet, gummiankan och tuggbenet.
+// Bollen har fyra bilder (den rullar), de andra en. Ljuset uppifrån vänster, kontur via ut().
+const LEKKARTA = {
+  rep: ['.BB.......BB.', 'BCBb.....BCBb', 'BBBWBWBWBWBBb', 'bBbBWBWBWBbBb', '.bb.......bb.'],
+  anka: ['....YGg.', '....GKGO', 'Y...GGgo', 'YG.GGGg.', 'GGGGGGg.', '.ggggg..'],
+  ben: ['WW.....Ww', 'WWWWWWWWw', 'wwwwwwwwv', 'wv.....vv'],
+};
+export const LEKNAMN = ['boll', ...Object.keys(LEKKARTA)];
+export function leksak(id, fi){ if(!LEKKARTA[id]) return boll(fi); return memo('lek' + id, () => { const k = LEKKARTA[id], P = Pix(k[0].length + 2, k.length + 2); karta(P, 1, 1, k); return ut(P); }); }
 export function luft(fi){ const f = (fi | 0) & 3; return memo('luft' + f, () => { const P = Pix(14, 10);
   for(let i = 0; i < 3; i++){ const y = 1 + i * 3 + ((f + i) & 1), x = (f * 3 + i * 4) % 9; P.rect(x, y, 4, 1, 0xffffff, 0.9); P.px(x + 4, y, 0xd0ecf8, 0.8); P.px(x - 1, y, 0xd0ecf8, 0.6); } return P.canvas(); }); }
 export function godisBen(){ return memo('gben', () => { const P = Pix(10, 6); karta(P, 1, 1, ['UT....UT', 'UUUUUUUT', 'TTTTTTTt', 'Tt....Tt']); return ut(P); }); }

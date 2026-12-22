@@ -195,8 +195,6 @@ export default {
   "Brown spots": "Brune pletter",
   "Husky": "Husky",
   "Grey": "Grå",
-  "rubber duck": "gummiand",
-  "chew bone": "tyggeben",
   "Sunday": "Søndag",
   "Monday": "Mandag",
   "Tuesday": "Tirsdag",
@@ -311,4 +309,9 @@ export default {
   "Sleeps over · pays tomorrow": "Sover over · betaler i morgen",
   "{0} slept well!": "{0} har sovet godt!",
   "A night at the dog hotel! The owner has come and pays for the night.": "En nat på hundehotellet! Ejeren er kommet og betaler for natten.",
+  "Loves the ball": "Elsker bolden",
+  "Loves the rope toy": "Elsker rebet",
+  "Loves the rubber duck": "Elsker gummianden",
+  "Loves the chew bone": "Elsker tyggebenet",
+  "Every dog has a favourite toy (see its bubble). If that toy is free in the play yard, you get an extra heart!": "Hver hund har et yndlingslegetøj (se boblen). Ligger det frit på legepladsen, får du et ekstra hjerte!",
 };

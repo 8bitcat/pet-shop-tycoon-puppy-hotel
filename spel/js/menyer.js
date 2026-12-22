@@ -139,9 +139,12 @@ const TYPER = {
       if(s.garderobErbjuden && kopTillat() && !s.kop.garderob && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { const h = F.hund(s.garderobErbjuden); s.tips.garderobSedd = true; visat(m, 'garderob', 'hundbok');   // pricken på Hundar släcks
         rad(x, y, w, 78, 'kop_garderob', L(D.KOP.garderob.namn), L(['{0} loves you! Dress up every regular.', '{0} älskar dig! Klä upp alla stamgäster.'], h ? h.namn : ''), P.prisText('garderob'), () => kopa('garderob', 'hundbok'), { id: 'bokGarderob', farg: 'gul', markerad: true, bryt: true }); }));
       if(!l.length) rader.push(R(110, (x, y, w) => stycke(L(['No regulars yet. A dog that goes home happy becomes a regular and comes back on its own weekday.', 'Inga stamgäster än. En hund som går hem glad blir stamgäst och kommer tillbaka på sin egen veckodag.']), x, y + 22, w, { storlek: 14, farg: FARG.gra, rad: 18 })));
-      for(const h of l) rader.push(R(84, (x, y, w) => {
+      for(const h of l) rader.push(R(104, (x, y, w) => {
         rad(x, y, w, 84, F.portratt(h), h.namn, `${rasNamn(h)} · ${L(D.VECKODAG[h.veckodag] || D.VECKODAG[0])}`, L(['Dress up', 'Klä upp']), () => oppna('garderob', { id: h.id }), { id: 'bok_' + h.id, farg: 'bla' });
-        hjartRad(h.vanskap | 0, x + 62, y + 62); }));
+        hjartRad(h.vanskap | 0, x + 62, y + 62);
+        // s3: favoritleksaken på kortet (raden under hjärtana)
+        C.g.fillStyle = 'rgba(156,122,72,0.12)'; C.g.fillRect(x, y + 82, w, 20);
+        const lk = G.leksak(h.leksak, 0); bild(lk, x + 62, y + 92 - lk.height); text(L(D.LEKSAKER[h.leksak] || D.LEKSAKER.boll), x + 66 + lk.width * 2, y + 96, { storlek: 12, farg: FARG.gra, max: w - 76 - lk.width * 2 }); }));
     } else {
       const alla = D.RASORDNING.flatMap((r) => [0, 1].map((v) => [r, v])), kol = 3;
       rader.push(R(52, (x, y, w) => { text(L(['{0} of {1} dogs met', '{0} av {1} hundar träffade'], alla.filter(([r, v]) => s.raser[r]?.[v]).length, alla.length), x, y + 22, { storlek: 15, farg: FARG.gron });
