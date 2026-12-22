@@ -9,3 +9,5 @@ app/ios/App/App/public/
 spel/bilder/
 .dev.vars
 server/.wrangler/
+
+*.log
