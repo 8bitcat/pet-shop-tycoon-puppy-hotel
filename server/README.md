@@ -5,10 +5,10 @@ SQLite-Durable Object (`Hub`). Ingen cron (`crons = []`): kom tillbaka-pushen k�
 Gratisnivån, ingen kostnad. Koden: [src/index.js](src/index.js). Kopierad från Dawnkeep Heroes server
 (`D:\GamesProjects\heroes-tycoon\server`) 2026-12-20; klientens förlaga är `heroes-tycoon/js/vanner.js` och `js/notify.js`.
 
-Servern gör tre saker: kompisar via sexsiffrig kod, dagens resultat (hur många tävlingar kompisen ridit i dag, så att
-kompisar kan jämföra) och push (kompispush «din kompis tävlar nu» och kom tillbaka-push). Inget konto, ingen
+Servern gör tre saker: kompisar via sexsiffrig kod, dagens resultat (hur många hundar kompisen tagit hand om i dag, så att
+kompisar kan jämföra) och push (kompispush «din kompis har öppnat sitt dagis» och kom tillbaka-push). Inget konto, ingen
 inloggning, inga namn som spelaren skriver själv. `/lana`, `/tack` och `/tack/hamta` finns kvar från skalet och
-fungerar, men Pixel Ranch 1.0 behöver dem inte (klientskalet vanner.js anropar dem bara om spelet ber om det).
+fungerar, men Puppy Hotel 1.0 behöver dem inte (klientskalet vanner.js anropar dem bara om spelet ber om det).
 
 ## Kontraktet
 
@@ -46,13 +46,13 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://puppyhotel.8b
   er har redan 30 kompisar, `'id'` = du har inte anropat `/reg` än.
 - **`/vanner`** – varje kompis: `{ kod, namn, rang, streak, idag, inne, lanad }`.
   - `idag` = `{ stjarnor, tips, ledtradar, t }` om kompisen har rapporterat för dagen `dag`, annars `null`.
-    `stjarnor` = antal tävlingar som ridits i dag (0–99); `tips` och `ledtradar` är fria tal 0–99 som spelet
+    `stjarnor` = antal hundar som tagits om hand i dag (0–99); `tips` och `ledtradar` är fria tal 0–99 som spelet
     bestämmer. `t` är när talen senast ändrades (ms). Utelämnas `dag` används dagens datum i din tidszon.
   - `inne` = hördes av de senaste 5 minuterna.
   - `lanad` = kompisens utlånade hjälte `{ namn, klass, niva }`, eller `null`.
   - Okänt id → `{ ok:false, fel:'id', kod:null, vanner:[] }`.
 - **`/dag`** – `dag` är spelarens kalenderdag `YYYY-MM-DD` och måste vara serverns UTC-datum ± 1, annars `fel:'dag'`.
-  Skicka gärna varje gång en tävling rids: samma dag **höjs** talen (stjärnor, tips, ledtrådar) men sänks aldrig.
+  Skicka gärna varje kväll: samma dag **höjs** talen (stjärnor, tips, ledtrådar) men sänks aldrig.
   Värdena kläms: stjärnor (tävlingar) 0–99, tips och ledtrådar 0–99. Kompispushen går första gången i dag som `stjarnor` ≥ 1 (första benet).
 - **`/lana`** – hjälten spelaren lånar ut till sina vänner (en åt gången). `namn` tvättas som smeknamnet och kortas
   till 16 tecken, `klass` är en av `knight witch thief archer priest smith`, `niva` 1–50. Annars `fel:'hjalte'`.
@@ -65,7 +65,7 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://puppyhotel.8b
 - **`/tack/hamta`** – långivaren hämtar och nollar sitt väntande tackguld: `guld` = summan, `fran` = varje tack
   (äldst först) med `namn` = **låntagarens smeknamn**, `klass` och `hjalte` = den utlånade hjälten, `guld`, `t` (ms).
   Inget väntande → `{ guld:0, fran:[] }`. Spelet lägger guldet i kassan och kan visa raderna i loggen.
-- **`/handelse`** – ingen nyckel, inget id. Pixel Ranch 1.0 har ingen händelse (en veckohändelse kan bli en), så standardsvaret är
+- **`/handelse`** – ingen nyckel, inget id. Puppy Hotel 1.0 har ingen händelse (en veckohändelse kan bli en), så standardsvaret är
   `{ id:'none', start:'2099-12-30', end:'2099-12-31' }`. En händelse slås på utan appbygge med Worker-variablerna
   `HANDELSE_ID`, `HANDELSE_START` och `HANDELSE_END` (`YYYY-MM-DD`, t.ex. i `[vars]` i `wrangler.toml` och
   `bash tools/server-deploy.sh`). Ogiltiga värden ignoreras; blir `start` senare än `end` gäller standardvärdena.

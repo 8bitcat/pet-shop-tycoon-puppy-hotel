@@ -1,5 +1,5 @@
-# Pet Shop Tycoon: Puppy Hotel – servern: kompisar via sexsiffrig kod, dagens resultat (tävlingar ridna i dag),
-# kompispush («din kompis tävlar nu») och kom tillbaka-push (tysta timmar 21–08). Gratisnivån: Worker + en SQLite-Durable
+# Pet Shop Tycoon: Puppy Hotel – servern: kompisar via sexsiffrig kod, dagens resultat (hundar i dag),
+# kompispush («din kompis har öppnat sitt dagis») och kom tillbaka-push (tysta timmar 21–08). Gratisnivån: Worker + en SQLite-Durable
 # Object (larm i stället för cron). Kopierad från Hospital Tycoon 2026-12-21.
 # Driftsätt: bash tools/server-deploy.sh  (första gången med --secrets). Kontraktet står i README.md.
 # Hemligheter: APNS_KEY = Apples .p8 (teamnyckeln LSUKCX663J), TEST_NYCKEL = nyckeln för /test/*.

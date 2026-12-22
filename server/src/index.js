@@ -1,13 +1,13 @@
 // Pet Shop Tycoon: Puppy Hotel – servern (Cloudflare Worker + en SQLite-Durable Object, gratisnivån, ingen cron).
-// Kopierad från Hospital Tycoon 2026-12-21. Kompisar via sexsiffrig kod, dagens resultat (tävlingar
-// ridna i dag), kompispush («din kompis tävlar nu») och kom tillbaka-push. Inget konto, ingen inloggning. Hela kontraktet
+// Kopierad från Hospital Tycoon 2026-12-21. Kompisar via sexsiffrig kod, dagens resultat (hundar
+// i dag), kompispush («din kompis har öppnat sitt dagis») och kom tillbaka-push. Inget konto, ingen inloggning. Hela kontraktet
 // står i README.md. /lana, /tack och /tack/hamta finns kvar från skalet så att klientskalet (vanner.js) inte går sönder,
-// men Pixel Ranch 1.0 behöver dem inte. Kort:
+// men Puppy Hotel 1.0 behöver dem inte. Kort:
 //   POST /reg        {id, namn, sprak, tz, token?, rang?, streak?}             → {kod}
 //   POST /van        {id, kod}                                                → {ok, vanner} | {ok:false, fel:'kod'|'egen'|'full'|'id'}
 //   POST /van/bort   {id, kod}                                                → {ok}
 //   GET  /vanner?id=&dag=                                                    → {kod, vanner:[{kod, namn, rang, streak, idag, inne, lanad}]}
-//   POST /dag        {id, dag, stjarnor, tips, ledtradar, streak, rang}       → {ok}   (stjarnor = tävlingar ridna i dag; + push till kompisarna)
+//   POST /dag        {id, dag, stjarnor, tips, ledtradar, streak, rang}       → {ok}   (stjarnor = hundar i dag; + push till kompisarna)
 //   POST /lana       {id, hjalte: {namn, klass, niva} | null}                 → {ok}   (oanvänd)
 //   POST /tack       {id, kod, guld, klass, namn}                             → {ok}   (oanvänd; + push till långivaren)
 //   POST /tack/hamta {id}                                                     → {guld, fran:[{namn, klass, guld, hjalte, t}]}
@@ -38,7 +38,7 @@ const KOD_RE = /^[0-9]{6}$/;
 const TOKEN_RE = /^[0-9a-f]{64,200}$/i;
 const DAG_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MIN = 60e3, H = 3600e3, DAG = 24 * H;
-const MAX_VANNER = 30, SEDD = 10 * MIN, INNE = 15 * MIN;   // `sedd` skrivs högst var 10:e minut, så «rider nu» = hörd inom 15 min
+const MAX_VANNER = 30, SEDD = 10 * MIN, INNE = 15 * MIN;   // `sedd` skrivs högst var 10:e minut, så «spelar nu» = hörd inom 15 min
 const TB = [3 * DAG, 7 * DAG, 14 * DAG], GLOM = 180 * DAG; // kom tillbaka efter 3, 7 och 14 dagar, sedan tyst
 const PER_VARV = 40;          // gratisnivån: högst 50 utgående anrop per körning
 const TACK_MAX = 500, TACK_PER_DYGN = 10, TACK_PAR = H; // tackguld: kläm, högst 10/långivare/dygn, 1/par/timme
@@ -51,55 +51,55 @@ function sprakRen(v) {
   if (s === 'in') return 'id';
   return SPRAK.includes(s) ? s : 'en';
 }
-// klasserna som /lana och /tack godtar (kvar från skalet, används inte av Pixel Ranch 1.0)
+// klasserna som /lana och /tack godtar (kvar från skalet, används inte av Puppy Hotel 1.0)
 const KLASSER = ['knight', 'witch', 'thief', 'archer', 'priest', 'smith'];
 const plPl = (k, a, b, c) => (k === 1 ? a : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? b : c);
 
 const TITEL = 'Puppy Hotel';
 const TEXT = {
-  // kompispush («din kompis tävlar nu»): {namn} har ridit {k} tävlingar i dag
+  // kompispush («din kompis har öppnat sitt dagis»): {namn} har tagit hand om {k} hundar i dag
   van: {
-    en: (n, k) => `${n} is riding at the horse show right now and has ridden ${k} ${k === 1 ? 'class' : 'classes'} today. Your horses are waiting for you!`,
-    sv: (n, k) => `${n} rider på tävling just nu och har ridit ${k} ${k === 1 ? 'klass' : 'klasser'} i dag. Dina hästar väntar på dig!`,
-    de: (n, k) => `${n} reitet gerade auf dem Turnier und ist heute ${k} ${k === 1 ? 'Prüfung' : 'Prüfungen'} geritten. Deine Pferde warten auf dich!`,
-    fr: (n, k) => `${n} est en concours en ce moment et a couru ${k} ${k === 1 ? 'épreuve' : 'épreuves'} aujourd'hui. Tes chevaux t'attendent !`,
-    es: (n, k) => `${n} está compitiendo ahora mismo y hoy ha corrido ${k} ${k === 1 ? 'prueba' : 'pruebas'}. ¡Tus caballos te esperan!`,
-    it: (n, k) => `${n} è in gara proprio ora e oggi ha corso ${k} ${k === 1 ? 'categoria' : 'categorie'}. I tuoi cavalli ti aspettano!`,
-    pt: (n, k) => `${n} está competindo agora e já correu ${k} ${k === 1 ? 'prova' : 'provas'} hoje. Seus cavalos estão esperando por você!`,
-    nl: (n, k) => `${n} rijdt nu een wedstrijd en heeft vandaag ${k} ${k === 1 ? 'rubriek' : 'rubrieken'} gereden. Je paarden wachten op je!`,
-    da: (n, k) => `${n} rider stævne lige nu og har redet ${k} ${k === 1 ? 'klasse' : 'klasser'} i dag. Dine heste venter på dig!`,
-    nb: (n, k) => `${n} rir stevne akkurat nå og har ridd ${k} ${k === 1 ? 'klasse' : 'klasser'} i dag. Hestene dine venter på deg!`,
-    fi: (n, k) => `${n} ratsastaa kilpailuissa juuri nyt ja on ratsastanut tänään ${k} ${k === 1 ? 'luokan' : 'luokkaa'}. Hevosesi odottavat sinua!`,
-    pl: (n, k) => `${n} startuje teraz w zawodach i przejechał(a) dziś ${k} ${plPl(k, 'konkurs', 'konkursy', 'konkursów')}. Twoje konie na ciebie czekają!`,
-    tr: (n, k) => `${n} şu anda yarışmada ve bugün ${k} parkur koştu. Atların seni bekliyor!`,
-    id: (n, k) => `${n} sedang ikut lomba sekarang dan sudah menunggang di ${k} kelas hari ini. Kudamu menunggumu!`,
-    ms: (n, k) => `${n} sedang bertanding sekarang dan sudah menunggang dalam ${k} kelas hari ini. Kuda anda sedang menunggu!`,
+    en: (n, k) => `${n} has opened their dog daycare and cared for ${k} ${k === 1 ? 'dog' : 'dogs'} today. Your puppies are waiting for you!`,
+    sv: (n, k) => `${n} har öppnat sitt hunddagis och tagit hand om ${k} ${k === 1 ? 'hund' : 'hundar'} i dag. Dina valpar väntar på dig!`,
+    de: (n, k) => `${n} hat die Hundetagesstätte geöffnet und heute ${k} ${k === 1 ? 'Hund' : 'Hunde'} versorgt. Deine Welpen warten auf dich!`,
+    fr: (n, k) => `${n} a ouvert sa garderie pour chiens et s'est occupé de ${k} ${k === 1 ? 'chien' : 'chiens'} aujourd'hui. Tes chiots t'attendent !`,
+    es: (n, k) => `${n} ha abierto su guardería canina y hoy ha cuidado ${k} ${k === 1 ? 'perro' : 'perros'}. ¡Tus cachorros te esperan!`,
+    it: (n, k) => `${n} ha aperto il suo asilo per cani e oggi si è preso cura di ${k} ${k === 1 ? 'cane' : 'cani'}. I tuoi cuccioli ti aspettano!`,
+    pt: (n, k) => `${n} abriu a creche de cães e cuidou de ${k} ${k === 1 ? 'cão' : 'cães'} hoje. Seus filhotes estão esperando por você!`,
+    nl: (n, k) => `${n} heeft de hondenopvang geopend en vandaag voor ${k} ${k === 1 ? 'hond' : 'honden'} gezorgd. Je puppy's wachten op je!`,
+    da: (n, k) => `${n} har åbnet sin hundepasning og passet ${k} ${k === 1 ? 'hund' : 'hunde'} i dag. Dine hvalpe venter på dig!`,
+    nb: (n, k) => `${n} har åpnet hundebarnehagen og passet ${k} ${k === 1 ? 'hund' : 'hunder'} i dag. Valpene dine venter på deg!`,
+    fi: (n, k) => `${n} avasi koirapäiväkotinsa ja hoiti tänään ${k} ${k === 1 ? 'koiran' : 'koiraa'}. Pentusi odottavat sinua!`,
+    pl: (n, k) => `${n} otworzył(a) swoje przedszkole dla psów i zajął(ęła) się dziś ${k} ${plPl(k, 'psem', 'psami', 'psami')}. Twoje szczeniaki na ciebie czekają!`,
+    tr: (n, k) => `${n} köpek kreşini açtı ve bugün ${k} köpekle ilgilendi. Yavruların seni bekliyor!`,
+    id: (n, k) => `${n} sudah membuka penitipan anjingnya dan merawat ${k} anjing hari ini. Anak anjingmu menunggumu!`,
+    ms: (n, k) => `${n} sudah membuka taska anjingnya dan menjaga ${k} ekor anjing hari ini. Anak anjing anda sedang menunggu!`,
   },
-  // tackpush (bara om /tack används; Pixel Ranch 1.0 gör det inte): {namn} skickade {guld} mynt som tack
+  // tackpush (bara om /tack används; Puppy Hotel 1.0 gör det inte): {namn} skickade {guld} mynt som tack
   tack: {
-    en: (n, g) => `${n} sent you ${g} ${g === 1 ? 'coin' : 'coins'} as thanks. Collect them at the stable!`,
-    sv: (n, g) => `${n} skickade ${g} mynt till dig som tack. Hämta dem i stallet!`,
+    en: (n, g) => `${n} sent you ${g} ${g === 1 ? 'coin' : 'coins'} as thanks. Collect them at the daycare!`,
+    sv: (n, g) => `${n} skickade ${g} mynt till dig som tack. Hämta dem på dagiset!`,
   },
   // kom tillbaka (efter 3, 7 och 14 dagar utan spel)
   tillbaka: {
-    en: () => 'Kanel is peeking out of her stall and whinnying for hay. Come back to your ranch!',
-    sv: () => 'Kanel tittar ut ur boxen och gnäggar efter hö. Kom tillbaka till din gård!',
-    de: () => 'Kanel schaut aus ihrer Box und wiehert nach Heu. Komm zurück auf deinen Hof!',
-    fr: () => "Kanel passe la tête hors de son box et hennit pour avoir du foin. Reviens à ton ranch !",
-    es: () => 'Kanel asoma la cabeza por su box y relincha pidiendo heno. ¡Vuelve a tu rancho!',
-    it: () => 'Kanel sbircia fuori dal box e nitrisce per il fieno. Torna al tuo ranch!',
-    pt: () => 'Kanel está espiando da baia e relinchando por feno. Volte para o seu rancho!',
-    nl: () => 'Kanel kijkt uit haar box en hinnikt om hooi. Kom terug naar je ranch!',
-    da: () => 'Kanel kigger ud af sin boks og vrinsker efter hø. Kom tilbage til din gård!',
-    nb: () => 'Kanel titter ut av boksen og knegger etter høy. Kom tilbake til gården din!',
-    fi: () => 'Kanel kurkistaa karsinastaan ja hirnuu heinää. Tule takaisin tallillesi!',
-    pl: () => 'Kanel wygląda z boksu i rży o siano. Wróć na swoje ranczo!',
-    tr: () => 'Kanel ahırından başını uzatmış, saman için kişniyor. Çiftliğine geri dön!',
-    id: () => 'Kanel mengintip dari kandangnya dan meringkik minta jerami. Ayo kembali ke peternakanmu!',
-    ms: () => 'Kanel menjenguk dari kandangnya dan meringkik meminta jerami. Kembalilah ke ladang anda!',
+    en: () => 'Bella is sitting by the door, wagging her tail. Come back to your dog daycare!',
+    sv: () => 'Bella sitter vid dörren och viftar på svansen. Kom tillbaka till ditt hunddagis!',
+    de: () => 'Bella sitzt an der Tür und wedelt mit dem Schwanz. Komm zurück in deine Hundetagesstätte!',
+    fr: () => "Bella est assise près de la porte et remue la queue. Reviens à ta garderie pour chiens !",
+    es: () => 'Bella está sentada junto a la puerta moviendo la cola. ¡Vuelve a tu guardería canina!',
+    it: () => 'Bella è seduta vicino alla porta e scodinzola. Torna al tuo asilo per cani!',
+    pt: () => 'Bella está sentada na porta abanando o rabo. Volte para a sua creche de cães!',
+    nl: () => 'Bella zit bij de deur te kwispelen. Kom terug naar je hondenopvang!',
+    da: () => 'Bella sidder ved døren og logrer med halen. Kom tilbage til din hundepasning!',
+    nb: () => 'Bella sitter ved døra og logrer med halen. Kom tilbake til hundebarnehagen din!',
+    fi: () => 'Bella istuu oven vieressä ja heiluttaa häntäänsä. Tule takaisin koirapäiväkotiisi!',
+    pl: () => 'Bella siedzi przy drzwiach i macha ogonem. Wróć do swojego przedszkola dla psów!',
+    tr: () => 'Bella kapının yanında oturmuş kuyruk sallıyor. Köpek kreşine geri dön!',
+    id: () => 'Bella duduk di dekat pintu sambil mengibaskan ekornya. Ayo kembali ke penitipan anjingmu!',
+    ms: () => 'Bella duduk di tepi pintu sambil mengibas ekornya. Kembalilah ke taska anjing anda!',
   },
 };
-// Spelets händelse: Pixel Ranch 1.0 har ingen. Standardsvaret är därför id 'none' med datum långt fram, så att
+// Spelets händelse: Puppy Hotel 1.0 har ingen. Standardsvaret är därför id 'none' med datum långt fram, så att
 // en klient som jämför datum aldrig ser den som aktiv. En händelse slås på utan appbygge med Worker-variablerna
 // HANDELSE_ID/HANDELSE_START/HANDELSE_END.
 const HANDELSE = { id: 'none', start: '2099-12-30', end: '2099-12-31' };
@@ -221,7 +221,7 @@ main{padding:32px 24px;max-width:360px;background:rgba(42,28,30,.88);border:2px 
 .kod{font:700 34px/1 ui-monospace,Menlo,monospace;letter-spacing:6px;color:#d9684a;margin:0 0 28px}
 a.knapp{display:block;background:#d9684a;color:#fff8ec;text-decoration:none;font-weight:700;padding:15px 20px;border-radius:12px;margin:0 0 18px}
 a.lank{color:#e8b98a;font-size:15px}</style></head><body><main>
-<h1>Pet Shop Tycoon: Puppy Hotel</h1><p>A friend invites you to their pixel horse ranch. Add their code, care for your ponies, win rosettes and see whose ranch reaches level ten first!</p>
+<h1>Pet Shop Tycoon: Puppy Hotel</h1><p>A friend invites you to their pixel dog daycare. Add their code, feed, bathe and play with puppies, and see whose daycare reaches level ten first!</p>
 <div class="kod">${kod}</div>
 <a class="knapp" href="puppyhotel://v/${kod}">Open Puppy Hotel</a>
 <a class="lank" href="${APPSTORE}">Don't have the game? Get it on the App Store</a>
@@ -236,7 +236,7 @@ export default {
     const hub = hubOf(env), nu = Date.now();
 
     if (req.method === 'GET' || req.method === 'HEAD') {
-      if (sok === '/') return new Response('Pet Shop Tycoon: Puppy Hotel – Kanel is waiting for her hay.\n', { headers: { 'content-type': 'text/plain; charset=utf-8', ...C } });
+      if (sok === '/') return new Response('Pet Shop Tycoon: Puppy Hotel – Bella is waiting by the door.\n', { headers: { 'content-type': 'text/plain; charset=utf-8', ...C } });
       if (sok.startsWith('/v/')) {
         const kod = sok.slice(3);
         if (!KOD_RE.test(kod)) return new Response('Not found\n', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -443,8 +443,8 @@ export class Hub extends DurableObject {
     this.sql.exec('DELETE FROM vanner WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', jag.kod, kod, kod, jag.kod);
     return { ok: true };
   }
-  // dagens resultat: antalet ridna tävlingar (stjarnor) växer under dagen, så värdena höjs men sänks aldrig samma dag.
-  // Kompispushen («din kompis tävlar nu») går första gången i dag som minst en tävling ridits.
+  // dagens resultat: antalet hundar i dag (stjarnor) växer under dagen, så värdena höjs men sänks aldrig samma dag.
+  // Kompispushen går första gången i dag som minst en hund tagits om hand.
   dag(id, p, nu) {
     const jag = this.jag(id, nu);
     if (!jag) return { ok: false, fel: 'id' };
@@ -464,7 +464,7 @@ export class Hub extends DurableObject {
     const push = [];
     for (const f of this.rader(`SELECT s.id, s.kod, s.token, s.sprak, s.tz, s.dag, s.stjarnor, s.vpush FROM vanner v JOIN spelare s ON s.kod = v.b
       WHERE v.a = ? AND s.token IS NOT NULL`, jag.kod)) {
-      if (f.dag && f.dag >= p.dag && f.stjarnor > 0) continue; // har redan ridit en tävling i dag (spelar redan)
+      if (f.dag && f.dag >= p.dag && f.stjarnor > 0) continue; // har redan spelat i dag
       const l = lokal(nu, f.tz);
       if (tystH(l.h)) continue;                       // tysta timmar 21–08 hos mottagaren
       if (f.vpush === l.dag) continue;                // högst en kompispush per mottagare och dag
