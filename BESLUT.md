@@ -228,3 +228,7 @@ först när Apple har godkänt 1.0.
 - **a5 (kameran glider):** `visaPa` räknar ut målet och kameran glider dit på 0,4 s med mjuk start och inbromsning
   (nivå upp med ny station och när något byggs). Drar spelaren med fingret, rullar med hjulet eller drar en hund mot
   kanten tar det över direkt. Filmat: 0 → 85 punkter på 12 bildrutor i stället för en.
+- **a7 (klockan rullar fram):** när kvällen börjar rullar klockan och dagens stapel från där de stod till 17:00 på 1 s
+  (mjuk start och inbromsning), solen blir kvällsikonen halvvägs och det orange ljuset tonas in samtidigt
+  (`kvallAndel`). Klockan stannar nu på 17:00 i stället för 16:50. Ägarna börjar komma när klockan är framme (1,1 s
+  i stället för 0,6 s).

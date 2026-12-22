@@ -323,7 +323,7 @@ function ritaDagis(dt){
     if(f.typ === 'hjartaUpp'){ bild(G.hjartaLiten(), f.x - 7, wy(f.y) - f.t * 50); }
     g.globalAlpha = 1; }
   // kvällsljus
-  if(dagFas() === 'kvall' || dagFas() === 'klar'){ g.fillStyle = 'rgba(240,150,80,0.14)'; g.fillRect(0, t0, C.W, t1 - t0); }
+  const ka = kvallAndel(); if(ka > 0){ g.fillStyle = `rgba(240,150,80,${(0.14 * ka).toFixed(3)})`; g.fillRect(0, t0, C.W, t1 - t0); }
   g.restore();
 }
 // m2/a1: det som är belöning eller det spelaren håller i ritas efter guidens nedtoning: den dragna hunden, hundar som
@@ -518,6 +518,10 @@ function tillLobby(gs){
   // klar för dagen (eller kväll): vila vid väggen
   gs.lobbyPlats = -1; if(!(gs.vila >= 0)) gs.vila = ledigVila(); const p = VILA_PLATS(gs.vila); gs.mal = { x: lobbyX(p.x), y: p.y };
 }
+// a7/a10: hur långt kvällen har kommit (0 dag … 1 kväll), mjukt över 1 s, och klockan som rullar fram till 17
+const RULL = 1.0;
+function kvallAndel(){ const d = T.dag; if(!d || d.fas === 'dag') return 0; if(d.fas !== 'kvall' || !d.rull) return 1; const a = Math.min(1, (C.t - d.rull.t0) / RULL); return a * a * (3 - 2 * a); }
+const klockT = () => { const d = T.dag; return d.fas === 'kvall' && d.rull ? d.rull.fran + (d.t - d.rull.fran) * kvallAndel() : d.t; };
 const vantarUte = () => (T.dag?.fas === 'dag' ? T.dag.gaster.filter((q) => !q.inne && q.vantarUte).length : 0);
 export function ledig(id){ const n = platser(id), tagna = new Set(T.dag ? T.dag.gaster.filter((q) => q.paStation === id).map((q) => q.plats) : []); for(let i = 0; i < n; i++) if(!tagna.has(i)) return i; return -1; }
 
@@ -614,7 +618,8 @@ function stationKlar2(q){
   guideHandling('klar', q);
 }
 function startaKvall(){
-  const d = T.dag; d.fas = 'kvall'; d.t = Math.max(d.t, D.DAG.sek * 0.9); d.kvallT = 0.6; T.val = null; T.drag = null;
+  // a7: klockan rullar fram till 17 på 1 s medan ljuset blir orange (kvallAndel), och ägarna kommer när den är framme
+  const d = T.dag; d.fas = 'kvall'; d.rull = { fran: d.t, t0: C.t }; d.t = Math.max(d.t, D.DAG.sek * (17 - D.DAG.oppnar) / (D.DAG.stanger - D.DAG.oppnar)); d.kvallT = 1.1; T.val = null; T.drag = null;
   // de som är kvar på en station blir klara med det de håller på med
   for(const q of d.gaster){ if(q.paStation) stationKlar2(q); if(!q.inne){ q.inne = true; q.vantarUte = false; q.x = lobbyX(DORR.x); q.y = DORR.y; tillLobby(q); } }
   musik('kvall'); ljud('ringklocka');
@@ -741,11 +746,11 @@ function ritaHud(){
         text(lapp, lx + lw / 2, ry + 6, { just: 'center', storlek: 11, farg: FARG.ljus }); } });
   } else {
     // klockan under dagen: 07–18 med stapel, och hur många som är nöjda
-    const d = T.dag, tim = D.DAG.oppnar + (D.DAG.stanger - D.DAG.oppnar) * Math.min(1, d.t / D.DAG.sek);
+    const d = T.dag, kt = klockT(), tim = D.DAG.oppnar + (D.DAG.stanger - D.DAG.oppnar) * Math.min(1, kt / D.DAG.sek);
     panel(x, gy, jamn(w), 34, 'gron');
-    ikon(d.fas === 'dag' ? 'sol' : 'kvall', x + 4, gy + 1);
+    ikon(kvallAndel() < 0.5 ? 'sol' : 'kvall', x + 4, gy + 1);
     text(`${pad(Math.floor(tim))}:${pad(Math.floor((tim % 1) * 6) * 10)}`, x + 40, gy + 23, { storlek: 15, farg: FARG.ljus });
-    matare(x + 96, gy + 12, w - 230, 10, Math.min(1, d.t / D.DAG.sek), 'gul');
+    matare(x + 96, gy + 12, w - 230, 10, Math.min(1, kt / D.DAG.sek), 'gul');
     const nojda = d.gaster.filter((q) => q.inne && !q.behov.length).length;
     text(L(['{0}/{1} happy', '{0}/{1} nöjda'], nojda, d.gaster.length), x + w - 10, gy + 23, { just: 'right', storlek: 13, farg: FARG.ljus });
     if(d.fart > 1 && d.fas === 'dag') text('▶▶', x + 96 + (w - 230) / 2, gy + 10, { just: 'center', storlek: 12, farg: FARG.guld });
