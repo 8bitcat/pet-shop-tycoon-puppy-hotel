@@ -53,7 +53,7 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://puppyhotel.8b
   - Okänt id → `{ ok:false, fel:'id', kod:null, vanner:[] }`.
 - **`/dag`** – `dag` är spelarens kalenderdag `YYYY-MM-DD` och måste vara serverns UTC-datum ± 1, annars `fel:'dag'`.
   Skicka gärna varje kväll: samma dag **höjs** talen (stjärnor, tips, ledtrådar) men sänks aldrig.
-  Värdena kläms: stjärnor (tävlingar) 0–99, tips och ledtrådar 0–99. Kompispushen går första gången i dag som `stjarnor` ≥ 1 (första benet).
+  Värdena kläms: stjärnor (hundar i dag) 0–99, tips och ledtrådar 0–99. Kompispushen går första gången i dag som `stjarnor` ≥ 1 (första benet).
 - **`/lana`** – hjälten spelaren lånar ut till sina vänner (en åt gången). `namn` tvättas som smeknamnet och kortas
   till 16 tecken, `klass` är en av `knight witch thief archer priest smith`, `niva` 1–50. Annars `fel:'hjalte'`.
   `hjalte: null` tar tillbaka hjälten.
@@ -75,9 +75,8 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://puppyhotel.8b
 Titel «Puppy Hotel», texten på mottagarens språk (15 språk, se `TEXT` i koden). Pushens data:
 `{ djup: 'dagens' | 'tack', typ: 'van' | 'tack' | 'tillbaka' }`. **Tysta timmar 21–08** i mottagarens tid
 (spelens notisregel).
-- **Kompispush, «din kompis tävlar nu»** (vid `/dag`, typ `van`): när en kompis rider sin första tävling för dagen,
-  till kompisar som har pushkod och inte själva har spelat i dag. «{namn} is riding at the horse show right now and has ridden
-  {n} classes today. Your horses are waiting for you!» / «{namn} rider på tävling just nu och har ridit {n} klasser i dag. Dina hästar väntar på dig!». Högst en
+- **Kompispush, «din kompis har öppnat sitt dagis»** (vid `/dag`, typ `van`): när en kompis tar hand om sin första hund för dagen,
+  till kompisar som har pushkod och inte själva har spelat i dag. «{namn} has opened their dog daycare and cared for {n} dogs today. Your puppies are waiting for you!» / «{namn} har öppnat sitt hunddagis och tagit hand om {n} hundar i dag. Dina valpar väntar på dig!». Högst en
   per mottagare och dag (mottagarens datum), aldrig 21–08 i mottagarens tid.
 - **Kom tillbaka** (typ `tillbaka`): en gång efter 3 dagar utan besök, en gång efter 7 och en gång efter 14, sedan tyst
   tills spelaren öppnar spelet igen. Skickas 17–20 i mottagarens tid, högst 40 per varv. «Kanel is peeking out of her stall
@@ -91,14 +90,14 @@ Titel «Puppy Hotel», texten på mottagarens språk (15 språk, se `TEXT` i kod
 ## Vad som lagras
 
 En rad per installation: id, kod, smeknamn, språk, tidszon, pushkod, rang, streak, dagens resultat (dag, antal
-ridna tävlingar, tips, ledtrådar, tid), när appen senast hördes av och bokföring för pushen. Plus kompisparen (två
+hundar i dag, tips, ledtrådar, tid), när appen senast hördes av och bokföring för pushen. Plus kompisparen (två
 koder). (Utlånad hjälte och tackrader lagras bara om /lana och /tack används, vilket 1.0 inte gör.) Inget annat: ingen e-post, inget riktigt namn, ingen IP-adress, ingen plats.
 
 En installation som varit tyst i 180 dagar tas bort helt. Hämtade tack tas bort efter två dygn.
 `POST /bort { id }` tar bort allt direkt (även tackraderna åt båda håll).
 
 **App Privacy** (publicerad 2026-12-20 med `asc/apple-privacy.rb satt` + stats-serverns `privacy-statistik.rb`):
-User ID (installations-id, kompiskod) och Gameplay Content (dagens tävlingar, betyg, streak) för appens funktion, Device ID
+User ID (installations-id, kompiskod) och Gameplay Content (dagens hundar, betyg, streak) för appens funktion, Device ID
 (pushkoden; och stats8) och stats8:s Product Interaction, Other Diagnostic Data och Purchase History för Analytics. Allt
 inte kopplat till identiteten, ingen spårning. Samma sak på `spel/privacy.html`.
 
