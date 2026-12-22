@@ -177,7 +177,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.evaluate(() => window.SPEL.oppna('brist', { saknas: 1200 })); await p.waitForTimeout(300); await stang();
     await p.evaluate(() => window.SPEL.oppna('godisSlut')); await p.waitForTimeout(300); await stang();
     await tryck(/^navButik$/, 400); await bild('butik-fot');
-    { const r = (await kn()).find((q) => q.id === 'aterstall'); if(!r || r.y + r.h + 40 > 844 - 34) fel.push('butiken: fotraden får inte plats ovanför hemlinjen ' + JSON.stringify(r)); }
+    { const r = (await kn()).find((q) => q.id === 'aterstall'); if(!r || r.y + r.h + 40 > p.viewportSize().height - 34) fel.push('butiken: fotraden får inte plats ovanför hemlinjen ' + JSON.stringify(r)); }
     await stang();
     const h = await p.evaluate((i) => window.__h8.slice(i), i0); const har = (n, f) => h.some(([a, o]) => a === n && (!f || f(o)));
     if(!har('erbjudande_visat', (o) => o.plats === 'brist')) fel.push('erbjudande_visat skickas inte när bristrutan syns');
@@ -198,7 +198,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     const i0 = await p.evaluate(() => window.__h8.length);
     const a = await rad(5); await bild('niva6-tassbo');
     if(!a.r) fel.push('nivå 6: Tassbo allt-i-ett syns inte fast poolen är nästa mål');
-    if(a.ok && a.ok.y + a.ok.h > 844 - 34) fel.push('nivå 6: Kör-knappen hamnar under hemlinjen');
+    if(a.ok && a.ok.y + a.ok.h > p.viewportSize().height - 34) fel.push('nivå 6: Kör-knappen hamnar under hemlinjen');
     await stang(); const b = await rad(5); await stang(); const c = await rad(2); await stang();
     if(b.r) fel.push('nivå 6: Tassbo allt-i-ett visades två gånger på samma nivå'); if(c.r) fel.push('nivå 3: Tassbo allt-i-ett ska inte visas');
     if(!(await p.evaluate((i) => window.__h8.slice(i).some(([n, o]) => n === 'erbjudande_visat' && o.kop === 'tassbo' && o.plats === 'niva'), i0))) fel.push('erbjudande_visat tassbo/niva skickades inte');
