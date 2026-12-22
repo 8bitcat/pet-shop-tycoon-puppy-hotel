@@ -45,7 +45,6 @@ export default {
   "Wardrobe": "Garderobe",
   "Shop": "Butik",
   "Tap Open to start a new day. More dogs come every day!": "Tryk på Åbn for at starte en ny dag. Der kommer flere hunde hver dag!",
-  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls.": "Velkommen til {0}, din hundepension i den gamle stald! Bella er sulten. Træk hende hen til madskålene.",
   "Otto wants to play. Drag him to the play yard.": "Otto vil lege. Træk ham hen til legepladsen.",
   "Kasper is muddy! Drag him to the bathtub.": "Kasper er mudret! Træk ham hen til badekarret.",
   "Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.": "Dejligt! Hver hund viser i en boble, hvad den har brug for. Når alle er glade, bliver det aften.",
@@ -282,5 +281,6 @@ export default {
   "{0} h": "{0} t",
   "{0} min": "{0} min",
   "rating": "bedømmelse",
-  "Satisfied": "Tilfreds"
+  "Satisfied": "Tilfreds",
+  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls, or tap her and then the bowls.": "Velkommen til {0}, din hundepension i den gamle stald! Bella er sulten. Træk hende hen til madskålene, eller tryk på hende og så på skålene."
 };

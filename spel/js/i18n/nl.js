@@ -45,7 +45,6 @@ export default {
   "Wardrobe": "Kast",
   "Shop": "Winkel",
   "Tap Open to start a new day. More dogs come every day!": "Tik op Open om een nieuwe dag te starten. Elke dag komen er meer honden!",
-  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls.": "Welkom bij {0}, je hondenopvang in de oude stal! Bella heeft honger. Sleep haar naar de voerbakken.",
   "Otto wants to play. Drag him to the play yard.": "Otto wil spelen. Sleep hem naar de speelweide.",
   "Kasper is muddy! Drag him to the bathtub.": "Kasper zit onder de modder! Sleep hem naar het bad.",
   "Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.": "Mooi! Elke hond laat in een bubbel zien wat hij nodig heeft. Zijn ze allemaal blij, dan wordt het avond.",
@@ -282,5 +281,6 @@ export default {
   "{0} h": "{0} u",
   "{0} min": "{0} min",
   "rating": "score",
-  "Satisfied": "Tevreden"
+  "Satisfied": "Tevreden",
+  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls, or tap her and then the bowls.": "Welkom bij {0}, je hondenopvang in de oude stal! Bella heeft honger. Sleep haar naar de voerbakken, of tik op haar en dan op de bakken."
 };

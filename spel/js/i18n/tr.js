@@ -45,7 +45,6 @@ export default {
   "Wardrobe": "Gardırop",
   "Shop": "Mağaza",
   "Tap Open to start a new day. More dogs come every day!": "Yeni bir gün başlatmak için Aç'a dokun. Her gün daha çok köpek gelir!",
-  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls.": "Eski ahırdaki köpek kreşin {0} seni bekliyor! Bella aç. Onu mama kaplarına sürükle.",
   "Otto wants to play. Drag him to the play yard.": "Otto oynamak istiyor. Onu oyun alanına sürükle.",
   "Kasper is muddy! Drag him to the bathtub.": "Kasper çamurlu! Onu küvete sürükle.",
   "Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.": "Harika! Her köpek ihtiyacını bir balonda gösterir. Hepsi mutlu olunca akşam gelir.",
@@ -282,5 +281,6 @@ export default {
   "{0} h": "{0} sa",
   "{0} min": "{0} dk",
   "rating": "puan",
-  "Satisfied": "Memnun"
+  "Satisfied": "Memnun",
+  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls, or tap her and then the bowls.": "Eski ahırdaki köpek kreşin {0} seni bekliyor! Bella aç. Onu mama kaplarına sürükle ya da önce ona, sonra kaplara dokun."
 };

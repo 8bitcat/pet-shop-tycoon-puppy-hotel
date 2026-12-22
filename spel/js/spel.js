@@ -722,7 +722,7 @@ function guideMal(){
   const peka = (hundNamn, st, txt) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === hundNamn);
     if(!gs || !gs.inne || (gs.mal && Math.hypot(gs.mal.x - gs.x, gs.mal.y - gs.y) > 2)) return { text: txt, ingen: true };
     return T.val === gs.id || T.drag?.gid === gs.id ? { id: new RegExp('^st_' + st + '$'), text: txt, drag: true } : { id: new RegExp('^hund_' + hundNamn + '$'), text: txt, drag: true, mal2: 'st_' + st }; };
-  if(n === GS.BELLA) return peka('Bella', 'mat', L(['Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls.', 'Välkommen till {0}, ditt hunddagis i det gamla stallet! Bella är hungrig. Dra henne till matskålarna.'], D.DAGISNAMN));
+  if(n === GS.BELLA) return peka('Bella', 'mat', L(['Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls, or tap her and then the bowls.', 'Välkommen till {0}, ditt hunddagis i det gamla stallet! Bella är hungrig. Dra henne till matskålarna, eller tryck på henne och sedan på skålarna.'], D.DAGISNAMN));
   if(n === GS.OTTO) return peka('Otto', 'rast', L(['Otto wants to play. Drag him to the play yard.', 'Otto vill leka. Dra honom till rastgården.']));
   if(n === GS.KASPER) return peka('Kasper', 'bad', L(['Kasper is muddy! Drag him to the bathtub.', 'Kasper är lerig! Dra honom till badkaret.']));
   if(n === GS.VANTA) return { text: L(['Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.', 'Fint! Varje hund visar vad den behöver i en bubbla. När alla är nöjda blir det kväll.']), ingen: true, liten: true };

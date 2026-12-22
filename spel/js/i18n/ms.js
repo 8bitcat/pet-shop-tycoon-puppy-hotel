@@ -45,7 +45,6 @@ export default {
   "Wardrobe": "Pakaian",
   "Shop": "Kedai",
   "Tap Open to start a new day. More dogs come every day!": "Ketik Buka untuk mulakan hari baru. Lebih ramai anjing datang setiap hari!",
-  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls.": "Selamat datang ke {0}, taska anjing kamu di kandang kuda lama! Bella lapar. Seret dia ke mangkuk makanan.",
   "Otto wants to play. Drag him to the play yard.": "Otto mahu bermain. Seret dia ke taman main.",
   "Kasper is muddy! Drag him to the bathtub.": "Kasper berlumpur! Seret dia ke tab mandi.",
   "Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.": "Bagus! Setiap anjing menunjukkan keperluannya dalam gelembung. Apabila semua gembira, petang pun tiba.",
@@ -282,5 +281,6 @@ export default {
   "{0} h": "{0} j",
   "{0} min": "{0} min",
   "rating": "penilaian",
-  "Satisfied": "Puas"
+  "Satisfied": "Puas",
+  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls, or tap her and then the bowls.": "Selamat datang ke {0}, taska anjing kamu di kandang kuda lama! Bella lapar. Seret dia ke mangkuk makanan, atau ketik dia dan kemudian mangkuknya."
 };

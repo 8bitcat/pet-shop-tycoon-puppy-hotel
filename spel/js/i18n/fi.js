@@ -45,7 +45,6 @@ export default {
   "Wardrobe": "Vaatekaappi",
   "Shop": "Kauppa",
   "Tap Open to start a new day. More dogs come every day!": "Avaa uusi päivä napauttamalla Avaa. Joka päivä tulee lisää koiria!",
-  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls.": "Tervetuloa paikkaan {0}, koirahoitolaasi vanhassa tallissa! Bellalla on nälkä. Vedä hänet ruokakippojen luo.",
   "Otto wants to play. Drag him to the play yard.": "Otto haluaa leikkiä. Vedä hänet leikkikentälle.",
   "Kasper is muddy! Drag him to the bathtub.": "Kasper on mudassa! Vedä hänet ammeeseen.",
   "Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.": "Ihanaa! Jokainen koira näyttää kuplassa, mitä se tarvitsee. Kun kaikki ovat iloisia, ilta saapuu.",
@@ -282,5 +281,6 @@ export default {
   "{0} h": "{0} t",
   "{0} min": "{0} min",
   "rating": "arvio",
-  "Satisfied": "Tyytyväinen"
+  "Satisfied": "Tyytyväinen",
+  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls, or tap her and then the bowls.": "Tervetuloa paikkaan {0}, koirahoitolaasi vanhassa tallissa! Bellalla on nälkä. Vedä hänet ruokakippojen luo, tai napauta häntä ja sitten kippoja."
 };

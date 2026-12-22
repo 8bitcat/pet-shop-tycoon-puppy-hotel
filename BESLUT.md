@@ -169,3 +169,5 @@ först när Apple har godkänt 1.0.
 - **m13 (fler behov):** en hund som vill fler saker efter den i bubblan har en liten röd lapp «+1», «+2» eller «+3» på
   bubblans hörn (ritad i pixlar i `G.bubblaFler`, ingen text), så att det inte känns som ett fel när den kommer tillbaka
   till lobbyn.
+- **m14 (tryck-och-tryck):** guidens första steg säger nu «Dra henne till matskålarna, eller tryck på henne och sedan
+  på skålarna.» (på alla 15 språk). Det gamla steget lärde bara ut att dra.

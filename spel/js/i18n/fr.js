@@ -45,7 +45,6 @@ export default {
   "Wardrobe": "Garde-robe",
   "Shop": "Shop",
   "Tap Open to start a new day. More dogs come every day!": "Touche Ouvrir pour commencer un nouveau jour. Il vient plus de chiens chaque jour !",
-  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls.": "Bienvenue à {0}, ta garderie canine dans la vieille écurie ! Bella a faim. Glisse-la vers les gamelles.",
   "Otto wants to play. Drag him to the play yard.": "Otto veut jouer. Glisse-le vers l'aire de jeu.",
   "Kasper is muddy! Drag him to the bathtub.": "Kasper est plein de boue ! Glisse-le vers la baignoire.",
   "Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.": "Super ! Chaque chien montre ce qu'il veut dans une bulle. Quand tous sont contents, le soir arrive.",
@@ -282,5 +281,6 @@ export default {
   "{0} h": "{0} h",
   "{0} min": "{0} min",
   "rating": "note",
-  "Satisfied": "Satisfait"
+  "Satisfied": "Satisfait",
+  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls, or tap her and then the bowls.": "Bienvenue à {0}, ta garderie canine dans la vieille écurie ! Bella a faim. Glisse-la vers les gamelles, ou touche-la puis les gamelles."
 };

@@ -45,7 +45,6 @@ export default {
   "Wardrobe": "Roupas",
   "Shop": "Loja",
   "Tap Open to start a new day. More dogs come every day!": "Toque em Abrir para começar um novo dia. Mais cães chegam a cada dia!",
-  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls.": "Bem-vindo ao {0}, sua creche de cães no antigo estábulo! A Bella está com fome. Arraste-a até as tigelas de comida.",
   "Otto wants to play. Drag him to the play yard.": "O Otto quer brincar. Arraste-o até o pátio de brincar.",
   "Kasper is muddy! Drag him to the bathtub.": "O Kasper está sujo de lama! Arraste-o até a banheira.",
   "Lovely! Each dog shows what it needs in a bubble. When all are happy, evening comes.": "Que bom! Cada cão mostra o que precisa em um balão. Quando todos estiverem felizes, chega a noite.",
@@ -282,5 +281,6 @@ export default {
   "{0} h": "{0} h",
   "{0} min": "{0} min",
   "rating": "nota",
-  "Satisfied": "Satisfeito"
+  "Satisfied": "Satisfeito",
+  "Welcome to {0}, your dog daycare in the old stable! Bella is hungry. Drag her to the food bowls, or tap her and then the bowls.": "Bem-vindo ao {0}, sua creche de cães no antigo estábulo! A Bella está com fome. Arraste-a até as tigelas de comida, ou toque nela e depois nas tigelas."
 };
