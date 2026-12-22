@@ -82,6 +82,11 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await stang();
   }
 
+  // m20: ett grått pris i Bygg öppnar rutan «Det saknas X mynt»
+  { const m0 = (await S()).mynt; await p.evaluate(() => { window.SPEL.S().mynt = 100; window.SPEL.oppna('bygg'); }); await p.waitForTimeout(400);
+    await tryck(/^bygg_rast_k$/, 400); const s = await S(); console.log('grått pris i Bygg:', s.modal === 'brist' ? 'rutan «Det saknas» ✓' : 'FEL ' + s.modal); await bild('bygg-gratt-pris');
+    if(s.modal !== 'brist') fel.push('grått pris i Bygg öppnade inte bristrutan (' + s.modal + ')'); await p.evaluate((m) => { window.SPEL.S().mynt = m; }, m0); await stang(); }
+
   // ---- dag 2: öppna, dra varje hund till rätt station, kvällen ----
   await tryck(/^navOppna$/, 800);
   let tid0 = Date.now(), dragna = 0, hjalpProvad = false;

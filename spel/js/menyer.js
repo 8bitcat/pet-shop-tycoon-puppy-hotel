@@ -92,7 +92,7 @@ function rad(x, y, w, h, ik, rubrik, under, knappText, fn, o = {}){
   if(tva) ur.forEach((r, i) => text(r, tx, y + h / 2 + 8 + i * 14, { storlek: 13, farg: o.underFarg || FARG.gra, max: um }));
   else if(under) text(under, tx, y + h / 2 + 15, { storlek: 13, farg: o.underFarg || FARG.gra, max: um });
   const bock = knappText === '✓';
-  if(knappText) knapp(o.id ? o.id + '_k' : 'radk', x + w - kw, y + h / 2 - 21, kw, 42, bock ? '' : knappText, fn, { farg: o.farg || 'gron', av: o.knappAv, storlek: 14, ikon: bock ? 'ok' : o.knappIkon });
+  if(knappText) knapp(o.id ? o.id + '_k' : 'radk', x + w - kw, y + h / 2 - 21, kw, 42, bock ? '' : knappText, fn, { farg: o.farg || 'gron', av: o.knappAv, storlek: 14, ikon: bock ? 'ok' : o.knappIkon, nar: o.nar });
   else if(o.id) kn(o.id, x, y + 2, w, h - 4, fn || (() => {}));
 }
 const R = (h, rita) => ({ h, rita });
@@ -236,7 +236,9 @@ const TYPER = {
           : pris == null ? L(['All {0} places built', 'Alla {0} platser byggda'], d.max) : n ? L(['{0}/{1} places · next {2}', '{0}/{1} platser · nästa {2}'], n, d.max, F.nastaTid(id) ? tid(F.nastaTid(id)) : L(['now', 'direkt'])) : L(['Build time {0}', 'Byggtid {0}'], F.nastaTid(id) ? tid(F.nastaTid(id)) : L(['now', 'direkt']));
         rad(x, y, w, 64, las ? 'las' : 'st_' + id, L(d.namn), under, !las && !bygger && pris != null ? tal(pris) : null,
           () => { if(F.byggStart(id)){ C.modal = null; toast(n ? L(['One more place at {0}!', 'En plats till vid {0}!'], L(d.namn)) : L(['Building {0}!', 'Bygger {0}!'], L(d.namn)), 'bygg'); } },
-          { id: 'bygg_' + id, knappIkon: 'mynt', farg: 'gul', knappAv: pris != null && s.mynt < pris, av: las, bakgrund: false });
+          // m20: ett grått pris förklarar sig: rutan «Det saknas X mynt» i stället för bara ett nej-ljud
+          { id: 'bygg_' + id, knappIkon: 'mynt', farg: 'gul', knappAv: pris != null && s.mynt < pris, av: las, bakgrund: false,
+            nar: () => { const saknas = Math.ceil(pris - s.mynt); P.h('pengar_racker_inte', { saknas, varfor: 'bygg_' + id }); oppna('brist', { saknas }); } });
         stycke(L(d.text), x + 46, y + 74, w - 56, { storlek: 11, farg: FARG.gra, rad: 13 }); })); }
     if(kopTillat() && !s.kop.spa && !s.kop.tassbo) rader.push(R(78, (x, y, w) => rad(x, y, w, 78, 'kop_spa', L(D.KOP.spa.namn), L(['Grooming table and pool right away', 'Trimbord och pool direkt']), P.prisText('spa'), () => { P.h('erbjudande_visat', { kop: 'spa', fran: 'bygg' }); kopa('spa', 'bygg'); }, { id: 'byggSpa', farg: 'gul' })));
     ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true });
@@ -266,12 +268,15 @@ const TYPER = {
   },
   // ---------- K22: för lite mynt ----------
   brist(m){
+    // m20: Kakburken bara när 5 000 mynt räcker, annars Tassbo allt-i-ett (30 000) om den räcker, annars inget köp
+    const s = S(), kop = !kopTillat() ? null : m.saknas <= 5000 ? 'kakburk' : m.saknas <= 30000 && !s.kop.tassbo ? 'tassbo' : null;
     ruta(L(['Not enough coins', 'Inte tillräckligt med mynt']), 'mynt', (x, y, w) => {
       stycke(L(['You need {0} more coins. Every dog pays in the evening – happy dogs pay more.', 'Det saknas {0} mynt. Varje hund betalar på kvällen – glada hundar betalar mer.'], tal(m.saknas)), x, y + 10, w, { storlek: 15, rad: 19 });
       const dag = !C.T.dag;
       knapp('bristDag', x, y + 84, w, 46, dag ? L(['Open a new day', 'Öppna en ny dag']) : L(['Back to the dogs', 'Tillbaka till hundarna']), () => { C.modal = null; if(dag) F.oppnaDagen(); }, { farg: 'gron', ikon: 'dorr' });
-      if(kopTillat()) knapp('bristKop', x, y + 138, w, 46, L(['{0} · {1}', '{0} · {1}'], L(D.KOP.kakburk.namn), P.prisText('kakburk')), async () => { P.h('erbjudande_visat', { kop: 'kakburk', fran: 'brist' }); if(await kopa('kakburk', 'brist') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_kakburk' });
-      knapp('bristOk', x, y + (kopTillat() ? 192 : 138), w, 40, L(['OK', 'Okej']), () => stang(), { farg: 'vit', storlek: 14 }); }, kopTillat() ? 310 : 256);
+      if(kop){ if(!m.visad){ m.visad = true; P.h('erbjudande_visat', { kop, fran: 'brist' }); }
+        knapp('bristKop', x, y + 138, w, 46, L(['{0} · {1}', '{0} · {1}'], L(D.KOP[kop].namn), P.prisText(kop)), async () => { if(await kopa(kop, 'brist') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_' + kop }); }
+      knapp('bristOk', x, y + (kop ? 192 : 138), w, 40, L(['OK', 'Okej']), () => stang(), { farg: 'vit', storlek: 14 }); }, kop ? 310 : 256);
   },
   // ---------- startpaketet (K23) ----------
   erbjudande(){

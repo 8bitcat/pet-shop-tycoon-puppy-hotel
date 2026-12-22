@@ -171,3 +171,6 @@ först när Apple har godkänt 1.0.
   till lobbyn.
 - **m14 (tryck-och-tryck):** guidens första steg säger nu «Dra henne till matskålarna, eller tryck på henne och sedan
   på skålarna.» (på alla 15 språk). Det gamla steget lärde bara ut att dra.
+- **m20 (myntbrist som förklaras):** ett grått pris i Bygg öppnar rutan «Det saknas X mynt» (varje gång, och mätningen
+  får `pengar_racker_inte`). I rutan visas Kakburken (5 000) bara när den räcker, annars Tassbo allt-i-ett (30 000) om
+  den räcker och inte redan är köpt, annars inget köp, bara «Öppna en ny dag». Inga priser är ändrade.
