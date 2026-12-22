@@ -105,3 +105,10 @@ Servertestet godkänt. Grundreglerna 11–15 (händelse, Game Center, PPO, säso
 - Inskick 883f1214-8e37-454b-ab9d-21d0fce5b234: 1.0 + alla 7 köp, WAITING_FOR_REVIEW, AFTER_APPROVAL.
 - Rekommenderade val: köpens priser = spelets butik; gratis app; inga 6,5"-bilder; ingen granskningsfilm (Notes for
   review förklarar guiden och köpen); rapporten beställd i tornet.
+
+## Första rapporten (2026-12-22)
+
+- Apprapporten med fem flikar ligger i tornet: https://kingensdator.taildec823.ts.net/rapport/pet-shop-tycoon-puppy-hotel/
+  (54 förslag: u1–u7, m1–m22, a1–a14, s1–s12, p1–p8). Störst: hundarna i lobbyn står i vägen för varandra (fel hund i
+  5 av 10 tryck), «hjälp till» på en station går inte att nå, guidens mörka lager täcker de första belöningarna, och
+  bristrutan vid poolen erbjuder bara Kakburken som inte räcker. Inget är byggt än – Carl väljer i rapporten.
