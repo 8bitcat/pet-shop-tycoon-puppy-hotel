@@ -116,6 +116,28 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   if((await S()).modal === 'kvall'){ await tryck(/^kvallHamta$/, 1200); }
   await stang();
 
+  // ---- s2: julveckan (testdatum 28 dec): snö, granen, temarutan, julklappen, juluppdraget och julkläderna ----
+  { const tema = await p.evaluate(() => window.SPEL.datum('2026-12-28')); await p.waitForTimeout(1500);
+    console.log('julveckan 28 dec:', tema === 'jul' ? 'temat på ✓' : 'FEL ' + tema); if(tema !== 'jul') fel.push('julveckan startade inte med datum 2026-12-28');
+    for(let i = 0; i < 20 && (await S()).modal !== 'tema'; i++) await p.waitForTimeout(150);
+    if((await S()).modal !== 'tema') fel.push('temarutan för julveckan öppnades inte'); await bild('jul-temarutan'); await stang();
+    await p.waitForTimeout(400); await bild('jul-morgon');
+    if(!(await kn()).some((k) => k.id === 'julgran')) fel.push('granen går inte att trycka på');
+    const m0 = (await S()).mynt; await tryck(/^sidTema$/, 500); await bild('jul-julklapp');
+    await tryck(/^temaTa$/, 600); const m1 = (await S()).mynt; console.log('julklappen:', m0, '→', m1, m1 - m0 >= 300 ? '✓' : 'FEL');
+    if(m1 - m0 < 300) fel.push('julklappen gav inga mynt'); await p.evaluate(() => window.SPEL.oppna('julklapp')); await p.waitForTimeout(300); await bild('jul-julklapp-oppnad'); await stang();
+    const ju = await p.evaluate(() => window.SPEL.S().du.uppdrag.filter((u) => u.tema).map((u) => u.typ + ':' + u.n)); console.log('juluppdraget:', ju.join(' ') || 'FEL saknas');
+    if(ju.length !== 1) fel.push('juluppdraget saknas eller finns flera gånger: ' + ju.join(' '));
+    await tryck(/^sidUppdrag$/, 500); await bild('jul-uppdrag'); await stang();
+    await tryck(/^navGarderob$/, 500); await tryck(/^del_tema_jul$/, 400); await tryck(/^tklad_luva$/, 300); await tryck(/^tklad_halsduk$/, 300); await bild('jul-garderob');
+    const kl = await p.evaluate(() => { const h = window.SPEL.S().hundar.find((q) => q.stamgast); return h.klad.luva + '/' + h.klad.halsduk; }); console.log('julkläder på stamgästen:', kl);
+    if(kl !== 'tomte/jul') fel.push('julkläderna gick inte att ta på: ' + kl); await stang();
+    await tryck(/^navOppna$/, 600); await p.evaluate(() => { window.SPEL.T.dag.gaster.forEach((q, i) => { q.kommer = 0.3 + i * 0.4; if(i % 2 === 0){ q.hund.klad.luva = 'tomte'; q.hund.klad.halsduk = 'jul'; } }); });
+    await p.waitForTimeout(2600); await bild('jul-dag-sno'); await p.evaluate(() => window.SPEL.avbrytDag?.() ?? window.SPEL.startaKvall());
+    for(let i = 0; i < 60 && (await S()).fas === 'kvall'; i++) await p.waitForTimeout(400); await p.waitForTimeout(500); if((await S()).modal === 'kvall') await tryck(/^kvallHamta$/, 1300); await stang();
+    const efter = await p.evaluate(() => { const t = window.SPEL.datum(null), s = window.SPEL.S(); return { t, luva: !!s.klader['luva:tomte'], duk: !!s.klader['halsduk:jul'] }; });
+    console.log('efter julveckan:', JSON.stringify(efter)); if(efter.t || !efter.luva || !efter.duk) fel.push('efter julveckan: ' + JSON.stringify(efter)); await p.waitForTimeout(400); await bild('jul-efter'); }
+
   // ---- nivåerna: hoppa upp nivå för nivå ----
   for(let i = 0; i < 9; i++){
     await p.evaluate(() => { const s = window.SPEL.S(); s.mynt += 2e6; window.SPEL.nastaNiva(true); window.SPEL.C.modal = null; });

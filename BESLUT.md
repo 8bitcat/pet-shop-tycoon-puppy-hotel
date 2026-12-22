@@ -174,3 +174,16 @@ först när Apple har godkänt 1.0.
 - **m20 (myntbrist som förklaras):** ett grått pris i Bygg öppnar rutan «Det saknas X mynt» (varje gång, och mätningen
   får `pengar_racker_inte`). I rutan visas Kakburken (5 000) bara när den räcker, annars Tassbo allt-i-ett (30 000) om
   den räcker och inte redan är köpt, annars inget köp, bara «Öppna en ny dag». Inga priser är ändrade.
+
+**Andra omgången (22 dec):**
+
+- **s2 (Julveckan på Tassbo, 27 dec–6 jan):** veckoteman ligger i `D.TEMAN` (datum MM-DD i lokal tid, får gå över nyår),
+  så att s9 bara lägger till ett tema. Under julen snöar det utanför den öppna dörren (snöig mark och kullar, flingor
+  som faller), den stängda dörren har frostigt glas och en julkrans, och en julgran med blinkande slinga och klappar
+  står där tavlorna hängde (tavlorna tas ner, granen sorteras med hundarna). Första morgonen öppnas rutan «Julveckan på
+  Tassbo» i kön (K9). Tomteluvan och julhalsduken läggs i Garderoben (fliken «Jul») och blir kvar efteråt; de ritas på
+  hunden från sidan, i porträttet och i bysten, och mössan ersätter rosetten. Juluppdraget är ett fjärde uppdrag om
+  dagen (grön rad) som roterar: ge julgodis, klä en stamgäst i julkläder (godis om man inte har någon stamgäst), låt
+  hundar gå hem glada. Julklappen är en egen knapp efter Gåva (med prick) och ett tryck på granen: 300–1 500 mynt och
+  ibland godis, störst nyårsafton och sista dagen. Testbart med `?datum=2026-12-28` eller `SPEL.datum('2026-12-28')`.
+  Ingen julmusik. Allt ritat i kod med 1 bildpunkt = 2×2 (ikonerna i Garderoben i 2×, inte förstorade).

@@ -77,8 +77,8 @@ export const DAGISNAMN = 'Tassbo';
 // ---------- garderoben ----------
 // Tre slags kläder i tio färger. «gratis» finns från start, «van» låses upp när stamgästerna når vänskap
 // (summan av alla vänskapsnivåer), «kop» kommer med Garderoben.
-export const KLADER = { halsband: ['Collar', 'Halsband'], rosett: ['Bow', 'Rosett'], troja: ['Sweater', 'Tröja'] };
-export const KLADORDNING = ['halsband', 'rosett', 'troja'];
+export const KLADER = { halsband: ['Collar', 'Halsband'], rosett: ['Bow', 'Rosett'], troja: ['Sweater', 'Tröja'], luva: ['Hat', 'Mössa'], halsduk: ['Scarf', 'Halsduk'] };
+export const KLADORDNING = ['halsband', 'rosett', 'troja'];   // Garderobens tio färger; mössan och halsduken kommer med teman
 export const FARGER = {
   rod:    { namn: ['Red', 'Röd'],        hex: '#d04a3e' },
   bla:    { namn: ['Blue', 'Blå'],       hex: '#3d6cb8' },
@@ -99,6 +99,24 @@ export const kladLas = (typ, f) => KLADLAS[typ + ':' + f];   // undefined = bara
 
 // ---------- dagens gåva (förlåtande svit: missar man en dag går man tillbaka ett steg, inte till noll) ----------
 export const GAVOR = [{ mynt: 100 }, { mynt: 160 }, { mynt: 240, godis: 2 }, { mynt: 340 }, { mynt: 460 }, { mynt: 600 }, { mynt: 1200, klader: true }];
+
+// ---------- veckoteman (s2 Julveckan; s9 lägger fler teman här) ----------
+// Datumstyrda i lokal tid: fran/till = 'MM-DD' (till räknas med) och får gå över nyår. Medan temat pågår:
+//   sno/gran   grafiken ritar snö utanför dörren och en julgran i lobbyn
+//   klader     [typ, id] som är gratis i Garderoben under temat och blir kvar efteråt (namnen i TEMAKLAD)
+//   uppdrag    ett temauppdrag om dagen, i den här ordningen dag för dag
+//   gavor      en temagåva om dagen (index = dag i temat; den sista gäller resten)
+export const TEMAN = {
+  jul: { fran: '12-27', till: '01-06', namn: ['Christmas Week at Tassbo', 'Julveckan på Tassbo'], kort: ['Christmas', 'Jul'], gava: ['Present', 'Julklapp'], ikon: 'julklapp', sno: true, gran: true,
+    text: ['It\'s snowing outside and the tree is up in the lobby! Until 6 January: a Christmas present and a Christmas task every day, and the Santa hat and the Christmas scarf are free in the Wardrobe.',
+      'Det snöar ute och granen står i lobbyn! Till 6 januari: en julklapp och ett juluppdrag varje dag, och tomteluvan och julhalsduken är gratis i Garderoben.'],
+    klader: [['luva', 'tomte'], ['halsduk', 'jul']],
+    uppdrag: ['godis', 'temaklad', 'glada'],
+    gavor: [{ mynt: 300, godis: 2 }, { mynt: 350 }, { mynt: 400, godis: 2 }, { mynt: 450 }, { mynt: 800, godis: 3 }, { mynt: 600 },
+      { mynt: 500, godis: 2 }, { mynt: 550 }, { mynt: 600, godis: 2 }, { mynt: 650 }, { mynt: 1500, godis: 5 }] },
+};
+export const TEMAORDNING = ['jul'];
+export const TEMAKLAD = { 'luva:tomte': ['Santa hat', 'Tomteluva'], 'halsduk:jul': ['Christmas scarf', 'Julhalsduk'] };
 
 // ---------- köpen ----------
 // usd = reservpris innan App Store svarat. kr = ungefärligt pris för statistiken. once = engångsköp.

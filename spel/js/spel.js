@@ -2,6 +2,7 @@
 // (morgon → dag → kväll), dra-och-släpp, kvällsbetalningen, skylten överst, bottenlisten, guiden, sparningen och
 // kopplingarna till telefonen. Menyerna och rutorna ritas i menyer.js.
 //   ?lang=de  ?notch=1 (simulerar iPhone-notch)  ?testkop=1  ?testnotis=1  ?ny=1 (börja om)
+//   ?datum=2026-12-28 (veckoteman: spelet tror att det är den dagen, t.ex. för att prova julveckan)
 import { L } from './i18n.js';
 import * as G from './grafik.js';
 import * as D from './data.js';
@@ -28,7 +29,7 @@ function nyttSpel(){
     hundar: [], raser: {}, klader: { 'halsband:rod': true, 'halsband:bla': true, 'rosett:rosa': true },
     godis: { dag: '', n: 0 }, godisExtra: 0, betyg: 0,
     gava: { senast: '', svit: 0 }, du: null, speldagar: [], sessioner: 0, guide: { steg: 0, klar: false }, introKlar: false, forstaVinst: false,
-    kop: {}, tx: [], startpaket: { visad: 0 }, nid: 1, sistSedd: Date.now(), tips: {}, garderobErbjuden: false,
+    kop: {}, tx: [], startpaket: { visad: 0 }, nid: 1, sistSedd: Date.now(), tips: {}, garderobErbjuden: false, temaSett: {}, temaGava: {},
   };
 }
 let S, befintlig = false;
@@ -97,10 +98,10 @@ export function nyHund(o = {}){
   const engang = S.hundar.filter((x) => !x.stamgast); if(engang.length > 30) S.hundar = S.hundar.filter((x) => x.stamgast || engang.indexOf(x) >= engang.length - 30);
   return h;
 }
-export const kladd = (h) => !!(h.klad.halsband || h.klad.rosett || h.klad.troja);
+export const kladd = (h) => !!(h.klad.halsband || h.klad.rosett || h.klad.troja || h.klad.luva || h.klad.halsduk);
 export const hex = (f) => (f && D.FARGER[f] ? D.FARGER[f].hex : null);
-export const hundBild = (h, o = {}) => G.hund({ ras: h.ras, v: h.v, halsband: hex(h.klad.halsband), rosett: hex(h.klad.rosett), troja: hex(h.klad.troja), anim: 'idle', fi: 0, ...o });
-export const portratt = (h, okand = false) => G.hundPortratt({ ras: h.ras, v: h.v, rosett: hex(h.klad.rosett), halsband: hex(h.klad.halsband), okand });
+export const hundBild = (h, o = {}) => G.hund({ ras: h.ras, v: h.v, halsband: hex(h.klad.halsband), rosett: hex(h.klad.rosett), troja: hex(h.klad.troja), luva: h.klad.luva || 0, halsduk: h.klad.halsduk || 0, anim: 'idle', fi: 0, ...o });
+export const portratt = (h, okand = false) => G.hundPortratt({ ras: h.ras, v: h.v, rosett: hex(h.klad.rosett), halsband: hex(h.klad.halsband), luva: h.klad.luva || 0, halsduk: h.klad.halsduk || 0, okand });
 
 // ---------- mynt ----------
 export function mynt(n, kalla){ S.mynt += n; if(n > 0 && kalla !== 'kop'){ S.tot.mynt += n; } }
@@ -141,6 +142,37 @@ export const uppdragVarde = (u) => S.du.st[u.typ] || 0;
 export const uppdragKlart = () => S.du.uppdrag.filter((u) => !u.tagen && uppdragVarde(u) >= u.n).length;
 export const gavaKlar = () => S.gava.senast !== dagStr();
 export const godisKvar = () => (S.godis.dag === dagStr() ? Math.max(0, D.GODIS.perDag - S.godis.n) : D.GODIS.perDag) + (S.godisExtra | 0);
+
+// ---------- veckoteman (s2 Julveckan, återanvänds av s9) ----------
+// Temat följer datumet i lokal tid (D.TEMAN). ?datum=ÅÅÅÅ-MM-DD eller SPEL.datum() låtsas att det är en annan dag.
+let testDatum = /^\d{4}-\d{2}-\d{2}$/.test(Q.get('datum') || '') ? Q.get('datum') : null;
+export function idag(){ const n = new Date(); if(testDatum){ const [y, m, d] = testDatum.split('-').map(Number); n.setFullYear(y, m - 1, d); } return n; }
+const md = (d) => pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+function temaStart(id, n = idag()){ const [m, d] = D.TEMAN[id].fran.split('-').map(Number); let s = new Date(n.getFullYear(), m - 1, d); if(s > n) s = new Date(n.getFullYear() - 1, m - 1, d); return s; }
+export function temaNu(){ const d = md(idag()); return D.TEMAORDNING.find((id) => { const t = D.TEMAN[id]; return t.fran <= t.till ? d >= t.fran && d <= t.till : d >= t.fran || d <= t.till; }) || null; }
+export const temaDag = (id) => { const n = idag(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - temaStart(id)) / 864e5); };
+export const temaDagar = (id) => { const s = temaStart(id), [m, d] = D.TEMAN[id].till.split('-').map(Number); let e = new Date(s.getFullYear(), m - 1, d); if(e < s) e = new Date(s.getFullYear() + 1, m - 1, d); return Math.round((e - s) / 864e5) + 1; };
+export const temaGavaKlar = () => !!T.tema && S.temaGava[T.tema] !== dagStr(idag().getTime());
+export const temaGava = () => { const l = D.TEMAN[T.tema].gavor; return l[Math.min(l.length - 1, Math.max(0, temaDag(T.tema)))]; };
+function temaTick(){
+  const id = temaNu(); T.tema = id; if(!id) return;
+  const t = D.TEMAN[id], nyckel = id + '-' + temaStart(id).getFullYear();
+  for(const [typ, f] of t.klader) S.klader[typ + ':' + f] = true;   // gratis under veckan, och de blir kvar efteråt
+  if(S.guide.klar && !S.temaSett[nyckel]){ S.temaSett[nyckel] = true; ko('tema', { id }); P.h('tema_start', { tema: id }); spara(); }
+  // ett temauppdrag om dagen bland dagens uppdrag (godis, julkläder på en stamgäst, glada hundar)
+  if(!S.du) return; const dag = temaDag(id), u0 = id + dag;
+  if(S.du.uppdrag.some((u) => u.tema === u0)) return;
+  S.du.uppdrag = S.du.uppdrag.filter((u) => !u.tema);
+  let typ = t.uppdrag[dag % t.uppdrag.length]; if(typ === 'temaklad' && !stamgaster().length) typ = 'godis';
+  const n = S.niva, u = typ === 'godis' ? { typ, n: 2 } : typ === 'temaklad' ? { typ, n: 1 } : { typ: 'glada', n: 3 + Math.min(6, n) };
+  S.du.uppdrag.push({ ...u, mynt: 250 + n * 100, tema: u0, tagen: false });
+}
+export function hamtaTemaGava(){
+  if(!temaGavaKlar()) return null; const gv = temaGava();
+  mynt(gv.mynt, 'gava'); if(gv.godis) S.godisExtra = (S.godisExtra | 0) + gv.godis;
+  S.temaGava[T.tema] = dagStr(idag().getTime()); P.h('tema_gava', { tema: T.tema, dag: temaDag(T.tema) + 1 }); spara(); return gv;
+}
+export const raknaUppdrag = (typ, n = 1) => { if(S.du) S.du.st[typ] = (S.du.st[typ] | 0) + n; };
 
 // ---------- nivåmålen ----------
 export function malVarde(m){
@@ -245,8 +277,12 @@ function ritaDagis(dt){
   for(let ty = ty0; ty <= ty1; ty++) for(let tx = -1; tx <= tx1; tx++) bild(G.golv(tx, ty), (ox() % 32) + tx * 32, wy(ty * 32));
   // lobbyn och dörren
   const ly = wy(0);
-  bild(G.lobby(187), lobbyX(0), ly);
-  bild(G.dorr(dagFas() === 'kvall' || dagFas() === 'klar' ? 'kvall' : dagFas() === 'dag' ? 'oppen' : 'stangd'), lobbyX(8), ly + 8);
+  const tm = T.tema ? D.TEMAN[T.tema] : null, dl = dagFas() === 'kvall' || dagFas() === 'klar' ? 'kvall' : dagFas() === 'dag' ? 'oppen' : 'stangd';
+  bild(G.lobby(187, !!tm?.gran), lobbyX(0), ly);
+  bild(G.dorr(dl, !!tm?.sno), lobbyX(8), ly + 8);
+  // s2: snön faller utanför den öppna dörren (en bildpunkt per flinga, inom dörröppningen)
+  if(tm?.sno && dl !== 'stangd'){ g.fillStyle = '#fff8ec'; for(let i = 0; i < 12; i++){ const sp = 14 + (i % 4) * 5, yy = (C.t * sp + i * 23) % 40, xx = (i * 13 + Math.round(Math.sin(C.t * 1.3 + i) * 3)) % 36;
+    g.fillRect(jamn(lobbyX(8) + 6 + xx), jamn(ly + 8 + yy), 2, 2); } }
   // u1: hundar som inte får plats i raden väntar ute, och dörren säger hur många
   const ute = vantarUte();
   if(ute){ const a = '+' + ute, b = L(['waiting', 'väntar']), w = jamn(Math.max(bredd(a, 16), bredd(b, 11)) + 14), x = jamn(lobbyX(30) - w / 2);
@@ -260,6 +296,9 @@ function ritaDagis(dt){
     if(!S.guide.klar && gs.hopp > 0) T.ovanpa.push(gs);   // m2: i guiden hoppar hunden ovanpå guidens mörka lager
     else fig.push({ y: gs.y, rita: () => ritaGast(gs, dt) }); }
   for(const a of T.agare) fig.push({ y: a.y, rita: () => ritaAgare(a) });
+  // s2: julgranen står vid väggen där tavlorna hängde. Ett tryck på morgonen öppnar dagens julklapp.
+  if(tm?.gran){ fig.push({ y: 86, rita: () => { const c = G.julgran(Math.floor(C.t * 2.5)), gx = lobbyX(100), gy = wy(86); bildFot(c, gx, gy);
+    if(temaGavaKlar() && dagFas() === 'morgon' && S.guide.klar){ bild(G.prick(), gx + 18, gy - 80); kn('julgran', gx - 26, gy - 84, 52, 84, () => { ljud('oppna'); M.oppna('julklapp'); }); } } }); }
   if(harSkotare()) fig.push({ y: 112, rita: () => ritaSkotare() });
   fig.sort((a, b) => a.y - b.y).forEach((f) => f.rita());
   if(dagFas() === 'morgon') ritaMorgonSkylt();
@@ -475,7 +514,7 @@ export function geGodis(){
   if(godisKvar() <= 0){ ljud('nej'); M.oppna('godisSlut'); return; }
   if(S.godis.dag !== dagStr()) S.godis = { dag: dagStr(), n: 0 };
   if(S.godis.n < D.GODIS.perDag) S.godis.n++; else S.godisExtra--;
-  gs.humor = Math.min(100, gs.humor + D.GODIS.humor); gs.glad = 1; ljud('mums'); T.val = null;
+  gs.humor = Math.min(100, gs.humor + D.GODIS.humor); gs.glad = 1; ljud('mums'); T.val = null; raknaUppdrag('godis');
   fx({ typ: 'hjartaUpp', x: gs.x, y: gs.y - 50, liv: 1.2 }); P.h('godis'); spara();
 }
 
@@ -570,7 +609,7 @@ function betalaHund(q){
   h.besok++; S.tot.hundar++; S.du.st.hundar++;
   if(!S.raser[h.ras]) S.raser[h.ras] = {}; if(!S.raser[h.ras][h.v]){ S.raser[h.ras][h.v] = true; rad.nyRas = true; }
   const glad = q.humor >= D.HUMOR.gladGrans && !q.behov.length;
-  if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
+  if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; raknaUppdrag('glada'); flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
   if(h.stamgast){ if(glad){ h.glada = (h.glada | 0) + 1; const ny = VANSKAP.filter((v) => h.glada >= v).length; if(ny > (h.vanskap | 0)){ h.vanskap = ny; rad.vanUpp = ny; if(ny >= 3 && !S.garderobErbjuden && !S.kop.garderob && !S.kop.tassbo) S.garderobErbjuden = h.id; } } }
   // m12: dagens nya stamgäster får var sin veckodag (i morgon, i övermorgon …), så att de inte krockar
   else if(q.humor >= D.STAMGAST.humor && !q.behov.length){ h.stamgast = true; h.veckodag = (new Date().getDay() + 1 + d.res.rader.filter((r) => r.nyStam).length) % 7; h.glada = 1; h.vanskap = 1; rad.nyStam = true; }
@@ -647,6 +686,8 @@ function ritaHud(){
       ['sidMal', 'stjarna', L(['Goals', 'Mål']), nivaKlar(), () => M.oppna('mal')],
       ['sidVanner', 'kompisar', L(['Friends', 'Kompisar']), false, () => M.oppna('kompisar')],
     ];
+    // s2: under ett tema (julveckan) en egen knapp för dagens temagåva, direkt efter Gåva
+    if(T.tema) lista.splice(1, 0, ['sidTema', D.TEMAN[T.tema].ikon, L(D.TEMAN[T.tema].gava), temaGavaKlar(), () => M.oppna('julklapp')]);
     // u5: knappen heter efter det den säljer, och tiden som är kvar står i en röd lapp på ikonen (ingen prick)
     if(startpaketAktivt()) lista.push(['sidErbjudande', 'kop_valpkorg', L(D.KOP.valpkorg.namn), false, () => { P.h('erbjudande_visat', { kop: 'valpkorg', fran: 'knapp' }); M.oppna('erbjudande'); }, tidKort((S.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)]);
     const gap = (C.W - lista.length * d) / (lista.length + 1);
@@ -849,6 +890,7 @@ let sist = performance.now(), sparTid = 0;
 function loop(nu){
   const dt = Math.min(0.1, (nu - sist) / 1000); sist = nu; C.t += dt;
   dagen(); const ms = Date.now();
+  if(C.t - (T.temaT ?? -9) > 1){ T.temaT = C.t; temaTick(); }
   if(!document.hidden){ byggTick(ms); dagTick(dt); }
   for(const f of T.fx) f.t += dt; T.fx = T.fx.filter((f) => f.t < (f.liv || 1.4));
   sparTid += dt; if(sparTid > 5){ sparTid = 0; spara(); }
@@ -866,11 +908,12 @@ function loop(nu){
 
 // ---------- start ----------
 storlekar();
-S.sessioner++; dagen();
+S.sessioner++; dagen(); temaTick();
 P.startaStats(befintlig);
 M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, malText, malKlara, nivaKlar, nastaNiva, dagisNamn, uppdragVarde,
   guideStart, guideHoppa, startpaketAktivt, stationKlar, stationOppen, platser, totalPlatser, byggerNu, nastaPris, nastaTid, stamgaster, maxVanskap,
-  vanskapSumma, antalRaser, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare });
+  vanskapSumma, antalRaser, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
+  temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
@@ -886,5 +929,5 @@ requestAnimationFrame(loop);
 // för testerna och skärmbilderna
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
-  cam, nastaNiva, guideStart, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
+  cam, nastaNiva, guideStart, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
   spara, mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };
