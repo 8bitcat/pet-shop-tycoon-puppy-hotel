@@ -111,6 +111,8 @@ export const FARGER = {
   strand: { namn: ['Beach', 'Strand'],   hex: '#2aa8c8', monster: '#fff8ec' },
   valp:   { namn: ['Puppy', 'Valp'],     hex: '#f592b8', monster: '#fff8ec' },
   regn:   { namn: ['Rain', 'Regn'],      hex: '#f0c030', monster: '#3d6cb8' },
+  // s7: utställningsrosetten (bara för pallplats på lördagens hundutställning): kungsblå med guldprickar
+  utst:   { namn: ['Show', 'Utställning'], hex: '#2f58c8', monster: '#f6d050' },
 };
 export const FARGORDNING = ['rod', 'bla', 'rosa', 'gron', 'gul', 'lila', 'orange', 'turkos', 'vit', 'guld'];
 // Vad som är gratis och vad vänskapen låser upp (vänskapssumman = alla stamgästers vänskap tillsammans)
@@ -175,7 +177,19 @@ export const TEMARULL = { start: '2027-01-07', steg: 28, dagar: 7, ordning: ['st
 export const TEMAKLAD = { 'luva:tomte': ['Santa hat', 'Tomteluva'], 'halsduk:jul': ['Christmas scarf', 'Julhalsduk'],
   'rosett:strand': ['Beach bow', 'Strandrosett'], 'halsband:strand': ['Beach collar', 'Strandhalsband'],
   'rosett:valp': ['Puppy bow', 'Valprosett'], 'halsband:valp': ['Puppy collar', 'Valphalsband'],
-  'rosett:regn': ['Rainy day bow', 'Regnrosett'], 'halsband:regn': ['Rainy day collar', 'Regnhalsband'] };
+  'rosett:regn': ['Rainy day bow', 'Regnrosett'], 'halsband:regn': ['Rainy day collar', 'Regnhalsband'],
+  'rosett:utst': ['Show rosette', 'Utställningsrosett'] };
+
+// ---------- s7: hundutställningen på lördagar ----------
+// En gång varje lördag (idag(), riktigt datum) anmäler spelaren en stamgäst. Domaren ger 0–10 poäng i tre delar:
+//   kläder   3 per plagg hunden har på sig, +1 när två av halsband, rosett och tröja har samma färg
+//   vänskap  2 per vänskapsnivå
+//   päls     4, +3 om hunden badats och +3 om den fönats på trimbordet de senaste palsDagar speldagarna
+// Tre andra hundar tävlar (bas + perNiva × nivå, ± spridning/2, samma för alla som spelar samma lördag på samma nivå).
+// Pallplats (1–3) ger utställningsrosetten, som bara finns här, och mynt efter placeringen (mynt + niva × spelarens nivå).
+export const UTST = { veckodag: 6, bas: 11, perNiva: 1.3, spridning: 8, palsDagar: 7, klader: [['rosett', 'utst']], kort: ['Dog show', 'Utställning'],
+  pris: [{ mynt: 500, niva: 120 }, { mynt: 300, niva: 80 }, { mynt: 200, niva: 50 }, { mynt: 100, niva: 30 }],
+  texter: { kvar: ['Only dogs on the podium win the show rosette.', 'Bara hundar på prispallen vinner utställningsrosetten.'] } };
 
 // ---------- köpen ----------
 // usd = reservpris innan App Store svarat. kr = ungefärligt pris för statistiken. once = engångsköp.

@@ -312,3 +312,16 @@ först när Apple har godkänt 1.0.
   Garderoben har nu en enda flik för temakläderna («Teman» när man har kläder från flera teman, annars temats namn),
   med veckans tema först. Med fyra teman blev annars sju flikar för smala för texten. Temauppdraget räknas bara för
   veckans egna kläder.
+
+**Femte omgången (22 dec, utbyggnaden del 2):**
+
+- **s7 (hundutställning på lördagar):** följer den riktiga kalendern (lördag i telefonens tid, som temaveckorna), inte
+  spelets egna veckodagar. Första gången spelet är igång en lördag kommer rutan «Utställning i dag!», och snabbraden får
+  knappen «Utställning» (pokal) hela dagen. Man anmäler en stamgäst om dagen. Poängen (`utstPoang`, max 30): kläder
+  3 per plagg och +1 om två plagg har samma färg, vänskap 2 per hjärta, päls 4 +3 för bad och +3 för trimbordet den
+  senaste veckan (nya fälten `badDag`, `fonDag` på hunden). Tre motståndare slumpas med dagens datum som frö (samma
+  för alla anmälningar den dagen). Domaren (ny figur `G.domare`) och prispallen (`G.pall`, `G.utstRing`) ritas i kod.
+  Pris 500/300/200/100 mynt + 120/80/50/30 per nivå. Plats 1–3 ger utställningsrosetten (blå med gula prickar, färgen
+  `utst`), som bara finns här. Den ligger sist i Garderobens temaflik (en egen flik gjorde fem flikar och klippta
+  namn). «Sätt på rosetten» tar av tomteluvan, som annars döljer rosetten. Snabbraden tappar «Mål» när den har fler än
+  sex knappar. Mätningen får `utstallning` och `utstallning_hamtad`. Prova med `?datum=2026-12-26`.

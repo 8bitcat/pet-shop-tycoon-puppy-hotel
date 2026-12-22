@@ -37,12 +37,14 @@ async function kopa(k, plats){
 export const harKlad = (typ, f) => { const s = S(), n = D.kladLas(typ, f); if(D.TEMAKLAD[typ + ':' + f]) return !!s.klader[typ + ':' + f];   // temakläder: bara de man fått
   return !!(s.klader[typ + ':' + f] || s.kop.garderob || s.kop.tassbo || (n != null && F.vanskapSumma() >= n)); };
 // s2: temaflikarna i Garderoben – ett tema som spelaren har fått kläder från (de blir kvar efter veckan)
-const temaFlikar = () => D.TEMAORDNING.filter((id) => D.TEMAN[id].klader.some(([t, f]) => S().klader[t + ':' + f]));
+const temaFlikar = () => [...D.TEMAORDNING, 'utst'].filter((id) => temaDef(id).klader.some(([t, f]) => S().klader[t + ':' + f]));   // s7: utställningsrosetten sist
 // s9: bilden för ett temaplagg (tomteluvan och julhalsduken har egna ikoner, temarosetterna och -halsbanden ritas i sin färg)
 // och temats egna texter (uppdrag, gåva, Garderoben)
 const kladBild = (t, f) => t === 'luva' ? 'tomteluva' : t === 'halsduk' ? 'julhalsduk' : G.kladIkon(t, F.hex(f));
 const kladIk = (t, f, x, y) => { const b = kladBild(t, f); if(typeof b === 'string') ikon(b, x, y); else bild(b, x, y); };
-const temaTexter = (id) => (D.TEMAN[id] || D.TEMAN.jul).texter;
+// s7: utställningsrosetten ligger i temafliken i Garderoben (som ett eget «tema») när en hund vunnit den
+const temaDef = (id) => D.TEMAN[id] || (id === 'utst' ? D.UTST : null);
+const temaTexter = (id) => (temaDef(id) || D.TEMAN.jul).texter;
 
 // ---------- skroll i arken ----------
 let skrollRegion = null;
@@ -182,18 +184,19 @@ const TYPER = {
       return 140; };
     // s9: en enda temaflik (annars blir flikarna för smala när man har kläder från flera teman), med veckans tema först
     const tf = temaFlikar(), tsel = typ.startsWith('tema_') && tf.includes(typ.slice(5)) ? typ.slice(5) : tf.includes(C.T.tema) ? C.T.tema : tf[tf.length - 1];
-    const flikar = [...D.KLADORDNING.map((d) => [d, L(D.KLADER[d])]), ...(tf.length ? [['tema_' + tsel, tf.length > 1 ? L(['Themes', 'Teman']) : L(D.TEMAN[tsel].kort)]] : [])];
+    const flikar = [...D.KLADORDNING.map((d) => [d, L(D.KLADER[d])]), ...(tf.length ? [['tema_' + tsel, tf.length > 1 ? L(['Themes', 'Teman']) : L(temaDef(tsel).kort)]] : [])];
     const rader = [R(56, (x, y, w) => { const bw = Math.floor(w / flikar.length); flikar.forEach(([d, namn], i) => knapp('del_' + d, x + i * bw, y + 6, bw - 6, 44, namn, () => { m.del = d; ljud('klick'); }, { farg: d === typ ? 'gul' : 'vit', storlek: 13 })); })];
-    // s2: temafliken – temats kläder (tomteluvan, julhalsduken) som stora rutor med bild och namn
-    if(typ.startsWith('tema_')){ const ord = [tsel, ...tf.filter((id) => id !== tsel)].filter((id) => D.TEMAN[id]);
-      const l2 = ord.flatMap((id) => D.TEMAN[id].klader.map(([t, f]) => [t, f, id])).filter(([t, f]) => harKlad(t, f));
+    // s2: temafliken – temats kläder (tomteluvan, julhalsduken) som stora rutor med bild och namn (s7: och utställningsrosetten)
+    if(typ.startsWith('tema_')){ const ord = [tsel, ...tf.filter((id) => id !== tsel)].filter((id) => temaDef(id)), tid0 = tsel;
+      const l2 = ord.flatMap((id) => temaDef(id).klader.map(([t, f]) => [t, f, id])).filter(([t, f]) => harKlad(t, f));
       for(let i = 0; i < l2.length; i += 2) rader.push(R(112, (x, y, w) => { const cw = Math.floor(w / 2);
         l2.slice(i, i + 2).forEach(([t, f, id], j) => { const cx = x + j * cw, vald = h.klad[t] === f;
           C.g.fillStyle = vald ? 'rgba(246,208,80,0.45)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(cx + 2, y + 4, cw - 4, 104);
           kladIk(t, f, cx + cw / 2 - 16, y + 30);
           text(L(D.TEMAKLAD[t + ':' + f]), cx + cw / 2, y + 96, { just: 'center', storlek: 13, max: cw - 10 });
-          kn('tklad_' + t + (id === tsel ? '' : '_' + f), cx, y + 4, cw, 104, () => { ljud('klick'); h.klad[t] = vald ? null : f; if(!vald){ ljud('voff'); if(id === C.T.tema) F.raknaUppdrag('temaklad'); P.h('klader', { typ: t, farg: f }); } F.spara(); }); }); }));
-      rader.push(R(46, (x, y, w) => stycke(L(ord.length > 1 ? ['Theme clothes stay in the Wardrobe after their week.', 'Temakläderna blir kvar i Garderoben efter sin vecka.'] : temaTexter(tsel).kvar), x, y + 20, w, { storlek: 12, farg: FARG.gra })));
+          kn('tklad_' + t + (id === tid0 ? '' : '_' + f), cx, y + 4, cw, 104, () => { ljud('klick'); h.klad[t] = vald ? null : f; if(!vald){ ljud('voff'); if(id === C.T.tema) F.raknaUppdrag('temaklad'); P.h('klader', { typ: t, farg: f }); } F.spara(); }); }); }));
+      const kvar = ord.length > 1 ? [L(['Theme clothes stay in the Wardrobe after their week.', 'Temakläderna blir kvar i Garderoben efter sin vecka.']), ...(ord.includes('utst') ? [L(D.UTST.texter.kvar)] : [])].join(' ') : L(temaTexter(tid0).kvar);
+      rader.push(R(16 + radbryt(kvar, C.W - 36, 12).length * 15, (x, y, w) => stycke(kvar, x, y + 20, w, { storlek: 12, farg: FARG.gra, rad: 15 })));
       ark(L(['Wardrobe', 'Garderob']), 'garderob', rader, { huvud, hog: true }); return; }
     const kol = 5; for(let i = 0; i < D.FARGORDNING.length; i += kol) rader.push(R(80, (x, y, w) => { const cw = Math.floor(w / kol);
       for(let j = 0; j < kol && i + j < D.FARGORDNING.length; j++){ const f = D.FARGORDNING[i + j], d = D.FARGER[f], har = harKlad(typ, f), cx = x + j * cw, vald = h.klad[typ] === f, las = D.kladLas(typ, f);
@@ -439,6 +442,61 @@ const TYPER = {
       text(klar ? inne : L(t.texter.oppnad), x + w / 2, y + 128, { just: 'center', storlek: 15, max: w, farg: klar ? FARG.text : FARG.gron });
       knapp('temaTa', x, y + 142, w, 48, klar ? L(['Open', 'Öppna']) : L(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if(!klar){ ljud('nej'); return; }
         const g = F.hamtaTemaGava(); if(!g) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + w / 2, y + 60, 'mynt', 0.1, 8); toast(L(t.texter.tack, tal(g.mynt)), t.ikon); C.modal = null; }, { farg: klar ? 'gul' : 'gra', ikon: t.ikon }); }, 266); },
+  // ---------- s7: hundutställningen på lördagar ----------
+  utstInfo(){ const txt = L(['Every Saturday you can enter a regular. The judge gives points for clothes, friendship and fur. Dogs on the podium win the show rosette, which you can only get here.', 'Varje lördag kan du anmäla en stamgäst. Domaren ger poäng för kläder, vänskap och päls. Hundarna på prispallen vinner utställningsrosetten, som bara finns här.']);
+    const th = radbryt(txt, Math.min(C.W - 28, 362) - 32, 14).length * 18;
+    ruta(L(['Dog show today!', 'Hundutställning i dag!']), 'pokal', (x, y, w) => { const h = stycke(txt, x, y + 10, w, { storlek: 14, rad: 18 });
+      kladIk('rosett', 'utst', x + w / 2 - 50, y + h + 4); ikon('pokal', x + w / 2 + 18, y + h + 4);
+      knapp('utstValj', x, y + h + 48, w, 46, L(['Choose a dog', 'Välj hund']), () => oppna('utst'), { farg: 'gul', ikon: 'pokal' });
+      knapp('utstSenare', x, y + h + 102, w, 40, L(['Later', 'Senare']), () => stang(), { farg: 'vit', storlek: 13 }); }, 58 + th + 48 + 54 + 58); },
+  utst(){
+    if(F.utstGjord()){ oppna('utstBedom'); return; }
+    const sum = (p) => p[0] + p[1] + p[2], l = F.stamgaster().map((h) => [h, F.utstPoang(h)]).sort((a, b) => sum(b[1]) - sum(a[1]));
+    const rader = [R(56, (x, y, w) => knapp('utstGarderob', x, y + 6, w, 44, L(['Dress up first', 'Klä upp först']), () => oppna('garderob', { id: l[0]?.[0].id }), { farg: 'bla', ikon: 'garderob', storlek: 14 })),
+      ...l.map(([h, p]) => R(80, (x, y, w) => rad(x, y, w, 76, F.portratt(h), h.namn + ' · ' + L(['{0} points', '{0} poäng'], sum(p)), L(['Clothes {0} · Friendship {1} · Fur {2}', 'Kläder {0} · Vänskap {1} · Päls {2}'], ...p), L(['Enter', 'Anmäl']),
+        () => { if(!F.utstIdag()){ ljud('nej'); stang(); return; } if(F.utstAnmal(h.id)){ ljud('ringklocka'); oppna('utstBedom'); } }, { id: 'utst_' + h.id, farg: 'gul', bryt: true })))];
+    const tips = L(['Clothes: 3 points per item. Friendship: 2 points per heart. Fur: 4 points, +3 for a bath and +3 for the grooming table in the last week.', 'Kläder: 3 poäng per plagg. Vänskap: 2 poäng per hjärta. Päls: 4 poäng, +3 för bad och +3 för trimbordet den senaste veckan.']);
+    ark(L(['Enter a regular', 'Anmäl en stamgäst']), 'pokal', rader, { hog: true, huvud: (x, y, w) => stycke(tips, x, y + 14, w, { storlek: 12, farg: FARG.gra, rad: 15 }) + 8 });
+  },
+  // bedömningen: hunden går in i ringen och domaren ger poäng (korten vänds ett i taget), sedan prispallen och belöningen
+  utstBedom(m){
+    const u = S().utst; if(!u){ C.modal = null; return; }
+    const h = F.hund(u.id), sum = (p) => p[0] + p[1] + p[2], dt = m.direkt || u.hamtad || u.sedd ? 99 : C.t - (m.t0 ?? C.t);
+    const egen = { namn: u.namn, ras: h?.ras || 'tax', v: h?.v | 0, klad: h?.klad || {}, poang: u.poang, egen: true };
+    const alla = [egen, ...u.rivaler.map((r) => ({ ...r, klad: { rosett: r.rosett, halsband: r.halsband } }))].sort((a, b) => sum(b.poang) - sum(a.poang) || (b.egen ? 1 : 0) - (a.egen ? 1 : 0));
+    const kropp = (d, anim, fi) => G.hund({ ras: d.ras, v: d.v, halsband: F.hex(d.klad.halsband), rosett: F.hex(d.klad.rosett), troja: F.hex(d.klad.troja), luva: d.klad.luva || 0, halsduk: d.klad.halsduk || 0, anim, fi });
+    if(dt >= 3 && !u.sedd){ u.sedd = true; F.spara(); }
+    ruta(L(['The judge decides', 'Domaren bedömer']), 'pokal', (x, y, w) => {
+      const sw = Math.floor(w / 2) * 2, sh = 132; bild(G.utstRing(sw / 2, sh / 2), x, y);
+      if(dt < 3){ const a = Math.min(1, dt / 1.2), fy = y + 116;
+        bildFot(kropp(egen, a < 1 ? 'walk' : 'sitt', Math.floor(C.t * (a < 1 ? 8 : 2)) % (a < 1 ? 4 : 2)), x + 44 + (sw * 0.5 - 60) * a, fy);
+        bildFot(G.domare(dt > 1.3 ? 'vinka' : 'sta', Math.floor(C.t * 4) % 2), x + sw - 54, fy + 2, true); }
+      else { const p = G.pall(), px = x + Math.round((sw / 2 - p.width) / 2) * 2, py = y + sh - p.height * 2 - 4;
+        bild(p, px, py);
+        [[alla[1], 0, 16], [alla[0], 1, 22], [alla[2], 2, 12]].forEach(([d, i, hh]) => { if(d) bildFot(kropp(d, d.egen ? 'glad' : 'idle', Math.floor(C.t * (d.egen ? 8 : 3)) % 4), px + i * 64 + 32, py + (24 - hh) * 2 + 4, i === 2); });
+        if(!m.fanfar){ m.fanfar = true; if(!u.hamtad && dt < 99){ ljud('fanfar'); if(u.plats <= 3) F.fest(C.W / 2, y + 40); } } }
+      // domarens tre kort
+      const kw = Math.floor((w - 16) / 3), ky = y + sh + 8;
+      [L(['Clothes', 'Kläder']), L(['Friendship', 'Vänskap']), L(['Fur', 'Päls'])].forEach((t, i) => { const vis = dt > 1.3 + i * 0.5, cx = x + i * (kw + 8);
+        if(vis && !m['lj' + i] && dt < 99){ m['lj' + i] = true; ljud('pling'); }
+        C.g.fillStyle = vis ? 'rgba(246,208,80,0.3)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(cx, ky, kw, 56);
+        text(t, cx + kw / 2, ky + 18, { just: 'center', storlek: 12, farg: FARG.gra, max: kw - 6 });
+        text(vis ? String(u.poang[i]) : '?', cx + kw / 2, ky + 46, { just: 'center', storlek: 22, farg: vis ? FARG.text : FARG.gra }); });
+      if(dt < 3) return;
+      // placeringarna
+      let yy = ky + 66;
+      alla.forEach((d, i) => { if(d.egen){ C.g.fillStyle = 'rgba(246,208,80,0.35)'; C.g.fillRect(x, yy, w, 24); }
+        text(`${i + 1}. ${d.namn}`, x + 6, yy + 17, { storlek: 14, max: w * 0.42 }); text(L(D.RASER[d.ras]?.namn || D.RASER.tax.namn), x + w * 0.47, yy + 17, { storlek: 12, farg: FARG.gra, max: w * 0.3 });
+        text(L(['{0} points', '{0} poäng'], sum(d.poang)), x + w - 6, yy + 17, { just: 'right', storlek: 14, farg: d.egen ? FARG.gron : FARG.text }); yy += 24; });
+      yy += 8;
+      const res = u.plats <= 3 ? L(['Place {0}! +{1} coins and the show rosette', 'Plats {0}! +{1} mynt och utställningsrosetten'], u.plats, tal(u.mynt)) : L(['Place {0}. +{1} coins. Try again next Saturday!', 'Plats {0}. +{1} mynt. Nytt försök nästa lördag!'], u.plats, tal(u.mynt));
+      const rh = stycke(res, x + w / 2, yy + 14, w, { just: 'center', storlek: 14, rad: 17, farg: u.plats <= 3 ? FARG.gron : FARG.text });
+      const by = yy + Math.max(20, rh) + 4;
+      if(!u.hamtad) knapp('utstTa', x, by, w, 48, L(['Collect', 'Hämta']), () => { const r = F.utstHamta(); if(!r) return; ljud('gava'); F.flyg(x + w / 2, by, 'mynt', 0, 8); if(r.plats <= 3) F.fest(C.W / 2, y + 60); }, { farg: 'gul', ikon: 'mynt' });
+      else if(u.plats <= 3 && h) knapp('utstKla', x, by, w, 48, L(['Put on the rosette', 'Sätt på rosetten']), () => { h.klad.rosett = 'utst'; h.klad.luva = null; ljud('voff'); F.spara(); oppna('garderob', { id: h.id, del: 'tema_utst' }); }, { farg: 'bla', ikon: 'garderob' });
+      else knapp('utstOk', x, by, w, 48, L(['OK', 'Okej']), () => stang(), { farg: 'gron' });
+    }, 488, { las: !u.hamtad });
+  },
   // ---------- dagens uppdrag ----------
   uppdrag(){
     const s = S(), l = s.du.uppdrag;

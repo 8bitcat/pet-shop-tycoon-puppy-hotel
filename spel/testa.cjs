@@ -252,6 +252,33 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     const ut = await p.evaluate(() => { const t = window.SPEL.datum(null), s = window.SPEL.S(); return { t, sett: Object.keys(s.temaSett), kl: ['rosett:strand', 'halsband:strand', 'rosett:regn'].map((k) => !!s.klader[k]) }; });
     console.log('efter temaveckorna:', JSON.stringify(ut)); if(ut.t || ut.kl.includes(false) || !ut.sett.includes('strand-2027-01-07') || !ut.sett.includes('regn-2027-03-04')) fel.push('efter temaveckorna: ' + JSON.stringify(ut)); }
 
+  // ---- s7: hundutställningen på lördagar – rutan, anmälan, domaren, prispallen, belöningen och rosetten i Garderoben ----
+  { await p.evaluate(() => { window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; window.SPEL.T.tipsNu = null; window.SPEL.datum('2026-12-26'); });   // lördag, före julveckan
+    for(let i = 0; i < 20 && (await S()).modal !== 'utstInfo'; i++) await p.waitForTimeout(150);
+    await bild('utst-info'); if((await S()).modal !== 'utstInfo') fel.push('lördagsrutan för hundutställningen öppnades inte');
+    const v = await p.evaluate(() => { const s = window.SPEL.S(), l = s.hundar.filter((h) => h.stamgast), h = l[0], o = l[1];
+      Object.assign(h.klad, { halsband: 'rod', rosett: 'rod', troja: 'bla' }); h.badDag = s.dag; h.fonDag = s.dag; if(o) o.klad = { halsband: null, rosett: null, troja: null };
+      return { id: h.id, namn: h.namn, p: window.SPEL.utstPoang(h), p0: o ? window.SPEL.utstPoang(o) : null, oid: o?.id }; });
+    console.log('utställningspoäng:', JSON.stringify(v));
+    if(v.p[0] !== 10 || v.p[2] !== 10) fel.push('utställningen: fel poäng för en uppklädd, badad och fönad hund ' + JSON.stringify(v.p));
+    if(v.p0 && v.p0[0] !== 0) fel.push('utställningen: en hund utan kläder fick klädpoäng ' + JSON.stringify(v.p0));
+    await tryck(/^utstValj$/, 500); await bild('utst-anmal'); if((await S()).modal !== 'utst') fel.push('Välj hund öppnade inte anmälan');
+    await tryck(new RegExp('^utst_' + v.id + '_k$'), 1300); await bild('utst-domaren');
+    if((await S()).modal !== 'utstBedom') fel.push('anmälan öppnade inte bedömningen'); await p.waitForTimeout(2600); await bild('utst-pallen');
+    const m0 = await p.evaluate(() => window.SPEL.S().mynt), u = await p.evaluate(() => window.SPEL.S().utst);
+    await tryck(/^utstTa$/, 700); const r = await p.evaluate(() => { const s = window.SPEL.S(); return { m: s.mynt, rosett: !!s.klader['rosett:utst'], hamtad: s.utst.hamtad }; });
+    console.log('utställningen: plats', u?.plats, '+' + Math.round(r.m - m0), 'mynt, rosetten', r.rosett ? '✓' : 'saknas');
+    if(!u || u.plats !== 1 || Math.round(r.m - m0) !== u.mynt || !r.rosett || !r.hamtad) fel.push('utställningens belöning: ' + JSON.stringify([u, m0, r]));
+    await bild('utst-hamtad');
+    if(await p.evaluate((id) => !!window.SPEL.utstAnmal(id), v.oid)) fel.push('två anmälningar samma lördag');
+    await tryck(/^utstKla$/, 600); await bild('utst-garderob');
+    const kl = await p.evaluate((id) => { const s = window.SPEL.S(); return { r: s.hundar.find((h) => h.id === id).klad.rosett, m: window.SPEL.C.modal?.typ, del: window.SPEL.C.modal?.del }; }, v.id);
+    if(kl.r !== 'utst' || kl.m !== 'garderob' || kl.del !== 'tema_utst') fel.push('utställningsrosetten i Garderoben: ' + JSON.stringify(kl)); await stang();
+    await p.waitForTimeout(400); await bild('utst-morgon'); const k1 = await kn();
+    if(!k1.some((q) => q.id === 'sidUtst')) fel.push('knappen Utställning saknas på lördagen');
+    await p.evaluate(() => { window.SPEL.datum(null); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }); await p.waitForTimeout(400);
+    if((await kn()).some((q) => q.id === 'sidUtst')) fel.push('knappen Utställning syns fast det inte är lördag'); }
+
   // ---- p2: tillbaka efter 30 min i bakgrunden = nytt speltillfälle ----
   { const r = await p.evaluate(() => { const S = window.SPEL.S, n0 = S().sessioner;
       const kort = window.SPEL.aterkomst(Date.now() - 10 * 60000), n1 = S().sessioner;

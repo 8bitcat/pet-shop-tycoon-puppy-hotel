@@ -257,6 +257,38 @@ export function kollaTillbaka(sedan){
 function kollaNatt(){ if(S.natt && S.guide.klar && S.natt.datum !== dagStr(idag().getTime()) && C.modal?.typ !== 'natt' && !T.ko.some((k) => k.typ === 'natt')) ko('natt', {}, true); }
 export function hamtaNatt(){ const n = S.natt; if(!n) return 0; const sum = n.lista.reduce((a, x) => a + x.mynt, 0); mynt(sum); S.natt = null; morgonCache = null;
   P.h('natt_betald', { n: n.lista.length, mynt: sum }); spara(); return sum; }
+// ---------- s7: hundutställningen på lördagar ----------
+// Varje lördag (idag(), så att ?datum= går att prova) kan spelaren anmäla en stamgäst. Resultatet räknas när hunden
+// anmäls och sparas i S.utst, så att det inte går att försöka igen; rivalerna slumpas ur datumet (samma för alla den dagen).
+// Belöningen väntar i S.utst tills spelaren trycker Hämta, också om appen stängs mitt i bedömningen.
+export const idagStr = () => dagStr(idag().getTime());
+export const utstIdag = () => S.guide.klar && stamgaster().length > 0 && idag().getDay() === D.UTST.veckodag;
+export const utstGjord = () => S.utst?.datum === idagStr();
+export function utstPoang(h){
+  const k = h.klad, plagg = ['halsband', 'rosett', 'troja', 'luva', 'halsduk'].filter((t) => k[t]).length, f = ['halsband', 'rosett', 'troja'].map((t) => k[t]).filter(Boolean);
+  const d = D.UTST.palsDagar, farsk = (dag) => dag != null && S.dag - dag <= d;
+  return [Math.min(10, plagg * 3 + (f.length > new Set(f).size ? 1 : 0)), Math.min(10, (h.vanskap | 0) * 2), 4 + (farsk(h.badDag) ? 3 : 0) + (farsk(h.fonDag) ? 3 : 0)];
+}
+export function utstAnmal(id){
+  const h = hund(id); if(!h?.stamgast || !utstIdag() || utstGjord()) return null;
+  const U = D.UTST, r = window.ARK.rng(+idagStr().replace(/-/g, '') * 31 + S.niva), tagna = new Set(S.hundar.map((x) => x.namn));
+  const namn = blanda(D.HUNDNAMN.filter((n) => !tagna.has(n))), fri = namn.length >= 3 ? namn : D.HUNDNAMN.slice(20);
+  const f = () => (r() < 0.6 ? D.FARGORDNING[Math.floor(r() * D.FARGORDNING.length)] : null);
+  const rivaler = [3, 0, -3].map((extra, i) => { const tot = Math.max(6, Math.min(29, Math.round(U.bas + U.perNiva * S.niva + (r() - 0.5) * U.spridning + extra)));
+    const a = Math.min(10, Math.round(tot / 3 + (r() - 0.5) * 3)), b = Math.min(10, Math.max(0, Math.round((tot - a) / 2))), c = Math.min(10, Math.max(0, tot - a - b));
+    return { namn: fri[i % fri.length], ras: D.RASORDNING[Math.floor(r() * D.RASORDNING.length)], v: r() < 0.5 ? 0 : 1, rosett: f(), halsband: f(), poang: [a, b, c] }; });
+  const p = utstPoang(h), sum = (x) => x.reduce((a, b) => a + b, 0), plats = 1 + rivaler.filter((x) => sum(x.poang) > sum(p)).length, pr = U.pris[plats - 1];
+  S.utst = { datum: idagStr(), id: h.id, namn: h.namn, poang: p, rivaler, plats, mynt: pr.mynt + pr.niva * S.niva, hamtad: false };
+  P.h('utstallning', { plats, poang: sum(p) }); spara(); return S.utst;
+}
+export function utstHamta(){ const u = S.utst; if(!u || u.hamtad) return null; u.hamtad = true; mynt(u.mynt, 'gava');
+  if(u.plats <= 3){ S.klader['rosett:utst'] = true; const h = hund(u.id); if(h) h.utstBast = Math.min(h.utstBast || 9, u.plats); }
+  P.h('utstallning_hamtad', { plats: u.plats, mynt: u.mynt }); spara(); return u; }
+// lördagsrutan en gång per lördag, och en belöning som inte hämtades kommer tillbaka i kön (också dagen efter)
+function kollaUtst(){
+  if(utstIdag() && !utstGjord() && S.utstSett !== idagStr()){ S.utstSett = idagStr(); ko('utstInfo'); spara(); }
+  if(S.utst && !S.utst.hamtad && S.guide.klar && !/^utst/.test(C.modal?.typ || '') && !T.ko.some((k) => k.typ === 'utstBedom')) ko('utstBedom', { direkt: S.utst.datum !== idagStr() });
+}
 export function hamtaTillbaka(){ const t = S.tillbaka; if(!t) return false; mynt(500, 'gava'); S.godisExtra = (S.godisExtra | 0) + 3; S.tillbaka = null; P.h('tillbaka_gava', { dagar: t.dagar }); spara(); return true; }
 
 // ---------- K14: engångstips med pil ----------
@@ -673,7 +705,8 @@ function dagTick(dt){
 function stationKlar2(q){
   const id = q.paStation, beh = q.behov.shift(), d = T.dag;
   // a1: hunden hoppar till av glädje (hopp) innan den går tillbaka
-  q.humor = Math.min(100, q.humor + D.HUMOR.fylld); q.glad = 0.9; q.hopp = HOPP; if(beh === 'bad'){ q.badad = true; S.tot.bad++; S.du.st.bad++; }
+  q.humor = Math.min(100, q.humor + D.HUMOR.fylld); q.glad = 0.9; q.hopp = HOPP; if(beh === 'bad'){ q.badad = true; S.tot.bad++; S.du.st.bad++; q.hund.badDag = S.dag; }
+  if(beh === 'fon') q.hund.fonDag = S.dag;   // s7: badad och fönad päls ger poäng på utställningen
   S.hjartan++; S.du.st.hjartan++; d.hjartan = (d.hjartan || 0) + 1;
   const r = stationRekt(id), [px, py] = G.platser(id, platser(id))[q.plats] || [46, 44];
   flyg(r.x + px * 2, r.y + py * 2 - 40, 'hjarta', 0, 1); ljud('hjarta');
@@ -820,7 +853,11 @@ function ritaHud(){
     if(T.tema) lista.splice(1, 0, ['sidTema', D.TEMAN[T.tema].ikon, L(D.TEMAN[T.tema].gava), temaGavaKlar(), () => M.oppna('julklapp')]);
     // u5: knappen heter efter det den säljer, och tiden som är kvar står i en röd lapp på ikonen (ingen prick)
     if(startpaketAktivt() && !T.erbKnapp){ T.erbKnapp = true; P.h('erbjudande_visat', { kop: 'valpkorg', plats: 'knapp' }); }   // p1: knappen syns (en gång per speltillfälle)
+    // s7: hundutställningen på lördagar (prick tills hunden är anmäld)
+    if(utstIdag() || (S.utst && !S.utst.hamtad)) lista.push(['sidUtst', 'pokal', L(['Dog show', 'Utställning']), !utstGjord(), () => M.oppna(S.utst && (utstGjord() || !S.utst.hamtad) ? 'utstBedom' : 'utst')]);
     if(startpaketAktivt()) lista.push(['sidErbjudande', 'kop_valpkorg', L(D.KOP.valpkorg.namn), false, () => M.oppna('erbjudande'), tidKort((S.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)]);
+    // fler än sex knappar: Mål går bort ur raden (målraden ovanför öppnar samma sak)
+    if(lista.length > 6) lista.splice(lista.findIndex(([id]) => id === 'sidMal'), 1);
     const gap = (C.W - lista.length * d) / (lista.length + 1);
     lista.forEach(([id, ik, et, prick, fn, lapp], i) => { const bx = Math.round(gap + i * (d + gap)); rundKnapp(id, bx, ry, d, 'vit', ik, et, () => { ljud('oppna'); fn(); }, { prick, etikettMax: Math.floor(i === lista.length - 1 ? Math.min(2 * (C.W - 4 - bx - d / 2), d + 2 * gap - 8) : d + gap - 2) });
       if(lapp){ const lw = jamn(bredd(lapp, 11) + 10), lx = jamn(Math.min(C.W - lw - 2, bx + d - lw / 2 + 4)); g.fillStyle = FARG.mork; g.fillRect(lx - 2, ry - 8, lw + 4, 20); g.fillStyle = FARG.rod; g.fillRect(lx, ry - 6, lw, 16);
@@ -1021,7 +1058,7 @@ let sist = performance.now(), sparTid = 0;
 function loop(nu){
   const dt = Math.min(0.1, (nu - sist) / 1000); sist = nu; C.t += dt;
   dagen(); const ms = Date.now();
-  if(C.t - (T.temaT ?? -9) > 1){ T.temaT = C.t; temaTick(); kollaNatt(); }
+  if(C.t - (T.temaT ?? -9) > 1){ T.temaT = C.t; temaTick(); kollaNatt(); kollaUtst(); }
   if(!document.hidden){ byggTick(ms); dagTick(dt); }
   for(const f of T.fx) f.t += dt; T.fx = T.fx.filter((f) => f.t < (f.liv || 1.4));
   sparTid += dt; if(sparTid > 5){ sparTid = 0; spara(); }
@@ -1045,7 +1082,8 @@ P.startaStats(befintlig);
 M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, malText, malKlara, nivaKlar, nastaNiva, dagisNamn, uppdragVarde,
   guideStart, guideHoppa, startpaketAktivt, stationKlar, stationOppen, platser, totalPlatser, byggerNu, nastaPris, nastaTid, stamgaster, maxVanskap,
   vanskapSumma, antalRaser, tricks, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
-  temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt });
+  temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt,
+  idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
@@ -1069,4 +1107,5 @@ requestAnimationFrame(loop);
 window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
   cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
+  utstAnmal, utstPoang, utstIdag,
   spara, notiser: () => P.notisPlan(), rastLeksak, nyHund, rasordning: () => D.RASORDNING.slice(), betalning: (id) => betalning(T.dag.gaster.find((q) => q.id === id)), tricks: (id) => tricks(hund(id)), mynt: (n) => mynt(n), startaKvall: () => startaKvall(), gaster: () => (T.dag?.gaster || []).map((q) => ({ id: q.id, namn: q.hund.namn, behov: q.behov.slice(), inne: q.inne, st: q.paStation, humor: Math.round(q.humor), vantarUte: !!q.vantarUte, kvar: q.kvar })) };

@@ -751,6 +751,32 @@ function manniska(P, S, anim, f){ const H = PAL.hud[S.hud], J = ramp(S.jacka), B
 const folkAnim = (anim, fi) => anim === 'walk' ? ['walk', (fi | 0) & 3] : anim === 'vinka' ? ['vinka', (fi | 0) & 1] : ['sta', 0];
 export function agare(v, anim, fi){ const i = (((v | 0) % 8) + 8) % 8, [a, f] = folkAnim(anim, fi); return memo('ag' + i + a + f, () => { const P = Pix(18, 32); manniska(P, FOLK[i], a, f); return ut(P, [8.5, 31, 6, 1]); }); }
 export function skotare(anim, fi){ const [a, f] = folkAnim(anim, fi); return memo('sko' + a + f, () => { const P = Pix(18, 32); manniska(P, SKOTARE, a, f); return ut(P, [8.5, 31, 6, 1]); }); }
+// s7: domaren på hundutställningen: grått hår och marinblå kavaj
+const DOMARE = { hud: 2, har: 0xc8c4c0, typ: 'kort', jacka: 0x2c4a7c, byxa: 0x3a3a4c };
+export function domare(anim, fi){ const [a, f] = folkAnim(anim, fi); return memo('dom' + a + f, () => { const P = Pix(18, 32); manniska(P, DOMARE, a, f); return ut(P, [8.5, 31, 6, 1]); }); }
+
+// s7: utställningsringen (w×h bildpunkter): ett randigt tält med vimplar, ett träräcke och en grön matta med vita
+// repstolpar. Bakgrund, så ingen kontur. pall(): prispallen med 2, 1 och 3 (30 bildpunkter breda block).
+const VIMPEL = [ROD[1], GUL[1], BLA[1], GRON[1], ROSA];
+export function utstRing(w, h){ w = Math.max(60, w | 0); h = Math.max(50, h | 0); return memo('uring' + w + 'x' + h, () => { const P = Pix(w, h), V = 24;
+  for(let y = 0; y < V; y++) for(let x = 0; x < w; x++){ const r = ((x + 3) >> 3) & 1; P.px(x, y, r ? (y < 1 ? VITT[1] : 0xfff4dc) : (y < 1 ? ROD[2] : x % 8 === 4 ? ROD[2] : ROD[1])); }
+  for(let x = 0; x < w; x++){ const y = 3 + Math.round(Math.abs(((x % 24) - 12) / 12) * -3 + 3); P.px(x, y, TRA[3]); }
+  for(let i = 0, x = 2; x + 5 < w; x += 8, i++){ const y0 = 3 + Math.round(Math.abs((((x + 2) % 24) - 12) / 12) * -3 + 3), c = VIMPEL[i % VIMPEL.length];
+    for(let j = 0; j < 5; j++) P.rect(x + (j >> 1), y0 + 1 + j, 5 - (j >> 1) * 2, 1, j === 0 ? mix(c, 0xffffff, 0.35) : c); }
+  P.rect(0, V - 3, w, 2, TRA[1]); P.rect(0, V - 3, w, 1, TRA[0]); P.rect(0, V - 1, w, 1, TRA[3]);
+  for(let x = 4; x < w; x += 12) P.rect(x, V - 1, 2, 1, TRA[4]);
+  const M = [0x86c04a, 0x6cac40, 0x58963a];
+  for(let y = V; y < h; y++) for(let x = 0; x < w; x++) P.px(x, y, y === V ? 0x4c7a30 : ((x + y * 3) % 11 === 0 ? M[0] : (y - V) % 6 === 5 ? M[2] : M[1]));
+  for(let x = 0; x < w; x++){ P.px(x, V + 5, 0xfff8ec); P.px(x, V + 6, VITT[2]); }
+  for(let x = 3; x < w; x += 20){ P.rect(x, V + 1, 2, 9, 0xfff8ec); P.rect(x + 1, V + 2, 1, 8, VITT[2]); P.rect(x, V, 2, 1, ROD[1]); P.px(x + 2, V + 10, 0x3a5a28); P.px(x + 3, V + 10, 0x3a5a28); }
+  return P.canvas(); }); }
+const SIFFRA = { 1: ['.a.', 'aa.', '.a.', '.a.', 'aaa'], 2: ['aa.', '..a', '.a.', 'a..', 'aaa'], 3: ['aa.', '..a', '.a.', '..a', 'aa.'] };
+export function pall(){ return memo('pall', () => { const P = Pix(96, 24);
+  for(const [i, plats, hh] of [[0, 2, 16], [1, 1, 22], [2, 3, 12]]){ const x = i * 32, y = 24 - hh, R = TRA;
+    P.rect(x, y, 32, hh, R[2]); P.rect(x, y, 32, 3, R[0]); P.rect(x, y + 3, 32, 1, R[1]); P.rect(x, y, 1, hh, R[1]); P.rect(x + 31, y, 1, hh, R[3]); P.rect(x, 23, 32, 1, R[4]);
+    const fx = x + 10, fy = y + 5, F = Math.min(2, Math.floor((hh - 6) / 5)); P.rect(fx - 1, fy - 1, 3 * F + 8, Math.min(hh - 6, 5 * F + 2), PAPPER[0]);
+    SIFFRA[plats].forEach((r, j) => { for(let k = 0; k < 3; k++) if(r[k] === 'a') P.rect(fx + 3 + k * F, fy + j * F, F, F, plats === 1 ? GUL[2] : plats === 2 ? STAL[3] : 0xb4702e); }); }
+  P.kontur(); return P.canvas(); }); }
 // spelarens figur: glad person med rödbrun keps och grönt förkläde med en tass på
 export function agarePortratt(){ return memo('agp', () => { const P = Pix(24, 24), F = Pix(24, 24), K = PAPPER, H = PAL.hud[0], Kp = [0xd87048, 0xb4502e, 0x8c3a24], HAR = [0xc88c54, 0x9a6a3e, 0x74482c], Fk = [0x9ad070, 0x67a63e, 0x4c8a36];
   P.ellips(11.5, 11.5, 11, 11, K[4]); P.ellips(11.5, 11.5, 10, 10, K[1]); P.ellips(11, 11, 9, 9, K[0]); for(let x = 5; x < 19; x++) P.px(x, 21, K[2]);
@@ -948,6 +974,9 @@ const IK = {
   julklapp: P => { bx(P, 2, 7, 12, 8, R3(GRON)); bx(P, 1, 5, 14, 3, R3(GRON)); P.rect(7, 5, 2, 10, ROD[1]); P.rect(7, 5, 1, 10, ROD[0]); P.rect(8, 8, 1, 7, ROD[2]);
     karta(P, 3, 1, ['.RR....RR.', 'RPRr..RPRr', '.RRRrrRRr.', '...rRRr...']); for(const [x, y] of [[3, 9], [11, 11], [4, 13], [12, 8]]) P.px(x, y, 0xfff8ec); },
   tomteluva: P => karta(P, 0, 0, ['................', '...........WW...', '..........WwwW..', '.........rRWwv..', '........RRRr....', '.......RRRRr....', '......PRRRRr....', '.....PRRRRRRr...', '....PRRRRRRRr...', '...PRRRRRRRRRr..', '...RRRRRRRRRRq..', '..WWWWWWWWWWWWw.', '..WWWWWWWWWWWWw.', '..wvvvvvvvvvvvv.']),
+  // ---------- s7: pokalen (hundutställningen) ----------
+  pokal: P => karta(P, 0, 0, ['................', '...YYYYYYYYYg...', '.GGYWGGGGGGGgGg.', 'G..YWGGGGGGGg..g', 'G..YGGGGGGGGg..g', '.G.YGGGGGGGgg.g.', '..GGYGGGGGGggg..',
+    '....YGGGGGgg....', '.....YGGGgg.....', '......GGgg......', '.......Gg.......', '.......Gg.......', '.....YGGGgg.....', '....UTTTTTTt....', '....TTTTTTTt....', '....tttttttu....']),
   // ---------- s9: de rullande temaveckornas gåvor ----------
   strandboll: P => { const S = [[0xfff8ec, 0xe0d4bc], [0xe8604c, 0xc23e3a], [0xf6d050, 0xd8a030], [0x5a90dc, 0x3d6cb8]];
     for(let y = 1; y < 16; y++) for(let x = 1; x < 15; x++){ const dx = x + 0.5 - 8, dy = y + 0.5 - 8.5, d = Math.hypot(dx, dy); if(d > 6.6) continue;
