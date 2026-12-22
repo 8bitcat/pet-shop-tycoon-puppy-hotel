@@ -111,7 +111,7 @@ const TYPER = {
     if(flik === 'stam'){
       const l = F.stamgaster().sort((a, b) => (b.vanskap | 0) - (a.vanskap | 0));
       // K22: Garderoben visas där den behövs – när en stamgäst har nått vänskap 3
-      if(s.garderobErbjuden && kopTillat() && !s.kop.garderob && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { const h = F.hund(s.garderobErbjuden);
+      if(s.garderobErbjuden && kopTillat() && !s.kop.garderob && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { const h = F.hund(s.garderobErbjuden); s.tips.garderobSedd = true;   // pricken på Hundar släcks
         rad(x, y, w, 78, 'kop_garderob', L(D.KOP.garderob.namn), L(['{0} loves you! Dress up every regular.', '{0} älskar dig! Klä upp alla stamgäster.'], h ? h.namn : ''), P.prisText('garderob'), () => { P.h('erbjudande_visat', { kop: 'garderob', fran: 'hundbok' }); kopa('garderob', 'hundbok'); }, { id: 'bokGarderob', farg: 'gul', markerad: true }); }));
       if(!l.length) rader.push(R(110, (x, y, w) => stycke(L(['No regulars yet. A dog that goes home happy becomes a regular and comes back on its own weekday.', 'Inga stamgäster än. En hund som går hem glad blir stamgäst och kommer tillbaka på sin egen veckodag.']), x, y + 22, w, { storlek: 14, farg: FARG.gra, rad: 18 })));
       for(const h of l) rader.push(R(84, (x, y, w) => {

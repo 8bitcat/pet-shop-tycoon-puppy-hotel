@@ -133,3 +133,8 @@ först när Apple har godkänt 1.0.
   den kvar under målet, eftersom arket börjar högt upp och det inte finns plats ovanför.
 - **u4 (lapparna):** lapparna (toasten) ligger alltid nederst, ovanför knapparna, precis som med en ruta öppen. Under
   dagen skymmer de inte bubblorna i lobbyn och på morgonen inte skylten «Dag 2».
+- **u5 (morgonen):** prick bara där något nytt väntar: Gåva, Uppdrag, Mål (när nivån är klar), Bygg och Hundar (bara
+  tills hundboken öppnats efter Garderob-erbjudandet). Öppna har ingen prick och Butik ingen när erbjudandet har sin egen
+  knapp. Erbjudandeknappen heter «Valpkorgen» (köpets namn, så att det matchar butiken) och tiden står i en röd lapp på
+  ikonen («68 h»). Stjärnan har ordet «i betyg» efter siffran. Målradens stapel står till vänster om «236/260». Lapparna
+  lägger sig ovanför ett tips i stället för över det.

@@ -37,8 +37,6 @@ export default {
   "Goals": "Cele",
   "Friends": "Znajomi",
   "{0}/{1} happy": "{0}/{1} szczęśliwych",
-  "{0} h left": "Zostało {0} h",
-  "{0} min left": "Zostało {0} min",
   "Open": "Otwórz",
   "Treat {0}": "Smakołyk {0}",
   "Faster": "Szybciej",
@@ -280,5 +278,8 @@ export default {
   "The puppies are waiting for you. Time to open the doors?": "Szczeniaki na ciebie czekają. Czas otworzyć drzwi?",
   "waiting": "czeka",
   "{0}: tap a waiting dog, then the room.": "{0}: dotknij czekającego psa, a potem pokoju.",
-  "Tap the dog so it finishes faster!": "Dotknij psa, a skończy szybciej!"
+  "Tap the dog so it finishes faster!": "Dotknij psa, a skończy szybciej!",
+  "{0} h": "{0} godz.",
+  "{0} min": "{0} min",
+  "rating": "ocena"
 };

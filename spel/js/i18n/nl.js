@@ -37,8 +37,6 @@ export default {
   "Goals": "Doelen",
   "Friends": "Vrienden",
   "{0}/{1} happy": "{0}/{1} blij",
-  "{0} h left": "nog {0} u",
-  "{0} min left": "nog {0} min",
   "Open": "Open",
   "Treat {0}": "Snoep {0}",
   "Faster": "Sneller",
@@ -280,5 +278,8 @@ export default {
   "The puppies are waiting for you. Time to open the doors?": "De puppy's wachten op je. Tijd om de deuren te openen?",
   "waiting": "wachten",
   "{0}: tap a waiting dog, then the room.": "{0}: tik op een wachtende hond en dan op de ruimte.",
-  "Tap the dog so it finishes faster!": "Tik op de hond, dan is hij sneller klaar!"
+  "Tap the dog so it finishes faster!": "Tik op de hond, dan is hij sneller klaar!",
+  "{0} h": "{0} u",
+  "{0} min": "{0} min",
+  "rating": "score"
 };

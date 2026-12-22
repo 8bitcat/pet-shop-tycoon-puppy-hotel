@@ -37,8 +37,6 @@ export default {
   "Goals": "Mål",
   "Friends": "Venner",
   "{0}/{1} happy": "{0}/{1} glade",
-  "{0} h left": "{0} t tilbage",
-  "{0} min left": "{0} min tilbage",
   "Open": "Åbn",
   "Treat {0}": "Godbid {0}",
   "Faster": "Hurtigere",
@@ -280,5 +278,8 @@ export default {
   "The puppies are waiting for you. Time to open the doors?": "Hvalpene venter på dig. Skal vi åbne dørene?",
   "waiting": "venter",
   "{0}: tap a waiting dog, then the room.": "{0}: tryk på en hund, der venter, og så på rummet.",
-  "Tap the dog so it finishes faster!": "Tryk på hunden, så bliver den hurtigere færdig!"
+  "Tap the dog so it finishes faster!": "Tryk på hunden, så bliver den hurtigere færdig!",
+  "{0} h": "{0} t",
+  "{0} min": "{0} min",
+  "rating": "bedømmelse"
 };

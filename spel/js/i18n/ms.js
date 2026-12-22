@@ -37,8 +37,6 @@ export default {
   "Goals": "Sasaran",
   "Friends": "Kawan",
   "{0}/{1} happy": "{0}/{1} gembira",
-  "{0} h left": "{0} j lagi",
-  "{0} min left": "{0} min lagi",
   "Open": "Buka",
   "Treat {0}": "Snek {0}",
   "Faster": "Laju",
@@ -280,5 +278,8 @@ export default {
   "The puppies are waiting for you. Time to open the doors?": "Anak anjing menunggu kamu. Masa buka pintu?",
   "waiting": "menunggu",
   "{0}: tap a waiting dog, then the room.": "{0}: ketik anjing yang menunggu, kemudian biliknya.",
-  "Tap the dog so it finishes faster!": "Ketik anjing itu supaya cepat siap!"
+  "Tap the dog so it finishes faster!": "Ketik anjing itu supaya cepat siap!",
+  "{0} h": "{0} j",
+  "{0} min": "{0} min",
+  "rating": "penilaian"
 };

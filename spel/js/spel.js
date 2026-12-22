@@ -207,7 +207,7 @@ function ritaTips(){
   let y = k ? k.y - h - 22 : C.H / 2, x = k ? Math.max(16, Math.min(C.W - w - 16, k.x + k.w / 2 - w / 2)) : (C.W - w) / 2;
   if(k && y < C.st + 10) y = k.y + k.h + 18;
   const a = Math.min(1, (C.t - t0) / 0.2, (7 - (C.t - t0)) / 0.4); g.globalAlpha = Math.max(0, a);
-  panel(jamn(x), jamn(y), jamn(w), jamn(h), 'papper'); stycke(tp.txt, x + 12, y + 24, w - 24, { storlek: 14, rad: 18 });
+  panel(jamn(x), jamn(y), jamn(w), jamn(h), 'papper'); stycke(tp.txt, x + 12, y + 24, w - 24, { storlek: 14, rad: 18 }); C.tipsRekt = { y: jamn(y), h: jamn(h) };
   if(k) bild(G.hand(Math.floor(C.t * 3) % 2), k.x + k.w / 2 - 16, (y < k.y ? k.y - 30 : k.y + k.h) + Math.round(Math.sin(C.t * 6) * 2) * 2);
   g.globalAlpha = 1;
 }
@@ -592,7 +592,9 @@ function ritaHud(){
   const hx = dagNu ? x + 116 : x + 14, hy = dagNu ? y + 38 : y + 50;
   ikon('hjarta', hx, hy + sh); text(tal(S.hjartan), hx + 36, hy + 20 + sh, { storlek: 14, farg: FARG.ljus, skugga: FARG.mork });
   T.hudHjarta = { x: hx + 16, y: hy + 14 };
-  if(S.betyg){ ikon('stjarna', hx + 90, hy); text(S.betyg.toFixed(1).replace('.', L(['.', ','])), hx + 126, hy + 20, { storlek: 14, farg: FARG.guld, skugga: FARG.mork }); }
+  // u5: stjärnan är gästernas betyg från senaste dagen, och det står vid siffran
+  if(S.betyg){ ikon('stjarna', hx + 90, hy); const bw = text(S.betyg.toFixed(1).replace('.', L(['.', ','])), hx + 126, hy + 20, { storlek: 14, farg: FARG.guld, skugga: FARG.mork });
+    text(L(['rating', 'i betyg']), hx + 130 + bw, hy + 20, { storlek: 12, farg: '#f2e0b8', max: Math.max(30, (dagNu ? C.W - 14 : x + w - 108) - (hx + 130 + bw)) }); }
   const studs = T.studs && C.t - T.studs < 0.25 ? -2 : 0, mtxt = tal(S.mynt), mw = bredd(mtxt, 17);
   const mx = x + w - 112 - mw;
   ikon('mynt', mx, y + 8 + studs); text(mtxt, mx + 36, y + 32 + studs, { storlek: 17, farg: FARG.ljus, skugga: FARG.mork });
@@ -606,8 +608,9 @@ function ritaHud(){
     const mal = D.NIVAER[S.niva].mal.find((m) => { const [a, b] = malVarde(m); return a < b; });
     panel(x, gy, jamn(w), 34, 'gron');
     if(nivaKlar()){ const pul = Math.sin(C.t * 6) > 0; ikon('stjarna', x + 4, gy + 1); text(L(['All goals done! Tap for the next level', 'Alla mål klara! Tryck för nästa nivå']), x + 40, gy + 23, { storlek: 14, farg: pul ? FARG.guld : FARG.ljus, max: w - 50 }); }
-    else if(mal){ const [a, b] = malVarde(mal); ikon('pil', x + 4, gy + 1); text(L(['Next: {0}', 'Nästa: {0}'], malText(mal)), x + 40, gy + 23, { storlek: 14, farg: FARG.ljus, max: w - 150 });
-      matare(x + w - 104, gy + 12, 50, 10, a / b, 'gul'); text(`${tal(Math.min(a, b))}/${tal(b)}`, x + w - 10, gy + 23, { just: 'right', storlek: 13, farg: FARG.ljus }); }
+    else if(mal){ const [a, b] = malVarde(mal), st = `${tal(Math.min(a, b))}/${tal(b)}`, sw = bredd(st, 13), mx2 = jamn(x + w - 10 - sw - 10 - 50);   // u5: stapeln till vänster om siffrorna
+      ikon('pil', x + 4, gy + 1); text(L(['Next: {0}', 'Nästa: {0}'], malText(mal)), x + 40, gy + 23, { storlek: 14, farg: FARG.ljus, max: mx2 - 8 - (x + 40) });
+      matare(mx2, gy + 12, 50, 10, a / b, 'gul'); text(st, x + w - 10, gy + 23, { just: 'right', storlek: 13, farg: FARG.ljus }); }
     else { ikon('stjarna', x + 4, gy + 1); text(L(['Tassbo Grand is complete!', 'Tassbo Grand är klart!']), x + 40, gy + 23, { storlek: 14, farg: FARG.ljus }); }
     kn('malrad', x, gy, w, 34, () => { ljud('oppna'); if(nivaKlar()) nastaNiva(); else M.oppna('mal'); });
     // snabbraden
@@ -617,9 +620,12 @@ function ritaHud(){
       ['sidMal', 'stjarna', L(['Goals', 'Mål']), nivaKlar(), () => M.oppna('mal')],
       ['sidVanner', 'kompisar', L(['Friends', 'Kompisar']), false, () => M.oppna('kompisar')],
     ];
-    if(startpaketAktivt()) lista.push(['sidErbjudande', 'kop_valpkorg', tidKort((S.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000), true, () => { P.h('erbjudande_visat', { kop: 'valpkorg', fran: 'knapp' }); M.oppna('erbjudande'); }]);
+    // u5: knappen heter efter det den säljer, och tiden som är kvar står i en röd lapp på ikonen (ingen prick)
+    if(startpaketAktivt()) lista.push(['sidErbjudande', 'kop_valpkorg', L(D.KOP.valpkorg.namn), false, () => { P.h('erbjudande_visat', { kop: 'valpkorg', fran: 'knapp' }); M.oppna('erbjudande'); }, tidKort((S.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)]);
     const gap = (C.W - lista.length * d) / (lista.length + 1);
-    lista.forEach(([id, ik, et, prick, fn], i) => rundKnapp(id, Math.round(gap + i * (d + gap)), ry, d, 'vit', ik, et, () => { ljud('oppna'); fn(); }, { prick }));
+    lista.forEach(([id, ik, et, prick, fn, lapp], i) => { const bx = Math.round(gap + i * (d + gap)); rundKnapp(id, bx, ry, d, 'vit', ik, et, () => { ljud('oppna'); fn(); }, { prick, etikettMax: Math.floor(i === lista.length - 1 ? Math.min(2 * (C.W - 4 - bx - d / 2), d + 2 * gap - 8) : d + gap - 2) });
+      if(lapp){ const lw = jamn(bredd(lapp, 11) + 10), lx = jamn(Math.min(C.W - lw - 2, bx + d - lw / 2 + 4)); g.fillStyle = FARG.mork; g.fillRect(lx - 2, ry - 8, lw + 4, 20); g.fillStyle = FARG.rod; g.fillRect(lx, ry - 6, lw, 16);
+        text(lapp, lx + lw / 2, ry + 6, { just: 'center', storlek: 11, farg: FARG.ljus }); } });
   } else {
     // klockan under dagen: 07–18 med stapel, och hur många som är nöjda
     const d = T.dag, tim = D.DAG.oppnar + (D.DAG.stanger - D.DAG.oppnar) * Math.min(1, d.t / D.DAG.sek);
@@ -632,7 +638,7 @@ function ritaHud(){
     if(d.fart > 1 && d.fas === 'dag') text('▶▶', x + 96 + (w - 230) / 2, gy + 10, { just: 'center', storlek: 12, farg: FARG.guld });
   }
 }
-const tidKort = (s) => { const h = Math.floor(s / 3600); return h >= 1 ? L(['{0} h left', '{0} h kvar'], h) : L(['{0} min left', '{0} min kvar'], Math.max(1, Math.floor(s / 60))); };
+const tidKort = (s) => { const h = Math.floor(s / 3600); return h >= 1 ? L(['{0} h', '{0} h'], h) : L(['{0} min', '{0} min'], Math.max(1, Math.floor(s / 60))); };
 export const startpaketAktivt = () => S.startpaket.visad && !S.kop.valpkorg && !S.kop.tassbo && Date.now() < S.startpaket.visad + 72 * 3600e3;
 function ritaBricka(){
   const h = 92 + C.sb, y = C.H - h;
@@ -646,8 +652,10 @@ function ritaBricka(){
     mitt, ['navGarderob', 'garderob', 'bla', L(['Wardrobe', 'Garderob']), () => M.oppna('garderob')], ['navButik', 'butik', 'rod', L(['Shop', 'Butik']), () => M.oppna('butik', { fran: 'nav' })]];
   nav.forEach(([id, ik, f, et, fn], i) => { const stor = i === 2, dd = stor ? 60 : d, xx = Math.round(gap + i * (d + gap)) - (stor ? 4 : 0);
     rundKnapp(id, xx, y + (stor ? 2 : 8), dd, f, ik, et, () => { ljud('oppna'); fn(); },
-      { prick: (id === 'navButik' && startpaketAktivt()) || (id === 'navBygg' && kanBygga() && fas !== 'dag') || (id === 'navHundar' && !!S.garderobErbjuden) || (id === 'navOppna') }); });
+      // u5: prick bara där något nytt väntar (Öppna har ingen, och erbjudandet har sin egen knapp i stället för Butik)
+      { prick: (id === 'navBygg' && kanBygga() && fas !== 'dag') || (id === 'navHundar' && garderobNy()) }); });
 }
+const garderobNy = () => !!S.garderobErbjuden && !S.tips.garderobSedd && S.guide.klar && S.sessioner >= 2 && !S.kop.garderob && !S.kop.tassbo;
 export const kanBygga = () => D.STATIONORDNING.some((id) => stationOppen(id) && !byggerNu(id) && nastaPris(id) != null && S.mynt >= nastaPris(id));
 
 // =====================================================================================================================
@@ -816,7 +824,7 @@ function loop(nu){
   for(const f of T.fx) f.t += dt; T.fx = T.fx.filter((f) => f.t < (f.liv || 1.4));
   sparTid += dt; if(sparTid > 5){ sparTid = 0; spara(); }
   g.setTransform(C.dpr, 0, 0, C.dpr, 0, 0); g.imageSmoothingEnabled = false;
-  C.KN.length = 0;
+  C.KN.length = 0; C.tipsRekt = null;
   ritaDagis(dt); ritaHud(); ritaBricka();
   // glitter och konfetti ovanpå allt
   for(const f of T.fx){ if(f.typ === 'konf'){ f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 600 * dt; bild(G.konfetti(f.i), f.x, f.y); }

@@ -37,8 +37,6 @@ export default {
   "Goals": "Hedefler",
   "Friends": "Dostlar",
   "{0}/{1} happy": "{0}/{1} mutlu",
-  "{0} h left": "{0} sa kaldı",
-  "{0} min left": "{0} dk kaldı",
   "Open": "Aç",
   "Treat {0}": "İkram {0}",
   "Faster": "Hızlı",
@@ -280,5 +278,8 @@ export default {
   "The puppies are waiting for you. Time to open the doors?": "Yavrular seni bekliyor. Kapıları açma vakti mi?",
   "waiting": "bekliyor",
   "{0}: tap a waiting dog, then the room.": "{0}: önce bekleyen bir köpeğe, sonra odaya dokun.",
-  "Tap the dog so it finishes faster!": "Köpeğe dokun, daha çabuk bitsin!"
+  "Tap the dog so it finishes faster!": "Köpeğe dokun, daha çabuk bitsin!",
+  "{0} h": "{0} sa",
+  "{0} min": "{0} dk",
+  "rating": "puan"
 };

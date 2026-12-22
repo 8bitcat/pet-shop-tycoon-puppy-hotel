@@ -37,8 +37,6 @@ export default {
   "Goals": "Tavoite",
   "Friends": "Ystävät",
   "{0}/{1} happy": "{0}/{1} iloista",
-  "{0} h left": "{0} t jäljellä",
-  "{0} min left": "{0} min jäljellä",
   "Open": "Avaa",
   "Treat {0}": "Herkku {0}",
   "Faster": "Vauhti",
@@ -280,5 +278,8 @@ export default {
   "The puppies are waiting for you. Time to open the doors?": "Pennut odottavat sinua. Aika avata ovet?",
   "waiting": "odottaa",
   "{0}: tap a waiting dog, then the room.": "{0}: napauta odottavaa koiraa ja sitten huonetta.",
-  "Tap the dog so it finishes faster!": "Napauta koiraa, niin se on nopeammin valmis!"
+  "Tap the dog so it finishes faster!": "Napauta koiraa, niin se on nopeammin valmis!",
+  "{0} h": "{0} t",
+  "{0} min": "{0} min",
+  "rating": "arvio"
 };
