@@ -115,7 +115,7 @@ const TYPER = {
       const l = F.stamgaster().sort((a, b) => (b.vanskap | 0) - (a.vanskap | 0));
       // K22: Garderoben visas där den behövs – när en stamgäst har nått vänskap 3
       if(s.garderobErbjuden && kopTillat() && !s.kop.garderob && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { const h = F.hund(s.garderobErbjuden); s.tips.garderobSedd = true;   // pricken på Hundar släcks
-        rad(x, y, w, 78, 'kop_garderob', L(D.KOP.garderob.namn), L(['{0} loves you! Dress up every regular.', '{0} älskar dig! Klä upp alla stamgäster.'], h ? h.namn : ''), P.prisText('garderob'), () => { P.h('erbjudande_visat', { kop: 'garderob', fran: 'hundbok' }); kopa('garderob', 'hundbok'); }, { id: 'bokGarderob', farg: 'gul', markerad: true }); }));
+        rad(x, y, w, 78, 'kop_garderob', L(D.KOP.garderob.namn), L(['{0} loves you! Dress up every regular.', '{0} älskar dig! Klä upp alla stamgäster.'], h ? h.namn : ''), P.prisText('garderob'), () => { P.h('erbjudande_visat', { kop: 'garderob', fran: 'hundbok' }); kopa('garderob', 'hundbok'); }, { id: 'bokGarderob', farg: 'gul', markerad: true, bryt: true }); }));
       if(!l.length) rader.push(R(110, (x, y, w) => stycke(L(['No regulars yet. A dog that goes home happy becomes a regular and comes back on its own weekday.', 'Inga stamgäster än. En hund som går hem glad blir stamgäst och kommer tillbaka på sin egen veckodag.']), x, y + 22, w, { storlek: 14, farg: FARG.gra, rad: 18 })));
       for(const h of l) rader.push(R(84, (x, y, w) => {
         rad(x, y, w, 84, F.portratt(h), h.namn, `${rasNamn(h)} · ${L(D.VECKODAG[h.veckodag] || D.VECKODAG[0])}`, L(['Dress up', 'Klä upp']), () => oppna('garderob', { id: h.id }), { id: 'bok_' + h.id, farg: 'bla' });
@@ -141,12 +141,13 @@ const TYPER = {
     const h = F.hund(m.id) || l[0]; m.id = h.id;
     const typ = m.del || 'rosett';
     const huvud = (x, y, w) => {
-      C.g.fillStyle = 'rgba(246,208,80,0.25)'; C.g.fillRect(x, y + 4, w, 112);
-      const c = F.hundBild(h, { anim: 'glad', fi: Math.floor(C.t * 5) % 4 }); bild(G.hundSkugga(22), x + 48, y + 104); bildFot(c, x + 70, y + 108);
+      C.g.fillStyle = 'rgba(246,208,80,0.25)'; C.g.fillRect(x, y + 4, w, 128);
+      // u7: hunden som en stor byst (ritad med fler bildpunkter, inte förstorad), så att rosett, halsband och tröja syns
+      const c = G.hundByst({ ras: h.ras, v: h.v, halsband: F.hex(h.klad.halsband), rosett: F.hex(h.klad.rosett), troja: F.hex(h.klad.troja), tunga: Math.floor(C.t * 1.6) % 2 }); bild(c, x + 16, y + 128 - c.height * 2);
       text(h.namn, x + 140, y + 36, { storlek: 18, max: w - 150 }); text(rasNamn(h), x + 140, y + 56, { storlek: 13, farg: FARG.gra, max: w - 150 });
       text(L(['Dressed-up dogs pay +15 %', 'Uppklädda hundar betalar +15 %']), x + 140, y + 76, { storlek: 12, farg: FARG.gron, max: w - 150 });
-      if(l.length > 1) knapp('garByt', x + 140, y + 82, 120, 32, L(['Next dog', 'Nästa hund']), () => { const i = l.indexOf(h); m.id = l[(i + 1) % l.length].id; ljud('voff'); }, { farg: 'brun', storlek: 13 });
-      return 124; };
+      if(l.length > 1) knapp('garByt', x + 140, y + 88, 120, 32, L(['Next dog', 'Nästa hund']), () => { const i = l.indexOf(h); m.id = l[(i + 1) % l.length].id; ljud('voff'); }, { farg: 'brun', storlek: 13 });
+      return 140; };
     const rader = [R(56, (x, y, w) => { const bw = Math.floor(w / 3); D.KLADORDNING.forEach((d, i) => knapp('del_' + d, x + i * bw, y + 6, bw - 6, 44, L(D.KLADER[d]), () => { m.del = d; ljud('klick'); }, { farg: d === typ ? 'gul' : 'vit', storlek: 13 })); })];
     const kol = 5; for(let i = 0; i < D.FARGORDNING.length; i += kol) rader.push(R(80, (x, y, w) => { const cw = Math.floor(w / kol);
       for(let j = 0; j < kol && i + j < D.FARGORDNING.length; j++){ const f = D.FARGORDNING[i + j], d = D.FARGER[f], har = harKlad(typ, f), cx = x + j * cw, vald = h.klad[typ] === f, las = D.kladLas(typ, f);

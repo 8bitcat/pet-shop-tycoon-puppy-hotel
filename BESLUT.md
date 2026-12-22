@@ -144,3 +144,8 @@ först när Apple har godkänt 1.0.
   I guiden lyses hela kvällsrutan upp och ramen pulserar runt «Hämta dricks». Guidens text står ovanför rutan (u3)
   och inte under knappen som förslaget sa: under knappen finns inte plats på 390×844 utan att täcka bottenlisten.
   En hund som går hem utan hjärta står som «Nöjd», inte «Glad».
+- **u7 (hundboken och Garderoben):** erbjudandets underrad i hundboken bryts på två rader. Hunden i Garderoben ritas
+  inte i ×3, eftersom det hade blandat pixelstorlekar (pixelstilen: 1 bildpunkt = 2×2 överallt). I stället finns en egen
+  byst (`G.hundByst`): samma framifrånhuvud som porträttet men ritat med 2,5 gånger så många bildpunkter, och bröstet i
+  tröjans färg. Den blir 100×120 punkter (förut en hel hund på 64×52), med rosett, halsband och tröja tydliga, och
+  tungan går ut och in. Rutan överst i Garderoben blev 16 punkter högre.
