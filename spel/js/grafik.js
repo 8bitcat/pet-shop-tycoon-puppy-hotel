@@ -319,7 +319,7 @@ function hundRit(P, o, anim, f){
 const HUNDFI = { idle: 4, walk: 4, glad: 4, sitt: 2, ata: 2, sova: 2, skaka: 4, leka: 4, springa: 4, simma: 2 };
 export const HUNDANIM = HUNDFI;
 export function hund(o){ o = o || {}; const ras = HR[o.ras] ? o.ras : 'golden', anim = HUNDFI[o.anim] ? o.anim : 'idle', n = HUNDFI[anim], fi = (((o.fi | 0) % n) + n) % n;
-  return memo('hu' + [ras, o.v & 1, anim, fi, o.halsband || 0, o.rosett || 0, o.troja || 0, o.luva || 0, o.halsduk || 0, o.smutsig ? 1 : 0, o.vat ? 1 : 0].join('|'), () => { const P = Pix(32, 26), sk = hundRit(P, Object.assign({}, o, { ras }), anim, fi), c = P.canvas(); if(!sk) return c;
+  return memo('hu' + [ras, o.v & 1, anim, fi, o.halsband || 0, o.rosett || 0, o.troja || 0, o.luva || 0, o.halsduk || 0, o.smutsig ? 1 : 0, o.vat ? 1 : 0, o.luft ? 1 : 0].join('|'), () => { const P = Pix(32, 26), sk = hundRit(P, Object.assign({}, o, { ras }), anim, fi), c = P.canvas(); if(!sk || o.luft) return c;   // luft: utan markskugga (hunden är i luften, skuggan ritas för sig)
     const S = Pix(32, 26); S.skugga(Math.round(sk[0]), 25, Math.round(sk[1]), 1, 0.26); const u = S.canvas(); u.getContext('2d').drawImage(c, 0, 0); return u; }); }
 export function hundSkugga(b){ b = Math.max(3, b | 0); return memo('hsk' + b, () => { const P = Pix(b, 3); P.skugga((b - 1) / 2, 1, (b - 1) / 2, 1, 0.26); return P.canvas(); }); }
 

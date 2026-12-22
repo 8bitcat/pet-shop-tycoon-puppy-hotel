@@ -222,3 +222,6 @@ först när Apple har godkänt 1.0.
   har plats. Då går hon fram till hunden, och hunden går till rummet i hennes takt (120 i stället för 260 punkter/s) med
   henne bakom sig. När hunden är framme går hon tillbaka till disken och vilar 1,5 s. Tar spelaren hunden först (tryck
   eller drag), blir rummet fullt eller blir det kväll går hon tillbaka direkt. Hon vänder sig åt det håll hon går.
+- **a3 (glad hund efter varje rum):** hoppet från a1 fanns men syntes knappt (3 bildpunkter inne i hundens bild). Nu
+  hoppar hunden två gånger på 0,6 s, upp till 10 punkter med skuggan kvar på golvet (`G.hund({ luft })` ritar hunden
+  utan markskugga), viftar dubbelt så fort och har en hjärtbubbla ovanför. Först sedan går den tillbaka.

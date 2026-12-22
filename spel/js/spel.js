@@ -376,14 +376,19 @@ function ritaBygger(x, y, b){ bild(G.byggplats(92, 52, Math.floor(C.t * 4) % 4),
   panel(jamn(x + 92 - w / 2), y + 60, jamn(w), 28, 'mork'); ikon('klocka', x + 92 - w / 2 + 4, y + 58); text(kv, x + 92 - w / 2 + 38, y + 79, { storlek: 13, farg: FARG.ljus }); }
 
 // ---------- en gäst ----------
+const HOPP = 0.6;   // a3: så länge hunden hoppar av glädje efter ett rum (sekunder)
 const BADLYFT = [20, 12, 4];   // punkter (jämnt antal) som hunden lyfts i karet: liten, mellan, stor
 const ANIM_ST = { mat: 'ata', rast: 'leka', bad: 'sitt', sov: 'sova', fon: 'sitt', agility: 'springa', pool: 'simma', vet: 'sitt' };
 function ritaGast(gs, dt){
   const sx = gs.x, sy = wy(gs.y);
   const gar = gs.mal && Math.hypot(gs.mal.x - gs.x, gs.mal.y - gs.y) > 2, vilar = gs.vila >= 0 && !gs.behov.length;
   let anim = gs.hopp > 0 ? 'glad' : gar ? 'walk' : gs.glad > 0 ? 'glad' : gs.skaka > 0 ? 'skaka' : gs.behov.length ? 'sitt' : vilar && T.dag?.fas === 'dag' ? 'sova' : 'idle';
-  const fi = Math.floor(C.t * (anim === 'walk' || anim === 'glad' || anim === 'skaka' ? 8 : 3) + gs.id) % (anim === 'sitt' ? 2 : 4);
+  const fi = Math.floor(C.t * (gs.hopp > 0 ? 12 : anim === 'walk' || anim === 'glad' || anim === 'skaka' ? 8 : 3) + gs.id) % (anim === 'sitt' ? 2 : 4);
   if(T.val === gs.id) bild(G.ring(30), sx - 30, sy - 6);
+  // a3: efter ett rum hoppar hunden två gånger på stället och viftar fort, med ett hjärta ovanför, innan den går tillbaka
+  if(gs.hopp > 0){ const u = 1 - gs.hopp / HOPP, upp = Math.round(Math.abs(Math.sin(u * Math.PI * 2)) * 5) * 2, b = [14, 18, 22][D.RASER[gs.hund.ras]?.storlek ?? 1];
+    bild(G.hundSkugga(b), sx - b, sy - 4); bildFot(hundBild(gs.hund, { anim, fi, luft: true }), sx, sy - upp, gs.dir < 0);
+    bild(G.bubbla('hjarta'), sx + 4, sy - 70 - upp); return; }
   bildFot(hundBild(gs.hund, { anim, fi, smutsig: gs.behov.includes('bad'), vat: gs.skaka > 0 }), sx, sy, gs.dir < 0);
   if(gs.skaka > 0){ const c = G.droppar(Math.floor(C.t * 10) % 4); bild(c, sx - c.width, sy - 46); }
   // behovet i en bubbla, och humöret som en liten stapel
@@ -595,7 +600,7 @@ function dagTick(dt){
 function stationKlar2(q){
   const id = q.paStation, beh = q.behov.shift(), d = T.dag;
   // a1: hunden hoppar till av glädje (hopp) innan den går tillbaka
-  q.humor = Math.min(100, q.humor + D.HUMOR.fylld); q.glad = 0.9; q.hopp = 0.6; if(beh === 'bad'){ q.badad = true; S.tot.bad++; S.du.st.bad++; }
+  q.humor = Math.min(100, q.humor + D.HUMOR.fylld); q.glad = 0.9; q.hopp = HOPP; if(beh === 'bad'){ q.badad = true; S.tot.bad++; S.du.st.bad++; }
   S.hjartan++; S.du.st.hjartan++; d.hjartan = (d.hjartan || 0) + 1;
   const r = stationRekt(id), [px, py] = G.platser(id, platser(id))[q.plats] || [46, 44];
   flyg(r.x + px * 2, r.y + py * 2 - 40, 'hjarta', 0, 1); ljud('hjarta');
