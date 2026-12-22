@@ -150,7 +150,8 @@ const TYPER = {
         C.g.fillStyle = vald ? 'rgba(246,208,80,0.45)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(cx + 2, y + 2, cw - 4, 74);
         C.g.fillStyle = d.hex; C.g.fillRect(cx + cw / 2 - 14, y + 10, 28, 26); C.g.fillStyle = FARG.mork; C.g.fillRect(cx + cw / 2 - 14, y + 34, 28, 2);
         if(!har) ikon('las', cx + cw / 2 - 16, y + 8);
-        text(har ? L(d.namn) : las != null ? L(['{0} ♥', '{0} ♥'], las) : L(['Shop', 'Butik']), cx + cw / 2, y + 60, { just: 'center', storlek: 11, farg: har ? FARG.text : FARG.gra, max: cw - 6 });
+        if(!har && las != null){ bild(G.mini('hjarta'), cx + cw / 2 - 22, y + 46); text(String(las), cx + cw / 2 + 2, y + 60, { storlek: 11, farg: FARG.gra }); }
+        else text(har ? L(d.namn) : L(['Shop', 'Butik']), cx + cw / 2, y + 60, { just: 'center', storlek: 11, farg: har ? FARG.text : FARG.gra, max: cw - 6 });
         kn('farg_' + f, cx, y, cw, 78, () => { if(!har){ ljud('nej');
             if(las != null) toast(L(['Unlocks at {0} friendship hearts in all.', 'Låses upp vid {0} vänskapshjärtan totalt.'], las), 'hjarta');
             else if(kopTillat()){ P.h('erbjudande_visat', { kop: 'garderob', fran: 'garderob' }); oppna('butik', { markera: 'garderob', fran: 'garderob' }); }
@@ -186,7 +187,7 @@ const TYPER = {
       let yy = y + (m.perfekt ? 74 : 54);
       rader.slice(0, 4).forEach((r) => { const h = F.hund(r.hund); if(h) bild(F.portratt(h), x, yy - 6);
         text(r.namn, x + 52, yy + 14, { storlek: 14, max: w - 150 });
-        text(r.nyStam ? L(['New regular! ♥', 'Ny stamgäst! ♥']) : r.vanUpp ? L(['Friendship {0} ♥', 'Vänskap {0} ♥'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : L(['Happy', 'Glad']), x + 52, yy + 28, { storlek: 11, farg: r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
+        text(r.nyStam ? L(['New regular!', 'Ny stamgäst!']) : r.vanUpp ? L(['Friendship {0}', 'Vänskap {0}'], r.vanUpp) : r.kvar ? L(['Went home waiting', 'Gick hem och väntade']) : L(['Happy', 'Glad']), x + 52, yy + 28, { storlek: 11, farg: r.nyStam || r.vanUpp ? FARG.gron : r.kvar ? FARG.rod : FARG.gra, max: w - 150 });
         text('+' + tal(r.mynt), x + w - 4, yy + 20, { just: 'right', storlek: 15 }); yy += 30; });
       if(rader.length > 4) { text(L(['… and {0} more dogs', '… och {0} hundar till'], rader.length - 4), x + 52, yy + 12, { storlek: 12, farg: FARG.gra }); }
       yy += 26;

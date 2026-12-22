@@ -160,7 +160,7 @@ try {
   for (const r of tx) console.log(`     ${r.sprak}: ${r.van[1]}  |  ${r.tillbaka}`);
   check((await post('/test/texter', { nyckel, sprak: 'ja' })).sprak === 'en' && (await post('/test/texter', { nyckel, sprak: 'nn-NO' })).sprak === 'nb', 'okänt språk → en, nn/no → nb');
   const pl = await post('/test/texter', { nyckel, sprak: 'pl' });
-  check(pl.van[0].includes('1 konkurs.') && pl.van[1].includes('2 konkursy') && pl.van[2].includes('5 konkursów') && pl.van[3].includes('22 konkursy'), 'polska pluralformer (1, 2, 5, 22)');
+  check(pl.van[0].includes('1 psem.') && pl.van[1].includes('2 psami') && pl.van[2].includes('5 psami') && pl.van[3].includes('22 psami'), 'polska pluralformer (1, 2, 5, 22)');
   const larm = (await post('/test/larm', { nyckel })).larm;
   check(larm > Date.now() - MIN && larm <= Date.now() + H + MIN, `hubbens larm (kom tillbaka-rundan) är satt inom en timme (${larm ? new Date(larm).toISOString() : larm})`);
 
@@ -183,7 +183,7 @@ try {
   check((await plan(nu + H)).length === 0, 'nyss sedd: ingen kom tillbaka-push');
   check((await plan(kl1730(3) + 5 * H)).length === 0, 'efter 3 dagar men 22:30 hos mottagaren: ingen push');
   const p3 = await plan(kl1730(3));
-  check(p3.length === 1 && p3[0].kod === F.kod && p3[0].steg === 1 && p3[0].text === 'Kanel tittar ut ur boxen och gnäggar efter hö. Kom tillbaka till din gård!', `efter 3 dagar, 17:30: en push till F på svenska («${p3[0]?.text}»)`);
+  check(p3.length === 1 && p3[0].kod === F.kod && p3[0].steg === 1 && p3[0].text === 'Bella sitter vid dörren och viftar på svansen. Kom tillbaka till ditt hunddagis!', `efter 3 dagar, 17:30: en push till F på svenska («${p3[0]?.text}»)`);
   check((await plan(kl1730(4))).length === 0, 'dagen efter: ingen ny push');
   const p7 = await plan(kl1730(7));
   check(p7.length === 1 && p7[0].kod === F.kod && p7[0].steg === 2, 'efter 7 dagar: den andra pushen');
