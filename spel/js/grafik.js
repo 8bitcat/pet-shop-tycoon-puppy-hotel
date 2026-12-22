@@ -402,7 +402,13 @@ function stalldorr(P, x, y, w, h){ const R = STALLR; for(let j = 0; j < h; j++) 
   P.linje(x + 2, m + 2, x + w - 3, y + h - 3, VITT[0]); P.linje(x + w - 3, m + 2, x + 2, y + h - 3, VITT[0]); }
 // vinter (s2): snö på marken och på kullarna utanför, snöigt glas i den stängda dörren och en julkrans på den
 const SNO = [0xfffaf0, 0xf0e8e0, 0xd8d4d8, 0xc0bcc8], GRAN = [0x86c04a, 0x4c8a36, 0x386c2e, 0x285a2c];
-export function dorr(lage, vinter){ lage = lage === 'oppen' || lage === 'kvall' ? lage : 'stangd'; vinter = !!vinter; return memo('dorr' + lage + vinter, () => { const P = Pix(22, 32), kv = lage === 'kvall';
+// a10: 'glipa' och 'halv' är de två bilderna när dörren slås upp på morgonen (bladen 8 och 5 bildpunkter breda)
+const DORRBLAD = { glipa: 8, halv: 5 };
+function dorrbladSmal(P, x, w, R){ for(let j = 0; j < 32; j++) for(let i = 0; i < w; i++) P.px(x + i, j, i % 3 === 2 ? R[2] : R[1]);
+  P.ram(x, 0, w, 32, VITT[0]); P.rect(x + w - 1, 1, 1, 31, VITT[2]); P.rect(x + 1, 31, w - 1, 1, VITT[2]); P.rect(x + 1, 15, w - 2, 1, VITT[0]);
+  if(w >= 5){ P.rect(x + 2, 3, w - 4, 9, 0xa8e0f0); P.rect(x + 2, 3, w - 4, 2, 0xc4ecf8); P.px(x + 2, 4, 0xffffff); }
+  P.linje(x + 1, 17, x + w - 2, 30, VITT[0]); }
+export function dorr(lage, vinter){ lage = lage === 'oppen' || lage === 'kvall' || DORRBLAD[lage] ? lage : 'stangd'; vinter = !!vinter; return memo('dorr' + lage + vinter, () => { const P = Pix(22, 32), kv = lage === 'kvall';
   if(lage === 'stangd'){ stalldorr(P, 0, 0, 11, 32); stalldorr(P, 11, 0, 11, 32); P.px(9, 17, GUL[1]); P.px(12, 17, GUL[1]); P.px(9, 18, GUL[3]); P.px(12, 18, GUL[3]);
     if(vinter){ for(const x of [3, 14]){ P.rect(x, 4, 5, 3, 0xe4eef4); P.rect(x, 7, 5, 4, 0xd4e2ec); P.rect(x, 9, 5, 2, SNO[0]); P.px(x + 1, 8, SNO[0]); P.px(x, 5, 0xffffff); P.px(x + 3, 6, 0xffffff); P.px(x + 1, 7, 0xffffff); P.px(x + 4, 4, 0xffffff); }
       for(let y = 18; y < 29; y++) for(let x = 5; x < 17; x++){ const d = Math.hypot(x + 0.5 - 11, y + 0.5 - 23); if(d > 2.4 && d < 5.4) P.px(x, y, GRAN[(x - 11) + (y - 23) * 1.2 < -3 ? 0 : (x - 11) + (y - 23) > 3 ? 2 : 1]); }
@@ -417,6 +423,8 @@ export function dorr(lage, vinter){ lage = lage === 'oppen' || lage === 'kvall' 
   P.rect(0, 20, 22, 12, Gr[1]); P.rect(0, 20, 22, 1, Gr[0]); for(let i = 0; i < 9; i++){ const x = (hash(i, 1, 77) * 20) | 0, y = 22 + ((hash(i, 2, 77) * 9) | 0); P.px(x, y, i & 1 ? Gr[0] : Gr[2]); P.px(x + 1, y, i & 1 ? Gr[0] : Gr[2]); }
   for(let y = 21; y < 32; y++){ const w = 3 + ((y - 21) >> 1); P.rect(11 - w, y, w * 2, 1, vinter ? (kv ? 0xe8d0b8 : 0xe0d8d0) : kv ? 0xe8c890 : SAND[0]); P.px(11 - w, y, vinter ? SNO[2] : kv ? 0xc8a468 : SAND[1]); P.px(10 + w, y, vinter ? SNO[2] : kv ? 0xc8a468 : SAND[2]); }
   if(!vinter){ P.px(4, 23, ROSA); P.px(18, 25, 0xfff8ec); P.px(3, 27, GUL[1]); }
+  // a10: på väg upp syns bladen snett, smalare för varje bild
+  if(DORRBLAD[lage]){ const w = DORRBLAD[lage]; dorrbladSmal(P, 0, w, STALLR); dorrbladSmal(P, 22 - w, w, [STALLR[0], STALLR[2], STALLR[3]]); P.px(w - 2, 17, GUL[1]); P.px(23 - w, 17, GUL[1]); return P.canvas(); }
   // dörrbladen uppslagna utåt, sedda från kanten
   for(const x of [0, 19]){ P.rect(x, 0, 3, 32, STALLR[x ? 1 : 2]); P.rect(x ? 21 : 0, 0, 1, 32, VITT[x ? 2 : 0]); P.rect(x ? 19 : 2, 0, 1, 32, STALLR[3]); P.rect(x, 0, 3, 1, VITT[0]); P.rect(x, 15, 3, 1, VITT[0]); P.rect(x, 31, 3, 1, VITT[2]); }
   return P.canvas(); }); }

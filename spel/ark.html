@@ -67,7 +67,7 @@ rad('låst/tom'); vis(G.stationLast('pool'), 'stationLast'); for(const id of STA
 for(let fi = 0; fi < 2; fi++) duk(92, 52, [[G.stationTom('sov'), 0, 0], [G.byggplats(92, 52, fi), 0, 0]], 'byggplats ' + fi);
 
 sek('7 · Dagiset: G.vagg, G.golv, G.spjalor, G.lobby, G.dorr – och en hel skärm 195 bp bred');
-rad(); vis(G.vagg(195), 'vagg 195×28'); for(const l of ['stangd', 'oppen', 'kvall']) vis(G.dorr(l), 'dörr ' + l); vis(G.spjalor(92), 'spjälor 92');
+rad(); vis(G.vagg(195), 'vagg 195×28'); for(const l of ['stangd', 'glipa', 'halv', 'oppen', 'kvall']) vis(G.dorr(l), 'dörr ' + l); vis(G.spjalor(92), 'spjälor 92');
 rad(); vis(golvet(96, 48), 'golv 6×3'); duk(187, 64, [[G.lobby(187), 0, 0], [G.dorr('stangd'), 4, 4]], 'lobby 187×64, dörren stängd');
 rad('skärm'); { const b = 195, L = [[golvet(208, 240), 0, 0], [G.vagg(b), 0, 0]]; let y = 30;
   for(const [a, c] of [['mat', 'rast'], ['bad', 'sov']]){ for(const [k, id] of [a, c].entries()) for(const [im, x, yy] of stScen(id, STATIONER[id].max, 1)) L.push([im, 4 + k * 95 + x, y + yy]); y += 56; }

@@ -240,3 +240,6 @@ först när Apple har godkänt 1.0.
 - **a9 (hunden lyfts när man drar):** hunden man drar ritas med fötterna 34 punkter ovanför fingret och gungar lite,
   och en markskugga (efter rasens storlek) ligger på golvet vid fingret. Var hunden släpps räknas fortfarande från
   fingret, så att rummet som lyser är rummet under fingret.
+- **a10 (dörren och kvällsljuset):** när dagen öppnas slås dörren upp i två bilder (`G.dorr('glipa')` och `'halv'`,
+  bladen 8 och 5 bildpunkter breda och snett sedda, 0,1 s var) innan den står öppen. På kvällen tonas kvällshimlen i
+  dörren in samtidigt som det orange ljuset och klockan (a7), på 1 s. Bilderna finns i proof-arket (avsnitt 7).

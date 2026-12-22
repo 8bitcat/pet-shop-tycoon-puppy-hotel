@@ -293,9 +293,12 @@ function ritaDagis(dt){
   const ly = wy(0);
   const tm = T.tema ? D.TEMAN[T.tema] : null, dl = dagFas() === 'kvall' || dagFas() === 'klar' ? 'kvall' : dagFas() === 'dag' ? 'oppen' : 'stangd';
   bild(G.lobby(187, !!tm?.gran), lobbyX(0), ly);
-  bild(G.dorr(dl, !!tm?.sno), lobbyX(8), ly + 8);
+  // a10: på morgonen slås dörren upp i två bilder, och på kvällen tonas kvällshimlen in med ljuset (kvallAndel)
+  const du = T.dorrT != null ? C.t - T.dorrT : 9, dd = dl === 'oppen' && du < 0.2 ? (du < 0.1 ? 'glipa' : 'halv') : dl, ka0 = kvallAndel();
+  if(dd === 'kvall' && ka0 < 1){ bild(G.dorr('oppen', !!tm?.sno), lobbyX(8), ly + 8); g.globalAlpha = ka0; bild(G.dorr('kvall', !!tm?.sno), lobbyX(8), ly + 8); g.globalAlpha = 1; }
+  else bild(G.dorr(dd, !!tm?.sno), lobbyX(8), ly + 8);
   // s2: snön faller utanför den öppna dörren (en bildpunkt per flinga, inom dörröppningen)
-  if(tm?.sno && dl !== 'stangd'){ g.fillStyle = '#fff8ec'; for(let i = 0; i < 12; i++){ const sp = 14 + (i % 4) * 5, yy = (C.t * sp + i * 23) % 40, xx = (i * 13 + Math.round(Math.sin(C.t * 1.3 + i) * 3)) % 36;
+  if(tm?.sno && (dd === 'oppen' || dd === 'kvall')){ g.fillStyle = '#fff8ec'; for(let i = 0; i < 12; i++){ const sp = 14 + (i % 4) * 5, yy = (C.t * sp + i * 23) % 40, xx = (i * 13 + Math.round(Math.sin(C.t * 1.3 + i) * 3)) % 36;
     g.fillRect(jamn(lobbyX(8) + 6 + xx), jamn(ly + 8 + yy), 2, 2); } }
   // u1: hundar som inte får plats i raden väntar ute, och dörren säger hur många
   const ute = vantarUte();
@@ -508,7 +511,7 @@ export function oppnaDagen(){
     kommer: guide ? [0, 9999, 9999][['Bella', 'Otto', 'Kasper'].indexOf(o.h.namn)] ?? 0 : 1.5 + i * (sek * 0.5) / n, inne: false, ute: false, x: lobbyX(DORR.x), y: DORR.y, mal: null, dir: 1, glad: 0, skaka: 0, badad: false, lobbyPlats: -1, vila: -1, paStation: null })) };
   if(guide) T.dag.gaster.sort((a, b) => a.kommer - b.kommer);
   morgonCache = null; T.val = null; T.agare = []; T.sk = null;
-  ljud('dorr'); musik('dag'); cam.y = 0; T.kam = null; P.h('dag_start', { dag: S.dag, n });
+  ljud('dorr'); musik('dag'); cam.y = 0; T.kam = null; T.dorrT = C.t; P.h('dag_start', { dag: S.dag, n });
   spara();
 }
 const gast = (id) => T.dag?.gaster.find((q) => q.id === id);
