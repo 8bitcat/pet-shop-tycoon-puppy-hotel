@@ -330,7 +330,9 @@ function ritaDagis(dt){
 // hoppar av glädje i guiden, konfettin, glittret och hjärtan och mynt som flyger till räknarna
 function ritaOvanpa(dt){
   if(T.ovanpa?.length){ const t0 = topY(), t1 = botY(); g.save(); g.beginPath(); g.rect(0, t0 - 6, C.W, t1 - t0 + 12); g.clip(); for(const gs of T.ovanpa) ritaGast(gs, dt); g.restore(); }
-  if(T.drag){ const gs = gast(T.drag.gid); if(gs) bildFot(hundBild(gs.hund, { anim: 'walk', fi: Math.floor(C.t * 8) % 4, smutsig: gs.behov[0] === 'bad' }), T.drag.x, T.drag.y + 26); }
+  // a9: hunden man drar lyfts en bit ovanför fingret (annars täcker fingret den på telefonen), med skuggan på golvet under
+  if(T.drag){ const gs = gast(T.drag.gid); if(gs){ const b = [14, 18, 22][D.RASER[gs.hund.ras]?.storlek ?? 1], x = T.drag.x, y = T.drag.y, gung = Math.round(Math.sin(C.t * 9)) * 2;
+    bild(G.hundSkugga(b), x - b, y - 2); bildFot(hundBild(gs.hund, { anim: 'walk', fi: Math.floor(C.t * 8) % 4, smutsig: gs.behov[0] === 'bad', luft: true }), x, y - DRAG_LYFT + gung); } }
   for(const f of T.fx){ if(f.typ === 'konf'){ f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 600 * dt; bild(G.konfetti(f.i), f.x, f.y); }
     if(f.typ === 'glitter'){ bild(G.mini('stjarna'), f.x - 9, f.y - 9 - f.t * 20); }
     if(f.typ === 'mynt' && f.skarm){ g.globalAlpha = Math.max(0, 1 - f.t / 1.4); text('+' + tal(f.v), f.x, f.y - f.t * 40, { just: 'center', storlek: 18, farg: FARG.guld, skugga: FARG.mork }); g.globalAlpha = 1; } }
@@ -380,6 +382,7 @@ function ritaBygger(x, y, b){ bild(G.byggplats(92, 52, Math.floor(C.t * 4) % 4),
   panel(jamn(x + 92 - w / 2), y + 60, jamn(w), 28, 'mork'); ikon('klocka', x + 92 - w / 2 + 4, y + 58); text(kv, x + 92 - w / 2 + 38, y + 79, { storlek: 13, farg: FARG.ljus }); }
 
 // ---------- en gäst ----------
+const DRAG_LYFT = 34;   // a9: så högt över fingret hunden man drar ritas (punkter)
 const HOPP = 0.6;   // a3: så länge hunden hoppar av glädje efter ett rum (sekunder)
 const BADLYFT = [20, 12, 4];   // punkter (jämnt antal) som hunden lyfts i karet: liten, mellan, stor
 const ANIM_ST = { mat: 'ata', rast: 'leka', bad: 'sitt', sov: 'sova', fon: 'sitt', agility: 'springa', pool: 'simma', vet: 'sitt' };

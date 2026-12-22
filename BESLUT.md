@@ -237,3 +237,6 @@ först när Apple har godkänt 1.0.
   märker att rutan försvann. Under uttoningen är rutan bara en bild: dess knappar tas bort och en yta över hela skärmen
   tar trycket, så inget går igenom till dagiset (filmat: tryck på Butik under uttoningen öppnar ingenting). Guiden
   räknar inte ett sådant tryck som fel.
+- **a9 (hunden lyfts när man drar):** hunden man drar ritas med fötterna 34 punkter ovanför fingret och gungar lite,
+  och en markskugga (efter rasens storlek) ligger på golvet vid fingret. Var hunden släpps räknas fortfarande från
+  fingret, så att rummet som lyser är rummet under fingret.
