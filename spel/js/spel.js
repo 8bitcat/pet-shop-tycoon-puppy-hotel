@@ -440,6 +440,8 @@ function valjGast(gs){ if(T.dag?.fas !== 'dag') return; ljud('voff'); T.val = T.
 function tryckStation(id){
   const gs = T.val != null ? gast(T.val) : null;
   if(gs){ skicka(gs, id); return; }
+  // m1: i guiden skakar ett tryck på det upplysta rummet bara ramen, och handen visar draget från början igen
+  if(!S.guide.klar && T.dag?.guide){ ljud('nej'); T.skak = C.t; T.handT = C.t; return; }
   // u2: mitt under dagen öppnas ingen ruta (klockan hade gått vidare bakom den), bara en lapp
   if(T.dag?.fas === 'dag'){ ljud('klick'); toast(L(['{0}: tap a waiting dog, then the room.', '{0}: tryck på en hund som väntar och sedan på rummet.'], L(D.STATIONER[id].namn)), 'st_' + id); return; }
   ljud('klick'); M.oppna('stationInfo', { id });
@@ -721,12 +723,12 @@ function ritaGuide(){
       // m7: i kvällsrutan lyses hela rutan upp (stjärnorna, hundarna och lönen), och ramen pulserar runt knappen
       const hal = m.hal ? C.KN.filter((k) => k.id === m.hal).pop() : null;
       g.beginPath(); g.rect(0, 0, C.W, C.H); if(hal) g.rect(hal.x + hal.w, hal.y, -hal.w, hal.h); else g.rect(x + w, y, -w, h);
-      if(mal2){ g.rect(mal2.x + mal2.w + 4, mal2.y - 4, -mal2.w - 8, mal2.h + 8); }
+      if(mal2){ g.rect(mal2.x + mal2.w + 4 + skak, mal2.y - 4, -mal2.w - 8, mal2.h + 8); }
       g.fill('evenodd');
       g.strokeStyle = skak ? '#e8604c' : Math.sin(C.t * 8) > 0 ? '#f6d050' : '#fff8ec'; g.lineWidth = 4; g.strokeRect(x, y, w, h);
-      if(mal2){ g.strokeStyle = '#a8d65a'; g.strokeRect(mal2.x - 4, mal2.y - 4, mal2.w + 8, mal2.h + 8);
+      if(mal2){ g.strokeStyle = skak ? '#e8604c' : '#a8d65a'; g.strokeRect(mal2.x - 4 + skak, mal2.y - 4, mal2.w + 8, mal2.h + 8);
         // handen visar draget: från hunden till stationen
-        const k = (C.t * 0.7) % 1, e = k * k * (3 - 2 * k), hx = mal.x + mal.w / 2 + (mal2.x + mal2.w / 2 - mal.x - mal.w / 2) * e, hy = mal.y + mal.h / 2 + (mal2.y + mal2.h / 2 - mal.y - mal.h / 2) * e;
+        const k = ((C.t - (T.handT || 0)) * 0.7) % 1, e = k * k * (3 - 2 * k), hx = mal.x + mal.w / 2 + (mal2.x + mal2.w / 2 - mal.x - mal.w / 2) * e, hy = mal.y + mal.h / 2 + (mal2.y + mal2.h / 2 - mal.y - mal.h / 2) * e;
         g.globalAlpha = k > 0.85 ? (1 - k) / 0.15 : 1; bild(G.hand(k < 0.1 ? 1 : 0), hx - 8, hy - 4); g.globalAlpha = 1; }
       else { const hc = G.hand(Math.floor(C.t * 3) % 2); bild(hc, x + w / 2 - 8, y + h + 2 + Math.round(Math.sin(C.t * 6) * 2) * 2); }
     } else g.fillRect(0, 0, C.W, C.H);

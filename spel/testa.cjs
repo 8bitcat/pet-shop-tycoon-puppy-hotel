@@ -33,6 +33,9 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   await p.waitForTimeout(1500); await bild('guide-0-valkommen');
   const steg0 = (await S()).steg; await p.mouse.click(30, 200); await p.waitForTimeout(300);
   console.log('tryck utanför under guiden:', (await S()).steg === steg0 ? 'ignorerat ✓' : 'FEL (steg ändrades)');
+  // m1: ett tryck på det upplysta rummet (matskålarna) öppnar ingen ruta och guiden står kvar
+  await p.waitForTimeout(800); await tryck(/^st_mat$/, 300);
+  { const s = await S(); console.log('tryck på rummet under guiden:', !s.modal && s.steg === steg0 ? 'skakar bara ✓' : 'FEL ' + JSON.stringify(s)); if(s.modal) fel.push('rummet öppnade rutan ' + s.modal + ' under guiden'); await bild('guide-0-tryck-pa-rummet'); }
   const gm = () => p.evaluate(() => window.SPEL.guideMal());
   let senast = '', T0 = Date.now(), forstaDrag = true;
   while(Date.now() - T0 < 150000){

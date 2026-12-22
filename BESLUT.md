@@ -149,3 +149,6 @@ först när Apple har godkänt 1.0.
   byst (`G.hundByst`): samma framifrånhuvud som porträttet men ritat med 2,5 gånger så många bildpunkter, och bröstet i
   tröjans färg. Den blir 100×120 punkter (förut en hel hund på 64×52), med rosett, halsband och tröja tydliga, och
   tungan går ut och in. Rutan överst i Garderoben blev 16 punkter högre.
+- **m1 (välkomsten):** under guidens drag-steg öppnar ett tryck på det upplysta rummet ingen ruta. Ramen runt rummet
+  skakar och blir röd en kort stund, och handen börjar om draget från hunden. Testet trycker på matskålarna i första
+  steget och kollar att ingen ruta öppnas och att guiden står kvar.
