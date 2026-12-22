@@ -1,10 +1,10 @@
-// Gemensamt för spel.js och menyer.js: ritytan, tryckytorna, text och knappar i stallets eget formspråk
-// (träskyltar, pergament, runda knappar med läpp). Allt mäts i CSS-px; grafiken ritas ×2 (1 bildpunkt = 2×2).
+// Gemensamt för spel.js och menyer.js: ritytan, tryckytorna, text och knappar i dagisets eget formspråk
+// (träskyltar, papperslappar, runda knappar med läpp). Allt mäts i CSS-px; grafiken ritas ×2 (1 bildpunkt = 2×2).
 import * as G from './grafik.js';
 import { L } from './i18n.js';
 
 export const FARG = { text: '#3a2626', ljus: '#fff8ec', gron: '#4c8a36', gronLjus: '#a8d65a', rod: '#c23e3a', guld: '#f6d050', gra: '#8a7e78', mork: '#2a1c1e', bla: '#3d6cb8', tra: '#7c4a2a', papper: '#fff4dc' };
-export const C = { g: null, W: 390, H: 844, st: 0, sb: 0, dpr: 1, S: null, T: null, KN: [], t: 0, modal: null, tryck: null, ljud: () => {}, toast: [], scen: 'gard' };
+export const C = { g: null, W: 390, H: 844, st: 0, sb: 0, dpr: 1, S: null, T: null, KN: [], t: 0, modal: null, tryck: null, ljud: () => {}, toast: [], scen: 'dagis', toastY: 0 };
 
 // ---------- tryckytor ----------
 // Varje bildruta registrerar det som går att trycka på, i ritordning. Ett tryck går till den översta som träffas.
@@ -85,7 +85,7 @@ export function matare(x, y, w, h, andel, farg = 'gron'){ G.matare(C.g, jamn(x),
 export function toast(s, ikonNamn = null){ C.toast = C.toast.filter((t) => t.s !== s); C.toast.push({ s, ikon: ikonNamn, t: 0 }); if(C.toast.length > 3) C.toast.shift(); }
 export function ritaToast(dt){
   // K5: med en ruta öppen ligger lapparna längst ner, så att de inte skymmer rutans rubrik och ✕
-  const g = C.g; let y = C.modal || C.scen === 'bana' ? C.H - C.sb - 150 - (C.toast.length - 1) * 42 : C.scen === 'box' ? C.st + 146 : C.st + 252;   // på gården under snabbraden, i boxen över hästen
+  const g = C.g; let y = C.modal ? C.H - C.sb - 150 - (C.toast.length - 1) * 42 : (C.toastY || C.st + 252);   // på dagiset precis under skylten
   for(const t of C.toast){ t.t += dt; const a = t.t < 0.2 ? t.t / 0.2 : t.t > 2.6 ? Math.max(0, 1 - (t.t - 2.6) / 0.4) : 1;
     g.globalAlpha = a; const w = Math.min(C.W - 40, bredd(t.s, 14) + (t.ikon ? 48 : 28)); const x = Math.round((C.W - w) / 4) * 2;
     panel(x, y, jamn(w), 36, 'mork'); if(t.ikon) ikon(t.ikon, x + 6, y + 2); text(t.s, x + (t.ikon ? 42 : 14), y + 23, { storlek: 14, farg: FARG.ljus, max: w - 20 }); y += 42; g.globalAlpha = 1; }

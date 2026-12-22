@@ -1,7 +1,7 @@
 // Ljud och musik: filerna i audio/ (gjorda med vår lokala AI, se tools/ljud/) spelas med WebAudio.
 // Saknas en fil spelas ett litet syntljud i stället, så spelet låter alltid något.
 // Capacitors filserver svarar på ljudfiler utan HTTP-status (status 0), så r.ok räcker inte som kontroll (APPLE-FEL.md).
-const K = 'pixelranch.ljud';
+const K = 'puppyhotel.ljud';
 const INST = (() => { try { return { musik: true, effekter: true, ...JSON.parse(localStorage.getItem(K) || '{}') }; } catch { return { musik: true, effekter: true }; } })();
 const sparaInst = () => { try { localStorage.setItem(K, JSON.stringify(INST)); } catch { /* ok */ } };
 let AC = null, MAN = null, musikGain = null, effektGain = null, spelar = null, onskad = null;
@@ -28,13 +28,12 @@ export function ljudStart(){
   fetch('audio/manifest.json').then(r => (r.ok || r.status === 0) ? r.json() : null).then(m => { MAN = m || {};
     for(const n of Object.keys(MAN.sfx || {})) buffert('sfx', n); if(onskad) musik(onskad, true); }).catch(() => { MAN = {}; });
 }
-const SYNT = { pling: [1568, 1568, 0.35, 'triangle'], mynt: [1200, 1800, 0.08, 'square'], kassa: [900, 1500, 0.14, 'square'], stad: [700, 300, 0.12, 'sine'],
-  kop: [880, 1320, 0.12, 'triangle'], klick: [600, 600, 0.03, 'square'], fanfar: [660, 1320, 0.5, 'triangle'], buss: [110, 90, 0.35, 'sawtooth'], oj: [400, 200, 0.2, 'sine'],
-  bygg: [220, 160, 0.08, 'square'], gava: [660, 1320, 0.25, 'triangle'], hjarta: [880, 1100, 0.12, 'sine'], dorr: [300, 260, 0.08, 'triangle'],
-  oppna: [520, 780, 0.06, 'triangle'], stang: [700, 420, 0.06, 'triangle'], nej: [220, 150, 0.14, 'square'], gnagg: [520, 380, 0.4, 'sawtooth'], frust: [180, 90, 0.2, 'sawtooth'],
-  hovar: [160, 120, 0.05, 'square'], galopp: [140, 110, 0.05, 'square'], hopp: [330, 660, 0.12, 'triangle'], landa: [140, 80, 0.1, 'square'], riv: [500, 180, 0.22, 'square'],
-  ho: [260, 220, 0.08, 'triangle'], mums: [300, 240, 0.1, 'triangle'], borste: [900, 700, 0.06, 'sawtooth'], grep: [180, 140, 0.08, 'square'], vatten: [700, 500, 0.12, 'sine'],
-  niva: [523, 1046, 0.45, 'triangle'], applad: [1000, 800, 0.3, 'sawtooth'] };
+const SYNT = { klick: [600, 600, 0.03, 'square'], oppna: [520, 780, 0.06, 'triangle'], stang: [700, 420, 0.06, 'triangle'], nej: [220, 150, 0.14, 'square'],
+  pling: [1568, 1568, 0.35, 'triangle'], hjarta: [880, 1100, 0.12, 'sine'], voff: [420, 260, 0.12, 'sawtooth'], gnall: [700, 900, 0.18, 'sine'],
+  tassar: [180, 140, 0.05, 'square'], skak: [300, 200, 0.2, 'sawtooth'], plask: [700, 400, 0.14, 'sine'], fon: [1000, 950, 0.3, 'sawtooth'],
+  mums: [300, 240, 0.1, 'triangle'], snark: [120, 90, 0.3, 'sawtooth'], boll: [400, 600, 0.06, 'triangle'], pip: [1400, 1700, 0.06, 'square'],
+  dorr: [300, 260, 0.08, 'triangle'], ringklocka: [1320, 1320, 0.4, 'triangle'], vissla: [1200, 1800, 0.25, 'sine'], bygg: [220, 160, 0.08, 'square'],
+  mynt: [1200, 1800, 0.08, 'square'], kop: [880, 1320, 0.12, 'triangle'], gava: [660, 1320, 0.25, 'triangle'], niva: [523, 1046, 0.45, 'triangle'], fanfar: [660, 1320, 0.5, 'triangle'] };
 let sistLjud = {};
 export function ljud(namn){
   if(!AC || !INST.effekter) return;

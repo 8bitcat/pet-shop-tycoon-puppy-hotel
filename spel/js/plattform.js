@@ -128,14 +128,15 @@ export function flerIkon(a, px = 22){
 }
 export function oppnaSpel(a){ try { st8()?.flerSpel(String(a.namn || a.id).toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 30)); } catch { /* ok */ } oppna(a.url || storeUrl(a.id)); }
 export function dela(){
-  const text = L(['Care for ponies, jump the course and win rosettes with me in Pet Shop Tycoon: Puppy Hotel!', 'Sköt om ponnyer, hoppa banan och vinn rosetter med mig i Pet Shop Tycoon: Puppy Hotel!']);
+  const text = L(['Feed, bathe and play with puppies in my own dog daycare in Pet Shop Tycoon: Puppy Hotel!', 'Mata, bada och lek med valpar på mitt eget hunddagis i Pet Shop Tycoon: Puppy Hotel!']);
   if(window.flerspel8) return window.flerspel8.dela({ id: APP_STORE_ID, titel: 'Pet Shop Tycoon: Puppy Hotel', text });
   return Promise.resolve('avbruten');
 }
 
 // ---------- notiser ----------
-// Lokala, schemalagda när appen går i bakgrunden: morgonmoroten (hästen vill ha omvårdnad), fölet som vuxit upp,
-// helgcupen, gåvan, och en påminnelse efter 3 och 7 dagar. Högst 2 per dag, aldrig 21–08, inget efter 14 dagar.
+// Lokala, schemalagda när appen går i bakgrunden: morgonen (dagens hundar står vid dörren), stamgästen som kommer
+// i morgon, stationen som byggs klart, gåvan, och en påminnelse efter 3 och 7 dagar. Högst 2 per dag, aldrig 21–08,
+// inget efter 14 dagar.
 // Pushkoden skickas till vår server (kompisar och «vi saknar dig»).
 const NK = 'puppyhotel.notis';
 const TESTN = Q.has('testnotis');
@@ -143,22 +144,20 @@ const LN = () => plug('LocalNotifications') || (TESTN ? { checkPermissions: asyn
 const PN = () => plug('PushNotifications');
 const N = (() => { try { return { fragad: false, token: '', timme: 8, ...JSON.parse(localStorage.getItem(NK) || '{}') }; } catch { return { fragad: false, token: '', timme: 8 }; } })();
 const sparaN = () => { try { localStorage.setItem(NK, JSON.stringify(N)); } catch { /* ok */ } };
-const IDS = { morot: 601, fol: 602, helg: 603, gava: 604, tre: 605, sju: 606, kassa: 607 };
+const IDS = { morgon: 601, bygg: 602, stam: 603, gava: 604, tre: 605, sju: 606 };
 const tillat = (ms) => { const d = new Date(ms); if(d.getHours() >= 21){ d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); } else if(d.getHours() < 8) d.setHours(8, 30, 0, 0); return d.getTime(); };
 const kl = (dagar, t, m = 0) => { const d = new Date(); d.setDate(d.getDate() + dagar); d.setHours(t, m, 0, 0); return d.getTime(); };
 let lage = () => ({});
-// lage() → { hast: namn på första hästen, fol: { namn, t } | null, kassaFull: ms | null }
+// lage() → { stam: namnet på stamgästen som kommer i morgon | null, n: hundar per dag, bygg: { namn, t } | null }
 export function notisPlan(t = Date.now()){
   const s = lage(), ut = [], tim = Math.min(19, Math.max(8, N.timme | 0));
-  if(s.fol && s.fol.t > t + 10 * 60e3) ut.push({ id: IDS.fol, prio: 0, t: s.fol.t, body: L(['The foal {0} has grown up and can be ridden today!', 'Fölet {0} har vuxit upp och kan ridas idag!'], s.fol.namn) });
-  ut.push({ id: IDS.morot, prio: 1, t: kl(1, 8, 30), body: L(['{0} is neighing – she wants her morning carrot.', '{0} gnäggar – hon vill ha sin morgonmorot.'], s.hast || 'Kanel') });
-  if(s.kassaFull && s.kassaFull > t + 30 * 60e3) ut.push({ id: IDS.kassa, prio: 2, t: s.kassaFull, body: L(['The riding school till is full. Collect your lesson money!', 'Ridskolans kassa är full. Hämta pengarna från lektionerna!']) });
-  const lor = new Date(); lor.setDate(lor.getDate() + ((6 - lor.getDay() + 7) % 7 || 7)); lor.setHours(10, 0, 0, 0);
-  ut.push({ id: IDS.helg, prio: 1, t: lor.getTime(), body: L(['The Weekend Cup is open! Win a rainbow rosette.', 'Helgcupen har öppnat! Vinn en regnbågsrosett.']) });
-  ut.push({ id: IDS.gava, prio: 2, t: kl(2, tim, 5), body: L(['Your daily gift is waiting in the stable.', 'Dagens gåva väntar på dig i stallet.']) });
+  if(s.bygg && s.bygg.t > t + 10 * 60e3) ut.push({ id: IDS.bygg, prio: 0, t: s.bygg.t, body: L(['{0} is ready! Room for more dogs.', '{0} är klar! Nu får fler hundar plats.'], s.bygg.namn) });
+  ut.push({ id: s.stam ? IDS.stam : IDS.morgon, prio: 1, t: kl(1, 8, 30), body: s.stam ? L(['{0} is coming today and is already wagging at the door!', '{0} kommer i dag och viftar redan på svansen vid dörren!'], s.stam)
+    : L(['{0} dogs are waiting at the door. Time to open the daycare!', '{0} hundar väntar vid dörren. Dags att öppna dagiset!'], s.n || 3) });
+  ut.push({ id: IDS.gava, prio: 2, t: kl(2, tim, 5), body: L(['Your daily gift is waiting at the daycare.', 'Dagens gåva väntar på dig på dagiset.']) });
   const server = !!(N.token && !N.av);
-  if(!server) ut.push({ id: IDS.tre, prio: 2, t: kl(3, tim, 10), body: L(['{0} misses you. Pop by with some hay?', '{0} saknar dig. Titta in med lite hö?'], s.hast || 'Kanel') });
-  if(!server) ut.push({ id: IDS.sju, prio: 2, t: kl(7, tim, 10), body: L(['The horses are waiting for you at the ranch. One more rosette?', 'Hästarna väntar på dig på gården. En rosett till?']) });
+  if(!server) ut.push({ id: IDS.tre, prio: 2, t: kl(3, tim, 10), body: L(['{0} misses you. Pop by with a treat?', '{0} saknar dig. Titta in med lite godis?'], s.stam || 'Bella') });
+  if(!server) ut.push({ id: IDS.sju, prio: 2, t: kl(7, tim, 10), body: L(['The puppies are waiting for you. Time to open the doors?', 'Valparna väntar på dig. Dags att öppna dörrarna?']) });
   for(const n of ut){ n.t = tillat(n.t); n.title = 'Puppy Hotel'; }
   const perDag = new Map(), beh = [];
   for(const n of ut.sort((a, b) => a.prio - b.prio)){ const d = new Date(n.t).toDateString(), c = perDag.get(d) || 0; if(c < 2){ perDag.set(d, c + 1); beh.push(n); } }
@@ -173,7 +172,7 @@ async function schemalagg(){
 }
 let serverInfo = () => ({});
 // «jag är här» till puppyhotel.8bitcat.io: språk, pushkod (null = notiser av), nivå och svit. Servern skickar
-// kom tillbaka-push efter 3/7/14 dagar och «din kompis har anmält sig till helgtävlingen» till kompisarna. Kastar aldrig.
+// kom tillbaka-push efter 3/7/14 dagar och «din kompis har öppnat sitt dagis» till kompisarna. Kastar aldrig.
 let senastDag = '';
 export function tillServern(){
   try {
