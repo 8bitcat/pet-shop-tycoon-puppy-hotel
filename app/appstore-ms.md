@@ -35,8 +35,8 @@ Lebih banyak mangkuk makanan, bakul di bilik tidur dan tempat di taman permainan
 • Laluan agility dengan terowong dan lompatan
 • Kolam renang anjing dan sudut doktor haiwan
 
-LAPAN BAKA UNTUK DIKENALI
-Dachshund, pug, golden retriever, beagle, vallhund Sweden, poodle, dalmatian dan husky, setiap satu dalam dua warna. Isikan buku anjing dengan kesemua enam belas.
+DUA BELAS BAKA UNTUK DIKENALI
+Dachshund, pug, golden retriever, beagle, vallhund Sweden, poodle, dalmatian, husky, corgi, chihuahua, gembala Jerman dan Saint Bernard, setiap satu dalam dua warna. Isikan buku anjing dengan kesemua 24 anjing.
 
 HIAS PELANGGAN TETAPMU
 Reben, kolar dan baju sejuk dalam sepuluh warna. Persahabatan dengan pelanggan tetap membuka warna baharu, dan anjing yang berhias membayar sedikit lebih.
@@ -46,7 +46,7 @@ Setiap tahap ada tiga matlamat: jaga lebih banyak anjing, kumpul hati, bina stes
 
 Seni piksel lukisan tangan, ukulele dan gitar, serta salakan riang apabila anjing berpuas hati.
 
-Tiada iklan, tiada loot box dan tiada penjejakan. Kesemua sepuluh tahap boleh dicapai tanpa membayar. Pembelian pilihan: Tassbo Semua Dalam Satu, Penjaga Anjing, Sayap Spa, Almari Pakaian, Bakul Anak Anjing, Balang Biskut, Sebeg Snek.
+Tiada iklan, tiada loot box dan tiada penjejakan. Kesemua sepuluh tahap boleh dicapai tanpa membayar. Pembelian pilihan: Tassbo Semua Dalam Satu, Penjaga Anjing, Sayap Spa, Almari Pakaian, Bakul Anak Anjing, Balang Biskut, Sebeg Snek, Bakul Krismas dan Pas Musim.
 
 Tersedia dalam 15 bahasa.
 ```

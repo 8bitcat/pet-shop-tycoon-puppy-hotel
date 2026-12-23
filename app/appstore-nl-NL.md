@@ -35,8 +35,8 @@ Meer voerbakken, meer mandjes in de slaapkamer en meer plekken op de speelweide 
 • Agilityparcours met tunnel en sprongen
 • Hondenzwembad en dierenartshoek
 
-ACHT RASSEN OM TE LEREN KENNEN
-Teckel, mopshond, golden retriever, beagle, Zweedse vallhund, poedel, dalmatiër en husky, elk in twee kleuren. Vul het hondenboek met alle zestien.
+TWAALF RASSEN OM TE LEREN KENNEN
+Teckel, mopshond, golden retriever, beagle, Zweedse vallhund, poedel, dalmatiër, husky, corgi, chihuahua, Duitse herder en sint-bernard, elk in twee kleuren. Vul het hondenboek met alle 24.
 
 KLEED JE VASTE KLANTEN AAN
 Strikken, halsbanden en truien in tien kleuren. Vriendschap met je vaste klanten ontgrendelt nieuwe kleuren, en een aangeklede hond betaalt iets meer.
@@ -46,7 +46,7 @@ Elk level heeft drie doelen: zorg voor meer honden, verdien hartjes, bouw nieuwe
 
 Met de hand getekende pixelart, ukelele en gitaar en een vrolijke woef als een hond tevreden is.
 
-Geen advertenties, geen lootboxes en geen tracking. Alle tien levels zijn te bereiken zonder te betalen. Optionele aankopen: Tassbo Alles-in-één, De hondenverzorger, Spa-vleugel, De garderobe, Puppymandje, Koekjestrommel, Zakje snoepjes.
+Geen advertenties, geen lootboxes en geen tracking. Alle tien levels zijn te bereiken zonder te betalen. Optionele aankopen: Tassbo Alles-in-één, De hondenverzorger, Spa-vleugel, De garderobe, Puppymandje, Koekjestrommel, Zakje snoepjes, Kerstmand en Seizoenspas.
 
 Beschikbaar in 15 talen.
 ```

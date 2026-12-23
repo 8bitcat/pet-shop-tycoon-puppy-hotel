@@ -35,8 +35,8 @@ Lebih banyak mangkuk makan, keranjang di kamar tidur, dan tempat di taman bermai
 • Arena agility dengan terowongan dan lompatan
 • Kolam renang anjing dan sudut dokter hewan
 
-DELAPAN RAS UNTUK DIKENAL
-Dachshund, pug, golden retriever, beagle, vallhund Swedia, poodle, dalmatian, dan husky, masing-masing dalam dua warna. Isi buku anjing dengan keenam belasnya.
+DUA BELAS RAS UNTUK DIKENAL
+Dachshund, pug, golden retriever, beagle, vallhund Swedia, poodle, dalmatian, husky, corgi, chihuahua, gembala Jerman, dan Saint Bernard, masing-masing dalam dua warna. Isi buku anjing dengan ke-24 anjingnya.
 
 DANDANI LANGGANANMU
 Pita, kalung, dan sweter dalam sepuluh warna. Persahabatan dengan langgananmu membuka warna baru, dan anjing yang berdandan membayar sedikit lebih banyak.
@@ -46,7 +46,7 @@ Setiap level punya tiga tujuan: merawat lebih banyak anjing, mengumpulkan hati, 
 
 Pixel art gambar tangan, ukulele dan gitar, serta gonggongan riang saat anjing senang.
 
-Tanpa iklan, tanpa loot box, dan tanpa pelacakan. Kesepuluh level bisa dicapai tanpa membayar. Pembelian opsional: Tassbo Semua Sekaligus, Perawat Anjing, Sayap Spa, Lemari Pakaian, Keranjang Anak Anjing, Toples Biskuit, Sekantong Camilan.
+Tanpa iklan, tanpa loot box, dan tanpa pelacakan. Kesepuluh level bisa dicapai tanpa membayar. Pembelian opsional: Tassbo Semua Sekaligus, Perawat Anjing, Sayap Spa, Lemari Pakaian, Keranjang Anak Anjing, Toples Biskuit, Sekantong Camilan, Keranjang Natal, dan Pass Musim.
 
 Tersedia dalam 15 bahasa.
 ```

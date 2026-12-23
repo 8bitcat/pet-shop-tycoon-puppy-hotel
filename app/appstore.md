@@ -36,8 +36,8 @@ Fler matskålar, fler korgar i sovrummet och fler platser i rastgården låter f
 • Agilitybana med tunnel och hinder
 • Hundpool och veterinärhörna
 
-ÅTTA RASER ATT LÄRA KÄNNA
-Tax, mops, golden retriever, beagle, västgötaspets, pudel, dalmatiner och husky, i två färger var. Fyll hundboken med alla sexton.
+TOLV RASER ATT LÄRA KÄNNA
+Tax, mops, golden retriever, beagle, västgötaspets, pudel, dalmatiner, husky, corgi, chihuahua, schäfer och bernhardiner, i två färger var. Fyll hundboken med alla 24.
 
 KLÄ UPP STAMGÄSTERNA
 Rosetter, halsband och tröjor i tio färger. Vänskapen med stamgästerna låser upp nya färger, och en uppklädd hund betalar lite mer.
@@ -47,7 +47,7 @@ Varje nivå har tre mål: ta hand om fler hundar, få hjärtan, bygg nya station
 
 Handritad pixelgrafik, ukulele och gitarr, och ett glatt voff när en hund blir nöjd.
 
-Ingen reklam, inga slumplådor och ingen spårning. Alla tio nivåerna går att nå utan att betala. Valfria köp: Tassbo allt-i-ett, Hundskötaren, Spa-avdelningen, Garderoben, Valpkorgen, Kakburken och Godispåsen.
+Ingen reklam, inga slumplådor och ingen spårning. Alla tio nivåerna går att nå utan att betala. Valfria köp: Tassbo allt-i-ett, Hundskötaren, Spa-avdelningen, Garderoben, Valpkorgen, Kakburken, Godispåsen, Julkorgen och Säsongspasset.
 
 Finns på 15 språk.
 ```

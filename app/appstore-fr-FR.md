@@ -35,8 +35,8 @@ Plus de gamelles, plus de paniers dans la chambre et plus de places dans l'aire 
 • Parcours d'agility avec tunnel et sauts
 • Piscine canine et coin vétérinaire
 
-HUIT RACES À DÉCOUVRIR
-Teckel, carlin, golden retriever, beagle, vallhund suédois, caniche, dalmatien et husky, chacun en deux couleurs. Remplis le carnet des chiens avec les seize.
+DOUZE RACES À DÉCOUVRIR
+Teckel, carlin, golden retriever, beagle, vallhund suédois, caniche, dalmatien, husky, corgi, chihuahua, berger allemand et saint-bernard, chacun en deux couleurs. Remplis le carnet des chiens avec les 24.
 
 HABILLE TES HABITUÉS
 Nœuds, colliers et pulls en dix couleurs. L'amitié avec tes habitués débloque de nouvelles couleurs, et un chien bien habillé paie un peu plus.
@@ -46,7 +46,7 @@ Chaque niveau a trois objectifs : s'occuper de plus de chiens, gagner des cœurs
 
 Pixel art dessiné à la main, ukulélé et guitare, et un joyeux ouaf quand un chien est content.
 
-Pas de publicité, pas de loot boxes et pas de suivi. Les dix niveaux sont accessibles sans payer. Achats facultatifs : Tassbo Tout-en-un, Le soigneur canin, Aile spa, La garde-robe, Panier du chiot, Boîte à biscuits, Sachet de friandises.
+Pas de publicité, pas de loot boxes et pas de suivi. Les dix niveaux sont accessibles sans payer. Achats facultatifs : Tassbo Tout-en-un, Le soigneur canin, Aile spa, La garde-robe, Panier du chiot, Boîte à biscuits, Sachet de friandises, Panier de Noël et Pass saisonnier.
 
 Disponible en 15 langues.
 ```

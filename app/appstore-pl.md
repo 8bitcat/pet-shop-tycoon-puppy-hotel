@@ -35,8 +35,8 @@ Więcej misek, więcej legowisk w sypialni i więcej miejsc na placu zabaw spraw
 • Tor agility z tunelem i przeszkodami
 • Basen dla psów i kącik weterynarza
 
-OSIEM RAS DO POZNANIA
-Jamnik, mops, golden retriever, beagle, szwedzki vallhund, pudel, dalmatyńczyk i husky, każdy w dwóch maściach. Wypełnij księgę psów wszystkimi szesnastoma.
+DWANAŚCIE RAS DO POZNANIA
+Jamnik, mops, golden retriever, beagle, szwedzki vallhund, pudel, dalmatyńczyk, husky, corgi, chihuahua, owczarek niemiecki i bernardyn, każdy w dwóch maściach. Wypełnij księgę psów wszystkimi 24 psami.
 
 UBIERZ SWOICH STAŁYCH BYWALCÓW
 Kokardy, obroże i swetry w dziesięciu kolorach. Przyjaźń ze stałymi bywalcami odblokowuje nowe kolory, a ubrany pies płaci trochę więcej.
@@ -46,7 +46,7 @@ Każdy poziom ma trzy cele: zaopiekuj się większą liczbą psów, zdobywaj ser
 
 Ręcznie rysowana grafika pikselowa, ukulele i gitara oraz radosne hau, gdy pies jest zadowolony.
 
-Bez reklam, bez loot boxów i bez śledzenia. Wszystkie dziesięć poziomów można osiągnąć bez płacenia. Opcjonalne zakupy: Tassbo Wszystko w jednym, Opiekun psów, Skrzydło spa, Garderoba, Koszyk szczeniaka, Słoik na ciastka, Woreczek smakołyków.
+Bez reklam, bez loot boxów i bez śledzenia. Wszystkie dziesięć poziomów można osiągnąć bez płacenia. Opcjonalne zakupy: Tassbo Wszystko w jednym, Opiekun psów, Skrzydło spa, Garderoba, Koszyk szczeniaka, Słoik na ciastka, Woreczek smakołyków, Koszyk świąteczny i Karnet sezonowy.
 
 Dostępne w 15 językach.
 ```

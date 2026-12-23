@@ -35,8 +35,8 @@ Flere foderskåle, flere kurve i soveværelset og flere pladser på legepladsen 
 • Agility-bane med tunnel og spring
 • Hundepool og dyrlægekrog
 
-OTTE RACER AT LÆRE AT KENDE
-Gravhund, mops, golden retriever, beagle, svensk vallhund, puddel, dalmatiner og husky, hver i to farver. Fyld hundebogen med alle seksten.
+TOLV RACER AT LÆRE AT KENDE
+Gravhund, mops, golden retriever, beagle, svensk vallhund, puddel, dalmatiner, husky, corgi, chihuahua, schæfer og sanktbernhardshund, hver i to farver. Fyld hundebogen med alle 24.
 
 PYNT DINE FASTE GÆSTER
 Sløjfer, halsbånd og trøjer i ti farver. Venskab med dine faste gæster låser op for nye farver, og en pyntet hund betaler lidt mere.
@@ -46,7 +46,7 @@ Hvert niveau har tre mål: pas flere hunde, tjen hjerter, byg nye stationer og v
 
 Håndtegnet pixelkunst, ukulele og guitar og et glad vuf, når en hund er tilfreds.
 
-Ingen reklamer, ingen loot boxes og ingen tracking. Alle ti niveauer kan nås uden at betale. Valgfri køb: Tassbo Alt-i-et, Hundepasseren, Spa-fløjen, Garderoben, Hvalpekurv, Kagedåse, Pose med godbidder.
+Ingen reklamer, ingen loot boxes og ingen tracking. Alle ti niveauer kan nås uden at betale. Valgfri køb: Tassbo Alt-i-et, Hundepasseren, Spa-fløjen, Garderoben, Hvalpekurv, Kagedåse, Pose med godbidder, Julekurven og Sæsonpasset.
 
 Findes på 15 sprog.
 ```

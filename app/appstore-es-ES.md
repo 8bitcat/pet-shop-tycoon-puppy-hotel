@@ -35,8 +35,8 @@ Más comederos, más cestas en el dormitorio y más sitios en el patio de juegos
 • Circuito de agility con túnel y saltos
 • Piscina canina y rincón del veterinario
 
-OCHO RAZAS PARA CONOCER
-Teckel, pug, golden retriever, beagle, vallhund sueco, caniche, dálmata y husky, cada uno en dos colores. Llena el libro de perros con los dieciséis.
+DOCE RAZAS PARA CONOCER
+Teckel, pug, golden retriever, beagle, vallhund sueco, caniche, dálmata, husky, corgi, chihuahua, pastor alemán y san bernardo, cada uno en dos colores. Llena el libro de perros con los 24.
 
 VISTE A TUS HABITUALES
 Lazos, collares y jerséis en diez colores. La amistad con tus habituales desbloquea nuevos colores, y un perro bien vestido paga un poco más.
@@ -46,7 +46,7 @@ Cada nivel tiene tres objetivos: cuidar a más perros, ganar corazones, construi
 
 Pixel art dibujado a mano, ukelele y guitarra, y un alegre guau cuando un perro está contento.
 
-Sin anuncios, sin cajas de botín y sin rastreo. Los diez niveles se pueden alcanzar sin pagar. Compras opcionales: Tassbo Todo en Uno, El cuidador canino, Ala de spa, El vestidor, Cesta de cachorro, Tarro de galletas, Bolsa de golosinas.
+Sin anuncios, sin cajas de botín y sin rastreo. Los diez niveles se pueden alcanzar sin pagar. Compras opcionales: Tassbo Todo en Uno, El cuidador canino, Ala de spa, El vestidor, Cesta de cachorro, Tarro de galletas, Bolsa de golosinas, Cesta de Navidad y Pase de temporada.
 
 Disponible en 15 idiomas.
 ```

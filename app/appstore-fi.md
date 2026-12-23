@@ -35,8 +35,8 @@ Lisää ruokakuppeja, lisää koiranpetejä makuuhuoneessa ja lisää paikkoja l
 • Agility-rata tunneleineen ja esteineen
 • Koira-allas ja eläinlääkärinnurkka
 
-KAHDEKSAN ROTUA TUTUSTUMISEEN
-Mäyräkoira, mopsi, kultainen noutaja, beagle, ruotsinpystykorva, villakoira, dalmatiankoira ja husky, kukin kahdessa värissä. Täytä koirakirja kaikilla kuudellatoista.
+KAKSITOISTA ROTUA TUTUSTUMISEEN
+Mäyräkoira, mopsi, kultainen noutaja, beagle, ruotsinpystykorva, villakoira, dalmatiankoira, husky, corgi, chihuahua, saksanpaimenkoira ja bernhardinkoira, kukin kahdessa värissä. Täytä koirakirja kaikilla 24 koiralla.
 
 PUKEUTA VAKIOVIERAASI
 Rusetit, kaulapannat ja villapaidat kymmenessä värissä. Ystävyys vakiovieraisiin avaa uusia värejä, ja pukeutunut koira maksaa hieman enemmän.
@@ -46,7 +46,7 @@ Jokaisella tasolla on kolme tavoitetta: hoida useampaa koiraa, ansaitse sydämi�
 
 Käsin piirrettyä pikselitaidetta, ukulelea ja kitaraa sekä iloinen hau, kun koira on tyytyväinen.
 
-Ei mainoksia, ei loot boxeja eikä seurantaa. Kaikki kymmenen tasoa voi saavuttaa maksamatta. Valinnaiset ostokset: Tassbo Kaikki yhdessä, Koiranhoitaja, Spa-siipi, Vaatekaappi, Pentukori, Keksipurkki, Namipussi.
+Ei mainoksia, ei loot boxeja eikä seurantaa. Kaikki kymmenen tasoa voi saavuttaa maksamatta. Valinnaiset ostokset: Tassbo Kaikki yhdessä, Koiranhoitaja, Spa-siipi, Vaatekaappi, Pentukori, Keksipurkki, Namipussi, Joulukori ja Kausipassi.
 
 Saatavilla 15 kielellä.
 ```

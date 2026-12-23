@@ -35,8 +35,8 @@ Mehr Futternäpfe, mehr Körbchen im Schlafzimmer und mehr Plätze auf der Spiel
 • Agility-Parcours mit Tunnel und Sprüngen
 • Hundepool und Tierarztecke
 
-ACHT RASSEN ZUM KENNENLERNEN
-Dackel, Mops, Golden Retriever, Beagle, Schwedischer Vallhund, Pudel, Dalmatiner und Husky, jeweils in zwei Farben. Füll das Hundebuch mit allen sechzehn.
+ZWÖLF RASSEN ZUM KENNENLERNEN
+Dackel, Mops, Golden Retriever, Beagle, Schwedischer Vallhund, Pudel, Dalmatiner, Husky, Corgi, Chihuahua, Schäferhund und Bernhardiner, jeweils in zwei Farben. Füll das Hundebuch mit allen 24.
 
 SCHICK MACHEN FÜR DIE STAMMGÄSTE
 Schleifen, Halsbänder und Pullover in zehn Farben. Die Freundschaft mit deinen Stammgästen schaltet neue Farben frei, und ein schick gemachter Hund zahlt etwas mehr.
@@ -46,7 +46,7 @@ Jede Stufe hat drei Ziele: mehr Hunde betreuen, Herzen verdienen, neue Stationen
 
 Handgezeichnete Pixelgrafik, Ukulele und Gitarre und ein fröhliches Wuff, wenn ein Hund zufrieden ist.
 
-Keine Werbung, keine Lootboxen und kein Tracking. Alle zehn Stufen sind ohne Bezahlen erreichbar. Optionale Käufe: Tassbo Alles-in-Einem, Der Hundebetreuer, Spa-Flügel, Die Garderobe, Welpenkorb, Keksdose, Beutel voller Leckerlis.
+Keine Werbung, keine Lootboxen und kein Tracking. Alle zehn Stufen sind ohne Bezahlen erreichbar. Optionale Käufe: Tassbo Alles-in-Einem, Der Hundebetreuer, Spa-Flügel, Die Garderobe, Welpenkorb, Keksdose, Beutel voller Leckerlis, Weihnachtskorb und Saisonpass.
 
 Verfügbar in 15 Sprachen.
 ```

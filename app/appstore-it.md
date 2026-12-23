@@ -35,8 +35,8 @@ Più ciotole, più cucce nella camera da letto e più posti nel parco giochi per
 • Percorso di agility con tunnel e salti
 • Piscina per cani e angolo del veterinario
 
-OTTO RAZZE DA CONOSCERE
-Bassotto, carlino, golden retriever, beagle, vallhund svedese, barboncino, dalmata e husky, ciascuno in due colori. Riempi il libro dei cani con tutti e sedici.
+DODICI RAZZE DA CONOSCERE
+Bassotto, carlino, golden retriever, beagle, vallhund svedese, barboncino, dalmata, husky, corgi, chihuahua, pastore tedesco e san bernardo, ciascuno in due colori. Riempi il libro dei cani con tutti e 24.
 
 VESTI I TUOI CLIENTI FISSI
 Fiocchi, collari e maglioni in dieci colori. L'amicizia con i clienti fissi sblocca nuovi colori, e un cane ben vestito paga un po' di più.
@@ -46,7 +46,7 @@ Ogni livello ha tre obiettivi: accudire più cani, guadagnare cuori, costruire n
 
 Pixel art disegnata a mano, ukulele e chitarra, e un allegro bau quando un cane è contento.
 
-Niente pubblicità, niente loot box e niente tracciamento. Tutti e dieci i livelli si raggiungono senza pagare. Acquisti facoltativi: Tassbo Tutto in Uno, L'accudente dei cani, Ala spa, Il guardaroba, Cesta del cucciolo, Barattolo di biscotti, Sacchetto di biscottini.
+Niente pubblicità, niente loot box e niente tracciamento. Tutti e dieci i livelli si raggiungono senza pagare. Acquisti facoltativi: Tassbo Tutto in Uno, L'accudente dei cani, Ala spa, Il guardaroba, Cesta del cucciolo, Barattolo di biscotti, Sacchetto di biscottini, Cesto di Natale e Pass stagionale.
 
 Disponibile in 15 lingue.
 ```

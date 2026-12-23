@@ -35,8 +35,8 @@ Mais tigelas, mais caminhas no quarto e mais lugares no parquinho permitem que m
 • Pista de agility com túnel e saltos
 • Piscina canina e cantinho do veterinário
 
-OITO RAÇAS PARA CONHECER
-Salsicha, pug, golden retriever, beagle, vallhund sueco, poodle, dálmata e husky, cada um em duas cores. Complete o livro de cães com os dezesseis.
+DOZE RAÇAS PARA CONHECER
+Salsicha, pug, golden retriever, beagle, vallhund sueco, poodle, dálmata, husky, corgi, chihuahua, pastor-alemão e são-bernardo, cada um em duas cores. Complete o livro de cães com os 24.
 
 VISTA SEUS CLIENTES FIÉIS
 Laços, coleiras e suéteres em dez cores. A amizade com seus clientes fiéis libera novas cores, e um cão bem vestido paga um pouco mais.
@@ -46,7 +46,7 @@ Cada nível tem três metas: cuidar de mais cães, ganhar corações, construir 
 
 Pixel art desenhada à mão, ukulele e violão, e um au-au feliz quando um cão está contente.
 
-Sem anúncios, sem loot boxes e sem rastreamento. Todos os dez níveis podem ser alcançados sem pagar. Compras opcionais: Tassbo Tudo em Um, O cuidador de cães, Ala de spa, O guarda-roupa, Cesta do filhote, Pote de biscoitos, Saquinho de petiscos.
+Sem anúncios, sem loot boxes e sem rastreamento. Todos os dez níveis podem ser alcançados sem pagar. Compras opcionais: Tassbo Tudo em Um, O cuidador de cães, Ala de spa, O guarda-roupa, Cesta do filhote, Pote de biscoitos, Saquinho de petiscos, Cesta de Natal e Passe de temporada.
 
 Disponível em 15 idiomas.
 ```

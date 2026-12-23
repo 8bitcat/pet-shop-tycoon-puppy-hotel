@@ -35,8 +35,8 @@ Daha çok mama kabı, yatak odasında daha çok sepet ve oyun alanında daha ço
 • Tünel ve atlayışlı çeviklik parkuru
 • Köpek havuzu ve veteriner köşesi
 
-TANIŞACAĞIN SEKİZ IRK
-Sosis köpeği, pug, golden retriever, beagle, İsveç vallhund, kaniş, dalmaçyalı ve husky, her biri iki renkte. Köpek kitabını on altısıyla da doldur.
+TANIŞACAĞIN ON İKİ IRK
+Sosis köpeği, pug, golden retriever, beagle, İsveç vallhund, kaniş, dalmaçyalı, husky, corgi, chihuahua, Alman çoban köpeği ve Saint Bernard, her biri iki renkte. Köpek kitabını 24 köpeğin hepsiyle doldur.
 
 SÜREKLİ MÜŞTERİLERİNİ GİYDİR
 On renkte fiyonklar, tasmalar ve kazaklar. Sürekli müşterilerle dostluk yeni renklerin kilidini açar ve giydirilmiş köpek biraz daha fazla öder.
@@ -46,7 +46,7 @@ Her seviyenin üç hedefi var: daha çok köpeğe bak, kalp kazan, yeni istasyon
 
 Elle çizilmiş piksel sanat, ukulele ve gitar, bir köpek memnun olunca neşeli bir hav.
 
-Reklam yok, loot box yok, takip yok. On seviyenin hepsine ödeme yapmadan ulaşılabilir. İsteğe bağlı satın alımlar: Tassbo Hepsi Bir Arada, Köpek Bakıcısı, Spa Kanadı, Gardırop, Yavru Sepeti, Bisküvi Kavanozu, Ödül Maması Poşeti.
+Reklam yok, loot box yok, takip yok. On seviyenin hepsine ödeme yapmadan ulaşılabilir. İsteğe bağlı satın alımlar: Tassbo Hepsi Bir Arada, Köpek Bakıcısı, Spa Kanadı, Gardırop, Yavru Sepeti, Bisküvi Kavanozu, Ödül Maması Poşeti, Yılbaşı Sepeti ve Sezon Kartı.
 
 15 dilde sunulur.
 ```

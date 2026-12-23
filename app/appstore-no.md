@@ -35,8 +35,8 @@ Flere matskåler, flere kurver på soverommet og flere plasser på lekeplassen g
 • Agilitybane med tunnel og hopp
 • Hundebasseng og veterinærkrok
 
-ÅTTE RASER Å BLI KJENT MED
-Dachs, mops, golden retriever, beagle, svensk vallhund, puddel, dalmatiner og husky, alle i to farger. Fyll hundeboken med alle seksten.
+TOLV RASER Å BLI KJENT MED
+Dachs, mops, golden retriever, beagle, svensk vallhund, puddel, dalmatiner, husky, corgi, chihuahua, schäfer og sanktbernhardshund, alle i to farger. Fyll hundeboken med alle 24.
 
 PYNT DE FASTE GJESTENE
 Sløyfer, halsbånd og gensere i ti farger. Vennskap med de faste gjestene låser opp nye farger, og en pyntet hund betaler litt mer.
@@ -46,7 +46,7 @@ Hvert nivå har tre mål: ta vare på flere hunder, tjen hjerter, bygg nye stasj
 
 Håndtegnet pikselkunst, ukulele og gitar og et glad voff når en hund er fornøyd.
 
-Ingen reklame, ingen loot boxes og ingen sporing. Alle ti nivåene kan nås uten å betale. Valgfrie kjøp: Tassbo Alt-i-ett, Hundepasseren, Spa-fløyen, Garderoben, Valpekurv, Kjeksboks, Pose med godbiter.
+Ingen reklame, ingen loot boxes og ingen sporing. Alle ti nivåene kan nås uten å betale. Valgfrie kjøp: Tassbo Alt-i-ett, Hundepasseren, Spa-fløyen, Garderoben, Valpekurv, Kjeksboks, Pose med godbiter, Julekurven og Sesongpasset.
 
 Tilgjengelig på 15 språk.
 ```
