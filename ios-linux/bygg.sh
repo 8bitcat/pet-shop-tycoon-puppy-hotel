@@ -6,6 +6,7 @@
 #          bash ios-linux/bygg.sh hotel 1.0 --utan-uppladdning stannar vid den signerade ipa:n
 #   Utan version: app/package.json appVersion. --bygge tvingar byggnumret,
 #   --hoppa-over-windows återanvänder app/ios/App/App från förra körningen.
+#   --fortsatt (kräver --bygge) hoppar över steg 1–4 och signerar den app som redan är kompilerad, t.ex. när ASC svarade 429 i steg 5.
 # Från Windows (PowerShell):  wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/pet-shop-tycoon-puppy-hotel/ios-linux/bygg.sh
 # (Kopierat från mobilfabriken/ios-linux 2026-12-13, anpassat: en variant, tre plugins, ingen variant.mjs.)
 #   (från Git Bash: sätt MSYS_NO_PATHCONV=1 först, annars blir /mnt/d/… en Windows-sökväg)
@@ -37,12 +38,13 @@ HAR=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HAR/.." && pwd)
 anv() { sed -n '3,8p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 
-VARIANT='' VERSION='' UPPLADDNING=1 NR='' WINDOWS=1
+VARIANT='' VERSION='' UPPLADDNING=1 NR='' WINDOWS=1 FORTSATT=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --utan-uppladdning) UPPLADDNING=0 ;;
     --bygge) NR=${2:?--bygge kräver ett nummer}; shift ;;
     --hoppa-over-windows) WINDOWS=0 ;;
+    --fortsatt) FORTSATT=1 ;;
     -h|--help) anv ;;
     -*) echo "okänd flagga $1"; anv ;;
     *) if [ -z "$VARIANT" ]; then VARIANT=$1; elif [ -z "$VERSION" ]; then VERSION=$1; else echo "för många argument: $1"; anv; fi ;;
@@ -84,6 +86,16 @@ IPA="$HOME/xt/ut-$APPNAMN/$APPNAMN.ipa"
 
 echo "Bygger $NAMN ($BUNDLE, app $APPID) version $VERSION$([ $UPPLADDNING = 1 ] || echo ', utan uppladdning')"
 
+if [ $FORTSATT = 1 ]; then
+  steg "1–4 hoppas över (--fortsatt)"
+  [ -n "$NR" ] || stopp "--fortsatt kräver --bygge <nr>"
+  python3 - "$PROJ/xtool/$APPNAMN.app/Info.plist" "$VERSION" "$NR" <<'PY' || stopp "den kompilerade appen är inte $VERSION ($NR)"
+import plistlib, sys
+i = plistlib.load(open(sys.argv[1], 'rb'))
+print('kompilerad app:', i['CFBundleShortVersionString'], i['CFBundleVersion'])
+sys.exit([i['CFBundleShortVersionString'], i['CFBundleVersion']] != sys.argv[2:4])
+PY
+else
 if [ $WINDOWS = 1 ]; then
   steg "1/8 Windows: npm ci, build.mjs, cap sync ios"
   APPW=$(wslpath -w "$REPO/app")
@@ -111,6 +123,8 @@ rm -rf "$PROJ/xtool/$APPNAMN.app"
 (cd "$PROJ" && xtool dev build --configuration release) || stopp "xtool-bygget misslyckades"
 # (xtool sätter inte x-biten på binären i WSL – det gör inget, iOS bryr sig inte om den i ipa:n)
 [ -s "$PROJ/xtool/$APPNAMN.app/$APPNAMN" ] || stopp "xtool gav ingen $PROJ/xtool/$APPNAMN.app/$APPNAMN"
+
+fi
 
 steg "5/8 signeringsfiler från App Store Connect"
 mkdir -p "$SIGN"
