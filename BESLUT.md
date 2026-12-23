@@ -430,3 +430,10 @@ Före och efter: https://kingensdator.taildec823.ts.net/rapport/pet-shop-tycoon-
   `grafik.js`. Titta utan webbläsare med `node tools/omrit/titta.mjs`.
 - Bygge 6 av 1.0 (job-000462): VALID, IN_BETA_TESTING, Carl INSTALLED. Inskicket (bygge 1) rörs inte.
 - Butiksbilderna är omtagna på 15 språk, med rubriken «Tolv raser» i stället för åtta. De laddas upp med nästa version.
+
+**1.0.1 inskickad (23 dec 13:16):** bygge 8, inskick `8cb2b94d-2f57-4a4c-a2c7-4322dc179aed`, AFTER_APPROVAL.
+- Med i inskicket: versionen, köpen `julkorg` och `sasongspass`, 2 topplistor och 10 medaljer.
+- AI-ljudet är avstängt, eftersom inget godkännande från Carl finns. Självuppdatering 1.0.2 och bygge 8 har 0 ljudfiler.
+  Spelet är utan musik tills han har godkänt låtarna. Butikstexterna lovar inte längre ukulele och gitarr.
+- Namnet behålls (spelet står inte i NAMNVAL.md). Inga priser på köp som är ute är ändrade.
+- `ios-linux/bygg.sh --bygge <nr> --fortsatt` fortsätter från signeringen när Apples kvot tar slut mitt i ett bygge.

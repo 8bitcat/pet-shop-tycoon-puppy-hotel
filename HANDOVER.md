@@ -3,8 +3,8 @@
 ## Läget (23 dec, förmiddag)
 - **1.0 (bygge 1) är ute i App Store** sedan 23 dec. `omritning` är inmergad i `master`; allt arbete sker på `master`.
 - **Självuppdatering 1.0.1** (02:44) gav omritningen och rapportförslagen. **1.0.2** stänger av AI-ljudet.
-- **Appversion 1.0.1** skickas in från `master` med AFTER_APPROVAL: ny ikon, butiksbilder på 15 språk (bytta 23 dec), texter,
-  köpen `julkorg` och `sasongspass` och Game Center (2 topplistor, 10 medaljer). Bygge och inskicks-id står i BESLUT.md.
+- **Appversion 1.0.1 (bygge 8) väntar på Apples granskning** sedan 23 dec 13:16 (inskick 8cb2b94d), AFTER_APPROVAL: ny ikon, butiksbilder på 15 språk (bytta 23 dec), texter,
+  köpen `julkorg` och `sasongspass` och Game Center (2 topplistor, 10 medaljer).
 
 ## AI-ljudet väntar på Carl
 - 3 låtar och 25 effekter i `spel/audio/` (ACE-Step/Stable Audio, commit 97561c4). Inget godkännande från Carl finns nedskrivet.
