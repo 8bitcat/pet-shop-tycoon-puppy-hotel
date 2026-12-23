@@ -1,6 +1,7 @@
 // Ljud och musik: filerna i audio/ (gjorda med vår lokala AI, se tools/ljud/) spelas med WebAudio.
 // Saknas en fil spelas ett litet syntljud i stället, så spelet låter alltid något.
 // Capacitors filserver svarar på ljudfiler utan HTTP-status (status 0), så r.ok räcker inte som kontroll (APPLE-FEL.md).
+import { AI_LJUD } from './config.js';
 const K = 'puppyhotel.ljud';
 const INST = (() => { try { return { musik: true, effekter: true, ...JSON.parse(localStorage.getItem(K) || '{}') }; } catch { return { musik: true, effekter: true }; } })();
 const sparaInst = () => { try { localStorage.setItem(K, JSON.stringify(INST)); } catch { /* ok */ } };
@@ -25,6 +26,7 @@ export function ljudStart(){
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { AC = false; return; }
   musikGain = AC.createGain(); musikGain.gain.value = INST.musik ? 0.42 : 0; musikGain.connect(AC.destination);
   effektGain = AC.createGain(); effektGain.gain.value = INST.effekter ? 0.8 : 0; effektGain.connect(AC.destination);
+  if(!AI_LJUD){ MAN = {}; return; }
   fetch('audio/manifest.json').then(r => (r.ok || r.status === 0) ? r.json() : null).then(m => { MAN = m || {};
     for(const n of Object.keys(MAN.sfx || {})) buffert('sfx', n); if(onskad) musik(onskad, true); }).catch(() => { MAN = {}; });
 }
@@ -55,6 +57,7 @@ export function musik(namn, tvinga = false){
   const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; s.loop = true; s.connect(g); g.connect(musikGain);
   g.gain.setValueAtTime(0, nu); g.gain.linearRampToValueAtTime(1, nu + 1); s.start(); spelar = { namn, s, g };
 }
+export const harMusik = AI_LJUD;   // utan AI-ljudet finns ingen musik: Musik-knapparna döljs
 export const installning = () => INST;
 export function satt(typ, pa){
   INST[typ] = !!pa; sparaInst();

@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
-  "title": "Nytt: hundutställning på lördagar, kvällspromenad på stranden, övernattning, favoritleksaker, tricks, fyra nya raser, temaveckor, inredning av lobbyn, godiskoder till kompisar och nya animationer.",
-  "zip": "app-paket/hotel-1.0.1.zip",
-  "sha256": "a5e9b535e656fe7ca3155d23de2e8875b778403305f468f688d73c7c015388d8"
+  "version": "1.0.2",
+  "title": "Småfixar i ljud och menyer",
+  "zip": "app-paket/hotel-1.0.2.zip",
+  "sha256": "01c05becb5c21e4a7b0a1a7ad60191f56b9b04f922ee0baf3987e818e3058feb"
 }

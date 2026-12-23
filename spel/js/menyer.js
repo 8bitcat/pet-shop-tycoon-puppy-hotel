@@ -7,7 +7,7 @@ import * as D from './data.js';
 import { C, FARG, kn, text, bredd, stycke, ikon, bild, bildFot, panel, rundKnapp, knapp, matare, toast, tal, tid, radbryt } from './ui.js';
 import * as P from './plattform.js';
 import { VERSION, APP_STORE_ID } from './config.js';
-import { installning, satt as sattLjud } from './ljud.js';
+import { installning, harMusik, satt as sattLjud } from './ljud.js';
 
 let F = {};
 export function init(f){ F = f; }
@@ -232,8 +232,8 @@ const TYPER = {
       text(L(['The clock stands still.', 'Klockan står still.']), x, y + 8, { storlek: 13, farg: FARG.gra });
       const h2 = w / 2 - 4, x2 = x + w / 2 + 4;
       knapp('pausFortsatt', x, y + 22, w, 48, L(['Continue', 'Fortsätt']), () => stang(), { farg: 'gron' });
-      knapp('pausLjud', x, y + 78, h2, 42, L(['Sounds: {0}', 'Ljud: {0}'], inst.effekter ? L(['on', 'på']) : L(['off', 'av'])), () => { sattLjud('effekter', !inst.effekter); }, { farg: 'vit', storlek: 13, ikon: 'ljud' });
-      knapp('pausMusik', x2, y + 78, h2, 42, L(['Music: {0}', 'Musik: {0}'], inst.musik ? L(['on', 'på']) : L(['off', 'av'])), () => { sattLjud('musik', !inst.musik); }, { farg: 'vit', storlek: 13, ikon: 'musik' });
+      knapp('pausLjud', x, y + 78, harMusik ? h2 : w, 42, L(['Sounds: {0}', 'Ljud: {0}'], inst.effekter ? L(['on', 'på']) : L(['off', 'av'])), () => { sattLjud('effekter', !inst.effekter); }, { farg: 'vit', storlek: 13, ikon: 'ljud' });
+      if(harMusik) knapp('pausMusik', x2, y + 78, h2, 42, L(['Music: {0}', 'Musik: {0}'], inst.musik ? L(['on', 'på']) : L(['off', 'av'])), () => { sattLjud('musik', !inst.musik); }, { farg: 'vit', storlek: 13, ikon: 'musik' });
       knapp('pausSprak', x, y + 128, h2, 42, L(['Language', 'Språk']), () => oppna('sprak'), { farg: 'vit', storlek: 13, ikon: 'sprak' });
       knapp('pausGuide', x2, y + 128, h2, 42, L(['Guide', 'Guide']), () => { C.modal = null; F.guideStart(); }, { farg: 'vit', storlek: 13, ikon: 'guide' });
       knapp('pausMeny', x, y + 178, h2, 42, L(['Menu', 'Meny']), () => oppna('meny'), { farg: 'vit', storlek: 13, ikon: 'meny' });
@@ -722,7 +722,7 @@ const TYPER = {
   meny(){
     const inst = installning(), rader = [];
     const r2 = (id, ik, rub, under, fn) => rader.push(R(58, (x, y, w) => rad(x, y, w, 58, ik, rub, under, null, fn, { id })));
-    r2('menyMusik', 'musik', L(['Music', 'Musik']), inst.musik ? L(['On', 'På']) : L(['Off', 'Av']), () => { sattLjud('musik', !inst.musik); ljud('klick'); });
+    if(harMusik) r2('menyMusik', 'musik', L(['Music', 'Musik']), inst.musik ? L(['On', 'På']) : L(['Off', 'Av']), () => { sattLjud('musik', !inst.musik); ljud('klick'); });
     r2('menyLjud', 'ljud', L(['Sounds', 'Ljud']), inst.effekter ? L(['On', 'På']) : L(['Off', 'Av']), () => { sattLjud('effekter', !inst.effekter); ljud('klick'); });
     r2('menyNotis', 'notis', L(['Notifications', 'Notiser']), P.notisPa() ? L(['On', 'På']) : L(['Off', 'Av']), () => { P.satNotis(!P.notisPa()); ljud('klick'); });
     r2('menySprak', 'sprak', L(['Language', 'Språk']), langName(LANG), () => { ljud('klick'); oppna('sprak'); });

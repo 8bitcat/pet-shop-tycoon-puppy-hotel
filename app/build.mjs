@@ -12,7 +12,10 @@ fs.rmSync(WWW, { recursive: true, force: true });
 fs.mkdirSync(WWW, { recursive: true });
 
 // spelet: index.html och js/ måste finnas; audio/ och assets/ följer med när de finns
+// AI-ljudet (spel/audio) följer bara med när Carl har godkänt det: AI_LJUD i spel/js/config.js. Annars spelas syntljuden.
+const AI_LJUD = /export const AI_LJUD = true/.test(fs.readFileSync(path.join(SPEL, 'js', 'config.js'), 'utf8'));
 for (const f of ['index.html', 'js', 'fonts', 'audio', 'assets']) {
+  if (f === 'audio' && !AI_LJUD) { console.warn('AI-ljudet är avstängt – spel/audio följer inte med'); continue; }
   if (!fs.existsSync(path.join(SPEL, f))) { if (f === 'audio' || f === 'assets') { console.warn(`⚠ spel/${f} saknas än – hoppas över`); continue; } throw new Error(`saknas i spelet: spel/${f}`); }
   fs.cpSync(path.join(SPEL, f), path.join(WWW, f), { recursive: true, filter: (src) => !/README\.md$|CREDITS\.md$/.test(src) && !/[\\/]_preview([\\/]|$)/.test(src) });
 }
@@ -48,4 +51,5 @@ const cdn = [];
 if (cdn.length) console.warn(`⚠ spelkoden hämtar från CDN (fungerar inte utan nät):\n  ${cdn.join('\n  ')}`);
 
 const antal = (function n(d) { let k = 0; for (const e of fs.readdirSync(d, { withFileTypes: true })) k += e.isDirectory() ? n(path.join(d, e.name)) : 1; return k; })(WWW);
+if (!AI_LJUD) { const l = fs.readdirSync(WWW, { recursive: true }).filter((f) => /\.(mp3|m4a|ogg|wav|aac|flac)$/i.test(f)); if (l.length) throw new Error('ljudfiler i paketet fast AI-ljudet är avstängt: ' + l.join(', ')); }
 console.log(`✓ app/www byggd: ${antal} filer`);
