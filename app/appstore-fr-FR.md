@@ -44,7 +44,7 @@ Nœuds, colliers et pulls en dix couleurs. L'amitié avec tes habitués débloqu
 DIX NIVEAUX DE LA VIEILLE ÉCURIE À TASSBO GRAND
 Chaque niveau a trois objectifs : s'occuper de plus de chiens, gagner des cœurs, construire de nouvelles stations et fidéliser des habitués. Un cadeau t'attend chaque jour et de nouvelles tâches chaque matin. Parties courtes, une main, format portrait. Ajoute des amis avec un code à six chiffres et vois qui fait grandir sa garderie le plus vite.
 
-Pixel art dessiné à la main, ukulélé et guitare, et un joyeux ouaf quand un chien est content.
+Pixel art dessiné à la main.
 
 Pas de publicité, pas de loot boxes et pas de suivi. Les dix niveaux sont accessibles sans payer. Achats facultatifs : Tassbo Tout-en-un, Le soigneur canin, Aile spa, La garde-robe, Panier du chiot, Boîte à biscuits, Sachet de friandises, Panier de Noël et Pass saisonnier.
 

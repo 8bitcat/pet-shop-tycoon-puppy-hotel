@@ -44,7 +44,7 @@ Rusetit, kaulapannat ja villapaidat kymmenessä värissä. Ystävyys vakiovierai
 KYMMENEN TASOA VANHASTA TALLISTA TASSBO GRANDIIN
 Jokaisella tasolla on kolme tavoitetta: hoida useampaa koiraa, ansaitse sydämiä, rakenna uusia pisteitä ja voita vakiovieraita. Joka päivä odottaa lahja ja joka aamu on uusia tehtäviä. Lyhyet pelikerrat, yksi käsi, pystysuunta. Lisää ystäviä kuusinumeroisella koodilla ja katso, kenen hoitola kasvaa nopeimmin.
 
-Käsin piirrettyä pikselitaidetta, ukulelea ja kitaraa sekä iloinen hau, kun koira on tyytyväinen.
+Käsin piirrettyä pikselitaidetta.
 
 Ei mainoksia, ei loot boxeja eikä seurantaa. Kaikki kymmenen tasoa voi saavuttaa maksamatta. Valinnaiset ostokset: Tassbo Kaikki yhdessä, Koiranhoitaja, Spa-siipi, Vaatekaappi, Pentukori, Keksipurkki, Namipussi, Joulukori ja Kausipassi.
 

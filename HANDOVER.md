@@ -1,22 +1,23 @@
 # Överlämning – Pet Shop Tycoon: Puppy Hotel (23 dec 2026)
 
-## Läget
-- **1.0 bygge 1 ligger hos App Review** (WAITING_FOR_REVIEW, AFTER_APPROVAL). Rör inte inskicket.
-- **TestFlight: 1.0 bygge 6** har den nya grafiken och alla rapportförslag (se BESLUT.md).
-- Omritningen ligger på grenen `omritning`, inte på `master`.
-- Före och efter: https://kingensdator.taildec823.ts.net/rapport/pet-shop-tycoon-puppy-hotel-omritning/
+## Läget (23 dec, förmiddag)
+- **1.0 (bygge 1) är ute i App Store** sedan 23 dec. `omritning` är inmergad i `master`; allt arbete sker på `master`.
+- **Självuppdatering 1.0.1** (02:44) gav omritningen och rapportförslagen. **1.0.2** stänger av AI-ljudet.
+- **Appversion 1.0.1** skickas in från `master` med AFTER_APPROVAL: ny ikon, butiksbilder på 15 språk (bytta 23 dec), texter,
+  köpen `julkorg` och `sasongspass` och Game Center (2 topplistor, 10 medaljer). Bygge och inskicks-id står i BESLUT.md.
+
+## AI-ljudet väntar på Carl
+- 3 låtar och 25 effekter i `spel/audio/` (ACE-Step/Stable Audio, commit 97561c4). Inget godkännande från Carl finns nedskrivet.
+- De är avstängda med `AI_LJUD = false` i `spel/js/config.js`. Effekterna är då syntljud, spelet har ingen musik och
+  Musik-knapparna är dolda. `app/build.mjs` tar inte med filerna och stoppar om en ljudfil ändå hamnar i paketet.
+- Filerna har redan gått ut i självuppdateringen 1.0.1 och TestFlight-byggena 2–7, troligen även i App Store 1.0.
+- **När Carl godkänner:** sätt `AI_LJUD = true` och släpp. Då kan raden om ukulele och gitarr läggas tillbaka i App Store-texterna.
+- **Säger Carl nej:** ta bort filerna och gör nya ljud som han får lyssna på först.
 
 ## Nästa steg
-1. **Merga inte `omritning` och släpp ingen självuppdatering medan 1.0 granskas.**
-2. När 1.0 står som **READY_FOR_SALE**, i den här ordningen:
-   1. `git merge omritning` i master och kör `node spel/testa.cjs --lang sv --snabb` («inga fel»).
-   2. `node tools/slapp.mjs 1.0.1 "Ny grafik"`: självuppdateringen. Den skapar `version.json` och `app-paket/` första
-      gången, och appen hämtar från https://8bitcat.github.io/pet-shop-tycoon-puppy-hotel/. Kolla att adressen svarar.
-   3. Skapa version 1.0.1 (`node asc/asc-ny-version.mjs 1.0.1`), bygg ur master (BYGGKO, `ios-linux/bygg.sh hotel 1.0.1`)
-      och ladda upp de nya butiksbilderna (`node asc/asc-app.mjs bilder --om`). De ligger klara i `app/store/skarmbilder/`
-      på 15 språk.
-   4. Game Center: `node asc/asc-gamecenter.mjs allt` med de nya medaljerna i `app/store/gc/`.
-   5. Köpen `julkorg` och `sasongspass` skickas med i samma inskick. Granskningsbilderna ligger i `app/store/iap/`.
-   6. Skicka in direkt. Fråga inte (rules/appstore.md).
-3. **Avslag från Apple:** rätta på `master` utan `omritning`, bygg nytt och skicka in igen.
-4. Ingen vänteloop. Tornet meddelar Apples beslut.
+1. Vänta på Apples beslut om 1.0.1. Tornet meddelar. Släpp ingen självuppdatering medan den granskas.
+2. Avslag: rätta på `master`, bygg nytt och skicka in igen.
+3. **Oavslutat från en tidigare session, inte granskat:** julevent och PPO-test (`app/store/event/`, `app/store/ppo/`,
+   `asc/asc-event.mjs`, `asc/asc-ppo.mjs`, `tools/event-bilder.cjs`, ändringen i `tools/storebilder.cjs`). Inte committat och
+   inget är skapat hos Apple. `tools/slapp.mjs` tar inte med de två bildmapparna.
+

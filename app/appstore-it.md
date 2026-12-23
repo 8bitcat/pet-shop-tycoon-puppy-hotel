@@ -44,7 +44,7 @@ Fiocchi, collari e maglioni in dieci colori. L'amicizia con i clienti fissi sblo
 DIECI LIVELLI DALLA VECCHIA STALLA A TASSBO GRAND
 Ogni livello ha tre obiettivi: accudire più cani, guadagnare cuori, costruire nuove postazioni e conquistare clienti fissi. Ogni giorno ti aspetta un regalo e ogni mattina ci sono nuovi compiti. Sessioni brevi, una mano, formato verticale. Aggiungi amici con un codice di sei cifre e scopri il cui asilo cresce più in fretta.
 
-Pixel art disegnata a mano, ukulele e chitarra, e un allegro bau quando un cane è contento.
+Pixel art disegnata a mano.
 
 Niente pubblicità, niente loot box e niente tracciamento. Tutti e dieci i livelli si raggiungono senza pagare. Acquisti facoltativi: Tassbo Tutto in Uno, L'accudente dei cani, Ala spa, Il guardaroba, Cesta del cucciolo, Barattolo di biscotti, Sacchetto di biscottini, Cesto di Natale e Pass stagionale.
 

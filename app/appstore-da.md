@@ -44,7 +44,7 @@ Sløjfer, halsbånd og trøjer i ti farver. Venskab med dine faste gæster låse
 TI NIVEAUER FRA DEN GAMLE STALD TIL TASSBO GRAND
 Hvert niveau har tre mål: pas flere hunde, tjen hjerter, byg nye stationer og vind faste gæster. En gave venter hver dag, og der er nye opgaver hver morgen. Korte pas, én hånd, stående format. Tilføj venner med en sekscifret kode og se, hvem der har den hurtigst voksende hundepension.
 
-Håndtegnet pixelkunst, ukulele og guitar og et glad vuf, når en hund er tilfreds.
+Håndtegnet pixelkunst.
 
 Ingen reklamer, ingen loot boxes og ingen tracking. Alle ti niveauer kan nås uden at betale. Valgfri køb: Tassbo Alt-i-et, Hundepasseren, Spa-fløjen, Garderoben, Hvalpekurv, Kagedåse, Pose med godbidder, Julekurven og Sæsonpasset.
 

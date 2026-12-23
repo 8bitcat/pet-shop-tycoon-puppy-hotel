@@ -44,7 +44,7 @@ Schleifen, Halsbänder und Pullover in zehn Farben. Die Freundschaft mit deinen 
 ZEHN STUFEN VOM ALTEN STALL BIS ZUM TASSBO GRAND
 Jede Stufe hat drei Ziele: mehr Hunde betreuen, Herzen verdienen, neue Stationen bauen und Stammgäste gewinnen. Jeden Tag wartet ein Geschenk und jeden Morgen gibt es neue Aufgaben. Kurze Runden, eine Hand, Hochformat. Füge Freunde mit einem sechsstelligen Code hinzu und schau, wessen Hundetagesstätte am schnellsten wächst.
 
-Handgezeichnete Pixelgrafik, Ukulele und Gitarre und ein fröhliches Wuff, wenn ein Hund zufrieden ist.
+Handgezeichnete Pixelgrafik.
 
 Keine Werbung, keine Lootboxen und kein Tracking. Alle zehn Stufen sind ohne Bezahlen erreichbar. Optionale Käufe: Tassbo Alles-in-Einem, Der Hundebetreuer, Spa-Flügel, Die Garderobe, Welpenkorb, Keksdose, Beutel voller Leckerlis, Weihnachtskorb und Saisonpass.
 

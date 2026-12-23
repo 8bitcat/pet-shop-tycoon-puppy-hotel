@@ -44,7 +44,7 @@ On renkte fiyonklar, tasmalar ve kazaklar. Sürekli müşterilerle dostluk yeni 
 ESKİ AHIRDAN TASSBO GRAND'E ON SEVİYE
 Her seviyenin üç hedefi var: daha çok köpeğe bak, kalp kazan, yeni istasyonlar kur ve sürekli müşteri kazan. Her gün bir hediye bekler, her sabah yeni görevler gelir. Kısa oturumlar, tek el, dikey ekran. Altı haneli kodla arkadaş ekle ve kimin kreşinin en hızlı büyüdüğünü gör.
 
-Elle çizilmiş piksel sanat, ukulele ve gitar, bir köpek memnun olunca neşeli bir hav.
+Elle çizilmiş piksel grafikler.
 
 Reklam yok, loot box yok, takip yok. On seviyenin hepsine ödeme yapmadan ulaşılabilir. İsteğe bağlı satın alımlar: Tassbo Hepsi Bir Arada, Köpek Bakıcısı, Spa Kanadı, Gardırop, Yavru Sepeti, Bisküvi Kavanozu, Ödül Maması Poşeti, Yılbaşı Sepeti ve Sezon Kartı.
 

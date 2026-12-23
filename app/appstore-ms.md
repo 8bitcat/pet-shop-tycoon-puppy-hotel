@@ -44,7 +44,7 @@ Reben, kolar dan baju sejuk dalam sepuluh warna. Persahabatan dengan pelanggan t
 SEPULUH TAHAP DARI KANDANG LAMA KE TASSBO GRAND
 Setiap tahap ada tiga matlamat: jaga lebih banyak anjing, kumpul hati, bina stesen baharu dan menangi pelanggan tetap. Hadiah menanti setiap hari dan ada tugasan baharu setiap pagi. Sesi pendek, satu tangan, mod potret. Tambah rakan dengan kod enam digit dan lihat pusat jagaan siapa yang berkembang paling pantas.
 
-Seni piksel lukisan tangan, ukulele dan gitar, serta salakan riang apabila anjing berpuas hati.
+Seni piksel lukisan tangan.
 
 Tiada iklan, tiada loot box dan tiada penjejakan. Kesemua sepuluh tahap boleh dicapai tanpa membayar. Pembelian pilihan: Tassbo Semua Dalam Satu, Penjaga Anjing, Sayap Spa, Almari Pakaian, Bakul Anak Anjing, Balang Biskut, Sebeg Snek, Bakul Krismas dan Pas Musim.
 

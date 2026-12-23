@@ -44,7 +44,7 @@ Strikken, halsbanden en truien in tien kleuren. Vriendschap met je vaste klanten
 TIEN LEVELS VAN DE OUDE STAL TOT TASSBO GRAND
 Elk level heeft drie doelen: zorg voor meer honden, verdien hartjes, bouw nieuwe stations en win vaste klanten. Elke dag wacht er een cadeau en elke ochtend zijn er nieuwe taken. Korte sessies, één hand, staand. Voeg vrienden toe met een code van zes cijfers en zie wiens opvang het snelst groeit.
 
-Met de hand getekende pixelart, ukelele en gitaar en een vrolijke woef als een hond tevreden is.
+Met de hand getekende pixelart.
 
 Geen advertenties, geen lootboxes en geen tracking. Alle tien levels zijn te bereiken zonder te betalen. Optionele aankopen: Tassbo Alles-in-één, De hondenverzorger, Spa-vleugel, De garderobe, Puppymandje, Koekjestrommel, Zakje snoepjes, Kerstmand en Seizoenspas.
 

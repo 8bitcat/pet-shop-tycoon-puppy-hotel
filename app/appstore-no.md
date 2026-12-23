@@ -44,7 +44,7 @@ Sløyfer, halsbånd og gensere i ti farger. Vennskap med de faste gjestene låse
 TI NIVÅER FRA DEN GAMLE STALLEN TIL TASSBO GRAND
 Hvert nivå har tre mål: ta vare på flere hunder, tjen hjerter, bygg nye stasjoner og vinn faste gjester. En gave venter hver dag, og det er nye oppgaver hver morgen. Korte økter, én hånd, stående format. Legg til venner med en kode på seks sifre og se hvem sin hundebarnehage vokser raskest.
 
-Håndtegnet pikselkunst, ukulele og gitar og et glad voff når en hund er fornøyd.
+Håndtegnet pikselkunst.
 
 Ingen reklame, ingen loot boxes og ingen sporing. Alle ti nivåene kan nås uten å betale. Valgfrie kjøp: Tassbo Alt-i-ett, Hundepasseren, Spa-fløyen, Garderoben, Valpekurv, Kjeksboks, Pose med godbiter, Julekurven og Sesongpasset.
 

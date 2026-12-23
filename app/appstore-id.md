@@ -44,7 +44,7 @@ Pita, kalung, dan sweter dalam sepuluh warna. Persahabatan dengan langgananmu me
 SEPULUH LEVEL DARI KANDANG TUA SAMPAI TASSBO GRAND
 Setiap level punya tiga tujuan: merawat lebih banyak anjing, mengumpulkan hati, membangun stasiun baru, dan meraih langganan. Hadiah menunggu setiap hari dan ada tugas baru setiap pagi. Sesi singkat, satu tangan, mode potret. Tambah teman dengan kode enam digit dan lihat penitipan siapa yang tumbuh paling cepat.
 
-Pixel art gambar tangan, ukulele dan gitar, serta gonggongan riang saat anjing senang.
+Pixel art gambar tangan.
 
 Tanpa iklan, tanpa loot box, dan tanpa pelacakan. Kesepuluh level bisa dicapai tanpa membayar. Pembelian opsional: Tassbo Semua Sekaligus, Perawat Anjing, Sayap Spa, Lemari Pakaian, Keranjang Anak Anjing, Toples Biskuit, Sekantong Camilan, Keranjang Natal, dan Pass Musim.
 

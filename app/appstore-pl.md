@@ -44,7 +44,7 @@ Kokardy, obroże i swetry w dziesięciu kolorach. Przyjaźń ze stałymi bywalca
 DZIESIĘĆ POZIOMÓW OD STAREJ STAJNI DO TASSBO GRAND
 Każdy poziom ma trzy cele: zaopiekuj się większą liczbą psów, zdobywaj serduszka, buduj nowe stanowiska i zdobywaj stałych bywalców. Codziennie czeka prezent, a co rano nowe zadania. Krótkie sesje, jedna ręka, pionowo. Dodawaj znajomych sześciocyfrowym kodem i sprawdź, czyje przedszkole rośnie najszybciej.
 
-Ręcznie rysowana grafika pikselowa, ukulele i gitara oraz radosne hau, gdy pies jest zadowolony.
+Ręcznie rysowana grafika pikselowa.
 
 Bez reklam, bez loot boxów i bez śledzenia. Wszystkie dziesięć poziomów można osiągnąć bez płacenia. Opcjonalne zakupy: Tassbo Wszystko w jednym, Opiekun psów, Skrzydło spa, Garderoba, Koszyk szczeniaka, Słoik na ciastka, Woreczek smakołyków, Koszyk świąteczny i Karnet sezonowy.
 

@@ -46,7 +46,7 @@ Bows, collars and sweaters in ten colours. Friendship with your regulars unlocks
 TEN LEVELS FROM THE OLD STABLE TO TASSBO GRAND
 Every level has three goals: care for more dogs, earn hearts, build new stations and win regulars. A gift waits every day and there are new tasks every morning. Short sessions, one hand, portrait. Add friends with a six-digit code and see whose daycare grows the fastest.
 
-Hand-drawn pixel art, ukulele and guitar, and a happy woof when a dog is content.
+Hand-drawn pixel art.
 
 No ads, no loot boxes and no tracking. All ten levels can be reached without paying. Optional purchases: Tassbo All-in-One, The Dog Carer, Spa Wing, The Wardrobe, Puppy Basket, Biscuit Jar, Bag of Treats, Christmas Basket and Season Pass.
 

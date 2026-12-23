@@ -44,7 +44,7 @@ Laços, coleiras e suéteres em dez cores. A amizade com seus clientes fiéis li
 DEZ NÍVEIS DO VELHO ESTÁBULO ATÉ O TASSBO GRAND
 Cada nível tem três metas: cuidar de mais cães, ganhar corações, construir novas estações e conquistar clientes fiéis. Um presente espera todo dia e há novas tarefas toda manhã. Partidas curtas, uma mão, modo retrato. Adicione amigos com um código de seis dígitos e veja quem tem a creche que mais cresce.
 
-Pixel art desenhada à mão, ukulele e violão, e um au-au feliz quando um cão está contente.
+Pixel art desenhada à mão.
 
 Sem anúncios, sem loot boxes e sem rastreamento. Todos os dez níveis podem ser alcançados sem pagar. Compras opcionais: Tassbo Tudo em Um, O cuidador de cães, Ala de spa, O guarda-roupa, Cesta do filhote, Pote de biscoitos, Saquinho de petiscos, Cesta de Natal e Passe de temporada.
 

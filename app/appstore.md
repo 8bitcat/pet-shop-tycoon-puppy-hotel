@@ -45,7 +45,7 @@ Rosetter, halsband och tröjor i tio färger. Vänskapen med stamgästerna låse
 TIO NIVÅER FRÅN GAMLA STALLET TILL TASSBO GRAND
 Varje nivå har tre mål: ta hand om fler hundar, få hjärtan, bygg nya stationer och vinn stamgäster. En gåva väntar varje dag och det kommer nya uppdrag varje morgon. Korta pass, en hand, stående läge. Lägg till kompisar med en sexsiffrig kod och se vems dagis som växer fortast.
 
-Handritad pixelgrafik, ukulele och gitarr, och ett glatt voff när en hund blir nöjd.
+Handritad pixelgrafik.
 
 Ingen reklam, inga slumplådor och ingen spårning. Alla tio nivåerna går att nå utan att betala. Valfria köp: Tassbo allt-i-ett, Hundskötaren, Spa-avdelningen, Garderoben, Valpkorgen, Kakburken, Godispåsen, Julkorgen och Säsongspasset.
 

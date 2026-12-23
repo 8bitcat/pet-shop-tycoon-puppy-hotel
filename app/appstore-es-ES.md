@@ -44,7 +44,7 @@ Lazos, collares y jerséis en diez colores. La amistad con tus habituales desblo
 DIEZ NIVELES DEL VIEJO ESTABLO A TASSBO GRAND
 Cada nivel tiene tres objetivos: cuidar a más perros, ganar corazones, construir nuevas estaciones y conseguir habituales. Cada día te espera un regalo y cada mañana hay tareas nuevas. Partidas cortas, una mano, formato vertical. Añade amigos con un código de seis dígitos y mira cuya guardería crece más rápido.
 
-Pixel art dibujado a mano, ukelele y guitarra, y un alegre guau cuando un perro está contento.
+Pixel art dibujado a mano.
 
 Sin anuncios, sin cajas de botín y sin rastreo. Los diez niveles se pueden alcanzar sin pagar. Compras opcionales: Tassbo Todo en Uno, El cuidador canino, Ala de spa, El vestidor, Cesta de cachorro, Tarro de galletas, Bolsa de golosinas, Cesta de Navidad y Pase de temporada.
 
