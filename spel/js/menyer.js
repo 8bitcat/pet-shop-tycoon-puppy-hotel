@@ -213,8 +213,8 @@ const TYPER = {
     const kol = 5; for(let i = 0; i < D.FARGORDNING.length; i += kol) rader.push(R(80, (x, y, w) => { const cw = Math.floor(w / kol);
       for(let j = 0; j < kol && i + j < D.FARGORDNING.length; j++){ const f = D.FARGORDNING[i + j], d = D.FARGER[f], har = harKlad(typ, f), cx = x + j * cw, vald = h.klad[typ] === f, las = D.kladLas(typ, f);
         C.g.fillStyle = vald ? 'rgba(246,208,80,0.45)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(cx + 2, y + 2, cw - 4, 74);
-        C.g.fillStyle = d.hex; C.g.fillRect(cx + cw / 2 - 14, y + 10, 28, 26); C.g.fillStyle = FARG.mork; C.g.fillRect(cx + cw / 2 - 14, y + 34, 28, 2);
-        if(!har) ikon('las', cx + cw / 2 - 16, y + 8);
+        kladIk(typ, d.hex, cx + cw / 2 - (har ? 16 : 26), y + (har ? 8 : 5));
+        if(!har) ikon('las', cx + cw / 2 - 4, y + 12);
         if(!har && las != null){ bild(G.mini('hjarta'), cx + cw / 2 - 22, y + 46); text(String(las), cx + cw / 2 + 2, y + 60, { storlek: 11, farg: FARG.gra }); }
         else text(har ? L(d.namn) : L(['Shop', 'Butik']), cx + cw / 2, y + 60, { just: 'center', storlek: 11, farg: har ? FARG.text : FARG.gra, max: cw - 6 });
         kn('farg_' + f, cx, y, cw, 78, () => { if(!har){ ljud('nej');
@@ -483,7 +483,7 @@ const TYPER = {
     const forkl = L(['Paws: 1 for every happy dog, 3 for a task (5 for a theme task) and 2 for a daily gift. What you collect stays with you.', 'Tassar: 1 för varje glad hund, 3 för ett uppdrag (5 för ett temauppdrag) och 2 för en gåva. Det du hämtar blir kvar.']);
     rader.push(R(14 + radbryt(forkl, C.W - 36, 12).length * 15, (x, y, w) => stycke(forkl, x, y + 16, w, { storlek: 12, farg: FARG.gra, rad: 15 })));
     const cw = guld ? Math.floor((C.W - 36 - 50) / 2) : C.W - 36 - 46;
-    rader.push(R(26, (x, y) => { text(L(['Free', 'Gratis']), x + 46 + cw / 2, y + 20, { just: 'center', storlek: 13, farg: FARG.gron }); if(guld) text(L(['Gold', 'Guld']), x + 50 + cw + cw / 2, y + 20, { just: 'center', storlek: 13, farg: FARG.guld }); }));
+    rader.push(R(26, (x, y) => { text(L(['Free', 'Gratis']), x + 46 + cw / 2, y + 20, { just: 'center', storlek: 13, farg: FARG.gron }); if(guld) text(L(['Gold', 'Guld']), x + 50 + cw + cw / 2, y + 20, { just: 'center', storlek: 13, farg: '#a86a1c' }); }));
     const cell = (rad, i, x, y, w, h) => { const b = (rad === 'g' ? D.PASS.gratis : D.PASS.guld)[i], tagen = ps[rad].includes(i), kan = F.passKan(rad, i), last = rad === 'b' && !ps.kopt, nadd = i < niva;
       C.g.fillStyle = kan ? `rgba(246,208,80,${(0.45 + 0.25 * Math.sin(C.t * 5)).toFixed(2)})` : tagen ? 'rgba(138,126,120,0.2)' : rad === 'b' ? 'rgba(246,208,80,0.2)' : 'rgba(156,122,72,0.12)'; C.g.fillRect(x, y, w, h);
       if(!nadd || last) C.g.globalAlpha = 0.55;

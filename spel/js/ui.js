@@ -61,7 +61,7 @@ export function panel(x, y, w, h, typ = 'papper'){ bild(G.panel(Math.round(w / 2
 export function rundKnapp(id, x, y, d, farg, ikonNamn, etikett, fn, o = {}){
   const ner = nere(id); bild(G.rundKnapp(Math.round(d / 2), farg, ner), x, y);
   const ik = G.ikon(ikonNamn); if(ik) bild(ik, x + d / 2 - ik.width, y + d / 2 - ik.height - (ner ? -1 : 1) * 1 - 1);
-  if(etikett) text(etikett, x + d / 2, y + d + 14, { just: 'center', storlek: 13, farg: o.etikettFarg || FARG.ljus, skugga: o.etikettSkugga ?? '#2a1c1e', max: o.etikettMax || d + 26 });
+  if(etikett) text(etikett, x + d / 2, y + d + 14, { just: 'center', storlek: o.etikettStorlek || 13, farg: o.etikettFarg || FARG.ljus, skugga: o.etikettSkugga ?? '#2a1c1e', max: o.etikettMax || d + 26 });
   if(o.prick) bild(G.prick(), x + d - 12, y - 2);
   return kn(id, x - 4, y - 4, d + 8, d + 8 + (etikett ? 14 : 0), fn, o);
 }
@@ -89,8 +89,8 @@ export function ritaToast(dt){
   const g = C.g; let y = C.H - C.sb - (C.modal ? 150 : 140) - (C.toast.length - 1) * 42;
   const tr = C.tipsRekt; if(tr && y < tr.y + tr.h && y + C.toast.length * 42 > tr.y) y = tr.y - 6 - C.toast.length * 42;   // aldrig över ett tips
   for(const t of C.toast){ t.t += dt; const a = t.t < 0.2 ? t.t / 0.2 : t.t > 2.6 ? Math.max(0, 1 - (t.t - 2.6) / 0.4) : 1;
-    g.globalAlpha = a; const w = Math.min(C.W - 40, bredd(t.s, 14) + (t.ikon ? 48 : 28)); const x = Math.round((C.W - w) / 4) * 2;
-    panel(x, y, jamn(w), 36, 'mork'); if(t.ikon) ikon(t.ikon, x + 6, y + 2); text(t.s, x + (t.ikon ? 42 : 14), y + 23, { storlek: 14, farg: FARG.ljus, max: w - 20 }); y += 42; g.globalAlpha = 1; }
+    g.globalAlpha = a; const st = bredd(t.s, 14) + 56 > C.W - 16 ? 12 : 14, w = Math.min(C.W - 16, bredd(t.s, st) + (t.ikon ? 54 : 28)); const x = Math.round((C.W - w) / 4) * 2;
+    panel(x, y, jamn(w), 36, 'mork'); if(t.ikon) ikon(t.ikon, x + 6, y + 2); text(t.s, x + (t.ikon ? 42 : 14), y + 23, { storlek: st, farg: FARG.ljus, max: w - (t.ikon ? 50 : 20) }); y += 42; g.globalAlpha = 1; }
   C.toast = C.toast.filter((t) => t.t < 3);
 }
 export { L };

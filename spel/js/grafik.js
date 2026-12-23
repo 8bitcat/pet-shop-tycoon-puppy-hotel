@@ -288,13 +288,14 @@ function rosettRit(P, x, y, R, q = 1){ const M = ['aa.aa', 'abcba', 'bb.bb'], F 
   if(R.m != null) for(const [i, j] of [[1, 0], [4, 2]]) P.rect(x + i * q + (q > 2 ? 1 : 0), y + j * q + (q > 2 ? 1 : 0), Math.max(1, q - (q > 2 ? 1 : 0)), Math.max(1, q - (q > 2 ? 1 : 0)), R.m); }   // s9: temarosettens prickar
 // s9: klädfärgen som ramp; en temafärg är 'hex/prickfärg' och får prickarna i R.m
 function kladR(s){ const [a, b] = String(s).split('/'), R = ramp(hex(a)); if(b) R.m = hex(b); return R; }
+const ROSETT_IK = ['.DDD........DDd.', 'DpDDD......DDmDd', 'DpDmDD.DD.DDDDDd', 'DDDDDDDpDdDDDDDd', 'DmDddDDDDdDddDmd', 'DDDDDDDDDdDDDDDd', 'DDDmD.DdD.DmDDdd', '.DDd..DddD.Ddd..', '.....Dd..Dd.....', '....DDd..DDd....', '....Dd....Dd....'];
 // s9: temaplagget som ikon i Garderoben, temarutan och uppdragen (16×16): en stor rosett eller ett halsband med bricka
 export function kladIkon(typ, s){ return memo('kik' + typ + s, () => { const P = Pix(16, 16), R = typ === 'luva' || typ === 'halsduk' ? null : kladR(s);
   // p7/p8: luvan och halsduken (s = id: guld, polka, strand …) och tröjan (s = 'hex' eller 'hex/hex') som Garderobens ikoner
   if(typ === 'luva'){ const L = luvaF(s); karta(P, 0, 0, LUVA_IK, { R: L[1], r: L[2], P: L[0], q: L[3] }); return ut(P); }
   if(typ === 'halsduk'){ const [A, B] = hdukF(s); karta(P, 0, 0, HDUK_IK, { R: A[1], r: A[2], e: B[1], f: B[2] }); return ut(P); }
   if(typ === 'troja'){ karta(P, 1, 2, TROJA_IK, { B: R[1], b: R[2], C: R[0], c: R[3], W: R.m != null ? R.m : R[0] }); return ut(P); }
-  if(typ === 'rosett') rosettRit(P, 8, 8, R, 3);
+  if(typ === 'rosett'){ karta(P, 0, 2, ROSETT_IK, { p: R[0], D: R[1], d: R[2], m: R.m != null ? R.m : R[1] }); return ut(P); }
   else { for(let y = 0; y < 16; y++) for(let x = 0; x < 16; x++){ const nx = (x + 0.5 - 8) / 7, ny = (y + 0.5 - 7.5) / 5.2, d = nx * nx + ny * ny; if(d > 1 || d < 0.42) continue;
       P.px(x, y, R.m != null && (x + (y >> 1)) % 3 === 0 && ny > -0.6 ? R.m : ny < -0.5 ? R[2] : ny > 0.4 ? R[1] : nx < 0 ? R[0] : R[1]); }
     P.rect(7, 12, 2, 2, GUL[1]); P.px(7, 12, GUL[0]); P.rect(7, 14, 2, 1, GUL[2]); }
@@ -573,7 +574,7 @@ function mattaRit(M, mx, my, rx, ry, typ){
     for(let y = -ry; y <= ry + 1; y++) for(let x = -rx; x <= rx; x++){ if(!inne(x, y, 0)){ if(inne(x, y - 1, 0)) M.px(mx + x, my + y, W2[3]); continue; } M.px(mx + x, my + y, !inne(x, y, 1) ? W2[2] : (x + y * 2) % 5 === 0 ? W2[2] : y < -ry * 0.2 ? W2[0] : W2[1]); } return; }
   const F = typ === 'bla' ? [BLA[3], BLA[1], 0xfff8ec, BLA[2], BLA[0]] : typ === 'mossa' ? [GRON[3], GRON[1], 0xfff0c8, GRON[2], 0xa8e07c] : [ROD[3], ROD[1], 0xfff0d0, ROD[2], 0xf8b08c];
   const RAND = [ROD[1], 0xf6a04a, GUL[1], GRON[1], BLA[1], LILA[1]];
-  if(rx > 12) for(let x = -rx + 1; x < rx; x += 2){ const y = ry * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2)); M.px(mx + x, my + Math.round(y) + 1, typ === 'randig' ? 0xfff0d0 : F[2]); }   // fransarna
+  if(rx > 12) for(let x = -rx + 1; x < rx; x += 2){ const y = ry * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2)); M.px(mx + x, my + Math.round(y) + 1, typ === 'randig' ? 0x8c5a3c : F[3]); }   // fransarna
   for(let y = -ry; y <= ry; y++) for(let x = -rx; x <= rx; x++){ const d = Math.sqrt((x / rx) ** 2 + (y / ry) ** 2); if(d > 1) continue;
     if(typ === 'randig'){ const i = Math.min(5, Math.floor(d * 6)); M.px(mx + x, my + y, d > 0.94 ? 0x8c5a3c : (x + y) % 4 === 0 ? mul(RAND[5 - i], 0.88) : RAND[5 - i]); continue; }
     const v = Math.abs(Math.floor((x + (y > 0 ? 2 : 0)) / 3)) & 1; M.px(mx + x, my + y, d > 0.95 ? F[0] : d > 0.82 ? F[1] : d > 0.74 ? F[2] : d > 0.6 ? (v && rx > 12 ? F[4] : F[1]) : d > 0.52 ? F[2] : d > 0.46 ? F[3] : F[1]); }
@@ -778,10 +779,11 @@ const STFRAM = {
       for(let y = 38; y < 48; y++){ const s = y > 45 ? y - 44 : y > 43 ? 1 : 0; for(let i = s; i < 34 - s; i++) P.px(x0 + i, y, y === 38 ? 0xffffff : y === 39 ? VITT[2] : i < 3 + s ? 0xffffff : i > 30 - s ? VITT[2] : y > 45 ? VITT[2] : VITT[0]); }
       for(let i = 3; i < 31; i++) P.px(x0 + i, 42 + ((i >> 1) & 1), i & 1 ? VATTEN[1] : BLA[1]);
       for(const i of [4, 27]){ P.rect(x0 + i, 48, 3, 2, GUL[2]); P.rect(x0 + i, 48, 3, 1, GUL[1]); P.px(x0 + i, 48, GUL[0]); }
-      // skummet på kanten
-      for(let i = 0; i < 7; i++){ const b = x0 + 3 + i * 5 - ((f + i) & 1), by = 37 - ((f + i * 3) & 3 ? 0 : 1), r = (i + f) % 3 === 0 ? 2 : 1; P.ellips(b, by, r + 1, r, 0xffffff); P.px(b + 1, by + 1, 0xc8e8f4); P.px(b + 2, by, 0xe0f4fa); }
+      karta(P, x0 + 27, 34, ['.YG..', 'YGKO.', 'YGGo.', 'GGGGg', '.ggg.'], {});
+      // skummet på kanten ligger utan kontur, så att det ser mjukt ut
+      P.kontur(); for(let i = 0; i < 5; i++){ const b = x0 + 3 + i * 5 - ((f + i) & 1), by = 37 - ((f + i * 3) & 3 ? 0 : 1), r = (i + f) % 3 === 0 ? 2 : 1; P.ellips(b, by, r + 1, r, 0xffffff); P.px(b + 1, by + 1, 0xc8e8f4); P.px(b + 2, by, 0xe0f4fa); }
       P.px(x0 + 9 + f, 33 - f, 0xffffff, 0.9); P.px(x0 + 25 - f, 34 - ((f + 2) & 3), 0xd8f4fc, 0.9);
-      karta(P, x0 + 27, 34, ['.YG..', 'YGKO.', 'YGGo.', 'GGGGg', '.ggg.'], {}); } P.kontur(); },
+    } },
   sov(P, n, f){ for(const [x0, y] of platser('sov', n)){ const bw = (n > 3 ? 20 : 28) / 2, x = kl(x0, 3 + bw, SW - 4 - bw);
       oval(P, x, y - 4, bw, 7.5, (t, nx, ny, px, py) => py < y - 2 ? -1 : py === y - 2 ? TRA[0] : py === y - 1 ? (px & 1 ? TRA[1] : TRA[2]) : ((px >> 1) + py) & 1 ? TRA[1] : TRA[2]); } P.kontur(); },
   pool(P, n, f){ const [x0, x1] = poolX(n); for(let y = 39; y < 50; y++) for(let x = 2; x < SW - 2; x++){ if(!iPool(x, y, x0, x1)) continue; const v = Math.round(Math.sin((x + f * 3) / 3.2) * 0.8), yy = y - 40 - v; if(yy < 0) continue;
@@ -1063,10 +1065,10 @@ export function matare(g, x, y, w, h, andel, farg){ const F = FARG[farg] || FARG
 export function bricka(w, h){ return memo('br' + w + 'x' + h, () => { const P = Pix(w, h);
   for(let y = 5; y < h; y++) for(let x = 0; x < w; x++){ const m = x % 26, pl = (x / 26) | 0, B = hash(pl, 1, 41) < 0.5 ? 0x7c4a2e : 0x74442c; let c = m === 25 ? 0x4c2a20 : m === 0 ? 0x94603c : B; const s = hash(pl, y >> 3, 43); if((y & 7) === 3 && m > 3 + s * 8 && m < 12 + s * 12) c = 0x683c28; if(y < 7) c = mul(c, y === 5 ? 0.62 : 0.8); P.px(x, y, c); }
   P.rect(0, 0, w, 1, 0xf6d09c); P.rect(0, 1, w, 2, TRA[0]); P.rect(0, 3, w, 1, TRA[1]); P.rect(0, 4, w, 1, TRA[4]); for(let x = 13; x < w; x += 26){ P.px(x, 2, TRA[2]); P.px(x + 1, 2, TRA[2]); P.px(x, 9, STAL[2]); P.px(x, 10, 0x4c2a20); } return P.canvas(); }); }
-export function skylt(w, h){ return memo('sk' + w + 'x' + h, () => { const P = Pix(w, h), kx = Math.max(6, Math.round(w * 0.14)), m = 3 + ((h - 3) >> 1);
-  platta(P, 0, 3, w, h - 3, [TRA[0], TRA[1], TRA[2]], TRA[4]); for(let y = 5; y < h - 2; y++) for(let x = 2; x < w - 2; x++){ const s = hash(x >> 4, y, 7); if(y % 4 === 1 && s < 0.45) P.px(x, y, mix(TRA[1], TRA[2], 0.6)); else if(y % 4 === 3 && s > 0.7) P.px(x, y, mix(TRA[1], TRA[0], 0.4)); }
-  P.rect(2, m, w - 4, 1, TRA[3]); P.rect(2, m + 1, w - 4, 1, TRA[0]); P.rect(1, 5, 1, h - 7, TRA[0]); P.rect(w - 2, 5, 1, h - 7, TRA[3]); P.rect(1, h - 3, w - 2, 1, TRA[2]); P.rect(1, h - 2, w - 2, 1, TRA[3]); for(const x of [1, w - 2]) for(const y of [4, h - 2]) P.px(x, y, TRA[4]);
-  for(const x of [kx, w - kx - 3]){ P.rect(x, 0, 3, 2, STAL[2]); P.px(x + 1, 1, TRA[4]); P.px(x, 0, STAL[0]); P.rect(x + 1, 2, 1, 2, STAL[1]); P.rect(x, 4, 3, 2, STAL[3]); P.px(x, 4, STAL[0]); }
+export function skylt(w, h){ return memo('sk' + w + 'x' + h, () => { const P = Pix(w, h), T = [0xb87a4c, 0x84503a, 0x70422f, 0x522d23, 0x38201c], kx = Math.max(6, Math.round(w * 0.14)), m = 3 + ((h - 3) >> 1);
+  platta(P, 0, 3, w, h - 3, [T[0], T[1], T[2]], T[4]); for(let y = 5; y < h - 2; y++) for(let x = 2; x < w - 2; x++){ const s = hash(x >> 4, y, 7); if(y % 4 === 1 && s < 0.45) P.px(x, y, mix(T[1], T[2], 0.6)); else if(y % 4 === 3 && s > 0.7) P.px(x, y, mix(T[1], T[0], 0.4)); }
+  P.rect(2, m, w - 4, 1, T[3]); P.rect(2, m + 1, w - 4, 1, T[0]); P.rect(1, 5, 1, h - 7, T[0]); P.rect(w - 2, 5, 1, h - 7, T[3]); P.rect(1, h - 3, w - 2, 1, T[2]); P.rect(1, h - 2, w - 2, 1, T[3]); for(const x of [1, w - 2]) for(const y of [4, h - 2]) P.px(x, y, T[4]);
+  for(const x of [kx, w - kx - 3]){ P.rect(x, 0, 3, 2, STAL[2]); P.px(x + 1, 1, T[4]); P.px(x, 0, STAL[0]); P.rect(x + 1, 2, 1, 2, STAL[1]); P.rect(x, 4, 3, 2, STAL[3]); P.px(x, 4, STAL[0]); }
   for(const [x, y] of [[3, 6], [w - 5, 6], [3, h - 6], [w - 5, h - 6]]){ P.rect(x, y, 2, 2, GUL[2]); P.px(x, y, GUL[0]); P.px(x + 1, y + 1, GUL[3]); }
   return P.canvas(); }); }
 // ---------- ikonerna 16×16 ----------

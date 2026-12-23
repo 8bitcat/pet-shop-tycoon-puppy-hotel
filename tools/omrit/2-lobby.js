@@ -15,7 +15,7 @@ function mattaRit(M, mx, my, rx, ry, typ){
     for(let y = -ry; y <= ry + 1; y++) for(let x = -rx; x <= rx; x++){ if(!inne(x, y, 0)){ if(inne(x, y - 1, 0)) M.px(mx + x, my + y, W2[3]); continue; } M.px(mx + x, my + y, !inne(x, y, 1) ? W2[2] : (x + y * 2) % 5 === 0 ? W2[2] : y < -ry * 0.2 ? W2[0] : W2[1]); } return; }
   const F = typ === 'bla' ? [BLA[3], BLA[1], 0xfff8ec, BLA[2], BLA[0]] : typ === 'mossa' ? [GRON[3], GRON[1], 0xfff0c8, GRON[2], 0xa8e07c] : [ROD[3], ROD[1], 0xfff0d0, ROD[2], 0xf8b08c];
   const RAND = [ROD[1], 0xf6a04a, GUL[1], GRON[1], BLA[1], LILA[1]];
-  if(rx > 12) for(let x = -rx + 1; x < rx; x += 2){ const y = ry * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2)); M.px(mx + x, my + Math.round(y) + 1, typ === 'randig' ? 0xfff0d0 : F[2]); }   // fransarna
+  if(rx > 12) for(let x = -rx + 1; x < rx; x += 2){ const y = ry * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2)); M.px(mx + x, my + Math.round(y) + 1, typ === 'randig' ? 0x8c5a3c : F[3]); }   // fransarna
   for(let y = -ry; y <= ry; y++) for(let x = -rx; x <= rx; x++){ const d = Math.sqrt((x / rx) ** 2 + (y / ry) ** 2); if(d > 1) continue;
     if(typ === 'randig'){ const i = Math.min(5, Math.floor(d * 6)); M.px(mx + x, my + y, d > 0.94 ? 0x8c5a3c : (x + y) % 4 === 0 ? mul(RAND[5 - i], 0.88) : RAND[5 - i]); continue; }
     const v = Math.abs(Math.floor((x + (y > 0 ? 2 : 0)) / 3)) & 1; M.px(mx + x, my + y, d > 0.95 ? F[0] : d > 0.82 ? F[1] : d > 0.74 ? F[2] : d > 0.6 ? (v && rx > 12 ? F[4] : F[1]) : d > 0.52 ? F[2] : d > 0.46 ? F[3] : F[1]); }

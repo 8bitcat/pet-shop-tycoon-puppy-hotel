@@ -32,10 +32,10 @@ export function bricka(w, h){ return memo('br' + w + 'x' + h, () => { const P = 
   for(let y = 5; y < h; y++) for(let x = 0; x < w; x++){ const m = x % 26, pl = (x / 26) | 0, B = hash(pl, 1, 41) < 0.5 ? 0x7c4a2e : 0x74442c; let c = m === 25 ? 0x4c2a20 : m === 0 ? 0x94603c : B; const s = hash(pl, y >> 3, 43); if((y & 7) === 3 && m > 3 + s * 8 && m < 12 + s * 12) c = 0x683c28; if(y < 7) c = mul(c, y === 5 ? 0.62 : 0.8); P.px(x, y, c); }
   P.rect(0, 0, w, 1, 0xf6d09c); P.rect(0, 1, w, 2, TRA[0]); P.rect(0, 3, w, 1, TRA[1]); P.rect(0, 4, w, 1, TRA[4]); for(let x = 13; x < w; x += 26){ P.px(x, 2, TRA[2]); P.px(x + 1, 2, TRA[2]); P.px(x, 9, STAL[2]); P.px(x, 10, 0x4c2a20); } return P.canvas(); }); }
 // skylten överst: två plankor i en ram, i kedjor från taket
-export function skylt(w, h){ return memo('sk' + w + 'x' + h, () => { const P = Pix(w, h), kx = Math.max(6, Math.round(w * 0.14)), m = 3 + ((h - 3) >> 1);
-  platta(P, 0, 3, w, h - 3, [TRA[0], TRA[1], TRA[2]], TRA[4]); for(let y = 5; y < h - 2; y++) for(let x = 2; x < w - 2; x++){ const s = hash(x >> 4, y, 7); if(y % 4 === 1 && s < 0.45) P.px(x, y, mix(TRA[1], TRA[2], 0.6)); else if(y % 4 === 3 && s > 0.7) P.px(x, y, mix(TRA[1], TRA[0], 0.4)); }
-  P.rect(2, m, w - 4, 1, TRA[3]); P.rect(2, m + 1, w - 4, 1, TRA[0]); P.rect(1, 5, 1, h - 7, TRA[0]); P.rect(w - 2, 5, 1, h - 7, TRA[3]); P.rect(1, h - 3, w - 2, 1, TRA[2]); P.rect(1, h - 2, w - 2, 1, TRA[3]); for(const x of [1, w - 2]) for(const y of [4, h - 2]) P.px(x, y, TRA[4]);
-  for(const x of [kx, w - kx - 3]){ P.rect(x, 0, 3, 2, STAL[2]); P.px(x + 1, 1, TRA[4]); P.px(x, 0, STAL[0]); P.rect(x + 1, 2, 1, 2, STAL[1]); P.rect(x, 4, 3, 2, STAL[3]); P.px(x, 4, STAL[0]); }
+export function skylt(w, h){ return memo('sk' + w + 'x' + h, () => { const P = Pix(w, h), T = [0xb87a4c, 0x84503a, 0x70422f, 0x522d23, 0x38201c], kx = Math.max(6, Math.round(w * 0.14)), m = 3 + ((h - 3) >> 1);
+  platta(P, 0, 3, w, h - 3, [T[0], T[1], T[2]], T[4]); for(let y = 5; y < h - 2; y++) for(let x = 2; x < w - 2; x++){ const s = hash(x >> 4, y, 7); if(y % 4 === 1 && s < 0.45) P.px(x, y, mix(T[1], T[2], 0.6)); else if(y % 4 === 3 && s > 0.7) P.px(x, y, mix(T[1], T[0], 0.4)); }
+  P.rect(2, m, w - 4, 1, T[3]); P.rect(2, m + 1, w - 4, 1, T[0]); P.rect(1, 5, 1, h - 7, T[0]); P.rect(w - 2, 5, 1, h - 7, T[3]); P.rect(1, h - 3, w - 2, 1, T[2]); P.rect(1, h - 2, w - 2, 1, T[3]); for(const x of [1, w - 2]) for(const y of [4, h - 2]) P.px(x, y, T[4]);
+  for(const x of [kx, w - kx - 3]){ P.rect(x, 0, 3, 2, STAL[2]); P.px(x + 1, 1, T[4]); P.px(x, 0, STAL[0]); P.rect(x + 1, 2, 1, 2, STAL[1]); P.rect(x, 4, 3, 2, STAL[3]); P.px(x, 4, STAL[0]); }
   for(const [x, y] of [[3, 6], [w - 5, 6], [3, h - 6], [w - 5, h - 6]]){ P.rect(x, y, 2, 2, GUL[2]); P.px(x, y, GUL[0]); P.px(x + 1, y + 1, GUL[3]); }
   return P.canvas(); }); }
 // takpannorna bakom skylten och snabbraden (mörka, så att vit text går att läsa)

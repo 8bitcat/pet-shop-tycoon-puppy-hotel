@@ -927,7 +927,7 @@ function ritaHud(){
     // målraden: nästa mål med stapel (K10)
     const mal = D.NIVAER[S.niva].mal.find((m) => { const [a, b] = malVarde(m); return a < b; });
     panel(x, gy, jamn(w), 34, 'gron');
-    if(nivaKlar()){ const pul = Math.sin(C.t * 6) > 0; ikon('stjarna', x + 4, gy + 1); text(L(['All goals done! Tap for the next level', 'Alla mål klara! Tryck för nästa nivå']), x + 40, gy + 23, { storlek: 14, farg: pul ? FARG.guld : FARG.ljus, max: w - 50 }); }
+    if(nivaKlar()){ const pul = Math.sin(C.t * 6) > 0; ikon('stjarna', x + 4, gy + 1); text(L(['All goals done! Tap for the next level', 'Alla mål klara! Tryck för nästa nivå']), x + 40, gy + 23, { storlek: 14, farg: pul ? '#fff4a8' : FARG.ljus, skugga: '#28582e', max: w - 50 }); }
     else if(mal){ const [a, b] = malVarde(mal), st = `${tal(Math.min(a, b))}/${tal(b)}`, sw = bredd(st, 13), mx2 = jamn(x + w - 10 - sw - 10 - 50);   // u5: stapeln till vänster om siffrorna
       ikon('pil', x + 4, gy + 1); text(L(['Next: {0}', 'Nästa: {0}'], malText(mal)), x + 40, gy + 23, { storlek: 14, farg: FARG.ljus, max: mx2 - 8 - (x + 40) });
       matare(mx2, gy + 12, 50, 10, a / b, 'gul'); text(st, x + w - 10, gy + 23, { just: 'right', storlek: 13, farg: FARG.ljus }); }
@@ -955,7 +955,7 @@ function ritaHud(){
     // fler än sex knappar: Mål går bort ur raden (målraden ovanför öppnar samma sak)
     if(lista.length > 6) lista.splice(lista.findIndex(([id]) => id === 'sidMal'), 1);
     const gap = (C.W - lista.length * d) / (lista.length + 1);
-    lista.forEach(([id, ik, et, prick, fn, lapp], i) => { const bx = Math.round(gap + i * (d + gap)); rundKnapp(id, bx, ry, d, 'vit', ik, et, () => { ljud('oppna'); fn(); }, { prick, etikettMax: Math.floor(i === lista.length - 1 ? Math.min(2 * (C.W - 4 - bx - d / 2), d + 2 * gap - 8) : d + gap - 2) });
+    lista.forEach(([id, ik, et, prick, fn, lapp], i) => { const bx = Math.round(gap + i * (d + gap)); rundKnapp(id, bx, ry, d, 'vit', ik, et, () => { ljud('oppna'); fn(); }, { prick, etikettStorlek: lista.length > 5 ? 11 : 13, etikettMax: Math.floor(i === lista.length - 1 ? Math.min(2 * (C.W - 4 - bx - d / 2), d + 2 * gap - 8) : d + gap - 2) });
       if(lapp){ const lw = jamn(bredd(lapp, 11) + 10), lx = jamn(Math.min(C.W - lw - 2, bx + d - lw / 2 + 4)); g.fillStyle = FARG.mork; g.fillRect(lx - 2, ry - 8, lw + 4, 20); g.fillStyle = FARG.rod; g.fillRect(lx, ry - 6, lw, 16);
         text(lapp, lx + lw / 2, ry + 6, { just: 'center', storlek: 11, farg: FARG.ljus }); } });
   } else {

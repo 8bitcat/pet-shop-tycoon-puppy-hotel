@@ -121,10 +121,11 @@ const STFRAM = {
       for(let y = 38; y < 48; y++){ const s = y > 45 ? y - 44 : y > 43 ? 1 : 0; for(let i = s; i < 34 - s; i++) P.px(x0 + i, y, y === 38 ? 0xffffff : y === 39 ? VITT[2] : i < 3 + s ? 0xffffff : i > 30 - s ? VITT[2] : y > 45 ? VITT[2] : VITT[0]); }
       for(let i = 3; i < 31; i++) P.px(x0 + i, 42 + ((i >> 1) & 1), i & 1 ? VATTEN[1] : BLA[1]);
       for(const i of [4, 27]){ P.rect(x0 + i, 48, 3, 2, GUL[2]); P.rect(x0 + i, 48, 3, 1, GUL[1]); P.px(x0 + i, 48, GUL[0]); }
-      // skummet på kanten
-      for(let i = 0; i < 7; i++){ const b = x0 + 3 + i * 5 - ((f + i) & 1), by = 37 - ((f + i * 3) & 3 ? 0 : 1), r = (i + f) % 3 === 0 ? 2 : 1; P.ellips(b, by, r + 1, r, 0xffffff); P.px(b + 1, by + 1, 0xc8e8f4); P.px(b + 2, by, 0xe0f4fa); }
+      karta(P, x0 + 27, 34, ['.YG..', 'YGKO.', 'YGGo.', 'GGGGg', '.ggg.'], {});
+      // skummet på kanten ligger utan kontur, så att det ser mjukt ut
+      P.kontur(); for(let i = 0; i < 5; i++){ const b = x0 + 3 + i * 5 - ((f + i) & 1), by = 37 - ((f + i * 3) & 3 ? 0 : 1), r = (i + f) % 3 === 0 ? 2 : 1; P.ellips(b, by, r + 1, r, 0xffffff); P.px(b + 1, by + 1, 0xc8e8f4); P.px(b + 2, by, 0xe0f4fa); }
       P.px(x0 + 9 + f, 33 - f, 0xffffff, 0.9); P.px(x0 + 25 - f, 34 - ((f + 2) & 3), 0xd8f4fc, 0.9);
-      karta(P, x0 + 27, 34, ['.YG..', 'YGKO.', 'YGGo.', 'GGGGg', '.ggg.'], {}); } P.kontur(); },
+    } },
   sov(P, n, f){ for(const [x0, y] of platser('sov', n)){ const bw = (n > 3 ? 20 : 28) / 2, x = kl(x0, 3 + bw, SW - 4 - bw);
       oval(P, x, y - 4, bw, 7.5, (t, nx, ny, px, py) => py < y - 2 ? -1 : py === y - 2 ? TRA[0] : py === y - 1 ? (px & 1 ? TRA[1] : TRA[2]) : ((px >> 1) + py) & 1 ? TRA[1] : TRA[2]); } P.kontur(); },
   pool(P, n, f){ const [x0, x1] = poolX(n); for(let y = 39; y < 50; y++) for(let x = 2; x < SW - 2; x++){ if(!iPool(x, y, x0, x1)) continue; const v = Math.round(Math.sin((x + f * 3) / 3.2) * 0.8), yy = y - 40 - v; if(yy < 0) continue;
