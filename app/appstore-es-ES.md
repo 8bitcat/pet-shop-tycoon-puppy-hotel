@@ -55,3 +55,15 @@ Disponible en 15 idiomas.
 ```
 perros,cachorros,guardería,mascotas,animales,simulador,acogedor,peluquería,cuidar,razas,spa,gestión
 ```
+
+**What's New** (1.0.1)
+```
+• Pixel art totalmente nuevo: cachorros, personas, salas y menús
+• Exposición canina los sábados con juez, podio y escarapelas
+• Paseo nocturno por la playa con tres perros
+• Noches en el hotel, juguetes favoritos y trucos para los habituales
+• Cuatro razas nuevas: corgi, chihuahua, pastor alemán y san bernardo
+• Semanas temáticas, decoración del vestíbulo y códigos de golosinas para amigos
+• Clasificaciones y logros en Game Center
+• Cesta de Navidad y Pase de temporada
+```

@@ -55,3 +55,15 @@ Findes på 15 sprog.
 ```
 hund,hvalp,hundepension,pleje,kæledyr,dyr,simulator,hyggelig,passe,racer,sød,salon,spa,leg,manager
 ```
+
+**What's New** (1.0.1)
+```
+• Helt ny pixelgrafik: hvalpe, mennesker, rum og menuer
+• Hundeudstilling om lørdagen med dommer, podium og rosetter
+• Aftentur på stranden med tre hunde
+• Overnatning, yndlingslegetøj og tricks til stamgæsterne
+• Fire nye racer: corgi, chihuahua, schæferhund og sankt bernhardshund
+• Temauger, indretning af lobbyen og godbidkoder til venner
+• Ranglister og præstationer i Game Center
+• Julekurven og Sæsonpasset
+```

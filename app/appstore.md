@@ -56,3 +56,15 @@ Finns på 15 språk.
 ```
 hund,hundar,valp,hunddagis,djur,husdjur,hundspel,mysig,simulator,bad,trimning,tycoon,dagis,kennel
 ```
+
+**What's New** (1.0.1)
+```
+• Helt ny pixelgrafik: valpar, människor, rum och menyer
+• Hundutställning på lördagar med domare, prispall och rosetter
+• Kvällspromenad på stranden med tre hundar
+• Övernattning, favoritleksaker och tricks för stamgästerna
+• Fyra nya raser: corgi, chihuahua, schäfer och bernhardiner
+• Temaveckor, inredning av lobbyn och godiskoder till kompisar
+• Topplistor och prestationer i Game Center
+• Julkorgen och Säsongspasset
+```

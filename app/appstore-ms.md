@@ -55,3 +55,15 @@ Tersedia dalam 15 bahasa.
 ```
 anjing,anak anjing,jagaan,haiwan,simulator,selesa,salon,spa,jaga,baka,comel,peliharaan
 ```
+
+**What's New** (1.0.1)
+```
+• Seni piksel serba baharu: anak anjing, orang, bilik dan menu
+• Pertandingan anjing setiap Sabtu dengan hakim, podium dan roset
+• Berjalan petang di pantai bersama tiga ekor anjing
+• Bermalam, mainan kegemaran dan helah untuk pelanggan tetap
+• Empat baka baharu: corgi, chihuahua, gembala Jerman dan St. Bernard
+• Minggu tema, hiasan lobi dan kod snek untuk rakan
+• Papan pendahulu dan pencapaian Game Center
+• Bakul Krismas dan Pas Musim
+```

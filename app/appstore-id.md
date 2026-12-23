@@ -55,3 +55,15 @@ Tersedia dalam 15 bahasa.
 ```
 anjing,anak anjing,penitipan,hewan,simulator,nyaman,salon,spa,merawat,ras,lucu,peliharaan
 ```
+
+**What's New** (1.0.1)
+```
+• Pixel art yang serba baru: anak anjing, orang, ruangan, dan menu
+• Kontes anjing setiap Sabtu dengan juri, podium, dan roset
+• Jalan sore di pantai bersama tiga anjing
+• Menginap, mainan favorit, dan trik untuk pelanggan setia
+• Empat ras baru: corgi, chihuahua, gembala Jerman, dan St. Bernard
+• Pekan tema, dekorasi lobi, dan kode camilan untuk teman
+• Papan peringkat dan pencapaian Game Center
+• Keranjang Natal dan Pass Musim
+```

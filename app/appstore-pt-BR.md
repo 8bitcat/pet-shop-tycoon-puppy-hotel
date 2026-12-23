@@ -55,3 +55,15 @@ Disponível em 15 idiomas.
 ```
 cachorro,cães,filhote,creche,pet,animais,simulador,aconchegante,banho e tosa,raças,fofo,spa
 ```
+
+**What's New** (1.0.1)
+```
+• Pixel art totalmente nova: filhotes, pessoas, salas e menus
+• Exposição canina aos sábados com juiz, pódio e rosetas
+• Passeio ao entardecer na praia com três cães
+• Pernoites, brinquedos favoritos e truques para os clientes fiéis
+• Quatro raças novas: corgi, chihuahua, pastor-alemão e são-bernardo
+• Semanas temáticas, decoração do saguão e códigos de petiscos para amigos
+• Placares e conquistas no Game Center
+• Cesta de Natal e Passe de temporada
+```

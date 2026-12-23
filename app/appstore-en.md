@@ -87,3 +87,15 @@ https://8bitcat.github.io/pet-shop-tycoon-puppy-hotel/
 
 6) Anonymous statistics (no tracking, no IDFA, no App Tracking Transparency prompt): a random install id and game events go to stats.8bitcat.io to measure retention. No ads of any kind.
 ```
+
+**What's New** (1.0.1)
+```
+• All-new pixel art: puppies, people, rooms and menus
+• Saturday dog show with a judge, podium and rosettes
+• Evening walk on the beach with three dogs
+• Sleepovers, favourite toys and tricks for your regulars
+• Four new breeds: corgi, chihuahua, German shepherd and St. Bernard
+• Theme weeks, lobby decorating and treat codes for friends
+• Game Center leaderboards and achievements
+• Christmas Basket and Season Pass
+```

@@ -55,3 +55,15 @@ Verfügbar in 15 Sprachen.
 ```
 hund,hunde,welpe,tierpflege,haustier,tiere,simulator,gemütlich,hundepension,rassen,süß,salon,spa
 ```
+
+**What's New** (1.0.1)
+```
+• Komplett neue Pixelgrafik: Welpen, Menschen, Räume und Menüs
+• Hundeschau am Samstag mit Richter, Siegerpodest und Rosetten
+• Abendspaziergang am Strand mit drei Hunden
+• Übernachtungen, Lieblingsspielzeug und Tricks für Stammgäste
+• Vier neue Rassen: Corgi, Chihuahua, Schäferhund und Bernhardiner
+• Themenwochen, Lobby-Deko und Leckerli-Codes für Freunde
+• Bestenlisten und Erfolge in Game Center
+• Weihnachtskorb und Saisonpass
+```

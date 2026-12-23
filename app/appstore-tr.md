@@ -55,3 +55,15 @@ Reklam yok, loot box yok, takip yok. On seviyenin hepsine ödeme yapmadan ulaş�
 ```
 köpek,yavru,kreş,evcil hayvan,hayvanlar,simülasyon,sevimli,bakım,ırk,kuaför,spa,yönetim,oyun,rahat
 ```
+
+**What's New** (1.0.1)
+```
+• Tamamen yeni piksel grafikler: yavrular, insanlar, odalar ve menüler
+• Cumartesi köpek yarışması: jüri, kürsü ve rozetler
+• Üç köpekle plajda akşam yürüyüşü
+• Müdavimler için gece konaklama, favori oyuncaklar ve numaralar
+• Dört yeni ırk: corgi, chihuahua, Alman çoban köpeği ve St. Bernard
+• Tema haftaları, lobi dekorasyonu ve arkadaşlara ödül kodları
+• Game Center sıralamaları ve başarımlar
+• Yılbaşı Sepeti ve Sezon Kartı
+```

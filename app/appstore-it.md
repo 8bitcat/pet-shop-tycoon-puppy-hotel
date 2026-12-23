@@ -55,3 +55,15 @@ Disponibile in 15 lingue.
 ```
 cani,cane,cucciolo,asilo,animali,simulatore,accogliente,toelettatura,gestionale,razze,carino,spa
 ```
+
+**What's New** (1.0.1)
+```
+• Pixel art tutta nuova: cuccioli, persone, stanze e menu
+• Mostra canina il sabato con giudice, podio e coccarde
+• Passeggiata serale in spiaggia con tre cani
+• Notti in hotel, giochi preferiti e trucchi per i clienti abituali
+• Quattro nuove razze: corgi, chihuahua, pastore tedesco e san bernardo
+• Settimane a tema, arredamento della hall e codici dolcetto per gli amici
+• Classifiche e obiettivi in Game Center
+• Cesto di Natale e Pass stagionale
+```

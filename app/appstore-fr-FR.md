@@ -55,3 +55,15 @@ Disponible en 15 langues.
 ```
 chien,chiot,garderie,animaux,simulateur,cosy,toilettage,gestion,races,mignon,pension,spa,soigner,jeu
 ```
+
+**What's New** (1.0.1)
+```
+• Tout nouveau pixel art : chiots, personnages, pièces et menus
+• Concours canin le samedi avec juge, podium et rosettes
+• Promenade du soir sur la plage avec trois chiens
+• Nuits à l'hôtel, jouets préférés et tours pour les habitués
+• Quatre nouvelles races : corgi, chihuahua, berger allemand et saint-bernard
+• Semaines à thème, déco du hall et codes friandises pour les amis
+• Classements et succès Game Center
+• Panier de Noël et Pass saisonnier
+```

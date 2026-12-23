@@ -55,3 +55,15 @@ Dostępne w 15 językach.
 ```
 psy,pies,szczeniak,przedszkole,zwierzęta,symulator,przytulna,fryzjer,opieka,rasy,słodkie,spa
 ```
+
+**What's New** (1.0.1)
+```
+• Zupełnie nowa grafika pikselowa: szczeniaki, ludzie, pokoje i menu
+• Wystawa psów w soboty z sędzią, podium i rozetami
+• Wieczorny spacer po plaży z trzema psami
+• Noclegi, ulubione zabawki i sztuczki dla stałych gości
+• Cztery nowe rasy: corgi, chihuahua, owczarek niemiecki i bernardyn
+• Tygodnie tematyczne, wystrój holu i kody na smakołyki dla znajomych
+• Rankingi i osiągnięcia w Game Center
+• Koszyk świąteczny i Karnet sezonowy
+```

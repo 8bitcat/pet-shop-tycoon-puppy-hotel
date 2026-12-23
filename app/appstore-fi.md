@@ -55,3 +55,15 @@ Saatavilla 15 kielellä.
 ```
 koira,koirat,pentu,koirapeli,lemmikki,eläin,simulaattori,tunnelmallinen,hoitola,rotu,söpö,trimmaus
 ```
+
+**What's New** (1.0.1)
+```
+• Täysin uusi pikseligrafiikka: pennut, ihmiset, huoneet ja valikot
+• Koiranäyttely lauantaisin tuomarin, palkintokorokkeen ja ruusukkeiden kera
+• Iltakävely rannalla kolmen koiran kanssa
+• Yöpymiset, lempilelut ja temput kanta-asiakkaille
+• Neljä uutta rotua: corgi, chihuahua, saksanpaimenkoira ja bernhardinkoira
+• Teemaviikot, aulan sisustus ja herkkukoodit kavereille
+• Game Centerin tulostaulut ja saavutukset
+• Joulukori ja Kausipassi
+```

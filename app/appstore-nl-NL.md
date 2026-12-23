@@ -55,3 +55,15 @@ Beschikbaar in 15 talen.
 ```
 hond,honden,hondenopvang,huisdier,dieren,simulator,gezellig,trimsalon,rassen,schattig,spa,verzorgen
 ```
+
+**What's New** (1.0.1)
+```
+• Gloednieuwe pixelart: puppy's, mensen, kamers en menu's
+• Hondenshow op zaterdag met jury, podium en rozetten
+• Avondwandeling over het strand met drie honden
+• Logeren, favoriete speeltjes en trucjes voor vaste gasten
+• Vier nieuwe rassen: corgi, chihuahua, Duitse herder en sint-bernard
+• Themaweken, lobby inrichten en snoepcodes voor vrienden
+• Ranglijsten en prestaties in Game Center
+• Kerstmand en Seizoenspas
+```

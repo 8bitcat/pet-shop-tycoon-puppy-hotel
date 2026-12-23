@@ -55,3 +55,15 @@ Tilgjengelig på 15 språk.
 ```
 hund,hunder,valp,hundebarnehage,kjæledyr,dyr,simulator,koselig,hundesalong,raser,søt,spa,stell,spill
 ```
+
+**What's New** (1.0.1)
+```
+• Helt ny pikselgrafikk: valper, mennesker, rom og menyer
+• Hundeutstilling på lørdager med dommer, pallen og rosetter
+• Kveldstur på stranden med tre hunder
+• Overnatting, favorittleker og triks for stamgjestene
+• Fire nye raser: corgi, chihuahua, schæferhund og sankt bernhardshund
+• Temauker, innredning av lobbyen og godbitkoder til venner
+• Topplister og prestasjoner i Game Center
+• Julekurven og Sesongpasset
+```
