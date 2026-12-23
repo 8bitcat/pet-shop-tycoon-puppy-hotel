@@ -428,4 +428,5 @@ Före och efter: https://kingensdator.taildec823.ts.net/rapport/pet-shop-tycoon-
 - Typsnittet: 5, 2, B och Z är omritade (`tools/femman.py`, körd en gång). Kör den inte igen på samma fil.
 - Rita om något: ändra i `tools/omrit/N-*.js` och kör `CRLF=1 node tools/omrit/splitsa.mjs`. Hundarna ändras direkt i
   `grafik.js`. Titta utan webbläsare med `node tools/omrit/titta.mjs`.
-- Bygge 6 av 1.0 går till TestFlight. Inskicket (bygge 1) rörs inte.
+- Bygge 6 av 1.0 (job-000462): VALID, IN_BETA_TESTING, Carl INSTALLED. Inskicket (bygge 1) rörs inte.
+- Butiksbilderna är omtagna på 15 språk, med rubriken «Tolv raser» i stället för åtta. De laddas upp med nästa version.

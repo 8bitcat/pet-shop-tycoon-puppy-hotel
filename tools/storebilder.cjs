@@ -18,21 +18,21 @@ setTimeout(() => { console.error('tidsgräns'); process.exit(2); }, 1500000);
 
 // rubrikerna (K27), en per bild och språk
 const RUBRIK = {
-  en: ['Run your own dog daycare', 'Feed, bathe and play', 'Happy dogs come back', 'Eight breeds to meet', 'Dress up your regulars'],
-  sv: ['Driv ditt eget hunddagis', 'Mata, bada och lek', 'Glada hundar kommer tillbaka', 'Åtta raser att lära känna', 'Klä upp stamgästerna'],
-  de: ['Führe deine eigene Hundetagesstätte', 'Füttern, baden und spielen', 'Glückliche Hunde kommen wieder', 'Acht Rassen kennenlernen', 'Style deine Stammgäste'],
-  fr: ['Dirige ta propre garderie canine', 'Nourris, baigne et joue', 'Les chiens heureux reviennent', 'Huit races à découvrir', 'Habille tes habitués'],
-  es: ['Dirige tu propia guardería canina', 'Alimenta, baña y juega', 'Los perros felices vuelven', 'Ocho razas por conocer', 'Viste a tus clientes fijos'],
-  it: ['Gestisci il tuo asilo per cani', 'Nutri, lava e gioca', 'I cani felici tornano', 'Otto razze da conoscere', 'Vesti i tuoi clienti fissi'],
-  pt: ['Cuide da sua creche de cães', 'Alimente, dê banho e brinque', 'Cães felizes voltam', 'Oito raças para conhecer', 'Vista seus clientes fiéis'],
-  nl: ['Run je eigen hondenopvang', 'Voeren, wassen en spelen', 'Blije honden komen terug', 'Acht rassen om te leren kennen', 'Kleed je vaste gasten aan'],
-  da: ['Driv din egen hundepasning', 'Fodr, bad og leg', 'Glade hunde kommer igen', 'Otte racer at lære at kende', 'Klæd stamgæsterne ud'],
-  nb: ['Driv din egen hundebarnehage', 'Mat, bad og lek', 'Glade hunder kommer tilbake', 'Åtte raser å bli kjent med', 'Kle opp stamgjestene'],
-  fi: ['Pyöritä omaa koirapäiväkotia', 'Ruoki, kylvetä ja leiki', 'Iloiset koirat palaavat', 'Kahdeksan rotua tutustuttavaksi', 'Pue vakioasiakkaasi'],
-  pl: ['Prowadź własne przedszkole dla psów', 'Karm, kąp i baw się', 'Szczęśliwe psy wracają', 'Osiem ras do poznania', 'Przebierz stałych gości'],
-  tr: ['Kendi köpek kreşini yönet', 'Besle, yıka ve oyna', 'Mutlu köpekler geri gelir', 'Tanışacak sekiz ırk', 'Müdavimlerini giydir'],
-  id: ['Kelola penitipan anjingmu sendiri', 'Beri makan, mandikan, bermain', 'Anjing bahagia kembali lagi', 'Delapan ras untuk dikenal', 'Dandani pelanggan setiamu'],
-  ms: ['Uruskan taska anjing anda sendiri', 'Beri makan, mandi dan bermain', 'Anjing gembira datang semula', 'Lapan baka untuk dikenali', 'Hias pelanggan tetap anda'],
+  en: ['Run your own dog daycare', 'Feed, bathe and play', 'Happy dogs come back', 'Twelve breeds to meet', 'Dress up your regulars'],
+  sv: ['Driv ditt eget hunddagis', 'Mata, bada och lek', 'Glada hundar kommer tillbaka', 'Tolv raser att lära känna', 'Klä upp stamgästerna'],
+  de: ['Führe deine eigene Hundetagesstätte', 'Füttern, baden und spielen', 'Glückliche Hunde kommen wieder', 'Zwölf Rassen kennenlernen', 'Style deine Stammgäste'],
+  fr: ['Dirige ta propre garderie canine', 'Nourris, baigne et joue', 'Les chiens heureux reviennent', 'Douze races à découvrir', 'Habille tes habitués'],
+  es: ['Dirige tu propia guardería canina', 'Alimenta, baña y juega', 'Los perros felices vuelven', 'Doce razas por conocer', 'Viste a tus clientes fijos'],
+  it: ['Gestisci il tuo asilo per cani', 'Nutri, lava e gioca', 'I cani felici tornano', 'Dodici razze da conoscere', 'Vesti i tuoi clienti fissi'],
+  pt: ['Cuide da sua creche de cães', 'Alimente, dê banho e brinque', 'Cães felizes voltam', 'Doze raças para conhecer', 'Vista seus clientes fiéis'],
+  nl: ['Run je eigen hondenopvang', 'Voeren, wassen en spelen', 'Blije honden komen terug', 'Twaalf rassen om te leren kennen', 'Kleed je vaste gasten aan'],
+  da: ['Driv din egen hundepasning', 'Fodr, bad og leg', 'Glade hunde kommer igen', 'Tolv racer at lære at kende', 'Klæd stamgæsterne ud'],
+  nb: ['Driv din egen hundebarnehage', 'Mat, bad og lek', 'Glade hunder kommer tilbake', 'Tolv raser å bli kjent med', 'Kle opp stamgjestene'],
+  fi: ['Pyöritä omaa koirapäiväkotia', 'Ruoki, kylvetä ja leiki', 'Iloiset koirat palaavat', 'Kaksitoista rotua tutustuttavaksi', 'Pue vakioasiakkaasi'],
+  pl: ['Prowadź własne przedszkole dla psów', 'Karm, kąp i baw się', 'Szczęśliwe psy wracają', 'Dwanaście ras do poznania', 'Przebierz stałych gości'],
+  tr: ['Kendi köpek kreşini yönet', 'Besle, yıka ve oyna', 'Mutlu köpekler geri gelir', 'Tanışacak on iki ırk', 'Müdavimlerini giydir'],
+  id: ['Kelola penitipan anjingmu sendiri', 'Beri makan, mandikan, bermain', 'Anjing bahagia kembali lagi', 'Dua belas ras untuk dikenal', 'Dandani pelanggan setiamu'],
+  ms: ['Uruskan taska anjing anda sendiri', 'Beri makan, mandi dan bermain', 'Anjing gembira datang semula', 'Dua belas baka untuk dikenali', 'Hias pelanggan tetap anda'],
 };
 
 // bygger ett dagis på nivå 6 med spelets egna funktioner (i sidan)
@@ -84,7 +84,7 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
     }
     const mapp = path.join(ROT, 'app', 'store', 'skarmbilder', lang); fs.mkdirSync(mapp, { recursive: true });
     for (const f of fs.readdirSync(mapp)) if (f.startsWith('iphone69-')) fs.unlinkSync(path.join(mapp, f));
-    const raa = []; const bild = async (vanta) => { await pg.waitForTimeout(vanta); await ev(() => { window.SPEL.C.toast.length = 0; }); await pg.waitForTimeout(60); raa.push(await pg.screenshot()); };
+    const raa = []; const bild = async (vanta) => { await pg.waitForTimeout(vanta); await ev(() => { window.SPEL.C.toast.length = 0; window.SPEL.T.tipsNu = null; }); await pg.waitForTimeout(60); raa.push(await pg.screenshot()); };
     // 1 dagiset mitt på dagen: alla hundar inne, några på stationerna, en dras till badkaret
     await ev(() => { const SP = window.SPEL; SP.oppnaDagen(); const d = SP.T.dag; for (const q of d.gaster) q.kommer = 0;
       // behoven väljs så att bilden visar många stationer
