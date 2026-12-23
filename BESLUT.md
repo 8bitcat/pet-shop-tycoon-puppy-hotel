@@ -418,3 +418,14 @@ först när Apple har godkänt 1.0.
 - Väntar på att 1.0 godkänns: självuppdateringen 1.0.1 (`tools/slapp.mjs`), 1.0.1 med Game Center som nytt bygge och inskick,
   julkorgen (p7) och säsongspasset (p8) som nya köp, PPO och framhävda köp (p5), Kakburkens nya beskrivning, och
   julveckans In-App Event (s2).
+
+**Omritningen med Opus 5.6 (23 dec, grenen `omritning`):** all grafik i `spel/js/grafik.js` är omritad i Drömgården-stilen.
+Före och efter: https://kingensdator.taildec823.ts.net/rapport/pet-shop-tycoon-puppy-hotel-omritning/
+- Hundarna har fått valpproportioner (större huvud och ögon, kortare ben). Samma mått och fotlinje som förut.
+- Skylten är mörkare trä så att den ljusa texten går att läsa, och bakom den ligger takpannor i stället för en platt brun yta.
+- Rummens namn sitter på träskyltar. Färgerna i garderoben visas som rosett, halsband eller tröja i stället för rutor.
+- Långa lappar («Nytt i Garderoben …») får mindre text och klipps inte. Snabbraden har mindre text vid sex knappar.
+- Typsnittet: 5, 2, B och Z är omritade (`tools/femman.py`, körd en gång). Kör den inte igen på samma fil.
+- Rita om något: ändra i `tools/omrit/N-*.js` och kör `CRLF=1 node tools/omrit/splitsa.mjs`. Hundarna ändras direkt i
+  `grafik.js`. Titta utan webbläsare med `node tools/omrit/titta.mjs`.
+- Bygge 6 av 1.0 går till TestFlight. Inskicket (bygge 1) rörs inte.
