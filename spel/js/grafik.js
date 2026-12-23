@@ -433,7 +433,7 @@ const FRAM = {
 function huvudFram(P, cx, cy, rasId, v, s, o = {}){ const ras = HR[rasId] ? rasId : 'golden', B = HR[ras], K = hundPals(ras, v & 1, false), FR = FRAM[ras] || {}, rx = (FR.rx || 6.4) * s, ry = (FR.ry || 5.6) * s, my0 = FR.my ?? 0.46, q = Math.max(1, Math.round(s)), fx = Math.floor(cx), fy = Math.floor(cy);
   // bröstet (i tröjan om hunden har en: bysten i Garderoben)
   const TR = o.troja ? kladR(o.troja) : null, ry2 = cy + ry + 3.2 * s - 4.6 * s;
-  oval(P, cx, cy + ry + 3.2 * s, rx * 0.72, 4.6 * s, (t, nx, ny, px, py) => TR ? (py < ry2 + 2.6 * s && py > ry2 + 1.2 * s ? TR[0] : TR.m != null && py > ry2 + 3.4 * s && Math.floor((py - ry2) / (1.2 * s)) % 2 === 1 ? TR.m : TR[Math.min(3, t + 1)]) : K.hals(Math.min(3, t + 1), 0.5, -0.5, px, py));
+  oval(P, cx, cy + ry + 3.6 * s, rx * (s > 2 ? 0.98 : 0.8), 5.2 * s, (t, nx, ny, px, py) => TR ? (py < ry2 + 2.6 * s && py > ry2 + 1.2 * s ? TR[0] : TR.m != null && py > ry2 + 3.4 * s && Math.floor((py - ry2) / (1.2 * s)) % 2 === 1 ? TR.m : TR[Math.min(3, t + 1)]) : K.hals(Math.min(3, t + 1), 0.5, -0.5, px, py));
   if(B.ora === 'hang') for(const d of [-1, 1]) kap(P, [cx + d * rx * 0.78, cy - ry * 0.5], 2.0 * s, [cx + d * rx * 1.02, cy - ry * 0.5 + B.ol * 1.35 * s], 2.2 * s, t => K.ora(Math.min(3, t + (d > 0 ? 1 : 0)), 0.5));
   if(B.ora === 'sta') for(const d of [-1, 1]){ const h = Math.round(6 * s * (FR.orh || 1)), bx0 = cx + d * rx * (FR.orx || 0.58), by = cy - ry * 0.55; for(let j = 0; j < h + Math.round(2 * s); j++){ const hw = (j + 1) * 0.46, mx = bx0 + d * (h - j) * (FR.orl ?? 0.1), y = Math.floor(by - h + j);
       for(let x = Math.round(mx - hw); x < Math.round(mx + hw); x++) P.px(x, y, j > h * 0.3 && Math.abs(x + 0.5 - mx) < hw - 1.1 * s ? (K.oraIn || mix(K.R[2], ROSA, 0.4)) : K.ora(d < 0 ? 0 : 1, 0)); } }
@@ -441,17 +441,17 @@ function huvudFram(P, cx, cy, rasId, v, s, o = {}){ const ras = HR[rasId] ? rasI
   if(B.ora === 'vik') for(const d of [-1, 1]) oval(P, cx + d * rx * 0.8, cy - ry * 0.62, 2.0 * s, 2.4 * s, t => K.ora(Math.min(3, t + (d > 0 ? 1 : 0)), 0));
   if(B.ora === 'pom'){ oval(P, cx, cy - ry * 0.85, 4.4 * s, 3.4 * s, t => K.L[t]); for(const d of [-1, 1]) oval(P, cx + d * rx * 1.0, cy + ry * 0.3, 2.8 * s, 3.9 * s, t => K.L[Math.min(3, t + 1)]); }
   // mulen, nosen och munnen
-  oval(P, cx, cy + ry * my0, rx * (FR.mw ?? 0.5), ry * (FR.mh ?? 0.42), t => K.mule[Math.max(0, t - 1)]);
+  oval(P, cx, cy + ry * my0, rx * ((FR.mw ?? 0.5) + 0.06), ry * ((FR.mh ?? 0.42) + 0.04), t => K.mule[Math.max(0, t - 1)]);
   if(FR.rynkor){ const rc = mix(K.R[2], OGA, 0.35); for(const d of [-1, 1]) P.rect(Math.round(cx + d * rx * 0.16 - (d < 0 ? 2 * s : 0)), Math.round(cy - ry * 0.6), Math.round(2 * s), Math.max(1, Math.round(s * 0.6)), rc); P.rect(Math.round(cx - 0.5 * s), Math.round(cy - ry * 0.45), Math.max(1, Math.round(s)), Math.max(1, Math.round(s * 0.6)), rc); }
   const nw = Math.round(3 * s), nh = Math.round(2 * s), nx0 = Math.round(cx - nw / 2), ny0 = Math.round(cy + ry * (my0 - 0.32)), mun = mix(K.mule[3], OGA, 0.5);
   P.rect(nx0, ny0, nw, nh, OGA); P.rect(nx0 + (nw > 3 ? 1 : 0), ny0, Math.max(1, q - 1), 1, 0x6a5862); if(nw > 4){ const m = P.get(nx0 - 1, ny0 + nh); P.px(nx0, ny0 + nh - 1, m); P.px(nx0 + nw - 1, ny0 + nh - 1, m); }
-  const mx = Math.round(cx - q / 2), my = ny0 + nh; P.rect(mx, my, q, q, mun); P.rect(mx - q, my + q, q, q, mun); P.rect(mx + q, my + q, q, q, mun);
+  const t1 = Math.max(1, Math.round(s / 2.2)), mx = Math.round(cx - q / 2), my = ny0 + nh, mm = Math.round(cx - t1 / 2); P.rect(mm, my, t1, q, mun); if(s < 2){ P.rect(mx - q, my + q, q, q, mun); P.rect(mx + q, my + q, q, q, mun); } else { P.rect(mm - 2 * q, my + q, 2 * q + t1, t1, mun); P.rect(mm + t1, my + q, 2 * q, t1, mun); P.rect(mm - 2 * q - t1, my + q - t1, t1, t1, mun); P.rect(mm + 2 * q + t1, my + q - t1, t1, t1, mun); }
   if(o.tunga){ P.rect(mx, my + q, q, q + (q > 1 ? q - 1 : 1), TUNGA[0]); P.rect(mx, my + q + q, q, Math.max(1, q - 1), TUNGA[1]); }
   // ögonen
-  const ew = Math.max(2, Math.round(2 * s * (FR.oga || 1))), eh = Math.max(2, Math.round(2.8 * s * (FR.oga || 1))), ey = Math.round(cy - ry * 0.2 - eh / 2), g = Math.max(1, Math.round(s * 0.9));
-  for(const d of [-1, 1]){ const ex = Math.round(cx + d * rx * 0.46 - ew / 2); P.rect(ex, ey, ew, eh, OGA); if(K.oga) P.rect(ex, ey + eh - g, ew, g, K.oga); P.rect(ex, ey, g, g, 0xffffff); if(s >= 2) P.px(ex + ew - 1, ey + eh - 2, K.oga ? 0xffffff : 0x6a5862);
+  const ew = Math.max(2, Math.round(2.3 * s * (FR.oga || 1))), eh = Math.max(3, Math.round(3.4 * s * (FR.oga || 1))), ey = Math.round(cy - ry * 0.2 - eh / 2), g = Math.max(1, Math.round(s * 0.9));
+  for(const d of [-1, 1]){ const ex = Math.round(cx + d * rx * 0.46 - ew / 2); P.rect(ex, ey, ew, eh, OGA); if(K.oga) P.rect(ex, ey + eh - g, ew, g, K.oga); P.rect(ex, ey, g, s > 1.2 && s < 2 ? 2 : g, 0xffffff); if(!K.oga) P.rect(ex + ew - g, ey + eh - g, g, g, 0x7a4c40); if(s >= 2){ P.px(ex, ey + eh - 1, -1); P.rect(ex + ew - 2, ey + eh - 2, 1, 1, 0xb07c5c); }
     if(K.mork) P.rect(ex, ey + eh, ew, 1, K.R[0]); if(K.bryn) P.rect(ex + (d < 0 ? ew - g : 0), ey - g - (q > 1 ? 1 : 0), g, g, K.bryn);
-    if(!K.mork){ const bx0 = Math.round(cx + d * rx * 0.74 - q / 2), by = Math.round(cy + ry * 0.3), c = P.get(bx0, by); if(c >= 0) P.rect(bx0, by, q, q, mix(c, ROSA, 0.45)); } }
+    if(!K.mork){ const bx0 = Math.round(cx + d * rx * 0.74 - q / 2), by = Math.round(cy + ry * 0.3), c = P.get(bx0, by); if(c >= 0) P.rect(bx0, by, q, q, mix(c, 0xf0708c, 0.5)); if(s < 2) P.px(bx0 + d, by, mix(c, 0xf0708c, 0.32)); } }
   if(o.halsband && !o.halsduk){ const R = kladR(o.halsband), y0 = Math.round(cy + ry * 0.98); for(let x = Math.round(cx - rx * 0.62); x <= cx + rx * 0.62; x++) for(let j = 0; j < q; j++) if(P.get(x, y0 + j) >= 0) P.px(x, y0 + j, R.m != null && Math.floor(x / q) % 3 === 0 && (q < 2 || j < q - 1) ? R.m : j ? R[2] : R[1]); P.rect(Math.round(cx - q / 2), y0 + q, q, q, GUL[1]); }
   // s2: julhalsduken – ett tjockt randigt band under hakan och en snibb som hänger ner till höger
   if(o.halsduk){ const [HDUK, HDUKG] = hdukF(o.halsduk), y0 = Math.round(cy + ry * 0.9), t = 2 * q, x0 = Math.round(cx - rx * 0.7), x1 = Math.round(cx + rx * 0.7);
@@ -460,8 +460,8 @@ function huvudFram(P, cx, cy, rasId, v, s, o = {}){ const ras = HR[rasId] ? rasI
     for(let i = 0; i < 2 * q; i += Math.max(1, q)) P.rect(sx + i, y0 + t + 3 * q, Math.max(1, q - (q > 1 ? 1 : 0)), q, KANT[i ? 1 : 0]); }
   // s2: tomteluvan – vit kant över pannan, röd strut som lutar åt höger och en vit tofs
   if(o.luva){ const LUVA = luvaF(o.luva), y0 = Math.round(cy - ry * 0.86), h = Math.round(4 * s), x0 = Math.round(cx - rx * 0.86), x1 = Math.round(cx + rx * 0.86);
-    for(let j = 1; j <= h; j++){ const a = Math.round(x0 + (j * rx * 0.8) / h), b = Math.round(x1 - (j * rx * 1.2) / h + j * 0.8 * s); for(let x = a; x <= Math.max(a, b); x++) P.px(x, y0 - j, x <= a + (q > 1 ? 1 : 0) ? LUVA[0] : x >= b - (q > 1 ? 1 : 0) ? LUVA[2] : LUVA[1]); }
-    const tx = Math.round(x1 - rx * 0.4 + h * 0.8 * s), ty = y0 - h; P.rect(tx - q, ty, 2 * q, q, LUVA[1]); P.rect(tx + q, ty + q - (q > 1 ? 0 : 0), q, q, LUVA[2]);
+    for(let j = 1; j <= h; j++){ const a = Math.round(x0 + (j * rx * 0.8) / h), b = Math.round(x1 - (j * rx * 1.2) / h + j * 0.8); for(let x = a; x <= Math.max(a, b); x++) P.px(x, y0 - j, x <= a + (q > 1 ? 1 : 0) ? LUVA[0] : x >= b - (q > 1 ? 1 : 0) ? LUVA[2] : LUVA[1]); }
+    const tx = Math.round(x1 - rx * 0.4 + h * 0.8), ty = y0 - h; P.rect(tx - q, ty, 2 * q, q, LUVA[1]); P.rect(tx + q, ty + q - (q > 1 ? 0 : 0), q, q, LUVA[2]);
     P.rect(tx + q, ty + 2 * q, 2 * q, 2 * q, KANT[0]); P.rect(tx + 2 * q, ty + 3 * q, q, q, KANT[2]);
     for(let j = 0; j < Math.max(2, 2 * q); j++) for(let x = x0 - q; x <= x1 + q; x++) P.px(x, y0 + j, j < q ? KANT[0] : x > x1 ? KANT[2] : KANT[1]); }
   else if(o.rosett) rosettRit(P, cx - rx * 0.7, cy - ry * 0.84, kladR(o.rosett), q); }
@@ -469,7 +469,7 @@ function huvudFram(P, cx, cy, rasId, v, s, o = {}){ const ras = HR[rasId] ? rasI
 // blir större utan att pixelstorleken ändras (1 bildpunkt = 2×2 överallt). Visar rosett, halsband och tröja.
 export function hundByst(o){ o = o || {}; return memo('hby' + [o.ras, o.v & 1, o.rosett || 0, o.halsband || 0, o.troja || 0, o.luva || 0, o.halsduk || 0, o.tunga ? 1 : 0].join('|'), () => { const P = Pix(50, 60); huvudFram(P, 25, 25, o.ras, o.v | 0, 2.5, o); return ut(P); }); }
 export function hundPortratt(o){ o = o || {}; return memo('hpo' + [o.ras, o.v & 1, o.rosett || 0, o.halsband || 0, o.luva || 0, o.halsduk || 0, o.okand ? 1 : 0].join('|'), () => { const P = Pix(24, 24), H = Pix(24, 24), K = PAPPER;
-  P.ellips(11.5, 11.5, 11, 11, K[4]); P.ellips(11.5, 11.5, 10, 10, o.okand ? K[2] : K[1]); P.ellips(11, 11, 9, 9, o.okand ? K[2] : K[0]); for(let x = 5; x < 19; x++) P.px(x, 21, K[2]);
+  P.ellips(11.5, 11.5, 11, 11, o.okand ? K[4] : TRA[3]); P.ellips(11.5, 11.5, 10, 10, o.okand ? K[2] : 0x9cd4e4); P.ellips(11, 11, 9, 9, o.okand ? K[2] : 0xc0ecf4); if(!o.okand){ P.rect(4, 5, 4, 1, 0xffffff); P.rect(5, 4, 2, 1, 0xffffff); } for(let y = 19; y < 23; y++) for(let x = 1; x < 23; x++) if(!o.okand && (x - 11.5) ** 2 + (y - 11.5) ** 2 <= 100) P.px(x, y, y === 19 ? GRAS[0] : GRAS[1]);
   huvudFram(H, 12, 11.5, o.ras, o.v | 0, 1, o.okand ? {} : o); H.kontur();
   for(let y = 0; y < 24; y++) for(let x = 0; x < 24; x++){ const c = H.get(x, y); if(c < 0 || (x - 11.5) ** 2 + (y - 11.5) ** 2 > 10.6 ** 2) continue; P.px(x, y, o.okand ? K[3] : c); }
   if(o.okand){ P.rect(11, 8, 3, 1, K[1]); P.px(14, 9, K[1]); P.px(13, 10, K[1]); P.px(12, 11, K[1]); P.px(12, 13, K[1]); }
@@ -517,8 +517,8 @@ export function spjalor(b){ b = Math.max(6, b | 0); return memo('spj' + b, () =>
 // a13: rasporträttet i Hundbokens flik Raser, 32×32: samma huvud som porträttet men ritat med 1,35 gånger så många
 // bildpunkter (inte förstorat), på en större pergamentbricka med en grön kant. okand = rasens egen siluett med «?».
 export function rasPortratt(o){ o = o || {}; return memo('rpo' + [o.ras, o.v & 1, o.okand ? 1 : 0].join('|'), () => { const P = Pix(32, 32), H = Pix(32, 32), K = PAPPER, c = 15.5;
-  P.ellips(c, c, 15, 15, o.okand ? K[4] : GRAS[3]); P.ellips(c, c, 14, 14, o.okand ? K[2] : GRAS[1]); P.ellips(c, c, 13, 13, o.okand ? K[2] : K[1]); P.ellips(c - 0.5, c - 0.5, 12, 12, o.okand ? K[2] : K[0]);
-  for(let x = 6; x < 26; x++) P.px(x, 28, o.okand ? K[3] : K[2]);
+  P.ellips(c, c, 15, 15, o.okand ? K[4] : GRAS[3]); P.ellips(c, c, 14, 14, o.okand ? K[2] : GRAS[1]); P.ellips(c, c, 13, 13, o.okand ? K[2] : 0x9cd4e4); P.ellips(c - 0.5, c - 0.5, 12, 12, o.okand ? K[2] : 0xc0ecf4);
+  if(!o.okand){ P.rect(5, 8, 6, 1, 0xffffff); P.rect(6, 7, 3, 1, 0xffffff); P.rect(22, 6, 4, 1, 0xffffff); for(let y = 25; y < 30; y++) for(let x = 2; x < 30; x++) if((x - c) ** 2 + (y - c) ** 2 <= 169) P.px(x, y, y === 25 ? GRAS[0] : GRAS[1]); }
   huvudFram(H, 16, 14.5, o.ras, o.v | 0, 1.35, {}); H.kontur();
   for(let y = 0; y < 32; y++) for(let x = 0; x < 32; x++){ const q = H.get(x, y); if(q < 0 || (x - c) ** 2 + (y - c) ** 2 > 13.6 ** 2) continue; P.px(x, y, o.okand ? K[3] : q); }
   if(o.okand) karta(P, 14, 9, ['.NNN.', 'N...N', '...N.', '..N..', '.....', '..N..'], { N: K[1] });
@@ -856,34 +856,35 @@ const FOLK = [
   { hud: 0, har: 0xf2c860, typ: 'kort', jacka: 0x2a9a9a, byxa: 0x5a4a3c, mossa: 0xd04a3e },
 ];
 const SKOTARE = { hud: 1, har: 0x9a5a30, typ: 'svans', jacka: 0xf4e4c4, byxa: 0x4a6a9c, forklade: 0x67a63e, skal: 1 };
-function manniska(P, S, anim, f){ const H = PAL.hud[S.hud], J = ramp(S.jacka), Bx = ramp(S.byxa), Ha = [mix(S.har, 0xfff6dc, 0.35), S.har, mul(S.har, 0.78), mul(S.har, 0.6)], SK = [0x7c4a2a, 0x56321e];
-  const walk = anim === 'walk', k = f & 3, yb = walk && !(k & 1) ? 1 : 0, vink = anim === 'vinka', hip = [8.5, 23 + yb];
-  const benet = (d, lyft, far) => { const e = [8.5 + d, 30 - lyft]; ben(P, hip, e, 3, ton => Bx[Math.min(3, ton + (far ? 1 : 0))]); const x = Math.floor(e[0] - 1), y = Math.floor(e[1]); P.rect(x, y, 4, 2, far ? SK[1] : SK[0]); if(!far) P.px(x, y, 0x9a6a44); P.px(x + 3, y, -1); };
+function manniska(P, S, anim, f){ const H = PAL.hud[S.hud], J = ramp(S.jacka), Bx = ramp(S.byxa), Ha = [mix(S.har, 0xfff0c0, 0.36), S.har, mix(mul(S.har, 0.78), 0x4a2040, 0.12), mix(mul(S.har, 0.58), 0x3a1a3a, 0.2)], SK = [0xa06c44, 0x7c4a2a, 0x56321e];
+  const walk = anim === 'walk', k = f & 3, yb = walk && !(k & 1) ? 1 : 0, vink = anim === 'vinka', hip = [8.5, 24 + yb];
+  const benet = (d, lyft, far) => { const e = [8.5 + d, 30 - lyft]; ben(P, hip, e, 3, ton => Bx[Math.min(3, ton + (far ? 1 : 0))]); const x = Math.floor(e[0] - 1), y = Math.floor(e[1]) - 1; P.rect(x, y, 4, 2, far ? SK[2] : SK[1]); if(!far) P.rect(x, y, 2, 1, SK[0]); P.rect(x, y + 2, 5, 1, far ? 0xb8a890 : VITT[0]); P.px(x + 4, y + 1, far ? SK[2] : SK[1]); };
   if(walk){ benet([-3, 0, 3, 0][k], k === 1 ? 2 : 0, true); benet([3, 0, -3, 0][k], k === 3 ? 2 : 0, false); } else { benet(-1, 0, true); benet(1, 0, false); }
-  if(S.rygg){ const R = ramp(S.rygg); P.rect(2, 14 + yb, 4, 8, R[1]); P.rect(2, 14 + yb, 4, 1, R[0]); P.rect(2, 21 + yb, 4, 1, R[2]); P.rect(2, 15 + yb, 1, 6, R[0]); P.px(3, 18 + yb, R[2]); P.px(4, 18 + yb, R[2]); }
-  if(walk){ const hx = 7.5 + [2, 0, -2, 0][k]; ben(P, [7.5, 15 + yb], [hx, 21 + yb], 2, () => J[3]); }
+  if(S.rygg){ const R = ramp(S.rygg); P.rect(1, 15 + yb, 4, 8, R[1]); P.rect(1, 15 + yb, 4, 1, R[0]); P.rect(1, 22 + yb, 4, 1, R[3]); P.rect(1, 16 + yb, 1, 6, R[0]); P.rect(1, 18 + yb, 3, 1, R[2]); P.px(2, 19 + yb, GUL[1]); }
+  if(walk){ const hx = 7.5 + [2, 0, -2, 0][k]; ben(P, [7.5, 16 + yb], [hx, 21 + yb], 2, () => J[3]); P.px(hx, 21 + yb, H[2]); }
   // håret bakom
-  if(S.typ === 'lang'){ P.rect(3, 8 + yb, 3, 9, Ha[1]); P.rect(3, 8 + yb, 1, 9, Ha[0]); P.rect(3, 16 + yb, 3, 1, Ha[2]); }
-  if(S.typ === 'svans'){ oval(P, 2.6, 9.5 + yb, 1.9, 3.4, t => Ha[t]); P.px(4, 8 + yb, ROD[1]); }
-  if(S.typ === 'knut') oval(P, 4.3, 3.2 + yb, 2.3, 2.3, t => Ha[t]);
-  if(S.typ === 'lock'){ oval(P, 5.5, 5 + yb, 3, 3, t => Ha[t]); oval(P, 9, 2.8 + yb, 4.6, 2.4, t => Ha[t]); oval(P, 4.8, 9.5 + yb, 2.2, 2.4, t => Ha[t]); }
-  // bålen
-  P.rect(8, 12 + yb, 3, 2, H[2]); P.rect(6, 13 + yb, 5, 1, J[0]); P.rect(5, 14 + yb, 7, 9, J[1]); P.rect(5, 14 + yb, 1, 9, J[0]); P.rect(11, 14 + yb, 1, 9, J[2]); P.rect(5, 22 + yb, 7, 1, J[2]);
-  if(S.forklade){ const R = ramp(S.forklade); P.rect(8, 15 + yb, 4, 10, R[1]); P.rect(8, 15 + yb, 4, 1, R[0]); P.rect(11, 16 + yb, 1, 9, R[2]); P.px(8, 14 + yb, R[2]); P.px(7, 19 + yb, R[2]); P.px(6, 19 + yb, R[2]); P.rect(9, 19 + yb, 2, 2, R[0]); }
-  else { P.px(9, 16 + yb, J[2]); P.px(9, 19 + yb, J[2]); }
+  if(S.typ === 'lang'){ P.rect(2, 7 + yb, 4, 11, Ha[1]); P.rect(2, 7 + yb, 1, 10, Ha[0]); P.rect(4, 10 + yb, 1, 7, Ha[2]); P.rect(3, 18 + yb, 3, 1, Ha[2]); }
+  if(S.typ === 'svans'){ oval(P, 2.2, 10 + yb, 2.1, 4, t => Ha[t]); P.rect(3, 7 + yb, 1, 2, ROD[1]); }
+  if(S.typ === 'knut') oval(P, 4.2, 2.6 + yb, 2.6, 2.5, t => Ha[t]);
+  if(S.typ === 'lock'){ oval(P, 4.8, 5 + yb, 3.4, 3.4, t => Ha[t]); oval(P, 9, 2.8 + yb, 5.2, 2.8, t => Ha[t]); oval(P, 4.2, 10 + yb, 2.6, 2.8, t => Ha[t]); }
+  // bålen: jackan med krage, dragkedja och ficka, eller förklädet
+  P.rect(7, 13 + yb, 4, 2, H[2]); P.rect(6, 14 + yb, 6, 1, J[0]); P.rect(5, 15 + yb, 7, 9, J[1]); P.rect(5, 15 + yb, 1, 9, J[0]); P.rect(11, 15 + yb, 1, 9, J[2]); P.rect(5, 23 + yb, 7, 1, J[2]); P.rect(5, 24 + yb, 7, 1, J[3]);
+  if(S.forklade){ const R = ramp(S.forklade); P.rect(7, 16 + yb, 5, 10, R[1]); P.rect(7, 16 + yb, 5, 1, R[0]); P.rect(11, 17 + yb, 1, 9, R[2]); P.rect(7, 25 + yb, 5, 1, R[2]); P.px(7, 15 + yb, R[2]); P.px(10, 15 + yb, R[2]); P.rect(5, 20 + yb, 2, 1, R[2]); P.px(8, 20 + yb, 0xfff8ec); P.px(10, 20 + yb, 0xfff8ec); P.px(9, 21 + yb, 0xfff8ec); P.rect(8, 22 + yb, 3, 1, 0xfff8ec); }
+  else { P.rect(9, 14 + yb, 3, 1, 0xfff8ec); P.rect(10, 16 + yb, 1, 7, J[3]); P.px(10, 15 + yb, GUL[1]); P.rect(6, 20 + yb, 3, 1, J[2]); }
   // huvudet
   const M = S.mossa ? ramp(S.mossa) : null, Kp = S.keps ? ramp(S.keps) : null;
-  oval(P, 9, 7.5 + yb, 5.2, 5.3, (t, nx, ny) => M && ny < -0.3 ? (ny > -0.5 ? M[0] : M[Math.min(3, t)]) : Kp && ny < -0.42 ? Kp[Math.min(3, t)] : nx < -0.2 - ny * 0.25 || ny < -0.52 ? Ha[Math.min(3, t)] : H[Math.min(2, t)]);
-  if(M) oval(P, 9, 1.4 + yb, 1.7, 1.5, t => [0xffffff, 0xfff8ec, VITT[1], VITT[2]][t]);
-  if(Kp){ P.rect(12, 5 + yb, 5, 1, Kp[2]); P.rect(12, 4 + yb, 4, 1, Kp[1]); }
-  P.px(7, 8 + yb, H[1]); P.px(7, 9 + yb, H[2]); P.px(14, 9 + yb, H[1]);
-  P.rect(11, 7 + yb, 2, 2, OGA); P.px(11, 7 + yb, 0xffffff); P.px(10, 10 + yb, mix(H[1], ROSA, 0.55)); P.px(11, 10 + yb, mix(H[1], ROSA, 0.55)); P.px(12, 11 + yb, 0xb85a4a); P.px(13, 11 + yb, 0xb85a4a);
+  oval(P, 9, 7.6 + yb, 6, 5.9, (t, nx, ny) => M && ny < -0.26 ? (ny > -0.46 ? (nx * 9 & 1 ? M[0] : M[1]) : M[Math.min(3, t)]) : Kp && ny < -0.34 ? Kp[Math.min(3, t)] : nx < -0.24 - ny * 0.3 || ny < -0.5 || (ny < -0.24 && nx < 0.35) ? Ha[Math.min(3, t)] : H[Math.min(2, t)]);
+  if(M) oval(P, 8.8, 1.4 + yb, 1.9, 1.6, t => [0xffffff, 0xfff8ec, VITT[1], VITT[2]][t]);
+  if(Kp){ P.rect(11, 5 + yb, 7, 1, Kp[2]); P.rect(11, 4 + yb, 6, 1, Kp[1]); P.rect(6, 2 + yb, 3, 1, Kp[0]); }
+  P.rect(6, 8 + yb, 2, 2, H[1]); P.px(6, 9 + yb, H[2]); P.px(15, 9 + yb, H[1]);
+  P.rect(11, 7 + yb, 2, 3, OGA); P.px(11, 7 + yb, 0xffffff); P.px(12, 9 + yb, 0x6a4c4c); P.rect(11, 5 + yb + (Kp || M ? 1 : 0), 2, 1, M || Kp ? mix(H[2], Ha[3], 0.3) : Ha[2]);
+  P.px(9, 10 + yb, mix(H[1], 0xf0607c, 0.5)); P.px(10, 10 + yb, mix(H[1], 0xf0607c, 0.42)); P.px(12, 11 + yb, 0xb04c44); P.px(13, 11 + yb, 0xb04c44); P.px(14, 10 + yb, 0xb04c44);
   // närmaste armen (och skålen)
   const hand = (x, y) => { P.rect(Math.floor(x - 0.5), Math.floor(y), 2, 2, H[0]); P.px(Math.floor(x - 0.5) + 1, Math.floor(y) + 1, H[2]); };
-  if(S.skal){ skalRit(P, 12, 17 + yb, ROD); }
-  if(vink){ const e = [15.5 + (f & 1) * 0.8, 10 - (f & 1) * 1.5]; ben(P, [10, 15 + yb], e, 2, () => J[2]); P.px(10, 14 + yb, J[0]); hand(e[0] + 0.6, e[1] - 2.2); }
-  else if(S.skal){ ben(P, [9, 15 + yb], [12.5, 18.5 + yb], 2, () => J[2]); hand(12.6, 18 + yb); }
-  else { const hx = 8.5 + (walk ? [-2, 0, 2, 0][k] : 0); ben(P, [8.5, 15 + yb], [hx, 20.5 + yb], 2, () => J[2]); P.px(8, 14 + yb, J[0]); hand(hx, 20 + yb); }
+  if(S.skal) skalRit(P, 11, 17 + yb, ROD);
+  if(vink){ const e = [15.5 + (f & 1) * 0.8, 11 - (f & 1) * 1.5]; ben(P, [9.5, 16 + yb], e, 2, () => J[2]); P.px(9, 15 + yb, J[0]); hand(e[0] + 0.6, e[1] - 2.2); }
+  else if(S.skal){ ben(P, [8, 16 + yb], [11.5, 19.5 + yb], 2, () => J[2]); hand(11.6, 19 + yb); }
+  else { const hx = 7.5 + (walk ? [-2, 0, 2, 0][k] : 0); ben(P, [7.5, 16 + yb], [hx, 21.5 + yb], 2, () => J[2]); P.px(7, 15 + yb, J[0]); hand(hx, 21 + yb); }
 }
 const folkAnim = (anim, fi) => anim === 'walk' ? ['walk', (fi | 0) & 3] : anim === 'vinka' ? ['vinka', (fi | 0) & 1] : ['sta', 0];
 export function agare(v, anim, fi){ const i = (((v | 0) % 8) + 8) % 8, [a, f] = folkAnim(anim, fi); return memo('ag' + i + a + f, () => { const P = Pix(18, 32); manniska(P, FOLK[i], a, f); return ut(P, [8.5, 31, 6, 1]); }); }
@@ -896,119 +897,116 @@ export function domare(anim, fi){ const [a, f] = folkAnim(anim, fi); return memo
 // repstolpar. Bakgrund, så ingen kontur. pall(): prispallen med 2, 1 och 3 (30 bildpunkter breda block).
 const VIMPEL = [ROD[1], GUL[1], BLA[1], GRON[1], ROSA];
 export function utstRing(w, h){ w = Math.max(60, w | 0); h = Math.max(50, h | 0); return memo('uring' + w + 'x' + h, () => { const P = Pix(w, h), V = 24;
-  for(let y = 0; y < V; y++) for(let x = 0; x < w; x++){ const r = ((x + 3) >> 3) & 1; P.px(x, y, r ? (y < 1 ? VITT[1] : 0xfff4dc) : (y < 1 ? ROD[2] : x % 8 === 4 ? ROD[2] : ROD[1])); }
-  for(let x = 0; x < w; x++){ const y = 3 + Math.round(Math.abs(((x % 24) - 12) / 12) * -3 + 3); P.px(x, y, TRA[3]); }
-  for(let i = 0, x = 2; x + 5 < w; x += 8, i++){ const y0 = 3 + Math.round(Math.abs((((x + 2) % 24) - 12) / 12) * -3 + 3), c = VIMPEL[i % VIMPEL.length];
-    for(let j = 0; j < 5; j++) P.rect(x + (j >> 1), y0 + 1 + j, 5 - (j >> 1) * 2, 1, j === 0 ? mix(c, 0xffffff, 0.35) : c); }
-  P.rect(0, V - 3, w, 2, TRA[1]); P.rect(0, V - 3, w, 1, TRA[0]); P.rect(0, V - 1, w, 1, TRA[3]);
-  for(let x = 4; x < w; x += 12) P.rect(x, V - 1, 2, 1, TRA[4]);
-  const M = [0x86c04a, 0x6cac40, 0x58963a];
-  for(let y = V; y < h; y++) for(let x = 0; x < w; x++) P.px(x, y, y === V ? 0x4c7a30 : ((x + y * 3) % 11 === 0 ? M[0] : (y - V) % 6 === 5 ? M[2] : M[1]));
-  for(let x = 0; x < w; x++){ P.px(x, V + 5, 0xfff8ec); P.px(x, V + 6, VITT[2]); }
-  for(let x = 3; x < w; x += 20){ P.rect(x, V + 1, 2, 9, 0xfff8ec); P.rect(x + 1, V + 2, 1, 8, VITT[2]); P.rect(x, V, 2, 1, ROD[1]); P.px(x + 2, V + 10, 0x3a5a28); P.px(x + 3, V + 10, 0x3a5a28); }
+  // tältduken med veck och en bård av halvrunda flikar
+  for(let y = 0; y < 13; y++) for(let x = 0; x < w; x++){ const r = ((x + 4) >> 3) & 1, i = (x + 4) & 7, fl = y > 9 && Math.hypot(i - 3.5, y - 9.5) > 3.6; if(fl) continue; P.px(x, y, r ? (i === 0 ? 0xffffff : i > 5 ? VITT[2] : 0xfff8ec) : i === 0 ? ROD[0] : i > 5 ? ROD[2] : ROD[1]); }
+  for(let y = 9; y < V; y++) for(let x = 0; x < w; x++) if(P.get(x, y) < 0) P.px(x, y, y < 11 ? 0x7c4c5c : (x % 11 === 0 ? 0x986878 : 0xac7c88));
+  // publiken bakom räcket
+  for(let i = 0, x = 6; x < w - 6; x += 11, i++){ const H = PAL.hud[(i * 3) % 5], Hr = [0x8e5630, 0xf2c860, 0x3a2a2c, 0xd0642a, 0xc8c4c0][i % 5], T = [BLA, GRON, ROSA && LILA, GUL, ROD][(i * 2) % 5], y = 15 + (i & 1); oval(P, x, y + 1, 3.4, 3.4, (t, nx, ny) => ny < -0.2 ? Hr : H[Math.min(2, t)]); P.px(x - 2, y + 1, OGA); P.px(x + 1, y + 1, OGA); P.rect(x - 4, y + 5, 8, V - y - 5, T[1]); P.rect(x - 4, y + 5, 8, 1, T[0]); }
+  P.rect(0, V - 3, w, 3, TRA[1]); P.rect(0, V - 3, w, 1, TRA[0]); P.rect(0, V - 1, w, 1, TRA[3]);
+  for(let i = 0, x = 3; x + 5 < w; x += 9, i++){ const c = VIMPEL[i % VIMPEL.length]; for(let j = 0; j < 4; j++) P.rect(x + (j >> 1) + (j > 2 ? 1 : 0), V - 1 + j, Math.max(1, 5 - j - (j > 2 ? 0 : j & 1)), 1, j === 0 ? mix(c, 0xffffff, 0.35) : c); }
+  for(let y = V + 3; y < h; y++) for(let x = 0; x < w; x++) P.px(x, y, ((x + (y - V) * 2) >> 3) & 1 ? GRAS[1] : 0x7cb644); for(let y = V; y < V + 3; y++) for(let x = 0; x < w; x++) if(P.get(x, y) < 0 || y === V + 2 && P.get(x, y) < 0) P.px(x, y, GRAS[3]);
+  for(let i = 0; i < w / 9; i++){ const x = (hash(i, 1, 61) * w) | 0, y = V + 8 + ((hash(i, 2, 61) * (h - V - 10)) | 0); P.px(x, y, GRAS[0]); P.px(x + 1, y - 1, GRAS[0]); P.px(x + 2, y, GRAS[2]); }
+  for(let x = 0; x < w; x++){ const y = V + 5 + Math.round(Math.sin(((x + 1) % 20) / 20 * Math.PI) * 2); P.px(x, y, ROD[1]); P.px(x, y + 1, ROD[2]); }
+  for(let x = 8; x < w + 10; x += 20){ const X = x - 9; P.rect(X, V + 2, 2, 9, GUL[1]); P.rect(X + 1, V + 3, 1, 8, GUL[2]); P.rect(X, V + 1, 2, 2, GUL[0]); P.rect(X - 1, V + 11, 4, 1, 0x386c2e); }
   return P.canvas(); }); }
 const SIFFRA = { 1: ['.a.', 'aa.', '.a.', '.a.', 'aaa'], 2: ['aa.', '..a', '.a.', 'a..', 'aaa'], 3: ['aa.', '..a', '.a.', '..a', 'aa.'] };
 export function pall(){ return memo('pall', () => { const P = Pix(96, 24);
-  for(const [i, plats, hh] of [[0, 2, 16], [1, 1, 22], [2, 3, 12]]){ const x = i * 32, y = 24 - hh, R = TRA;
-    P.rect(x, y, 32, hh, R[2]); P.rect(x, y, 32, 3, R[0]); P.rect(x, y + 3, 32, 1, R[1]); P.rect(x, y, 1, hh, R[1]); P.rect(x + 31, y, 1, hh, R[3]); P.rect(x, 23, 32, 1, R[4]);
-    const fx = x + 10, fy = y + 5, F = Math.min(2, Math.floor((hh - 6) / 5)); P.rect(fx - 1, fy - 1, 3 * F + 8, Math.min(hh - 6, 5 * F + 2), PAPPER[0]);
-    SIFFRA[plats].forEach((r, j) => { for(let k = 0; k < 3; k++) if(r[k] === 'a') P.rect(fx + 3 + k * F, fy + j * F, F, F, plats === 1 ? GUL[2] : plats === 2 ? STAL[3] : 0xb4702e); }); }
+  for(const [i, plats, hh] of [[0, 2, 16], [1, 1, 22], [2, 3, 12]]){ const x = i * 32, y = 24 - hh, M = plats === 1 ? GUL : plats === 2 ? [STAL[0], STAL[1], STAL[2], STAL[3]] : [0xf0b888, 0xd08850, 0xa86434, 0x7c4424];
+    P.rect(x, y, 32, hh, 0xfff8ec); P.rect(x, y, 32, 2, 0xffffff); P.rect(x + 30, y + 3, 2, hh - 3, VITT[2]); P.rect(x, 22, 32, 2, VITT[2]); P.rect(x, y + 2, 32, 2, M[1]); P.rect(x, y + 2, 32, 1, M[0]); P.rect(x, y + 4, 32, 1, 0x1e1a14, 0.14);
+    const F = plats === 3 ? 1 : 2, bw = 3 * F, X = x + 16 - (bw >> 1), Y = y + 6 + (plats === 1 ? 2 : 0) - (plats === 2 ? 1 : 0); SIFFRA[plats].forEach((r, j) => { for(let k = 0; k < 3; k++) if(r[k] === 'a') P.rect(X + k * F, Y + j * F - (plats === 3 ? 0 : 0), F, F, plats === 3 ? M[3] : M[2]); }); }
   P.kontur(); return P.canvas(); }); }
-
 // s10: kvällspromenaden på stranden. Spelaren (samma keps och förkläde som porträttet), himlen i solnedgång i platta
 // band, havet med solens spegling och skum som rör sig, sanden som en ruta på 64 bildpunkter som upprepas när stranden
 // rullar förbi, och sakerna hundarna hittar (pinne, snäcka, sjöstjärna). Himmel, hav och sand är mark: ingen kontur.
 const SPELAREN = { hud: 0, har: 0x9a6a3e, typ: 'kort', jacka: 0xf4e4c4, byxa: 0x4a6a9c, keps: 0xb4502e, forklade: 0x67a63e };
 export function spelare(anim, fi){ const [a, f] = folkAnim(anim, fi); return memo('spl' + a + f, () => { const P = Pix(18, 32); manniska(P, SPELAREN, a, f); return ut(P, [8.5, 31, 6, 1]); }); }
 // var handen sitter (bildpunkter i figuren), för kopplet
-export const spelareHand = (anim, fi) => { const k = (fi | 0) & 3, w = anim === 'walk'; return [8.5 + (w ? [-2, 0, 2, 0][k] : 0), 20.5 + (w && !(k & 1) ? 1 : 0)]; };
+export const spelareHand = (anim, fi) => { const k = (fi | 0) & 3, w = anim === 'walk'; return [7.5 + (w ? [-2, 0, 2, 0][k] : 0), 21.5 + (w && !(k & 1) ? 1 : 0)]; };
 const HIMMEL = [0x6a5aa0, 0x8a5c9c, 0xb8648e, 0xe0786c, 0xf29a58, 0xf8bc6c, 0xffd88c];
 export function himmel(w, h){ w = Math.max(16, w | 0); h = Math.max(16, h | 0); return memo('himmel' + w + 'x' + h, () => { const P = Pix(w, h), n = HIMMEL.length, sx = Math.round(w * 0.68);
-  for(let y = 0; y < h; y++){ const b = Math.min(n - 1, Math.floor((y / h) ** 0.8 * n)); P.rect(0, y, w, 1, HIMMEL[b]); }
-  for(let y = h - 12; y < h; y++) for(let x = sx - 12; x <= sx + 12; x++){ const d = Math.hypot(x + 0.5 - sx, y + 0.5 - h - 2); if(d <= 11) P.px(x, y, d < 9 ? (x < sx - 3 && y < h - 7 ? 0xfff6c8 : 0xffe89c) : 0xfcd070); }
-  for(const [cx, cy, l] of [[0.18, 0.3, 22], [0.5, 0.18, 16], [0.86, 0.42, 18]]){ const x0 = Math.round(w * cx), y0 = Math.round(h * cy);
-    P.rect(x0, y0, l, 2, 0xf6b0a0); P.rect(x0 + 3, y0 - 1, l - 8, 1, 0xffd0bc); P.rect(x0 - 3, y0 + 2, l + 4, 1, 0xd8889a); }
-  for(const [x, y] of [[0.08, 0.08], [0.3, 0.05], [0.42, 0.12], [0.7, 0.07], [0.94, 0.14]]) P.px(Math.round(w * x), Math.round(h * y), 0xfff8ec);
+  // solnedgången i platta band med en vågig gräns, solen med två ringar, moln med ljus undersida och ett segel
+  for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){ const v = y + Math.sin(x / 9) * 1.4 + Math.sin(x / 23 + 1) * 1.6; P.px(x, y, HIMMEL[kl(Math.floor((Math.max(0, v) / h) ** 0.8 * n), 0, n - 1)]); }
+  for(let y = h - 22; y < h; y++) for(let x = sx - 22; x <= sx + 22; x++){ const d = Math.hypot(x + 0.5 - sx, y + 0.5 - h + 1); if(d <= 21) P.px(x, y, d < 10 ? (x + y < sx + h - 9 ? 0xfffbdc : 0xfff0a8) : d < 15 ? 0xffe090 : mix(P.get(x, y), 0xffe090, 0.4)); }
+  const moln = (x, y, l) => { for(const [dx, r] of [[0, 3], [l * 0.3, 5], [l * 0.6, 4], [l, 2]]) oval(P, x + dx, y - r * 0.5, r + 2, r, t => [0xffd8c4, 0xf8b0a8, 0xe08ca0, 0xc87498][t]); P.rect(x - 4, y, l + 9, 2, 0xffc8a0); P.rect(x - 2, y + 2, l + 4, 1, 0xf8a888); };
+  moln(Math.round(w * 0.14), Math.round(h * 0.42), 20); moln(Math.round(w * 0.44), Math.round(h * 0.26), 13); moln(Math.round(w * 0.86), Math.round(h * 0.5), 16);
+  for(const [x, y] of [[0.08, 0.08], [0.3, 0.05], [0.42, 0.12], [0.7, 0.07], [0.94, 0.14], [0.58, 0.16], [0.2, 0.18]]) P.px(Math.round(w * x), Math.round(h * y), 0xfff8ec);
+  for(const [x, y] of [[0.36, 0.5], [0.41, 0.46]]){ const X = Math.round(w * x), Y = Math.round(h * y); P.px(X - 2, Y - 1, 0x5a3c64); P.px(X - 1, Y, 0x5a3c64); P.px(X, Y + 1, 0x5a3c64); P.px(X + 1, Y, 0x5a3c64); P.px(X + 2, Y - 1, 0x5a3c64); }
   return P.canvas(); }); }
 const HAV = [0x9ac4e4, 0x6a9cd0, 0x4a78b4, 0x34589a];
-export function hav(w, h, fi){ w = Math.max(16, w | 0); h = Math.max(12, h | 0); const f = (fi | 0) & 1; return memo('hav' + w + 'x' + h + f, () => { const P = Pix(w, h), sx = Math.round(w * 0.68);
-  for(let y = 0; y < h; y++) P.rect(0, y, w, 1, y < 2 ? HAV[0] : y < h * 0.4 ? HAV[1] : y < h * 0.75 ? HAV[2] : HAV[3]);
-  for(let i = 0; i < w * h / 40; i++){ const x = (hash(i, 3, 5) * w) | 0, y = 2 + ((hash(i, 4, 5) * (h - 8)) | 0), l = 2 + ((hash(i, 6, 5) * 4) | 0); P.rect(x + (f ? 1 : 0), y, l, 1, y < h * 0.4 ? HAV[0] : HAV[1]); }
-  for(let y = 1, i = 0; y < h - 6; y += 2, i++){ const l = Math.max(2, 14 - i * 1.4 + ((i + f) & 1) * 2); P.rect(Math.round(sx - l / 2), y, Math.round(l), 1, i < 3 ? 0xfff0a0 : 0xf8c870); }
-  for(let x = 0; x < w; x++){ const y = h - 4 + Math.round(Math.sin((x + f * 5) * 0.4) * 1.2); P.rect(x, y, 1, h - y, 0xfff8ec); P.px(x, y - 1, VITT[1]); }
+export function hav(w, h, fi){ w = Math.max(16, w | 0); h = Math.max(12, h | 0); const f = (fi | 0) & 1; return memo('hav' + w + 'x' + h + f, () => { const P = Pix(w, h), sx = Math.round(w * 0.68), H2 = [0xf0b0a0, 0x8c98cc, 0x5c80c0, 0x3c60a4];
+  for(let y = 0; y < h; y++) P.rect(0, y, w, 1, y < 1 ? H2[0] : y < h * 0.36 ? H2[1] : y < h * 0.7 ? H2[2] : H2[3]);
+  for(let i = 0; i < w * h / 46; i++){ const x = (hash(i, 3, 5) * w) | 0, y = 2 + ((hash(i, 4, 5) * (h - 9)) | 0), l = 3 + ((hash(i, 6, 5) * 5) | 0), c = y < h * 0.36 ? 0xf0b8b4 : y < h * 0.7 ? H2[1] : H2[2]; P.rect(x + (f ? 1 : 0), y, l, 1, c); P.rect(x + 1 + (f ? 1 : 0), y + 1, l - 2, 1, y < h * 0.36 ? H2[2] : H2[3]); }
+  for(let y = 1, i = 0; y < h - 6; y += 2, i++){ const l = Math.max(3, 18 - i * 1.5 + ((i + f) & 1) * 3); P.rect(Math.round(sx - l / 2) + (i & 1), y, Math.round(l), 1, i < 3 ? 0xfff4b8 : 0xffd488); }
+  const bx0 = Math.round(w * 0.2); P.rect(bx0, 1, 9, 2, 0x7c4a3c); P.rect(bx0 + 1, 3, 7, 1, 0x5a343c); for(let j = 0; j < 1; j++) P.px(bx0 + 4, 0, 0xfff8ec);
+  for(let x = 0; x < w; x++){ const y = h - 5 + Math.round(Math.sin((x + f * 5) * 0.28) * 1.4); P.rect(x, y, 1, h - y, 0xb4d4e8); P.rect(x, y, 1, 2, 0xffffff); if((x + f * 3) % 7 < 3) P.px(x, y + 3, 0xffffff); }
   return P.canvas(); }); }
-export function sandRemsa(h){ h = Math.max(8, h | 0); return memo('sandr' + h, () => { const P = Pix(64, h);
-  for(let y = 0; y < h; y++) P.rect(0, y, 64, 1, y < 4 ? SAND[2] : SAND[1]);
-  for(let i = 0; i < 64 * h / 18; i++){ const x = (hash(i, 9, 2) * 64) | 0, y = 4 + ((hash(i, 8, 2) * (h - 4)) | 0), t = hash(i, 7, 2); P.px(x, y, t < 0.5 ? SAND[0] : SAND[2]); if(t > 0.85 && x < 63) P.px(x + 1, y, SAND[2]); }
-  for(let x = 0; x < 64; x += 2) P.px(x + ((x >> 1) & 1), 4, SAND[1]);
+export function sandRemsa(h){ h = Math.max(8, h | 0); return memo('sandr' + h, () => { const P = Pix(64, h), S = [0xf8dca4, 0xecc484, 0xd8a868, 0xb8844c];
+  for(let y = 0; y < h; y++) for(let x = 0; x < 64; x++){ const v = 6 + Math.round(Math.sin(x / 32 * Math.PI) * 1.4); P.px(x, y, y < v ? S[2] : y === v ? S[0] : S[1]); }
+  // vindens krusningar, stenar och en snäcka
+  for(let i = 0; i < h / 7; i++){ const y = 12 + i * 7 + ((hash(i, 1, 71) * 3) | 0), x0 = (hash(i, 2, 71) * 40) | 0, l = 9 + ((hash(i, 3, 71) * 12) | 0); for(let k = 0; k < l; k++){ const yy = y + Math.round(Math.sin(k / l * Math.PI) * -1.6); if(yy < h - 1){ P.px((x0 + k) & 63, yy, S[0]); P.px((x0 + k) & 63, yy + 1, S[2]); } } }
+  for(let i = 0; i < h / 9; i++){ const x = (hash(i, 9, 2) * 60) | 0, y = 10 + ((hash(i, 8, 2) * (h - 14)) | 0), t = hash(i, 7, 2); if(t < 0.55){ P.rect(x, y, 2, 1, t < 0.25 ? 0xfff0d0 : S[0]); P.rect(x, y + 1, 2, 1, S[2]); } else { P.px(x, y, S[2]); P.px(x + 2, y + 1, S[2]); } }
   return P.canvas(); }); }
 const STRANDSAK = {
-  pinne: ['.........uT', '......uTTt.', '..uTTTTt...', 'uTUt.......', 'Tt.........'],
-  snacka: ['...DDD...', '.DPDDDd..', 'DPDdDdDd.', 'DDdDdDdd.', '.DdDdDd..', '..dddd...', '...nn....'],
-  stjarna: ['....O....', '....O....', '...OOo...', 'OOOOOOOOo', '.oOOOOoo.', '..OOOOo..', '.OOo.OOo.', '.Oo...oo.'],
+  pinne: ['..........UT', '.......UTTt.', '..FE.UTTt...', '...UUTTt....', '.UTTTt.uT...', 'UTTt........', 'tt..........'],
+  snacka: ['...pDDDd...', '.pDDdDDdDd.', 'pDdDDdDDdDd', 'DDdDDdDDdDd', '.DDdDdDDdd.', '..DDdDDdd..', '....NNn....'],
+  stjarna: ['.....Y.....', '.....O.....', '....YOO....', 'YOOOOOOOOOo', '.YOOYOOOoo.', '...OOOOo...', '..YOOOOoo..', '..OOo.oOo..', '.OO.....oo.'],
 };
-export function strandSak(id){ return memo('ssak' + id, () => { const k = STRANDSAK[id] || STRANDSAK.pinne, P = Pix(k[0].length + 2, k.length + 3); karta(P, 1, 1, k);
+export function strandSak(id){ return memo('ssak' + id, () => { const k = STRANDSAK[id] || STRANDSAK.pinne, P = Pix(k[0].length + 2, k.length + 3); karta(P, 1, 1, k, { p: 0xffd4e4 });
   return ut(P, [(k[0].length + 1) / 2, k.length + 1, (k[0].length + 1) / 2, 1]); }); }
 // spelarens figur: glad person med rödbrun keps och grönt förkläde med en tass på
-export function agarePortratt(){ return memo('agp', () => { const P = Pix(24, 24), F = Pix(24, 24), K = PAPPER, H = PAL.hud[0], Kp = [0xd87048, 0xb4502e, 0x8c3a24], HAR = [0xc88c54, 0x9a6a3e, 0x74482c], Fk = [0x9ad070, 0x67a63e, 0x4c8a36];
-  P.ellips(11.5, 11.5, 11, 11, K[4]); P.ellips(11.5, 11.5, 10, 10, K[1]); P.ellips(11, 11, 9, 9, K[0]); for(let x = 5; x < 19; x++) P.px(x, 21, K[2]);
-  F.rect(4, 19, 16, 5, 0xfff8ec); F.rect(4, 19, 2, 5, VITT[1]); F.rect(18, 19, 2, 5, VITT[2]); F.rect(8, 19, 8, 5, Fk[1]); F.rect(8, 19, 8, 1, Fk[0]); F.rect(15, 20, 1, 4, Fk[2]); F.px(8, 18, Fk[2]); F.px(15, 18, Fk[2]);
-  karta(F, 10, 20, ['a.a.', '.aa.', 'aaaa'], { a: 0xfff8ec });
-  F.rect(6, 10, 2, 6, HAR[1]); F.rect(16, 10, 2, 6, HAR[2]); F.px(6, 16, HAR[2]);
-  oval(F, 12, 12.5, 5.6, 5.6, t => H[Math.min(2, t)]); F.rect(10, 18, 4, 1, H[2]);
-  F.rect(9, 11, 2, 3, OGA); F.px(9, 11, 0xffffff); F.rect(13, 11, 2, 3, OGA); F.px(13, 11, 0xffffff); F.rect(7, 14, 2, 1, mix(H[1], ROSA, 0.6)); F.rect(15, 14, 2, 1, mix(H[1], ROSA, 0.6));
-  F.rect(11, 15, 2, 1, 0xb85a4a); F.px(10, 14, 0xb85a4a); F.px(13, 14, 0xb85a4a); F.px(12, 13, H[2]);
-  for(let y = 2; y < 9; y++) for(let x = 4; x < 20; x++){ const d = ((x + 0.5 - 12) / 7) ** 2 + ((y + 0.5 - 9) / 6.6) ** 2; if(d <= 1) F.px(x, y, (x - 12) + (y - 9) * 1.4 < -7 ? Kp[0] : x > 16 ? Kp[2] : Kp[1]); }
-  F.rect(5, 8, 15, 1, Kp[1]); F.rect(5, 9, 15, 1, Kp[2]); F.rect(4, 9, 2, 1, Kp[2]); F.rect(11, 2, 2, 1, Kp[0]); karta(F, 10, 4, ['a.a.', '.aa.', 'aaaa'], { a: 0xfff0d0 });
+export function agarePortratt(){ return memo('agp', () => { const P = Pix(24, 24), F = Pix(24, 24), K = PAPPER, H = PAL.hud[0], Kp = [0xf08c5c, 0xc85c38, 0x984030, 0x702c2a], HAR = [0xd89c5c, 0xa87040, 0x7c4c30], Fk = [0xa8dc74, 0x67a63e, 0x4c8a36];
+  P.ellips(11.5, 11.5, 11, 11, TRA[3]); P.ellips(11.5, 11.5, 10, 10, 0x9cd4e4); P.ellips(11, 11, 9, 9, 0xb8e8f2); for(let x = 4; x < 20; x++) P.px(x, 20, 0x86c04a);
+  F.rect(3, 20, 18, 4, 0xfff8ec); F.rect(3, 20, 2, 4, VITT[1]); F.rect(19, 20, 2, 4, VITT[2]); F.rect(7, 20, 10, 4, Fk[1]); F.rect(7, 20, 10, 1, Fk[0]); F.rect(16, 21, 1, 3, Fk[2]); F.rect(7, 19, 2, 1, Fk[2]); F.rect(15, 19, 2, 1, Fk[2]);
+  F.rect(4, 9, 3, 7, HAR[1]); F.rect(4, 9, 1, 6, HAR[0]); F.rect(17, 9, 3, 7, HAR[2]);
+  oval(F, 12, 12.6, 6.6, 6.4, t => H[Math.min(2, t)]); F.rect(10, 18, 4, 2, H[2]); F.rect(5, 12, 1, 3, H[1]); F.rect(18, 12, 1, 3, H[2]);
+  for(const x of [8, 14]){ F.rect(x, 11, 2, 4, OGA); F.px(x, 11, 0xffffff); F.px(x + 1, 14, 0x7a4c40); } F.rect(6, 15, 2, 1, mix(H[1], 0xf0607c, 0.5)); F.rect(16, 15, 2, 1, mix(H[1], 0xf0607c, 0.5)); F.px(12, 14, H[2]); F.px(11, 14, H[1]);
+  F.rect(10, 16, 4, 1, 0xa8443c); F.px(9, 15, 0xb85a4a); F.px(14, 15, 0xb85a4a); F.rect(11, 17, 2, 1, 0xf08c84);
+  for(let y = 1; y < 9; y++) for(let x = 3; x < 21; x++){ const d = ((x + 0.5 - 12) / 7.8) ** 2 + ((y + 0.5 - 9) / 7.6) ** 2; if(d <= 1) F.px(x, y, (x - 12) + (y - 9) * 1.4 < -8 ? Kp[0] : x > 16 ? Kp[2] : Kp[1]); }
+  F.rect(4, 8, 17, 1, Kp[0]); F.rect(4, 9, 17, 1, Kp[2]); F.rect(5, 10, 14, 1, Kp[3]); F.rect(11, 1, 2, 1, Kp[0]); karta(F, 10, 3, ['a.a.', '.aa.', 'aaaa', '.aa.'], { a: 0xfff0d0 });
   F.kontur(); for(let y = 0; y < 24; y++) for(let x = 0; x < 24; x++){ const c = F.get(x, y); if(c >= 0 && (x - 11.5) ** 2 + (y - 11.5) ** 2 <= 10.6 ** 2) P.px(x, y, c); }
   return P.canvas(); }); }
-
 // =====================================================================================================================
 // SMÅ SAKER I DAGISET
 // =====================================================================================================================
 const GLYF = {
-  mat: ['..........', '....TT....', '...TUTt...', '..TTTTTT..', 'RRRRRRRRRR', 'PRRRRRRRRr', '.RRRRRRRr.', '.RRWRRRRr.', '..rrrrrr..'],
-  lek: ['..........', '...FFFF...', '..FFFFWE..', '.FFFFWEEE.', '.FFFWEEEE.', '.FWWEEEEe.', '.WEEEEEEe.', '..EEEEee..', '...eeee...'],
-  bad: ['..........', '..AAA.....', '.AWAaA....', '.AAAaA.AA.', '.AaaA.AWAa', '..AA..AAaa', '...AA..aa.', '..AWAa....', '..AAaa....', '...aa.....'],
-  sov: ['..........', '...YYY....', '..YYG.....', '.YYG....Y.', '.YYG...YYY', '.YYG....Y.', '.YYYG.....', '..YYYYYG..', '...GGGG...'],
-  fon: ['..........', '.RRRRRR...', 'PRRRRRRSS.', 'RRRRRRRSs.', '.rrRRrr...', '...RR.....', '...RR..C..', '...Rr.C.C.', '...rr.....'],
-  spring: ['..........', '.W......W.', '.R......R.', '.WRRWWRRW.', '.W......W.', '.WBBWWBBW.', '.W......W.', '.W......W.', 'vWv....vWv'],
-  sim: ['..........', '...RRWWR..', '..RRWWWRR.', '.WWR...RWW', '.WW.....WW', '.RR.....RR', '.RRW...WRr', '..WWRRRWw.', '...wRRrw..'],
-  vet: ['..........', '......HH..', '.....HHHh.', '....HNNHh.', '...HNWNHh.', '..HNWNHh..', '.HHNNHh...', '.HHHHh....', '..hhh.....'],
-  godis: ['..........', '..........', '.UU....UU.', '.UUT..UUT.', '.UUUUUUUT.', '.TUUUUUTt.', '.UTt..UTt.', '.Tt....tt.'],
-  hjarta: ['..........', '.RR...RR..', 'RPRR.RRRR.', 'RPRRRRRRR.', 'RRRRRRRRr.', '.RRRRRRr..', '..RRRRr...', '...RRr....', '....r.....'],
-  utrop: ['....RR....', '....RR....', '....RR....', '....RR....', '....RR....', '....rr....', '..........', '....RR....', '....rr....'],
-  // s3: favoritleksaken i bubblan när hunden vill leka (lek_boll = lek)
-  lek_rep: ['..........', '.BB.......', 'BCBB......', 'BBBbW.....', '.bbWBW....', '....WBWB..', '.....BWCB.', '......BBBb', '.......bb.'],
-  lek_anka: ['..........', '.....GG...', '....GYGG..', '....GKGOO.', '.G..GGGoo.', 'GYG.GGGg..', 'GYGGGGGGg.', '.GGGGGGGg.', '..gggggg..'],
-  lek_ben: ['..........', '..........', '.vv....vv.', 'vWWv..vWWv', 'vWWWWWWWwv', 'vWwwwwwwwv', 'vwwv..vwwv', '.vv....vv.', '..........'],
-  las: ['...SSSS...', '..S....S..', '..S....s..', '.GGGGGGGG.', '.GYGGGGGg.', '.GGGKKGGg.', '.GGGKKGGg.', '.GGGGGGGg.', '.gggggggg.'],
+  mat: ['...UTT....', '..UTUTTt..', '.UTTTTUTt.', 'PPPPPPPPPP', 'rRRRRRRRrr', '.RRWWRRRr.', '.RRWWRRRr.', '.rRRRRRrr.', '.rrrrrrrr.'],
+  lek: ['...FFFF...', '..YFFFFW..', '.WFFFFWEE.', '.FWFFFWEEe', '.FFWFWEEEe', '.FFWFWEEee', '.FWFFFWEe.', '..EEEEWe..', '...eeee...'],
+  bad: ['..WAA.....', '.WAAAa....', '.AAAAa.WA.', '.AAAaa.Aaa', '..aaa..aa.', '......WAA.', '.WA..WAAAa', '.Aa..AAAaa', '......aaa.'],
+  sov: ['...YYY...G', '..YYG...GG', '.YYG...GGG', '.YYG......', '.YYGG...g.', '.YYYGGGGg.', '..YYYGGg..', '...ggg....'],
+  fon: ['..PRRRR...', '.PRRRRRrS.', '.RRWARRrSs', '.RRAARRrSs', '.RRRRRRrS.', '..rRRrr..C', '...RRr..C.', '...RRr...C', '...rrr....'],
+  spring: ['RW......RW', 'WW......WW', 'WWRRWWRRWW', 'WW......WW', 'WWBBWWBBWW', 'WW......WW', 'WWRRWWRRWW', 'WW......WW', 'vv......vv'],
+  sim: ['..RRWWR...', '.PRRWWRr..', '.WW...rWw.', '.WW....Ww.', '.RRr..rRr.', '.rRWWRRr..', 'AaArrraAaA', 'aAAAaAAAaA', 'aaaaaaaaaa'],
+  vet: ['...PRRr...', '...RRRr...', '...RRRr...', 'PRRRRRRRRr', 'RRRRRRRRRr', 'RRRRRRRRRr', '...RRRr...', '...RRRr...', '...rrrr...'],
+  godis: ['..........', '.UU....UU.', 'UNUT..UUUT', 'UUUUUUUUUT', '.TUuUuUuT.', 'UUUTTTTUUT', 'UTTt..UTTt', '.tt....tt.'],
+  hjarta: ['..........', '.RRR..RRr.', 'RPWRRRRRRr', 'RPRRRRRRRr', 'RRRRRRRRrr', '.RRRRRRrr.', '..RRRRrr..', '...RRrr...', '....rr....'],
+  utrop: ['...PRRr...', '...PRRr...', '...PRRr...', '...RRRr...', '....RR....', '....rr....', '..........', '...PRRr...', '...Rrrr...'],
+  lek_rep: ['.BBb......', 'BCBBb.....', 'BBBBbW....', '.bbbWBW...', '...WBWBW..', '....WBWBb.', '.....WBBBb', '......BCBb', '......bBbb'],
+  lek_anka: ['....YYG...', '...YGGGg..', '...YGKGOO.', 'G..YGGGoo.', 'YG..GGg...', 'YGGGGGGGg.', 'YGGGgGGGg.', '.GGGGGGgg.', '..gggggg..'],
+  lek_ben: ['.vv....vv.', 'vWWv..vWWv', 'vWWWvvWWWv', '.vWWWWWWv.', '.vWWWWWWv.', 'vWWwvvWwwv', 'vWwv..vwwv', '.vv....vv.', '..........'],
+  las: ['...SSSs...', '..Ss..Ss..', '..Ss..Ss..', '.YGGGGGGg.', '.YGGGGGGg.', '.YGGKKGGg.', '.YGGKKGGg.', '.GGGGGGgg.', '.gggggggg.'],
 };
 GLYF.lek_boll = GLYF.lek;
 export const bubblaNamn = Object.keys(GLYF);
-export function bubbla(namn, arg){ return memo('bub' + namn + (arg ? 1 : 0), () => { const P = Pix(18, 18), k = arg ? ROD[1] : undefined;
-  platta(P, 2, 1, 14, 12, [0xfffaec, 0xfff8ec, VITT[1]], k); P.rect(3, 12, 12, 1, arg ? ROD[1] : VITT[2]); P.rect(7, 13, 4, 1, arg ? ROD[1] : 0xfff8ec); P.rect(8, 13, 2, 1, 0xfff8ec); P.rect(8, 14, 2, 1, arg ? ROD[1] : 0xfff8ec); if(!arg) P.px(8, 15, VITT[1]);
-  karta(P, 4, 2, GLYF[namn] || GLYF.utrop); return ut(P); }); }
+export function bubbla(namn, arg){ return memo('bub' + namn + (arg ? 1 : 0), () => { const P = Pix(18, 18), K = arg ? [0xffe4dc, 0xffd0c4, ROD[1]] : [0xffffff, 0xfffaf0, VITT[2]];
+  platta(P, 1, 1, 16, 13, [K[0], K[1], K[2]]); P.rect(1, 12, 16, 1, K[1]); P.rect(2, 13, 14, 1, K[2]); P.px(1, 1, -1); P.rect(6, 13, 4, 1, K[1]); P.rect(6, 14, 3, 1, K[1]); P.rect(6, 15, 2, 1, K[2]);
+  karta(P, 4, 2 + ((10 - (GLYF[namn] || GLYF.utrop).length) >> 1), GLYF[namn] || GLYF.utrop, namn === 'lek_ben' ? { v: 0xa8845c, W: 0xf6e0b8, w: 0xdcbc8c } : {}); return ut(P); }); }
 // m13: en liten röd lapp «+1» på bubblans hörn när hunden vill fler saker efter den här
 const SIFFROR = { '+': ['...', '.a.', 'aaa', '.a.', '...'], 1: ['.a.', 'aa.', '.a.', '.a.', 'aaa'], 2: ['aa.', '..a', '.a.', 'a..', 'aaa'], 3: ['aa.', '..a', '.a.', '..a', 'aa.'] };
 export function bubblaFler(n){ n = kl(n | 0, 1, 3); return memo('bubf' + n, () => { const P = Pix(11, 9);
   platta(P, 1, 1, 9, 7, [ROD[0], ROD[1], ROD[2]]); karta(P, 2, 2, SIFFROR['+'], { a: 0xfff8ec }); karta(P, 6, 2, SIFFROR[n], { a: 0xfff8ec }); return ut(P); }); }
-export function skum(fi){ const f = (fi | 0) & 3; return memo('skum' + f, () => { const P = Pix(24, 10);
-  for(let i = 0; i < 7; i++){ const x = 3 + i * 3 + ((i + f) & 1), y = 6 - ((i * 2 + f) % 3), r = (i + f) % 3 === 0 ? 2 : 1; P.ellips(x, y, r + 1, r, 0xffffff); P.px(x + 1, y + (r > 1 ? 1 : 0), 0xd0ecf8); }
-  P.px(4 + f * 5, 1, 0xffffff); P.px(18 - f * 3, 2 - (f & 1), 0xd0ecf8); return ut(P); }); }
+export function skum(fi){ const f = (fi | 0) & 3; return memo('skum' + f, () => { const P = Pix(24, 10); for(let i = 0; i < 7; i++){ const x = 3 + i * 3 + ((i + f) & 1), y = 6 - ((i * 2 + f) % 3), r = (i + f) % 3 === 0 ? 2.8 : 1.9; skiva(P, x, y, r, [0xffffff, 0xffffff, 0xe0f4fa, 0xb8e0f0]); } P.px(4 + f * 5, 1, 0xffffff); P.px(18 - f * 3, 2 - (f & 1), 0xd0ecf8); return ut(P); }); }
 export function droppar(fi){ const f = (fi | 0) & 3; return memo('drop' + f, () => { const P = Pix(24, 14);
   for(let i = 0; i < 9; i++){ const a = rad(i * 22 + 4 + (f & 1) * 9), d = 3 + f * 2.4 + (i % 3), x = 12 + Math.cos(a) * d * 1.25, y = 12 - Math.sin(a) * d; if(f === 3 && i % 2) continue; P.px(x, y, VATTEN[0]); P.px(x, y + 1, VATTEN[1]); if(i % 3 === 0) P.px(x + (x < 12 ? -1 : 1), y, 0xffffff); }
   return P.canvas(); }); }
 export function zzz(fi){ const f = (fi | 0) & 3; return memo('zzz' + f, () => { const P = Pix(10, 12), s = ['BBB', '.B.', 'BBB'], b = ['BBBB', '..B.', '.B..', 'BBBB'];
   if(f < 2) karta(P, 1 + f, 8 - f * 2, s); else { karta(P, 4 + (f - 2), 3 - (f - 2) * 2, b); karta(P, 1 + (f - 2), 8 - (f - 2) * 2, s); } return ut(P); }); }
-export function boll(fi){ const f = (fi | 0) & 3; return memo('boll' + f, () => { const P = Pix(6, 6); bollRit(P, 1, 1, [0xe8f060, 0xc0d840, 0x90a830]); P.px(3, 2, 0xc0d840);
-  for(const [x, y] of [[[2, 1], [1, 2]], [[3, 1], [4, 2]], [[4, 3], [3, 4]], [[1, 3], [2, 4]]][f]) P.px(x, y, 0xfff8ec); return ut(P); }); }
+export function boll(fi){ const f = (fi | 0) & 3; return memo('boll' + f, () => { const P = Pix(8, 8); skiva(P, 4, 4, 3, [0xf4ff90, 0xc8e850, 0x98bc38, 0x6c8c2c]); for(const [x, y] of [[[3, 1], [2, 3], [1, 4]], [[4, 1], [4, 3], [5, 5]], [[6, 3], [4, 4], [3, 6]], [[1, 3], [3, 4], [5, 6]]][f]) P.px(x, y, 0xffffff); return ut(P); }); }
 // s3: favoritleksakerna på rastgårdens platser (och på hundbokens kort): bollen, repet, gummiankan och tuggbenet.
 // Bollen har fyra bilder (den rullar), de andra en. Ljuset uppifrån vänster, kontur via ut().
 const LEKKARTA = {
-  rep: ['.BB.......BB.', 'BCBb.....BCBb', 'BBBWBWBWBWBBb', 'bBbBWBWBWBbBb', '.bb.......bb.'],
-  anka: ['....YGg.', '....GKGO', 'Y...GGgo', 'YG.GGGg.', 'GGGGGGg.', '.ggggg..'],
-  ben: ['WW.....Ww', 'WWWWWWWWw', 'wwwwwwwwv', 'wv.....vv'],
+  rep: ['.CBb......CBb', 'CBBBb....BBBBb', 'BBBBWCWBWCBBBb', 'bBBbbWBWBWbBBb', '.bbb......bbb'],
+  anka: ['....YYGg.', '...YGKGgO', 'G..YGGGoo', 'YG..GGg..', 'YGGGGGGg.', 'GGGgGGGg.', '.gggggg..'],
+  ben: ['.WW.....WW.', 'WWWw...WWWw', 'WWWWWWWWWWw', '.wwwwwwwwv.', 'WWwv...Wwwv', '.wv.....vv.'],
 };
 export const LEKNAMN = ['boll', ...Object.keys(LEKKARTA)];
 export function leksak(id, fi){ if(!LEKKARTA[id]) return boll(fi); return memo('lek' + id, () => { const k = LEKKARTA[id], P = Pix(k[0].length + 2, k.length + 2); karta(P, 1, 1, k); return ut(P); }); }
@@ -1023,34 +1021,37 @@ export function ring(b){ b = Math.max(8, b | 0); return memo('ring' + b, () => {
 // =====================================================================================================================
 // GRÄNSSNITTET (Drömgårdens pergament och trä)
 // =====================================================================================================================
-const FARG = { rod: ROD, gron: GRON, gul: GUL, bla: BLA, gra: [STAL[1], STAL[2], STAL[3], STAL[4]], vit: [0xffffff, 0xfff8ec, 0xd8c8ac, 0x9c7a48], brun: [TRA[0], TRA[1], TRA[3], TRA[4]] };
+// en rund skiva med fyra toner och glans uppe till vänster
+const skiva = (P, x, y, r, R) => oval(P, x, y, r, r, t => R[Math.min(R.length - 1, t)]);
+// takpannorna bakom skylten och snabbraden (mörka, så att vit text går att läsa)
+export function tak(w, h){ return memo('tak' + w + 'x' + h, () => { const P = Pix(w, h); for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){ const r = Math.floor((h - 1 - y) / 7), j = 6 - ((h - 1 - y) % 7), i = (x + (r & 1) * 5) % 10, n = hash((x + (r & 1) * 5) / 10 | 0, r, 51), B = n < 0.25 ? 0x5c302c : n > 0.8 ? 0x4a2628 : 0x522b2a;
+    P.px(x, y, i === 9 ? 0x341a1e : j === 6 || (j === 5 && (i === 0 || i === 8)) ? 0x2c161a : j === 0 ? 0x3e2022 : j === 5 && i > 1 && i < 7 ? 0x6e3a34 : i === 0 ? 0x64342e : B); } return P.canvas(); }); }
+// namnskylten över ett rum: typ 'passar' (grön), 'last' (grå) eller vanlig
+export function etikett(w, typ){ return memo('eti' + w + (typ || ''), () => { const P = Pix(w, 10), R = typ === 'passar' ? [FARG.gron[1], FARG.gron[2], FARG.gron[3]] : typ === 'last' ? [0x7c6c68, 0x5c4e4e, 0x3a2e30] : [0x94603c, 0x6a4030, 0x40261f]; platta(P, 0, 0, w, 10, [R[0], R[1], R[1]], R[2]); P.px(1, 1, R[2]); P.px(w - 2, 1, R[2]); P.px(1, 8, R[2]); P.px(w - 2, 8, R[2]); return P.canvas(); }); }
+const FARG = { rod: [0xff9c84, 0xe8604c, 0xc23e3a, 0x7c2434], gron: [0xb0e878, 0x68b848, 0x3f8a38, 0x28582e], gul: [0xfff4a8, 0xf8d050, 0xdc9c30, 0x94601e], bla: [0xb4dcff, 0x5c98e0, 0x3c6cb8, 0x263f7c], gra: [0xdcd8d4, 0xaca8a8, 0x848084, 0x504c54], vit: [0xffffff, 0xfff8ec, 0xe4d0b0, 0x94704a], brun: [0xf0c088, 0xc98e52, 0x9c6236, 0x56321e] };
 export function panel(w, h, typ){ return memo('pa' + typ + w + 'x' + h, () => { const P = Pix(w, h);
-  if(typ === 'mork'){ platta(P, 0, 0, w, h, [0x5e4a4c, 0x3e2e30, 0x302224], 0x241a1c); return P.canvas(); }
-  if(typ === 'gron'){ platta(P, 0, 0, w, h, [GRON[0], GRON[1], GRON[2]], GRON[3]); for(const [x, y] of [[3, h >> 1], [w - 4, h >> 1]]) P.px(x, y, 0xfff8ec); return P.canvas(); }
+  if(typ === 'mork'){ platta(P, 0, 0, w, h, [0x7c5c54, 0x4a3434, 0x382628], 0x241a1c); P.px(1, 1, 0x241a1c); P.px(w - 2, 1, 0x241a1c); P.px(1, h - 2, 0x241a1c); P.px(w - 2, h - 2, 0x241a1c); return P.canvas(); }
+  if(typ === 'gron'){ const F = FARG.gron; platta(P, 0, 0, w, h, [F[0], F[1], F[2]], F[3]); P.rect(1, 2, w - 2, Math.max(1, (h >> 1) - 3), mix(F[1], F[0], 0.28)); P.rect(1, h - 3, w - 2, 2, F[2]); for(const x of [1, w - 2]) for(const y of [1, h - 2]) P.px(x, y, F[3]); return P.canvas(); }
   if(typ === 'tra'){ platta(P, 0, 0, w, h, [TRA[0], TRA[1], TRA[2]], TRA[4]); for(let y = 5; y < h - 3; y += 5) for(let x = 2; x < w - 2; x++) if(hash(x >> 3, y, 3) < 0.5) P.px(x, y, TRA[2]);
-    P.rect(1, 2, 1, h - 4, TRA[0]); P.rect(w - 2, 2, 1, h - 4, TRA[3]); for(const [x, y] of [[3, 3], [w - 4, 3], [3, h - 4], [w - 4, h - 4]]){ P.px(x, y, STAL[1]); P.px(x, y + 1, TRA[4]); } return P.canvas(); }
-  const K = PAPPER; platta(P, 0, 0, w, h, [0xfffaec, K[0], K[2]], K[4]); P.rect(w - 2, 2, 1, h - 4, K[1]);
-  if(w >= 24 && h >= 24){ P.ram(3, 3, w - 6, h - 6, K[2]); for(const [sx, sy] of [[0, 0], [1, 0], [0, 1], [1, 1]]){ const x = sx ? w - 4 : 3, y = sy ? h - 4 : 3, dx = sx ? -1 : 1, dy = sy ? -1 : 1;
-      P.px(x, y, K[0]); P.px(x + dx, y + dy, K[3]); P.px(x + dx * 2, y, K[3]); P.px(x, y + dy * 2, K[3]); P.px(x + dx * 2, y + dy * 2, K[2]); } }
+    P.rect(1, 2, 1, h - 4, TRA[0]); P.rect(w - 2, 2, 1, h - 4, TRA[3]); for(const [x, y] of [[3, 3], [w - 4, 3], [3, h - 4], [w - 4, h - 4]]){ P.px(x, y, GUL[1]); P.px(x, y + 1, TRA[4]); } return P.canvas(); }
+  const K = PAPPER; platta(P, 0, 0, w, h, [TRA[0], TRA[1], TRA[2]], TRA[4]); P.rect(1, 1, 1, h - 2, TRA[0]); P.rect(w - 2, 2, 1, h - 3, TRA[2]); P.rect(1, h - 2, w - 2, 1, TRA[3]); P.px(1, 1, TRA[4]); P.px(w - 2, 1, TRA[4]); P.px(1, h - 2, TRA[4]); P.px(w - 2, h - 2, TRA[4]);
+  P.rect(2, 2, w - 4, h - 4, K[0]); P.rect(2, 2, w - 4, 1, TRA[3]); P.rect(2, 3, 1, h - 5, K[2]); P.rect(3, 3, w - 5, 1, K[2]); P.rect(3, h - 3, w - 5, 1, 0xffffff);
+  if(w >= 24 && h >= 24) for(const [x, y] of [[2, 2], [w - 5, 2], [2, h - 5], [w - 5, h - 5]]){ P.rect(x, y, 3, 3, GUL[1]); P.px(x, y, GUL[0]); P.px(x + 2, y + 2, GUL[3]); P.px(x + 2, y + 1, GUL[2]); P.px(x + 1, y + 2, GUL[2]); }
   return P.canvas(); }); }
-export function rundKnapp(d, farg, nere){ return memo('rk' + d + farg + (nere ? 1 : 0), () => { const P = Pix(d, d), F = FARG[farg] || FARG.gron, lip = d >= 14 ? 2 : 1, r = (d - lip) / 2, cx = (d - 1) / 2;
-  const skiva = (oy, fyll) => { const cy = r - 0.5 + oy; for(let y = 0; y < d; y++) for(let x = 0; x < d; x++){ const q = Math.hypot(x - cx, y - cy); if(q > r + 0.1) continue;
-    if(!fyll){ P.px(x, y, F[3]); continue; }
-    const kant = q > r - 1, ljus = q > r - 2.4 && !kant && (x - cx) + (y - cy) < -r * 0.5, sk = q > r - 2.4 && !kant && (x - cx) + (y - cy) > r * 0.7;
-    P.px(x, y, kant ? F[3] : ljus ? F[0] : sk ? F[2] : F[1]); } };
-  if(!nere){ skiva(lip, false); skiva(0, true); } else skiva(lip, true);
+export function rundKnapp(d, farg, nere){ return memo('rk' + d + farg + (nere ? 1 : 0), () => { const P = Pix(d, d), F = FARG[farg] || FARG.gron, lip = d >= 14 ? 2 : 1, r = (d - lip) / 2, cx = (d - 1) / 2, cr = farg === 'vit' ? [TRA[0], TRA[2]] : [0xfff4d8, mix(F[2], 0xfff4d8, 0.35)];
+  const rita = (oy, fyll) => { const cy = r - 0.5 + oy; for(let y = 0; y < d; y++) for(let x = 0; x < d; x++){ const dx = x - cx, dy = y - cy, q = Math.hypot(dx, dy); if(q > r + 0.1) continue; if(!fyll){ P.px(x, y, F[3]); continue; }
+    if(q > r - 1){ P.px(x, y, F[3]); continue; } if(q > r - 2.1){ P.px(x, y, dx + dy < r * 0.5 ? cr[0] : cr[1]); continue; }
+    const i = r - 2.1; P.px(x, y, q > i - 1.3 && dx + dy < -i * 0.55 ? F[0] : q > i - 1.6 && dx + dy > i * 0.6 ? F[2] : dy < -i * 0.1 && q < i - 1.3 ? mix(F[1], F[0], 0.22) : F[1]); } };
+  if(!nere){ rita(lip, false); rita(0, true); } else rita(lip, true); return P.canvas(); }); }
+export function knapp(w, h, farg, nere){ return memo('kn' + w + 'x' + h + farg + (nere ? 1 : 0), () => { const P = Pix(w, h), F = FARG[farg] || FARG.gron, lip = h >= 12 ? 2 : 1, y0 = nere ? lip : 0, H = h - lip;
+  const form = (Y, fn) => { for(let j = 0; j < H; j++) for(let i = 0; i < w; i++){ const e = Math.min(i, w - 1 - i), k = Math.min(j, H - 1 - j); if(e + k < 2) continue; P.px(i, Y + j, fn(i, j, e, k)); } };
+  if(!nere) form(lip, () => F[3]);
+  form(y0, (i, j, e, k) => e === 0 || k === 0 || e + k === 2 ? F[3] : j === 1 || (i === 1 && j < H - 3) ? F[0] : j >= H - 3 ? F[2] : j < H * 0.45 ? mix(F[1], F[0], 0.25) : F[1]); if(w > 12 && H > 9){ P.px(3, y0 + 2, 0xffffff); P.px(4, y0 + 2, 0xffffff); P.px(3, y0 + 3, 0xffffff); }
   return P.canvas(); }); }
-export function knapp(w, h, farg, nere){ return memo('kn' + w + 'x' + h + farg + (nere ? 1 : 0), () => { const P = Pix(w, h), F = FARG[farg] || FARG.gron, lip = h >= 12 ? 2 : 1;
-  if(!nere){ platta(P, 0, lip, w, h - lip, [F[3], F[3], F[3]]); P.px(1, h - 1, F[3]); }
-  platta(P, 0, nere ? lip : 0, w, h - lip, [F[0], F[1], F[2]], F[3]);
-  const y0 = nere ? lip : 0; P.px(1, y0 + 1, F[3]); P.px(w - 2, y0 + 1, F[3]); P.px(1, y0 + h - lip - 2, F[3]); P.px(w - 2, y0 + h - lip - 2, F[3]);
-  return P.canvas(); }); }
-export function flik(w, h, aktiv){ return memo('fl' + w + 'x' + h + (aktiv ? 1 : 0), () => { const P = Pix(w, h), K = PAPPER, y0 = aktiv ? 0 : 2, c = aktiv ? [0xfffaec, K[0], K[0]] : [K[1], K[2], K[3]];
-  for(let y = y0; y < h; y++) for(let x = 0; x < w; x++){ if(y === y0 && (x === 0 || x === w - 1)) continue; const kant = x === 0 || x === w - 1 || y === y0 || (y === y0 + 1 && (x === 1 || x === w - 2)) || (!aktiv && y === h - 1);
-    P.px(x, y, kant ? K[4] : y === y0 + 1 ? c[0] : c[1]); }
-  if(aktiv) P.rect(2, y0 + 2, w - 4, 2, ROD[1]);
-  return P.canvas(); }); }
-export function prick(){ return memo('prick', () => { const P = Pix(7, 7); P.ellips(3, 3, 3, 3, ROD[3]); P.ellips(3, 3, 2, 2, ROD[1]); P.px(2, 2, ROD[0]); P.px(4, 4, ROD[2]); return P.canvas(); }); }
+export function flik(w, h, aktiv){ return memo('fl' + w + 'x' + h + (aktiv ? 1 : 0), () => { const P = Pix(w, h), K = PAPPER, y0 = aktiv ? 0 : 2, F = aktiv ? [0xffffff, K[0], K[1]] : [K[2], K[2], K[3]];
+  for(let y = y0; y < h; y++) for(let x = 0; x < w; x++){ const e = Math.min(x, w - 1 - x); if(e + (y - y0) < 2) continue; const kant = e === 0 || y === y0 || e + (y - y0) === 2 || y === h - 1; P.px(x, y, kant ? (aktiv ? TRA[2] : TRA[3]) : y === y0 + 1 ? F[0] : x === w - 2 ? F[2] : F[1]); }
+  if(aktiv){ P.rect(3, h - 4, w - 6, 2, ROD[1]); P.rect(3, h - 4, w - 6, 1, ROD[0]); } return P.canvas(); }); }
+export function prick(){ return memo('prick', () => { const P = Pix(7, 7); P.ellips(3, 3, 3, 3, 0xfff8ec); P.ellips(3, 3, 2, 2, ROD[2]); P.rect(2, 1, 2, 3, ROD[1]); P.rect(1, 2, 2, 2, ROD[1]); P.px(2, 2, 0xffd8cc); return P.canvas(); }); }
 const css = c => '#' + c.toString(16).padStart(6, '0');
 export function matare(g, x, y, w, h, andel, farg){ const F = FARG[farg] || FARG.gron, a = Math.max(0, Math.min(1, andel || 0));
   x = Math.round(x / 2) * 2; y = Math.round(y / 2) * 2; w = Math.round(w / 2) * 2; h = Math.round(h / 2) * 2;
@@ -1060,173 +1061,127 @@ export function matare(g, x, y, w, h, andel, farg){ const F = FARG[farg] || FARG
   g.fillStyle = css(F[1]); g.fillRect(x + 2, y + 2, fw, h - 4); g.fillStyle = css(F[0]); g.fillRect(x + 2, y + 2, fw, 2);
   if(h >= 10){ g.fillStyle = css(F[2]); g.fillRect(x + 2, y + h - 4, fw, 2); } }
 export function bricka(w, h){ return memo('br' + w + 'x' + h, () => { const P = Pix(w, h);
-  for(let y = 4; y < h; y++) for(let x = 0; x < w; x++){ const n = (y - 4) % 9, m = (x + ((y - 4) / 9 | 0) * 13) % 37; let c = n === 8 ? TRA[4] : n === 0 ? TRA[2] : m === 0 ? TRA[4] : TRA[3]; if(y < 6) c = mul(c, 0.85); P.px(x, y, c); }
-  P.rect(0, 0, w, 1, TRA[0]); P.rect(0, 1, w, 2, TRA[1]); P.rect(0, 3, w, 1, TRA[4]); for(let x = 11; x < w; x += 24){ P.px(x, 1, STAL[1]); P.px(x, 2, TRA[3]); }
+  for(let y = 5; y < h; y++) for(let x = 0; x < w; x++){ const m = x % 26, pl = (x / 26) | 0, B = hash(pl, 1, 41) < 0.5 ? 0x7c4a2e : 0x74442c; let c = m === 25 ? 0x4c2a20 : m === 0 ? 0x94603c : B; const s = hash(pl, y >> 3, 43); if((y & 7) === 3 && m > 3 + s * 8 && m < 12 + s * 12) c = 0x683c28; if(y < 7) c = mul(c, y === 5 ? 0.62 : 0.8); P.px(x, y, c); }
+  P.rect(0, 0, w, 1, 0xf6d09c); P.rect(0, 1, w, 2, TRA[0]); P.rect(0, 3, w, 1, TRA[1]); P.rect(0, 4, w, 1, TRA[4]); for(let x = 13; x < w; x += 26){ P.px(x, 2, TRA[2]); P.px(x + 1, 2, TRA[2]); P.px(x, 9, STAL[2]); P.px(x, 10, 0x4c2a20); } return P.canvas(); }); }
+export function skylt(w, h){ return memo('sk' + w + 'x' + h, () => { const P = Pix(w, h), kx = Math.max(6, Math.round(w * 0.14)), m = 3 + ((h - 3) >> 1);
+  platta(P, 0, 3, w, h - 3, [TRA[0], TRA[1], TRA[2]], TRA[4]); for(let y = 5; y < h - 2; y++) for(let x = 2; x < w - 2; x++){ const s = hash(x >> 4, y, 7); if(y % 4 === 1 && s < 0.45) P.px(x, y, mix(TRA[1], TRA[2], 0.6)); else if(y % 4 === 3 && s > 0.7) P.px(x, y, mix(TRA[1], TRA[0], 0.4)); }
+  P.rect(2, m, w - 4, 1, TRA[3]); P.rect(2, m + 1, w - 4, 1, TRA[0]); P.rect(1, 5, 1, h - 7, TRA[0]); P.rect(w - 2, 5, 1, h - 7, TRA[3]); P.rect(1, h - 3, w - 2, 1, TRA[2]); P.rect(1, h - 2, w - 2, 1, TRA[3]); for(const x of [1, w - 2]) for(const y of [4, h - 2]) P.px(x, y, TRA[4]);
+  for(const x of [kx, w - kx - 3]){ P.rect(x, 0, 3, 2, STAL[2]); P.px(x + 1, 1, TRA[4]); P.px(x, 0, STAL[0]); P.rect(x + 1, 2, 1, 2, STAL[1]); P.rect(x, 4, 3, 2, STAL[3]); P.px(x, 4, STAL[0]); }
+  for(const [x, y] of [[3, 6], [w - 5, 6], [3, h - 6], [w - 5, h - 6]]){ P.rect(x, y, 2, 2, GUL[2]); P.px(x, y, GUL[0]); P.px(x + 1, y + 1, GUL[3]); }
   return P.canvas(); }); }
-export function skylt(w, h){ return memo('sk' + w + 'x' + h, () => { const P = Pix(w, h), kx = Math.max(6, Math.round(w * 0.14));
-  platta(P, 0, 3, w, h - 3, [TRA[0], TRA[1], TRA[2]], TRA[4]); for(let y = 8; y < h - 3; y += 6) for(let x = 2; x < w - 2; x++) if(hash(x >> 3, y, 7) < 0.55) P.px(x, y, TRA[2]);
-  P.rect(1, 5, 1, h - 7, TRA[0]); P.rect(w - 2, 5, 1, h - 7, TRA[3]); P.rect(2, h - 3, w - 4, 1, TRA[3]);
-  for(const x of [kx, w - kx - 3]){ P.rect(x, 0, 3, 1, STAL[1]); P.rect(x, 1, 1, 4, STAL[2]); P.rect(x + 2, 1, 1, 4, STAL[3]); P.rect(x, 5, 3, 2, STAL[3]); P.px(x + 1, 5, STAL[0]); P.px(x, 0, STAL[0]); }
-  for(const [x, y] of [[3, 6], [w - 4, 6], [3, h - 5], [w - 4, h - 5]]){ P.px(x, y, STAL[1]); P.px(x, y + 1, TRA[4]); }
-  return P.canvas(); }); }
-
 // ---------- ikonerna 16×16 ----------
 const HUDR = PAL.hud[0], BLAR = R3(BLA), RODR = R3(ROD), GULR = R3(GUL), BRUN = [TRA[1], TRA[2], TRA[4]];
 function kors(P, x, y, s, R){ const a = Math.round(s * 0.3), b = s - 2 * a;
   P.rect(x + a, y, b, s, R[1]); P.rect(x, y + a, s, b, R[1]);
   P.rect(x + a, y, b, 1, R[0]); P.rect(x + a, y, 1, a, R[0]); P.rect(x, y + a, a, 1, R[0]); P.rect(x, y + a, 1, b, R[0]);
   P.rect(x + a, y + s - 1, b, 1, R[2]); P.rect(x + s - 1, y + a, 1, b, R[2]); P.rect(x + a + b - 1, y + a + b, 1, a, R[2]); P.rect(x + a + b, y + a + b - 1, a, 1, R[2]); }
-const TROJA_IK = ['...BBB..BBB...', '..BBBBCCBBBB..', '.BBBBBBBBBBBB.', 'BBBBBBBBBBBBBb', 'BBbBBBBBBBbBBb', 'CC.BWWWWWWb.Cc', '...BBBBBBBb...', '...BWWWWWWb...', '...BBBBBBBb...', '...BBBBBBBb...', '...CCCCCCCc...'];
-const LUVA_IK = ['................', '...........WW...', '..........WwwW..', '.........rRWwv..', '........RRRr....', '.......RRRRr....', '......PRRRRr....', '.....PRRRRRRr...', '....PRRRRRRRr...', '...PRRRRRRRRRr..', '...RRRRRRRRRRq..', '..WWWWWWWWWWWWw.', '..WWWWWWWWWWWWw.', '..wvvvvvvvvvvvv.'];
-const HDUK_IK = ['................', '...RRRRRRRRRR...', '..RReRRReRRReR..', '..RRrrrrrrrrRr..', '..RRr......RRr..', '..RRrr....rRRr..', '...RRRRRRRRRr...', '....RReRRRRr....', '....RRRr........', '....eeef........', '....RRRr........', '....RRRr........', '....eeef........', '....RRRr........', '....W.W.........'];
+const TROJA_IK = ['...CCB..BBb...', '..CBBBccBBBb..', '.CBBBBBBBBBBb.', 'CBBBBBBBBBBBBb', 'CBbBBBBBBBBbBb', 'WW.BWWWWWWb.WW', '...BWWWWWwb...', '...BBBBBBBb...', '...BWWWWWwb...', '...BBBBBBbb...', '...WwWwWwWw...'];
+const LUVA_IK = ['................', '...........WW...', '..........WWWw..', '.......PRRrWwv..', '......PRRRRr....', '.....PPRRRRr....', '.....PRRRRRr....', '....PRRRRRRRr...', '....PRRRRRRrr...', '...PRRRRRRRRrq..', '...RRRRRRRRrrq..', '..WWWWWWWWWWWww.', '..WWWWWWWWWWwwv.', '...wvwvwvwvwvv..'];
+const HDUK_IK = ['................', '...PRRRRRRRRr...', '..PReRRReRRReR..', '..RRrrrrrrrrRr..', '..RRr......RRr..', '..RRrr....rRRr..', '...RRRRRRRRRr...', '....RReRRRRr....', '....PRRr........', '....eeef........', '....PRRr........', '....PRRr........', '....eeef........', '....PRRr........', '....W.Ww........'];
 const IK = {
-  mynt: P => { rnd(P, 8, 8, 6, 6, GULR); P.rect(6, 5, 4, 1, GUL[0]); P.rect(5, 6, 2, 5, GUL[0]); P.rect(9, 6, 2, 5, GUL[0]); P.px(5, 11, GUL[2]); P.px(10, 11, GUL[2]); P.px(12, 10, GUL[3]); },
-  stjarna: P => karta(P, 0, 0, ['................', '.......GG.......', '.......YG.......', '......YYGG......', '......YYGG......', '.YYYYYYYGGGGGGG.', '..YYYYYYGGGGGg..', '...YYYYYGGGGg...', '....YYYYGGGg....', '....YYYYGGGg....', '...YYYYGGGGGg...', '...YYYG..GGGg...', '..YYG......Ggg..', '..Y..........g..']),
-  hjarta: P => { P.ellips(5, 6, 3, 3, ROD[1]); P.ellips(11, 6, 3, 3, ROD[1]); for(let i = 0; i < 7; i++) P.rect(2 + i, 7 + i, 13 - 2 * i, 1, ROD[1]); P.rect(4, 4, 2, 2, ROD[0]); P.px(3, 6, ROD[0]); P.linje(13, 8, 8, 13, ROD[2]); P.px(14, 7, ROD[2]); },
-  meny: P => { for(const y of [3, 7, 11]){ P.rect(2, y, 12, 3, TRA[3]); P.rect(2, y, 12, 1, TRA[2]); P.rect(2, y + 2, 12, 1, TRA[4]); } },
-  stang: P => { for(let i = 0; i < 9; i++){ P.rect(3 + i, 3 + i, 2, 2, ROD[1]); P.rect(11 - i, 3 + i, 2, 2, ROD[1]); } P.px(3, 3, ROD[0]); P.px(12, 3, ROD[0]); P.px(12, 12, ROD[2]); P.px(4, 12, ROD[2]); },
-  ok: P => { for(let i = 0; i < 4; i++) P.rect(2 + i, 8 + i, 2, 3, GRON[1]); for(let i = 0; i < 8; i++) P.rect(6 + i, 11 - i, 2, 3, GRON[1]); P.px(2, 8, GRON[0]); P.px(13, 4, GRON[0]); P.px(6, 13, GRON[2]); P.px(7, 13, GRON[2]); },
-  las: P => { P.rect(5, 2, 6, 2, STAL[1]); P.rect(4, 3, 2, 5, STAL[1]); P.rect(10, 3, 2, 5, STAL[2]); P.px(5, 2, STAL[0]); bx(P, 3, 7, 10, 8, GULR); P.rect(7, 9, 2, 2, MORK); P.rect(7, 11, 2, 2, GUL[3]); },
-  gava: P => { bx(P, 2, 7, 12, 7, RODR); bx(P, 1, 4, 14, 3, RODR); P.rect(7, 4, 2, 10, GUL[1]); P.rect(7, 4, 1, 10, GUL[0]); P.rect(4, 2, 3, 2, GUL[1]); P.rect(9, 2, 3, 2, GUL[1]); P.px(5, 1, GUL[0]); P.px(10, 1, GUL[1]); P.rect(7, 3, 2, 1, GUL[2]); },
-  uppdrag: P => { bx(P, 2, 2, 12, 13, TR); P.rect(3, 4, 10, 10, 0xfff8ec); bx(P, 6, 1, 4, 3, R3(STAL)); for(let k = 0; k < 3; k++){ P.rect(7, 6 + k * 3, 5, 1, VITT[2]); P.px(4, 6 + k * 3, k < 2 ? GRON[1] : VITT[2]); P.px(5, 5 + k * 3, k < 2 ? GRON[1] : VITT[2]); } },
-  kompisar: P => { rnd(P, 5, 9, 3, 3, HUDR); P.rect(2, 6, 7, 2, 0xb87a48); rnd(P, 11, 9, 3, 3, PAL.hud[3]); P.rect(8, 6, 7, 2, MORK); P.rect(2, 13, 6, 2, ROD[1]); P.rect(9, 13, 6, 2, BLA[1]); P.px(7, 2, ROD[1]); P.px(9, 2, ROD[1]); P.rect(7, 3, 3, 1, ROD[1]); P.px(8, 4, ROD[1]); P.px(4, 9, MORK); P.px(6, 9, MORK); P.px(10, 9, MORK); P.px(12, 9, MORK); },
-  butik: P => { for(let i = 0; i < 14; i++){ P.rect(1 + i, 3, 1, 4, (i >> 1) & 1 ? 0xfff8ec : ROD[1]); P.px(1 + i, 7, (i >> 1) & 1 ? VITT[2] : ROD[2]); } P.rect(1, 2, 14, 1, ROD[0]); bx(P, 2, 8, 12, 6, TR); P.rect(4, 9, 4, 3, VATTEN[0]); P.rect(10, 9, 3, 5, TRA[3]); P.px(5, 10, GUL[1]); },
-  bygg: P => karta(P, 0, 0, ['................', '......SSSSSS....', '.....ZSSSSSSs...', '.....ZSSSSSSs...', '.....ZSSssSSs...', '......sTT..ss...', '......TUt.......', '.....TUt........', '....TUt.........', '...TUt..........', '..TUt...........', '.TUt............', '.Ut.............']),
-  klocka: P => { P.ellips(8, 8, 6, 6, TRA[3]); P.ellips(8, 8, 5, 5, 0xfff8ec); P.ellips(7, 7, 4, 4, 0xffffff); P.rect(8, 4, 1, 5, MORK); P.rect(8, 8, 4, 1, ROD[1]); P.px(8, 3, TRA[3]); P.px(13, 8, TRA[3]); P.px(3, 8, TRA[3]); P.px(8, 13, TRA[3]); },
-  ljud: P => karta(P, 0, 0, ['................', '........S.......', '.......SS...B...', '......SSS....B..', '..SSSSSSS..B.B..', '..SZSSSSS...B.B.', '..SZSSSSS.B.B.B.', '..SSSSSSS.B.B.B.', '..SSSSSSS...B.B.', '..sssSSSS..B.B..', '......SSS....B..', '.......SS...B...', '........s.......']),
-  musik: P => karta(P, 0, 0, ['................', '......LLLLLLLL..', '......LLLLLLLL..', '......L......L..', '......L......L..', '......L......L..', '......L......L..', '......L......L..', '...LLLL...LLLL..', '..LLLLL..LLLLL..', '..LLLLL..LLLLL..', '...lll....lll...']),
-  notis: P => karta(P, 0, 0, ['................', '.......GG.......', '......GGGG......', '.....GYGGGG.....', '....GYGGGGGg....', '....GYGGGGGg....', '....GYGGGGGg....', '...GYGGGGGGGg...', '...GYGGGGGGGg...', '..GGGGGGGGGGGg..', '..gggggggggggg..', '.......GG.......', '.......gg.......']),
-  sprak: P => { rnd(P, 8, 8, 6, 6, BLAR); P.rect(4, 5, 4, 3, GRON[1]); P.rect(5, 8, 2, 2, GRON[1]); P.rect(10, 7, 3, 4, GRON[1]); P.px(9, 4, GRON[1]); P.px(10, 4, GRON[1]); P.px(4, 5, GRON[0]); P.px(11, 11, GRON[2]); },
-  guide: P => { rnd(P, 8, 8, 6, 6, BLAR); karta(P, 5, 4, ['.WWWW.', 'WW..WW', '....WW', '...WW.', '..WW..', '......', '..WW..', '..WW..']); },
-  fler: P => { bx(P, 2, 2, 5, 5, RODR); bx(P, 9, 2, 5, 5, GULR); bx(P, 2, 9, 5, 5, R3(GRON)); bx(P, 9, 9, 5, 5, BLAR); },
-  dela: P => karta(P, 0, 0, ['................', '.......BB.......', '......BBBB......', '.....BBBBBB.....', '....BB.BB.BB....', '.......BB.......', '.......BB.......', '..BB...BB...BB..', '..BB...BB...BB..', '..BB........BB..', '..BB........BB..', '..BB........BB..', '..BBBBBBBBBBBB..', '..bbbbbbbbbbbb..']),
-  betyg: P => { rnd(P, 8, 8, 6, 6, BLAR); P.rect(7, 4, 2, 9, GUL[1]); P.rect(4, 7, 8, 2, GUL[1]); P.rect(6, 6, 4, 4, GUL[0]); P.px(5, 11, GUL[1]); P.px(10, 11, GUL[2]); P.px(6, 10, GUL[1]); P.px(9, 10, GUL[1]); },
-  aterstall: P => karta(P, 0, 0, ['................', '......BBBB......', '....BBBBBBBB.B..', '...BBB....BBBB..', '..BBB......BBB..', '..BB.....BBBBB..', '..BB............', '..BB............', '..BB........BB..', '..BBB......BBB..', '...BBB....BBB...', '....BBBBBBBB....', '......BBBB......']),
-  info: P => { rnd(P, 8, 8, 6, 6, [PAPPER[0], PAPPER[1], PAPPER[3]]); P.rect(7, 4, 2, 2, TRA[3]); P.rect(7, 7, 2, 5, TRA[3]); P.px(6, 7, TRA[3]); P.rect(6, 12, 4, 1, TRA[3]); },
+  mynt: P => { skiva(P, 8, 8, 7, GUL); skiva(P, 7.6, 7.6, 5.2, [0xfff8c8, 0xfbdc68, 0xecbc44, 0xd8a030]); karta(P, 5, 5, ['.a.a.', 'a...a', '.aaa.', 'aaaaa', '.aaa.'], { a: 0xb87820 }); P.px(4, 4, 0xffffff); P.px(5, 3, 0xffffff); },
+  stjarna: P => karta(P, 0, 0, ['.......GG.......', '......YYGG......', '......YYGG......', '.....WYYGGg.....', '.....YYYGGg.....', 'YYYYYYYYGGGGGGGg', '.YWYYYYYGGGGGgg.', '..YYYYYYGGGGgg..', '...YYYYYGGGgg...', '....YYYYGGGg....', '...YYYYGGGGgg...', '...YYYGGGGGgg...', '..YYYGGggGGGgg..', '..YYG......ggy..', '..G..........y..']),
+  hjarta: P => karta(P, 0, 1, ['................', '..RRRR...RRRr...', '.RPPRRR.RRRRRr..', 'RPWPRRRRRRRRRRr.', 'RPPRRRRRRRRRRRr.', 'RPRRRRRRRRRRRRr.', 'RRRRRRRRRRRRRrr.', '.RRRRRRRRRRRRr..', '..RRRRRRRRRRr...', '...RRRRRRRRr....', '....RRRRRrr.....', '.....RRRrr......', '......Rrr.......', '.......q........']),
+  meny: P => { for(const y of [2, 7, 12]){ P.rect(2, y, 12, 3, TRA[3]); P.rect(2, y, 12, 1, TRA[2]); P.rect(2, y + 2, 12, 1, TRA[4]); P.px(3, y + 1, GUL[1]); } },
+  stang: P => { for(let i = 0; i < 10; i++){ P.rect(2 + i, 3 + i, 3, 2, ROD[2]); P.rect(11 - i, 3 + i, 3, 2, ROD[1]); } for(let i = 0; i < 4; i++) P.px(2 + i, 3 + i, ROD[0]); for(let i = 0; i < 10; i++) P.px(11 - i, 3 + i, ROD[0]); },
+  ok: P => { for(let i = 0; i < 4; i++) P.rect(1 + i, 8 + i, 3, 3, GRON[1]); for(let i = 0; i < 9; i++) P.rect(5 + i, 11 - i, 2, 4, GRON[1]); for(let i = 0; i < 4; i++) P.px(1 + i, 8 + i, GRON[0]); for(let i = 0; i < 9; i++){ P.px(5 + i, 11 - i, GRON[0]); P.px(6 + i, 14 - i, GRON[2]); } },
+  las: P => { P.rect(5, 1, 6, 2, STAL[1]); P.rect(4, 2, 2, 6, STAL[1]); P.rect(10, 2, 2, 6, STAL[2]); P.rect(5, 1, 3, 1, STAL[0]); P.px(4, 3, STAL[0]); platta(P, 2, 7, 12, 8, [GUL[0], GUL[1], GUL[2]]); P.rect(3, 13, 10, 1, GUL[2]); P.rect(7, 9, 2, 2, MORK); P.rect(7, 11, 2, 2, GUL[3]); P.px(3, 9, 0xffffff); },
+  gava: P => { bx(P, 2, 7, 12, 8, RODR); P.rect(2, 7, 12, 1, ROD[3]); bx(P, 1, 4, 14, 3, RODR); P.rect(7, 4, 3, 11, GUL[1]); P.rect(7, 4, 1, 11, GUL[0]); P.rect(9, 5, 1, 10, GUL[2]); karta(P, 3, 0, ['.GG...GG..', 'YGGG.GGGg.', 'YG.GGG.Gg.', '.GGGYGGg..'], {}); },
+  uppdrag: P => { bx(P, 2, 2, 12, 13, TR); P.rect(3, 4, 10, 10, 0xffffff); P.rect(12, 4, 1, 10, VITT[1]); P.rect(3, 13, 10, 1, VITT[2]); bx(P, 5, 1, 6, 3, R3(GUL)); for(let k = 0; k < 3; k++){ P.rect(8, 6 + k * 3, 4, 1, 0xb8a890); P.px(4, 6 + k * 3, k < 2 ? GRON[1] : VITT[2]); P.px(5, 7 + k * 3, k < 2 ? GRON[2] : VITT[2]); P.px(6, 6 + k * 3, k < 2 ? GRON[1] : VITT[2]); P.px(7, 5 + k * 3, k < 2 ? GRON[1] : -1); } },
+  kompisar: P => { for(const [x, H2, Hr, T] of [[11, PAL.hud[3], [0x5c4048, 0x3a2a2c], BLA], [5, PAL.hud[0], [0xc88448, 0x9a5c30], ROD]]){ P.rect(x - 3, 12, 7, 4, T[1]); P.rect(x - 3, 12, 7, 1, T[0]); P.rect(x + 3, 13, 1, 3, T[2]); oval(P, x + 0.5, 8, 3.8, 3.9, (t, nx, ny) => ny < -0.25 ? Hr[nx < 0 ? 0 : 1] : H2[Math.min(2, t)]); P.rect(x - 2, 8, 1, 2, OGA); P.rect(x + 1, 8, 1, 2, OGA); P.px(x - 1, 10, 0xb04c44); P.px(x, 10, 0xb04c44); } hjartaRit(P, 6, 0); },
+  butik: P => { bx(P, 2, 7, 12, 8, TR); P.rect(2, 13, 12, 2, TRA[3]); P.rect(3, 8, 6, 5, 0xb0e4f4); P.linje(4, 11, 7, 8, 0xffffff); P.rect(10, 8, 3, 7, TRA[3]); P.rect(10, 8, 3, 1, TRA[4]); P.px(12, 11, GUL[1]); for(let i = 0; i < 16; i++){ const v = (i >> 1) & 1, h = (i & 3) === 0 || (i & 3) === 3 ? 0 : 0; P.rect(i, 2, 1, 5 + h, v ? 0xffffff : ROD[1]); P.px(i, 2, v ? 0xffffff : ROD[0]); P.px(i, 6, v ? VITT[2] : ROD[2]); } P.rect(1, 1, 14, 1, TRA[1]); },
+  bygg: P => karta(P, 0, 0, ['................', '....ZSSSSSS.....', '...ZSSSSSSSSs...', '...ZSSSSSSSSSs..', '...SSSSssSSSSs..', '...sssUTt..sSs..', '.....UTt....ss..', '....UTt.........', '....UTt.........', '...UTt..........', '..UTt...........', '..UTt...........', '.RRr............', '.RRr............', '..r.............']),
+  klocka: P => { skiva(P, 8, 8.5, 7, [TRA[0], TRA[1], TRA[2], TRA[3]]); skiva(P, 8, 8.5, 5.4, [0xffffff, 0xffffff, 0xfff8ec, VITT[1]]); P.rect(7, 5, 2, 4, MORK); P.rect(8, 8, 4, 2, ROD[1]); for(const [x, y] of [[8, 4], [12, 8], [3, 8], [8, 12]]) P.px(x, y, TRA[2]); P.rect(6, 0, 4, 2, GUL[1]); },
+  ljud: P => karta(P, 0, 0, ['................', '.......SS.......', '......ZSs...B...', '.....ZSSs....B..', '.SSSZSSSs.B..Bb.', '.ZSSSSSSs..B..B.', '.ZSSSSSSs..Bb.B.', '.ZSSSSSSs..Bb.B.', '.SSSSSSSs..B..B.', '.sssSSSSs.B..Bb.', '.....SSSs....B..', '......sSs...B...', '.......ss.......']),
+  musik: P => karta(P, 0, 0, ['................', '.....LLLLLLLLL..', '.....LLLLLLLLl..', '.....LlllllllL..', '.....L.......l..', '.....L.......l..', '.....L.......l..', '.....L.......l..', '..LLLL....LLLl..', '.LLLLL...LLLLl..', '.LLLLl...LLLLl..', '..lll.....lll...'], { L: 0xb884e0 }),
+  notis: P => karta(P, 0, 0, ['.......GG.......', '......YGGg......', '.....YYGGGg.....', '....YYGGGGGg....', '....YWGGGGGg....', '....YWGGGGGg....', '....YGGGGGGg....', '...YGGGGGGGgg...', '...YGGGGGGGGg...', '..YGGGGGGGGGgg..', '.YGGGGGGGGGGGgg.', '.ggggggggggggyy.', '......GGgg......', '.......gg.......']),
+  sprak: P => { skiva(P, 8, 8, 7, [0xb8e0ff, 0x68a8ec, 0x4078c4, 0x2c5090]); for(const [x, y, w] of [[4, 3, 4], [3, 4, 6], [3, 5, 5], [4, 6, 4], [5, 7, 2], [10, 6, 3], [9, 7, 5], [10, 8, 4], [10, 9, 3], [11, 10, 2], [5, 11, 3], [6, 12, 2]]) P.rect(x, y, w, 1, y < 6 ? 0x98e070 : GRON[1]); P.px(3, 7, 0xffffff); P.px(4, 2, 0xffffff); },
+  guide: P => { skiva(P, 8, 8, 7, [0xb8e0ff, 0x68a8ec, 0x4078c4, 0x2c5090]); karta(P, 5, 3, ['.WWWW.', 'WWWWWW', 'WW..WW', '...WWW', '..WWW.', '..WW..', '......', '..WW..', '..WW..']); },
+  fler: P => { for(const [x, y, C] of [[1, 1, ROD], [9, 1, GUL], [1, 9, GRON], [9, 9, BLA]]){ platta(P, x, y, 6, 6, [C[0], C[1], C[2]]); P.rect(x + 2, y + 2, 2, 2, 0xfff8ec); } },
+  dela: P => karta(P, 0, 0, ['.......CB.......', '......CBBb......', '.....CBBBBb.....', '....CBBBBBBb....', '.......BB.......', '.......BB.......', '.CBB...BB...BBb.', '.CB....BB....Bb.', '.CB....bb....Bb.', '.CB..........Bb.', '.CB..........Bb.', '.CB..........Bb.', '.CBBBBBBBBBBBBb.', '.bbbbbbbbbbbbbb.']),
+  betyg: P => { IK.stjarna(P); hjartaRit(P, 11, 11); },
+  aterstall: P => karta(P, 0, 0, ['................', '.....CBBBB...B..', '...CBBBBBBBBBB..', '..CBBb...bBBBB..', '..BBb.....BBBB..', '.CBb.....BBBBB..', '.BB.............', '.BB..........BB.', '.............BB.', '..BBBBB.....BBb.', '..BBBB.....BBb..', '..BBBBb...BBBb..', '..BBBBBBBBBBb...', '..B...BBBBb.....']),
+  info: P => { skiva(P, 8, 8, 7, [0xffffff, PAPPER[0], PAPPER[2], PAPPER[3]]); P.rect(7, 3, 3, 2, TRA[3]); P.rect(7, 6, 3, 5, TRA[3]); P.rect(6, 6, 1, 1, TRA[3]); P.rect(6, 11, 5, 1, TRA[3]); },
   plus: P => kors(P, 2, 2, 12, R3(GRON)),
-  pil: P => { P.rect(2, 6, 8, 4, GRON[1]); P.rect(2, 6, 8, 1, GRON[0]); for(let i = 0; i < 6; i++) P.rect(9 + i, 2 + i, 1, 12 - 2 * i, i ? GRON[1] : GRON[0]); P.rect(2, 9, 8, 1, GRON[2]); },
-  skjut: P => { for(const x0 of [2, 8]) for(let i = 0; i < 6; i++) P.rect(x0 + i, 3 + i, 1, 11 - 2 * i, i === 0 ? GRON[0] : i > 3 ? GRON[2] : GRON[1]); },
-  // ---------- nya i Puppy Hotel ----------
-  bok: P => { bx(P, 2, 2, 12, 12, RODR); P.rect(2, 2, 2, 12, ROD[3]); P.rect(4, 13, 10, 1, 0xfff8ec); P.rect(4, 14, 10, 1, ROD[2]); karta(P, 6, 4, ['.a.a.', 'a...a', '.aaa.', 'aaaaa', '.aaa.'], { a: GUL[1] }); },
-  hund: P => huvudFram(P, 8, 7, 'golden', 0, 0.8),
-  tass: P => { const R = [0xc98e52, 0xa46a3a, 0x7c4a2a, 0x56321e]; oval(P, 8, 10.6, 4.3, 3.4, t => R[t]); for(const [x, y] of [[3.1, 6.8], [6.1, 3.7], [9.9, 3.7], [12.9, 6.8]]) oval(P, x, y, 1.6, 2.1, t => R[t]); },
-  dorr: P => { bx(P, 2, 1, 12, 14, VR); for(const x of [3, 8]){ P.rect(x, 2, 5, 13, STALLR[1]); P.rect(x + 4, 2, 1, 13, STALLR[2]); P.rect(x + 1, 3, 3, 4, 0xa8e0f0); P.px(x + 1, 3, 0xffffff); P.linje(x, 9, x + 4, 14, VITT[0]); P.linje(x + 4, 9, x, 14, VITT[0]); P.rect(x, 8, 5, 1, VITT[0]); } P.px(7, 10, GUL[1]); P.px(8, 10, GUL[1]); },
-  sol: P => { for(const [x, y] of [[8, 1], [8, 2], [8, 13], [8, 14], [1, 8], [2, 8], [13, 8], [14, 8], [3, 3], [4, 4], [12, 3], [11, 4], [3, 12], [4, 11], [12, 12], [11, 11]]) P.px(x - (x > 8 ? 0 : 0), y, GUL[1]); P.ellips(8, 8, 3, 3, GUL[2]); P.ellips(8, 8, 3, 3, GUL[1]); P.ellips(7, 7, 2, 2, GUL[0]); P.px(10, 10, GUL[2]); P.px(9, 11, GUL[2]); },
-  kvall: P => { const O = [0xffc070, 0xf6a04a, 0xd07428]; for(let y = 5; y < 11; y++) for(let x = 3; x < 14; x++){ const d = ((x + 0.5 - 8) / 5) ** 2 + ((y + 0.5 - 11) / 5.6) ** 2; if(d <= 1) P.px(x, y, (x - 8) + (y - 11) * 1.2 < -5 ? O[0] : x > 10 ? O[2] : O[1]); }
-    for(const [x, y] of [[8, 2], [8, 3], [3, 5], [13, 5], [1, 9], [15, 9]]) P.px(x, y, GUL[1]); P.rect(1, 11, 14, 2, LILA[2]); P.rect(1, 11, 14, 1, LILA[1]); P.rect(5, 13, 6, 1, O[1]); P.rect(6, 14, 4, 1, O[0]); },
-  godis: P => { karta(P, 2, 4, ['.UU......UU.', 'UUUT....UUUT', 'UUUUUUUUUUUT', '.UUUUUUUUUT.', 'TUUUUUUUUUUt', 'UUUT....UUTt', '.TT......tt.']); P.px(6, 7, TRA[2]); P.px(8, 6, TRA[2]); P.px(10, 7, TRA[2]); P.px(3, 5, 0xfff0d0); },
-  halsband: P => { for(let y = 1; y < 12; y++) for(let x = 1; x < 15; x++){ const a = ((x + 0.5 - 8) / 6.5) ** 2 + ((y + 0.5 - 6.5) / 4.6) ** 2, b = ((x + 0.5 - 8) / 4.4) ** 2 + ((y + 0.5 - 6.5) / 2.5) ** 2; if(a <= 1 && b > 1) P.px(x, y, y < 4 ? ROD[0] : y > 8 ? ROD[2] : ROD[1]); }
-    P.rect(11, 3, 2, 2, STAL[1]); P.px(12, 4, STAL[3]); P.px(5, 4, ROD[2]); rnd(P, 8, 13, 2, 2, GULR); P.px(8, 11, GUL[2]); },
-  rosett: P => karta(P, 1, 3, ['.DD........DD.', 'DpDD......DDDD', 'DpDDD.DD.DDDDd', 'DDDDDDddDDDDDd', 'DDDDDDddDDDDDd', 'DDDDD.DD.DDDDd', 'DDDD..dD..DDDd', '.DD..dD.Dd.dd.', '....dD...Dd...'], { p: 0xffc8dc }),
+  pil: P => { P.rect(1, 5, 8, 6, 0xfff8ec); P.rect(1, 9, 8, 2, VITT[2]); for(let i = 0; i < 7; i++) P.rect(9 + i, 1 + i, 1, 14 - 2 * i, 0xfff8ec); for(let i = 0; i < 7; i++) P.rect(9 + i, 13 - i, 1, 2, VITT[2]); },
+  skjut: P => { for(const x0 of [1, 8]) for(let i = 0; i < 7; i++){ P.rect(x0 + i, 1 + i, 1, 14 - 2 * i, GRON[1]); P.rect(x0 + i, 1 + i, 1, 2, GRON[0]); P.rect(x0 + i, 13 - i, 1, 2, GRON[2]); } },
+  bok: P => { P.rect(2, 1, 12, 14, ROD[1]); P.rect(2, 1, 12, 1, ROD[0]); P.rect(2, 1, 2, 14, ROD[2]); P.rect(13, 2, 1, 11, ROD[2]); P.rect(4, 12, 10, 2, 0xfff8ec); P.rect(4, 13, 10, 1, VITT[2]); P.rect(3, 14, 11, 1, ROD[3]); tassRit(P, 5, 3, GUL[1], GUL[2]); },
+  hund: P => huvudFram(P, 8, 6.6, 'golden', 0, 0.92),
+  tass: P => { const R = [0xe8ac68, 0xc48044, 0x98582e, 0x6c3a22]; oval(P, 8, 11, 5, 4, t => R[t]); for(const [x, y] of [[2.6, 7], [5.8, 3.4], [10.2, 3.4], [13.4, 7]]) oval(P, x, y, 1.9, 2.5, t => R[t]); },
+  dorr: P => { P.rect(1, 0, 14, 16, 0xffffff); P.rect(14, 1, 1, 15, VITT[2]); for(const x of [2, 8]){ for(let i = 0; i < 6; i++) P.rect(x + i, 1, 1, 15, i % 3 === 0 ? STALLR[2] : i % 3 === 1 ? STALLR[0] : STALLR[1]); P.rect(x + 1, 2, 4, 5, 0xfff8ec); P.rect(x + 2, 3, 2, 3, 0xa8e0f0); P.px(x + 2, 3, 0xffffff); P.rect(x, 8, 6, 1, 0xfff8ec); P.linje(x, 9, x + 5, 15, 0xfff8ec); P.linje(x + 5, 9, x, 15, 0xfff8ec); } P.rect(7, 1, 1, 15, STALLR[3]); P.px(6, 10, GUL[1]); P.px(9, 10, GUL[1]); },
+  sol: P => { for(let i = 0; i < 8; i++){ const a = rad(i * 45); for(const r of [6.2, 7.2]) P.px(7.5 + Math.cos(a) * r, 7.5 + Math.sin(a) * r, i & 1 ? GUL[2] : GUL[1]); } skiva(P, 8, 8, 4.6, [0xfffbd0, 0xffe468, GUL[1], GUL[2]]); },
+  kvall: P => { for(let y = 3; y < 11; y++) for(let x = 2; x < 14; x++){ const d = ((x + 0.5 - 8) / 5.6) ** 2 + ((y + 0.5 - 11) / 7) ** 2; if(d <= 1) P.px(x, y, d < 0.35 ? 0xfff0a0 : d < 0.7 ? 0xffc868 : 0xf6964a); } P.rect(0, 11, 16, 1, 0xe87c6c); P.rect(0, 12, 16, 2, LILA[2]); P.rect(0, 14, 16, 1, LILA[3]); P.rect(5, 12, 6, 1, 0xffc868); P.rect(6, 13, 4, 1, 0xf6964a); for(const [x, y] of [[8, 1], [2, 4], [13, 4]]) P.px(x, y, GUL[1]); },
+  godis: P => karta(P, 1, 3, ['.UUU......UUU.', 'UNUUT....UUUUT', 'UUUUTTTTTUUUUT', '.UUUUUUUUUUUT.', '.UUuUUuUUuUUT.', '.TTTTTTTTTTTt.', 'UUUUTttttUUUTt', 'UUUTt....UUTTt', '.Ttt......ttt.'], { U: 0xf0b870, N: 0xffe8b8, T: 0xc88444, t: 0x945828, u: 0x945828 }),
+  halsband: P => { for(let y = 0; y < 12; y++) for(let x = 0; x < 16; x++){ const nx = (x + 0.5 - 8) / 7.4, a = nx * nx + ((y + 0.5 - 6) / 5.4) ** 2, b = ((x + 0.5 - 8) / 5) ** 2 + ((y + 0.5 - 5.6) / 3) ** 2; if(a <= 1 && b > 1) P.px(x, y, y < 3 ? ROD[2] : a > 0.82 && y > 6 ? ROD[2] : nx < -0.3 ? ROD[0] : ROD[1]); } for(const x of [3, 12]) P.px(x, 8, GUL[1]); P.rect(7, 10, 2, 2, STAL[1]); skiva(P, 8, 13, 2.6, GUL); },
+  rosett: P => karta(P, 0, 2, ['.DDD........DDd.', 'DpDDD......DDDDd', 'DpDDDD.DD.DDDDDd', 'DDDDDDDpDdDDDDDd', 'DDDddDDDDdDddDDd', 'DDDDDDDDDdDDDDDd', 'DDDDD.DdD.DDDDdd', '.DDd..DddD.Ddd..', '.....Dd..Dd.....', '....DDd..DDd....', '....Dd....Dd....'], { p: 0xffd4e4 }),
   troja: P => karta(P, 1, 2, TROJA_IK),
-  skal: P => { P.rect(4, 5, 8, 3, 0xa86a3a); P.rect(5, 4, 6, 1, 0xc98e52); P.px(6, 5, 0xc98e52); P.px(9, 6, 0x7c4a2a); P.px(7, 3, 0xc98e52); P.rect(2, 8, 12, 5, ROD[1]); P.rect(2, 8, 12, 1, ROD[0]); P.rect(3, 13, 10, 1, ROD[2]); P.rect(13, 9, 1, 4, ROD[2]); karta(P, 6, 9, ['a.a.', '.aa.', 'aaaa'], { a: 0xfff8ec }); },
-  st_mat: P => { karta(P, 5, 1, ['UT..UT', 'UUUUUT', 'Tt..Tt']); P.rect(4, 7, 8, 2, 0xa86a3a); P.rect(5, 6, 6, 1, 0xc98e52); P.px(9, 7, 0x7c4a2a); P.rect(2, 9, 12, 4, BLA[1]); P.rect(2, 9, 12, 1, BLA[0]); P.rect(3, 13, 10, 1, BLA[2]); P.rect(13, 10, 1, 3, BLA[2]); P.rect(5, 11, 6, 1, 0xfff8ec); },
-  st_rast: P => { const R = [0xf0f870, 0xc8e048, 0x98b034, 0x708828]; oval(P, 8, 7.5, 5.5, 5.5, t => R[t]); for(const [x, y] of [[4, 5], [5, 7], [6, 9], [8, 10], [10, 11]]) P.px(x, y, 0xfff8ec); for(const [x, y] of [[2, 14], [3, 13], [4, 14], [11, 14], [12, 13], [13, 14]]) P.px(x, y, GRAS[2]); },
-  st_bad: P => { for(let x = 2; x < 14; x++) for(let y = 8; y < 14; y++) P.px(x, y, (x - 2) % 4 === 3 ? TRA[3] : y === 8 ? TRA[0] : TRA[1]); P.rect(2, 10, 12, 1, STAL[2]); P.rect(3, 14, 10, 1, TRA[3]);
-    for(const [x, y, r] of [[4, 6, 2], [8, 5, 2], [12, 6, 2], [6, 7, 1], [10, 7, 1]]){ P.ellips(x, y, r, r - (r > 1 ? 1 : 0), 0xffffff); P.px(x + 1, y + 1, 0xd0ecf8); } P.px(13, 2, 0xd0ecf8); P.px(3, 2, 0xffffff); P.px(8, 1, 0xffffff); },
-  st_sov: P => { oval(P, 8, 10.5, 6.5, 4, (t, nx, ny, px, py) => (px + py) & 1 ? TRA[1] : TRA[2]); oval(P, 8, 9.5, 5, 2.6, t => [0xffc8dc, ROSA, 0xd87aa0, 0xc06088][t]); karta(P, 10, 1, ['.YY.', 'YG..', 'YG..', '.YY.']); P.px(4, 3, GUL[0]); },
-  st_fon: P => karta(P, 1, 3, ['..RRRRRRR.....', '.PRRRRRRRSS...', '.RRRRRRRRSs.C.', '.RRRRRRRRSs...', '..rrRRRrr...C.', '....RRR.......', '....RRR....C..', '....RRr.......', '....rrr.......']),
-  st_agility: P => { P.rect(2, 3, 2, 12, 0xfff8ec); P.rect(3, 3, 1, 12, VITT[2]); P.rect(12, 3, 2, 12, 0xfff8ec); P.rect(13, 3, 1, 12, VITT[2]); P.rect(2, 2, 2, 2, ROD[1]); P.rect(12, 2, 2, 2, ROD[1]); bom(P, 4, 6, 11, 6, RODR); bom(P, 4, 10, 11, 10, BLAR); P.rect(1, 14, 4, 1, VITT[1]); P.rect(11, 14, 4, 1, VITT[1]); },
-  st_pool: P => { oval(P, 8, 8, 6.5, 6.5, t => [VATTEN[0], VATTEN[1], VATTEN[2], VATTEN[3]][t]); P.rect(3, 4, 3, 1, 0xffffff); P.rect(10, 12, 3, 1, VATTEN[0]); karta(P, 4, 6, ['.RRWWRR.', 'WWR..RWW', 'WWr..rWW', '.RRWWRr.']); },
-  st_vet: P => { platta(P, 2, 2, 12, 12, [0xffffff, 0xfff8ec, VITT[1]], VITT[2]); kors(P, 4, 4, 8, RODR); },
-  garderob: P => { P.px(8, 1, STAL[2]); P.px(9, 2, STAL[2]); P.px(8, 3, STAL[3]); P.linje(8, 4, 3, 6, TRA[3]); P.linje(8, 4, 13, 6, TRA[3]);
-    P.rect(4, 6, 9, 8, ROSA); P.rect(2, 6, 2, 6, ROSA); P.rect(13, 6, 2, 6, 0xd0648e); P.rect(4, 6, 1, 8, 0xffc8dc); P.rect(12, 7, 1, 7, 0xd0648e); P.rect(4, 13, 9, 1, 0xd0648e); P.rect(7, 6, 3, 1, 0xfff8ec); P.rect(5, 9, 7, 1, 0xfff8ec); P.rect(2, 11, 2, 1, 0xfff8ec); P.rect(13, 11, 2, 1, 0xfff8ec); },
-  kop_tassbo: P => { P.rect(3, 8, 10, 7, STALLR[1]); P.rect(3, 8, 1, 7, VITT[0]); P.rect(12, 8, 1, 7, VITT[2]); for(let j = 0; j < 5; j++) P.rect(7 - j - 1, 3 + j, 2 * j + 4, 1, j === 0 ? TEGEL[0] : TEGEL[1]); P.rect(1, 7, 14, 1, VITT[0]); P.rect(6, 10, 4, 5, INNE); P.rect(6, 10, 4, 1, VITT[0]);
-    karta(P, 9, 0, ['..G..', 'YGGGg', '.GGg.', '.G.g.']); P.px(4, 10, STALLR[0]); P.px(11, 12, STALLR[2]); karta(P, 6, 11, ['a.a.', '.aa.', 'aaaa'], { a: 0xfff0d0 }); },
-  kop_skotare: P => { const H = PAL.hud[1], Ha = [0xc07a48, 0x9a5a30, 0x744024]; oval(P, 13, 8, 1.8, 3, t => Ha[Math.min(2, t)]); P.rect(3, 12, 9, 3, GRON[1]); P.rect(3, 12, 9, 1, GRON[0]); P.rect(11, 13, 1, 2, GRON[2]); P.rect(6, 11, 3, 1, H[2]);
-    oval(P, 7.5, 7, 4.6, 4.6, (t, nx, ny) => ny < -0.45 || (nx > 0.55 && ny < 0.2) ? Ha[Math.min(2, t)] : H[Math.min(2, t)]); P.rect(5, 6, 1, 2, OGA); P.rect(8, 6, 1, 2, OGA); P.px(4, 8, ROSA); P.px(9, 8, ROSA); P.rect(6, 9, 2, 1, 0xb85a4a); karta(P, 6, 13, ['a.a', 'aaa'], { a: 0xfff8ec }); },
-  kop_spa: P => { const R = [0xf0fcff, VATTEN[0], VATTEN[1], VATTEN[2]]; oval(P, 6, 10, 4.5, 4.5, t => R[t]); oval(P, 11.5, 5, 3, 3, t => R[t]); oval(P, 12.5, 12.5, 2, 2, t => R[t]); P.px(4, 8, 0xffffff); P.px(5, 8, 0xffffff); P.px(4, 9, 0xffffff); P.px(10, 4, 0xffffff); P.px(12, 12, 0xffffff);
-    for(const [x, y] of [[3, 1], [3, 2], [3, 3], [3, 4], [1, 2], [2, 2], [4, 2], [5, 2]]) P.px(x, y + 0, GUL[1]); P.px(3, 2, GUL[0]); },
-  kop_garderob: P => { for(const [y, c] of [[10, ROD], [6, GUL], [2, BLA]]){ P.rect(2, y, 12, 4, c[1]); P.rect(2, y, 12, 1, c[0]); P.rect(2, y + 3, 12, 1, c[2]); P.rect(2, y, 1, 4, 0xfff8ec); P.rect(13, y, 1, 4, 0xfff8ec); } P.px(11, 3, GUL[1]); P.px(11, 7, 0xfff8ec); P.px(11, 11, GUL[1]); },
-  kop_valpkorg: P => { const R = hundPals('golden', 0, false).R; kap(P, [3.5, 4], 1.4, [3, 8], 1.6, t => R[Math.min(3, t + 1)]); kap(P, [11.5, 4], 1.4, [12, 8], 1.6, t => R[Math.min(3, t + 1)]); oval(P, 7.5, 6, 4.2, 3.8, t => R[t]);
-    P.rect(5, 5, 1, 2, OGA); P.rect(9, 5, 1, 2, OGA); P.rect(7, 7, 2, 1, OGA); P.px(5, 5, 0xffffff); P.px(9, 5, 0xffffff);
-    for(let y = 9; y < 15; y++) for(let x = 2 + (y > 12 ? 1 : 0); x < 14 - (y > 12 ? 1 : 0); x++) P.px(x, y, y === 9 ? TRA[0] : ((x >> 1) + y) & 1 ? TRA[1] : TRA[2]); P.rect(1, 9, 14, 1, TRA[0]); P.rect(3, 8, 2, 1, R[0]); P.rect(10, 8, 2, 1, R[0]); karta(P, 11, 0, ['R.R', 'RRR', '.r.']); },
-  kop_kakburk: P => { P.rect(4, 5, 8, 10, 0xd8eef0); P.rect(4, 5, 1, 10, 0xf4fcfc); P.rect(11, 5, 1, 10, 0xa8ccd4); P.rect(5, 14, 6, 1, 0xa8ccd4); for(const [x, y] of [[5, 8], [8, 7], [6, 11], [9, 10], [7, 12], [9, 12]]){ P.rect(x, y, 2, 2, 0xe0a860); P.px(x, y, 0xf4c888); P.px(x + 1, y + 1, 0xb87c3c); }
-    P.rect(3, 3, 10, 2, ROD[1]); P.rect(3, 3, 10, 1, ROD[0]); P.rect(7, 2, 2, 1, ROD[2]); P.px(5, 6, 0xffffff); },
-  kop_godis: P => { for(let j = 0; j < 9; j++) P.rect(3, 6 + j, 10, 1, j === 0 ? PAPPER[1] : j > 6 ? PAPPER[3] : PAPPER[2]); P.rect(3, 6, 1, 9, PAPPER[1]); P.rect(12, 6, 1, 9, PAPPER[4]); P.rect(5, 9, 6, 4, 0xfff8ec); karta(P, 5, 10, ['T.TT.T', 'TTTTTT']);
-    for(const [x, c] of [[4, 0], [7, 1], [10, 0]]){ P.rect(x, 4 - c, 3, 2 + c, 0xe0a860); P.px(x, 4 - c, 0xf4c888); P.px(x + 2, 5, 0xb87c3c); } },
-  // s5: Game Center-knappen i Menyn (en pokal)
-  pokal: P => karta(P, 0, 0, ['................', '...YGGGGGGGGg...', '.GgYGGGGGGGGgGg.', 'G..YGGGGGGGGg..g', 'G..YGGGGGGGGg..g', '.G.YGGGGGGGGg.g.', '..gYYGGGGGGggg..', '....YGGGGGGg....', '.....YGGGGg.....', '......YGgg......', '.......Gg.......', '.......Gg.......', '.....UTTTTt.....', '....UTTTTTTt....', '....tttttttt....', '................']),
-  // ---------- s2: julveckan ----------
-  julklapp: P => { bx(P, 2, 7, 12, 8, R3(GRON)); bx(P, 1, 5, 14, 3, R3(GRON)); P.rect(7, 5, 2, 10, ROD[1]); P.rect(7, 5, 1, 10, ROD[0]); P.rect(8, 8, 1, 7, ROD[2]);
-    karta(P, 3, 1, ['.RR....RR.', 'RPRr..RPRr', '.RRRrrRRr.', '...rRRr...']); for(const [x, y] of [[3, 9], [11, 11], [4, 13], [12, 8]]) P.px(x, y, 0xfff8ec); },
+  skal: P => { karta(P, 3, 2, ['...UTT....', '.UTTUTTT..', 'UTTTTTUTTt'], { U: 0xe0a868, T: 0xb87840, t: 0x845028 }); P.rect(1, 5, 14, 2, ROD[0]); P.rect(2, 6, 12, 1, ROD[2]); P.rect(2, 7, 12, 6, ROD[1]); P.rect(12, 7, 2, 6, ROD[2]); P.rect(1, 13, 14, 2, ROD[2]); P.rect(1, 13, 13, 1, ROD[1]); karta(P, 5, 8, ['a..a', '.aa.', 'aaaa', '.aa.'], { a: 0xfff8ec }); },
+  st_mat: P => { karta(P, 3, 2, ['...UTT....', '.UTTUTTT..', 'UTTTTTUTTt'], { U: 0xe0a868, T: 0xb87840, t: 0x845028 }); P.rect(1, 5, 14, 2, BLA[0]); P.rect(2, 6, 12, 1, BLA[2]); P.rect(2, 7, 12, 6, BLA[1]); P.rect(12, 7, 2, 6, BLA[2]); P.rect(1, 13, 14, 2, BLA[2]); P.rect(1, 13, 13, 1, BLA[1]); karta(P, 4, 9, ['aa..aa', 'aaaaaa', 'aa..aa'], { a: 0xfff8ec }); },
+  st_rast: P => { skiva(P, 8, 7, 6.4, [0xf4ff90, 0xc8e850, 0x98bc38, 0x6c8c2c]); for(const [x, y] of [[2, 5], [3, 6], [4, 8], [4, 10], [5, 12], [11, 1], [11, 3], [12, 5], [13, 6]]) P.px(x, y, 0xffffff); for(const x of [1, 4, 11, 14]){ P.rect(x, 13, 1, 2, GRAS[1]); P.px(x - 1, 12, GRAS[2]); } P.rect(0, 15, 16, 1, GRAS[3]); },
+  st_bad: P => { for(let y = 8; y < 14; y++){ const s = y > 12 ? 1 : 0; P.rect(1 + s, y, 14 - 2 * s, 1, y === 8 ? 0xffffff : y === 10 ? BLA[1] : VITT[0]); P.rect(13 - s, y, 2, 1, y === 10 ? BLA[2] : VITT[2]); } P.rect(3, 14, 2, 1, GUL[2]); P.rect(11, 14, 2, 1, GUL[2]); for(const [x, y, r] of [[4, 6, 2.6], [8, 4.6, 3], [12, 6, 2.6]]) skiva(P, x, y, r, [0xffffff, 0xf0fafc, 0xc8e8f4, 0xa8d4e8]); P.px(14, 2, 0xc8e8f4); P.px(2, 2, 0xffffff); },
+  st_sov: P => { oval(P, 8, 11, 7.5, 4.6, (t, nx, ny, px, py) => ((px >> 1) + py) & 1 ? TRA[1] : TRA[2]); oval(P, 8, 9.8, 5.8, 2.9, t => [0xffd4e4, 0xf8a0c0, 0xe07ca4, 0xb85880][t]); P.rect(5, 8, 3, 1, 0xffffff); karta(P, 9, 0, ['.YYY.', 'YYG..', 'YG...', 'YYG.G', '.YYG.'], {}); P.px(4, 2, GUL[0]); P.px(6, 4, GUL[1]); },
+  st_fon: P => karta(P, 0, 2, ['...PPRRRR.......', '..PRRRRRRrSS....', '.PRRWWRRRrSZs.C.', '.RRWAAWRRrSZs...', '.RRWAAWRRrSZs..C', '.RRRWWRRRrSSs...', '..rRRRRrrr....C.', '...rRRRr........', '....RRRr........', '....RRRr........', '....RRr.........', '....rrr.........']),
+  st_agility: P => { for(const x of [1, 12]){ P.rect(x, 2, 3, 13, 0xffffff); P.rect(x + 2, 3, 1, 12, VITT[2]); P.rect(x, 1, 3, 2, ROD[1]); P.rect(x, 1, 3, 1, ROD[0]); P.rect(x - 1, 14, 5, 1, VITT[2]); } bom(P, 4, 4, 11, 4, RODR); bom(P, 4, 9, 11, 9, BLAR); },
+  st_pool: P => { P.rect(0, 9, 16, 6, VATTEN[1]); for(let x = 0; x < 16; x++){ const y = 9 + Math.round(Math.sin(x * 0.9)); P.px(x, y, 0xffffff); P.px(x, y - 1, -1); if(y > 9) P.px(x, 9, -1); P.px(x, 13 + (x >> 1 & 1), VATTEN[0]); } P.rect(0, 15, 16, 1, VATTEN[3]); karta(P, 3, 2, ['..RRWWRR..', '.PRRWWRRr.', 'WWr....rWW', 'WW......Ww', 'RRr....rRr', '.RRWWWWrr.', '..RRWWrr..'], {}); },
+  st_vet: P => { platta(P, 1, 3, 14, 12, [0xffffff, 0xfff8ec, VITT[1]]); P.rect(1, 14, 14, 1, VITT[2]); P.rect(14, 4, 1, 10, VITT[2]); P.rect(5, 1, 6, 1, TRA[2]); P.rect(5, 1, 1, 2, TRA[2]); P.rect(10, 1, 1, 2, TRA[2]); kors(P, 4, 5, 8, RODR); },
+  garderob: P => { P.rect(7, 0, 3, 1, STAL[2]); P.px(9, 1, STAL[2]); P.px(8, 2, STAL[2]); P.linje(8, 3, 2, 6, TRA[1]); P.linje(8, 3, 14, 6, TRA[2]); karta(P, 1, 5, ['.pDDDDDDDDDDd.', 'pDDDWWWWWDDDDd', 'pDDDDDDDDDDDDd', 'WWWDDDDDDDdWWw', '...pDWDWDWd...', '...pDDDDDDd...', '...pWDWDWDd...', '...pDDDDDDd...', '...WWWWWWWw...'], { p: 0xffd4e4 }); },
+  kop_tassbo: P => { P.rect(2, 7, 12, 9, STALLR[1]); for(let x = 4; x < 14; x += 3) P.rect(x, 7, 1, 9, STALLR[2]); P.rect(2, 7, 1, 9, 0xffffff); P.rect(13, 7, 1, 9, VITT[2]); for(let j = 0; j < 7; j++) P.rect(7 - j, 1 + j, 2 * j + 2, 1, j & 1 ? 0xb4504a : 0x94383a); for(let j = 0; j < 7; j++){ P.px(7 - j, 1 + j, 0xffffff); P.px(8 + j, 1 + j, VITT[2]); } P.rect(5, 9, 6, 7, 0xffffff); P.rect(6, 10, 4, 6, INNE); karta(P, 6, 11, ['a..a', '.aa.', 'aaaa', '.aa.'], { a: GUL[1] }); hjartaRit(P, 5, 3, [0xffffff, 0xfff0d8, VITT[2]]); },
+  kop_skotare: P => { const H = PAL.hud[1], Ha = [0xd88c50, 0xa86034, 0x7c4028]; oval(P, 14, 8, 1.9, 3.6, t => Ha[Math.min(2, t)]); P.rect(2, 13, 11, 3, 0xfff8ec); P.rect(4, 13, 7, 3, GRON[1]); P.rect(4, 13, 7, 1, GRON[0]); P.rect(10, 14, 1, 2, GRON[2]); oval(P, 7.5, 7.4, 6, 5.9, (t, nx, ny) => ny < -0.36 || (Math.abs(nx) > 0.72 && ny < 0.2) ? Ha[Math.min(2, t)] : H[Math.min(2, t)]); for(const x of [4, 9]){ P.rect(x, 7, 2, 3, OGA); P.px(x, 7, 0xffffff); } P.px(3, 10, 0xf090a0); P.px(11, 10, 0xf090a0); P.rect(6, 11, 3, 1, 0xb04c44); karta(P, 6, 14, ['a.a', 'aaa'], { a: 0xfff8ec }); },
+  kop_spa: P => { const R = [0xffffff, 0xc4f0f8, 0x80d0ec, 0x50a8d4]; skiva(P, 6, 9.6, 5.8, R); skiva(P, 12.4, 4, 3.4, R); skiva(P, 13, 12.6, 2.4, R); for(const [x, y] of [[3, 7], [4, 6], [3, 8], [11, 3], [12, 12]]) P.px(x, y, 0xffffff); P.rect(7, 13, 3, 1, 0xf4b4d8); P.px(9, 12, 0xf4b4d8); karta(P, 1, 0, ['..Y..', '..Y..', 'YYWYY', '..Y..', '..Y..'], {}); },
+  kop_garderob: P => { P.rect(1, 1, 14, 14, TRA[1]); P.rect(1, 1, 14, 1, TRA[0]); P.rect(14, 2, 1, 13, TRA[3]); P.rect(2, 3, 12, 11, TRA[4]); P.rect(2, 3, 12, 1, STAL[1]); for(const [x, C] of [[3, [0xffc8dc, ROSA, 0xc8608c]], [6, BLA], [9, GUL], [12, ROD]]){ P.px(x, 4, STAL[2]); P.rect(x - 1, 5, 3, 7, C[1]); P.rect(x - 1, 5, 1, 7, C[0]); P.rect(x + 1, 5, 1, 7, C[2]); P.rect(x - 1, 8, 3, 1, 0xfff8ec); } P.rect(2, 14, 12, 1, TRA[2]); },
+  kop_valpkorg: P => { huvudFram(P, 8, 5.6, 'golden', 0, 0.86); for(let y = 10; y < 16; y++) for(let x = 1 + (y > 13 ? 1 : 0); x < 15 - (y > 13 ? 1 : 0); x++) P.px(x, y, y === 10 ? TRA[0] : ((x >> 1) + y) & 1 ? TRA[1] : TRA[2]); P.rect(0, 10, 16, 1, 0xf6d09c); karta(P, 5, 11, ['DD.DD', '.DpD.', 'DD.DD'], { p: 0xffffff }); },
+  kop_kakburk: P => { P.rect(2, 4, 12, 11, 0xd0ecf2); P.rect(2, 4, 1, 11, 0xffffff); P.rect(13, 4, 1, 11, 0x94bccc); P.rect(3, 15, 10, 1, 0x94bccc); for(const [x, y] of [[3, 7], [7, 6], [10, 8], [4, 11], [8, 10], [10, 12], [6, 13]]){ P.rect(x, y, 3, 3, 0xdc9c54); P.rect(x, y, 2, 1, 0xf8cc8c); P.px(x + 1, y + 1, 0x7c4a2a); P.px(x + 2, y + 2, 0xb07438); } P.rect(1, 1, 14, 3, ROD[1]); P.rect(1, 1, 14, 1, ROD[0]); P.rect(1, 3, 14, 1, ROD[2]); P.rect(6, 0, 4, 1, ROD[2]); P.rect(4, 5, 1, 3, 0xffffff); },
+  kop_godis: P => { karta(P, 2, 0, ['.UT..UT.UT..', '.UUTTUTUUT..', '.TUTUUTTUT..'], { U: 0xf0b870, T: 0xc88444 }); for(let j = 0; j < 12; j++) P.rect(2 + (j > 10 ? 1 : 0), 4 + j, 12 - (j > 10 ? 2 : 0), 1, j === 0 ? 0xffd4e4 : j > 9 ? 0xc8608c : ROSA); P.rect(2, 4, 1, 11, 0xffd4e4); P.rect(12, 5, 2, 10, 0xd87ca4); for(let x = 2; x < 14; x += 2) P.px(x, 4, -1); P.ellips(7, 10, 4, 3, 0xfff8ec); karta(P, 4, 9, ['TT..TT', 'TTTTTT', 'TT..TT'], { T: 0xc88444 }); },
+  pokal: P => karta(P, 0, 0, ['...YYYYYYYYgg...', '.GGYWYGGGGGggGg.', 'G..YWYGGGGGgg..g', 'G..YWGGGGGGgg..g', 'G..YWGGGGGGgg..g', '.G.YYGGGGGGgg.g.', '..GGYGGGGGgggg..', '....YYGGGGgg....', '.....YGGGgg.....', '......YGgg......', '.......Gg.......', '......YGgg......', '....UUTTTTtt....', '....UTTGGTtt....', '....UTTTTTtt....', '...uuuuuuuuuu...']),
+  julklapp: P => { bx(P, 1, 7, 14, 8, R3(GRON)); P.rect(1, 7, 14, 1, GRON[3]); bx(P, 0, 4, 16, 3, R3(GRON)); P.rect(6, 4, 3, 11, ROD[1]); P.rect(6, 4, 1, 11, ROD[0]); P.rect(8, 5, 1, 10, ROD[2]); karta(P, 2, 0, ['.RRR.RRR...', 'RPRRRRPRr..', 'RR.RRR.Rr..', '.RRrRrRr...'], {}); for(const [x, y] of [[3, 10], [12, 9], [4, 13], [11, 12]]){ P.px(x, y, 0xffffff); P.px(x - 1, y, 0xc8f0b8); P.px(x + 1, y, 0xc8f0b8); P.px(x, y - 1, 0xc8f0b8); P.px(x, y + 1, 0xc8f0b8); } },
   tomteluva: P => karta(P, 0, 0, LUVA_IK),
-  // ---------- s7: pokalen (hundutställningen) ----------
-  pokal: P => karta(P, 0, 0, ['................', '...YYYYYYYYYg...', '.GGYWGGGGGGGgGg.', 'G..YWGGGGGGGg..g', 'G..YGGGGGGGGg..g', '.G.YGGGGGGGgg.g.', '..GGYGGGGGGggg..',
-    '....YGGGGGgg....', '.....YGGGgg.....', '......GGgg......', '.......Gg.......', '.......Gg.......', '.....YGGGgg.....', '....UTTTTTTt....', '....TTTTTTTt....', '....tttttttu....']),
-  // ---------- s10: kopplet (kvällspromenaden) ----------
-  // handtaget uppe till vänster, kopplet snett ner och ett halsband med en guldbricka längst ner
-  koppel: P => karta(P, 0, 0, ['................', '.PRRR...........', 'R...Rr..........', 'R...Rr..........', '.rrRr...........', '....rR..........', '.....rR.........',
-    '......rR........', '.......rS.......', '......BBsBB.....', '....BB.....Bb...', '...B.........b..', '...B.........b..', '....bb.....bb...', '......bbGbb.....', '........gg......']),
-  // ---------- s9: de rullande temaveckornas gåvor ----------
-  strandboll: P => { const S = [[0xfff8ec, 0xe0d4bc], [0xe8604c, 0xc23e3a], [0xf6d050, 0xd8a030], [0x5a90dc, 0x3d6cb8]];
-    for(let y = 1; y < 16; y++) for(let x = 1; x < 15; x++){ const dx = x + 0.5 - 8, dy = y + 0.5 - 8.5, d = Math.hypot(dx, dy); if(d > 6.6) continue;
-      const k = Math.floor((Math.atan2(dy, dx) + Math.PI) / (Math.PI / 2) + 0.35) & 3; P.px(x, y, d < 1.5 ? 0xfff8ec : S[k][dx * 0.5 + dy * 0.86 > 2.4 ? 1 : 0]); }
-    P.px(5, 4, 0xffffff); P.px(4, 5, 0xffffff); },
-  valppaket: P => { const RS = [0xffb4cc, 0xf592b8, 0xd0648e]; bx(P, 2, 7, 12, 8, RS); bx(P, 1, 5, 14, 3, RS); tassRit(P, 5, 8, 0xfff8ec, 0xf0e4cc);
-    karta(P, 3, 1, ['.WW....WW.', 'WvWw..WvWw', '.WWWwwWWw.', '...wWWw...']); },
-  paraply: P => { for(let y = 2; y <= 8; y++) for(let x = 1; x < 15; x++){ const dx = x + 0.5 - 8, dy = y + 0.5 - 8.6; if(dx * dx / 46 + dy * dy / 40 > 1) continue;
-      const k = Math.floor((x - 1) / 3.5) & 1, sk = dx > 2 ? 1 : 0; P.px(x, y, k ? [0xfff0a0, 0xf6d050][sk] : [0x5a90dc, 0x3d6cb8][sk]); }
-    for(const x of [2, 6, 10, 14]) P.d[8 * P.w + x] = -1; P.px(8, 1, 0x7c4a2a); P.rect(8, 9, 1, 5, 0x7c4a2a); P.px(7, 14, 0x7c4a2a); P.px(6, 13, 0x7c4a2a); },
+  koppel: P => karta(P, 0, 0, ['.PRRR...........', 'PRrrRR..........', 'Rr...Rr.........', 'Rr...Rr.........', 'RRr.rRr.........', '.rRRRRr.........', '...rrRRr........', '......RRr.......', '.......SS.......', '....BBBsSBBBb...', '..CBB......BBb..', '..CB........Bb..', '..CBB......BBb..', '...bBBBGGBBBb...', '.....bbGgbb.....', '.......gg.......']),
+  strandboll: P => { const S = [[0xffffff, 0xe8d8c0], [0xff7c60, 0xc84440], [0xffdc58, 0xdca030], [0x68a4f0, 0x3d6cb8]]; for(let y = 0; y < 16; y++) for(let x = 0; x < 16; x++){ const dx = x + 0.5 - 8, dy = y + 0.5 - 8, d = Math.hypot(dx, dy); if(d > 7.2) continue; const k = Math.floor((Math.atan2(dy + 2, dx + 2) + Math.PI) / (Math.PI / 3)) % 6; P.px(x, y, Math.hypot(dx + 2, dy + 2) < 1.6 ? 0xffffff : S[k & 1 ? 0 : 1 + (k >> 1)][dx * 0.5 + dy * 0.86 > 2.6 ? 1 : 0]); } P.px(3, 4, 0xffffff); P.px(4, 3, 0xffffff); },
+  valppaket: P => { const RS = [0xffd0e0, 0xf592b8, 0xc8608c]; bx(P, 1, 7, 14, 8, RS); P.rect(1, 7, 14, 1, 0xb04c78); bx(P, 0, 4, 16, 3, RS); tassRit(P, 5, 8, 0xffffff, VITT[1]); karta(P, 2, 0, ['.WWW..WWW...', 'WwWWWWWwWv..', 'WW.WWWW.Wv..', '.WWvWWvWv...'], {}); },
+  paraply: P => { for(let y = 1; y < 9; y++) for(let x = 0; x < 16; x++){ const dx = x + 0.5 - 8, dy = y + 0.5 - 9; if(dx * dx / 62 + dy * dy / 58 > 1) continue; const k = Math.floor((dx / (1 + (9 - y) * -0.07) + 8) / 3.2) & 1; P.px(x, y, k ? (dx > 3 ? 0xe8b838 : dx < -3 ? 0xfff4a8 : 0xf8d850) : dx > 3 ? 0x3458a0 : dx < -3 ? 0x88b8f4 : 0x5088d8); } for(const x of [1, 4, 7, 11, 14]) P.d[8 * 16 + x] = -1; P.rect(8, 0, 1, 2, TRA[2]); P.rect(8, 9, 1, 5, TRA[1]); P.rect(5, 14, 3, 1, TRA[1]); P.px(5, 13, TRA[1]); P.px(8, 14, TRA[3]); },
   julhalsduk: P => karta(P, 0, 0, HDUK_IK),
-  // p8: säsongspasset – en guldbiljett med urtag i kanterna, en tass och en perforering
-  pass: P => { const T = [0xfff0a0, 0xf6d050, 0xd8a030, 0xa87828];
-    for(let y = 3; y < 13; y++) for(let x = 1; x < 15; x++){ if((x === 1 || x === 14) && (y === 7 || y === 8)) continue; P.px(x, y, y === 3 ? T[0] : y === 12 || x === 14 ? T[2] : x === 1 ? T[0] : T[1]); }
-    for(let y = 4; y < 12; y += 2) P.px(11, y, T[3]); tassRit(P, 3, 4, 0xfff8ec, 0xf0e4cc); P.px(13, 5, 0xfff8ec); P.px(12, 10, T[0]); },
+  pass: P => { const T = [0xfff8c0, 0xf8d458, 0xdca038, 0xa87024]; for(let y = 2; y < 14; y++) for(let x = 0; x < 16; x++){ if((x === 0 || x === 15) && y > 5 && y < 10) continue; if((x === 1 || x === 14) && y > 6 && y < 9) continue; P.px(x, y, y === 2 || x === 0 ? T[0] : y === 13 || x === 15 ? T[2] : T[1]); } P.ram(2, 4, 12, 8, T[2]); P.px(2, 7, -1); for(let y = 4; y < 12; y += 2) P.px(11, y, T[3]); tassRit(P, 3, 4, 0xb06c24, 0x94541c); P.px(12, 6, 0xffffff); P.px(12, 9, 0xffffff); },
   kop_sasongspass: P => IK.pass(P),
-  // p7: Julkorgen – en flätad korg med granris, guldtomteluvan och en polkagris
-  kop_julkorg: P => { const K = [0xe8b878, 0xc98e52, 0xa46a3a, 0x7c4a2a];
-    for(let y = 9; y < 15; y++) for(let x = 2; x < 14; x++){ const k = (x + (y >> 1)) % 3 === 0; P.px(x, y, y === 9 ? K[0] : x > 11 || y === 14 ? K[2] : k ? K[2] : K[1]); }
-    P.rect(1, 8, 14, 1, K[1]); P.rect(1, 8, 14, 1, K[0]); for(let x = 3; x < 13; x += 3) P.px(x, 11, K[3]);
-    for(let x = 2; x < 7; x++) P.px(x, 7, GRAN[(x & 1) + 1]); P.px(3, 6, GRAN[1]); P.px(5, 6, GRAN[0]);
-    karta(P, 6, 1, ['....WW', '...gGW', '..gGGg', '.gGGGg', 'gGGGGg', 'WWWWWW', 'vvvvvv']);
-    for(let j = 0; j < 6; j++) P.px(13, 2 + j, j & 1 ? 0xfff8ec : ROD[1]); P.px(12, 2, ROD[1]); P.px(11, 3, 0xfff8ec); },
+  kop_julkorg: P => { karta(P, 5, 0, ['......WW', '...YGGWw', '..YGGGg.', '..YGGgg.', '.YGGGGg.', '.YGGGGgg', 'WWWWWWWw'], {}); for(let j = 0; j < 7; j++){ P.rect(2, 2 + j, 2, 1, (j >> 1) & 1 ? 0xffffff : ROD[1]); } P.rect(0, 1, 3, 1, ROD[1]); P.px(3, 1, 0xffffff); P.px(0, 2, 0xffffff); for(let x = 1; x < 15; x++) P.rect(x, 7 + (x & 1), 1, 2, GRAN[1 + (x % 3 === 0 ? 1 : 0)]); for(let y = 9; y < 16; y++) for(let x = 1 + (y > 14 ? 1 : 0); x < 15 - (y > 14 ? 1 : 0); x++) P.px(x, y, y === 9 ? 0xf6d09c : y === 10 ? TRA[0] : ((x >> 1) + y) & 1 ? TRA[1] : TRA[2]); P.rect(6, 11, 4, 3, ROD[1]); P.rect(6, 11, 4, 1, ROD[0]); P.px(7, 12, GUL[1]); P.px(8, 12, GUL[1]); },
 };
 export function ikon(namn){ return memo('ik' + namn, () => { const P = Pix(16, 16); (IK[namn] || IK.info)(P); return ut(P); }); }
 export const ikonNamn = Object.keys(IK);
 // små ikoner (9×9 bildpunkter) där en 16-ikon inte får plats: ritas ×2 som allt annat, aldrig en 16-ikon i skala 1
 const MINI = {
-  hjarta: ['.........', '..RR.RR..', '.RPRRRRR.', '.RPRRRRr.', '.RRRRRRr.', '..RRRRr..', '...RRr...', '....r....', '.........'],
-  stjarna: ['.........', '....Y....', '...YGg...', '.YYGGGgg.', '..YGGGg..', '...GGg...', '..Gg.gg..', '..g...g..', '.........'],
-  tass: ['.........', '...T.T...', '.T.T.T.T.', '.T.....T.', '...TTT...', '..TTTTt..', '..TTTtt..', '...t.t...', '.........'],
-  mynt: ['.........', '...GGG...', '..GYYGg..', '.GYGGGGg.', '.GYGGGGg.', '.GGGGGGg.', '..GGGGg..', '...ggg...', '.........'],
-  klocka: ['.........', '...ttt...', '..tWWWt..', '.tWWKWWt.', '.tWWKKWt.', '.tWWWWWt.', '..tWWWt..', '...ttt...', '.........'],
+  hjarta: ['.........', '.RRR.RRr.', 'RPWRRRRRr', 'RPRRRRRRr', 'RRRRRRRrr', '.RRRRRrr.', '..RRRrr..', '...Rrr...', '....r....'],
+  stjarna: ['....G....', '....G....', '...YGG...', 'YYYYGGGGg', '.YWYGGGg.', '..YYGGg..', '..YGGGg..', '.YGg.Ggg.', '.G.....g.'],
+  tass: ['...T.T...', '..UT.UT..', 'T.UT.UT.T', 'UT.....UT', '...UTT...', '..UTTTt..', '.UTTTTTt.', '.TTttTTt.', '.........'],
+  mynt: ['..GGGGG..', '.GYYYGGg.', 'GYWGGGGGg', 'GYGgGgGGg', 'GYGGgGGGg', 'GGGgggGgg', 'GGGGGGGgg', '.gGGGGgg.', '..ggggg..'],
+  klocka: ['..TTTTt..', '.TWWWWWt.', 'TWWWKWWWt', 'TWWWKWWWt', 'TWWWKRRWt', 'TWWWWWWwt', 'TWWWWWWwt', '.tWWWWwt.', '..ttttt..'],
 };
 export const miniNamn = Object.keys(MINI);
 export function mini(namn){ return memo('mini' + namn, () => { const P = Pix(9, 9); karta(P, 0, 0, MINI[namn] || MINI.stjarna); return ut(P); }); }
 export function hand(fi){ const f = (fi | 0) & 1; return memo('hand' + f, () => { const P = Pix(16, 16);
-  karta(P, f ? -1 : 0, f ? -1 : 0, ['................', '.....WW.........', '....WWWw........', '....WWWw........', '....WWWw........', '....WWWwWW......', '....WWWWWWWW....', '..WWWWWWWWWWw...', '.WWwWWWWWWWWw...', '.WWWWWWWWWWWw...', '..WWWWWWWWWWw...', '...WWWWWWWWw....', '....WWWWWWWw....', '....BBBBBBB.....', '....BCBBBBb.....']);
-  if(f){ P.px(1, 1, GUL[1]); P.px(8, 1, GUL[1]); } return ut(P); }); }
+  karta(P, f ? -1 : 0, f ? -1 : 0, ['................', '....WWW.........', '....WWWw........', '....WWWw........', '....WWWw........', '....WWWwWWw.....', '....WWWWWWwWWw..', '.WW.WWWWWWWWWwv.', '.WWwWWWWWWWWWwv.', '.wWWWWWWWWWWWwv.', '..WWWWWWWWWWWwv.', '...WWWWWWWWWwv..', '....WWWWWWWWwv..', '....CBBBBBBBb...', '....CBBBBBBBb...']);
+  if(f){ P.px(0, 1, GUL[1]); P.px(1, 2, GUL[1]); P.px(9, 1, GUL[1]); P.px(8, 2, GUL[1]); } return ut(P); }); }
 export function konfetti(i){ const k = ((i | 0) % 6 + 6) % 6; return memo('konf' + k, () => { const P = Pix(3, 3), c = [ROD[1], GUL[1], GRON[1], BLA[1], LILA[1], ROSA][k];
   if(k % 3 === 0) P.rect(0, 0, 3, 2, c); else if(k % 3 === 1){ P.rect(0, 0, 2, 3, c); } else { P.px(0, 0, c); P.px(1, 1, c); P.px(2, 2, c); P.px(1, 0, c); } P.px(0, 0, mix(c, 0xffffff, 0.5)); return P.canvas(); }); }
-export function smaMynt(fi){ const f = (fi | 0) & 3; return memo('sm' + f, () => { const P = Pix(7, 7), w = [3, 2, 1, 2][f]; P.ellips(3, 3, w, 3, GUL[3]); if(w > 1){ P.ellips(3, 3, w - 1, 2, GUL[1]); P.px(3 - w + 1, 2, GUL[0]); P.px(3, 4, GUL[2]); } else P.rect(3, 1, 1, 5, GUL[1]); return P.canvas(); }); }
+export function smaMynt(fi){ const f = (fi | 0) & 3; return memo('sm' + f, () => { const P = Pix(9, 9), w = [3.9, 2.7, 1.2, 2.7][f]; oval(P, 4.5, 4.5, w, 3.9, t => GUL[t]); if(w > 2){ P.rect(4, 3, 1, 3, GUL[3]); P.px(3, 2, 0xffffff); } return ut(P); }); }
 // a12: glansen bakom dagens gåva – åtta strålar i gult och gräddvitt som byter läge (fi 0–1), ingen kontur
 export function glans(fi){ const f = (fi | 0) & 1; return memo('glans' + f, () => { const P = Pix(24, 24), c = 11.5;
   P.ellips(12, 12, 8, 8, GUL[1]); P.ellips(12, 12, 7, 7, GUL[0]); P.ellips(12, 12, 5, 5, 0xfff8ec);
   for(let i = 0; i < 8; i++){ const v = (i * 45 + f * 22.5) * Math.PI / 180, lang = i & 1 ? 10 : 12; for(let r = 8; r <= lang; r++) P.px(Math.round(c + Math.cos(v) * r), Math.round(c + Math.sin(v) * r), r > lang - 2 ? GUL[1] : GUL[2]); }
   return P.canvas(); }); }
-export function hjartaLiten(){ return memo('hjl', () => { const P = Pix(7, 7); karta(P, 0, 0, ['.RR.RR.', 'RPRRRRR', 'RPRRRRr', 'RRRRRRr', '.RRRRr.', '..RRr..', '...r...']); return P.canvas(); }); }
+export function hjartaLiten(){ return memo('hjl', () => { const P = Pix(9, 9); karta(P, 1, 1, ['.RR.RR.', 'RPWRRRr', 'RPRRRRr', 'RRRRRrr', '.RRRrr.', '..Rrr..', '...r...']); return ut(P); }); }
 export function puff(fi){ const f = (fi | 0) & 3; return memo('puff' + f, () => { const P = Pix(24, 16), R = [0xfff8ec, VITT[1], VITT[2]];
   const s = [2, 4, 6, 8][f], r = [3, 4, 3, 2][f];
   for(const [dx, dy] of [[-1, 0.3], [1, 0.2], [0, -0.6], [-0.5, -0.4], [0.6, -0.35]]) rnd(P, Math.round(12 + dx * s), Math.round(9 + dy * s * 0.7), Math.max(1, r - (dy < -0.3 ? 1 : 0)), Math.max(1, r - 1), R);
   if(f > 1){ P.px(3, 4, VITT[1]); P.px(20, 3, VITT[1]); P.px(12, 1, 0xfff8ec); }
   return ut(P); }); }
-// appikonen: en goldenvalp med rosa rosett som tittar fram över halvdörren i det röda stallet, ett hjärta i hörnet
-export function appikon(){ return memo('appikon', () => { const P = Pix(64, 64), H = Pix(64, 64), D = Pix(64, 64), R = STALLR, T = TEGEL;
-  P.rect(0, 0, 64, 64, 0xfdeed8); P.rect(0, 0, 64, 12, 0xfff6e6); P.ellips(8, 12, 6, 2, 0xffffff); P.ellips(13, 14, 5, 2, 0xffffff);
-  for(let x = 0; x < 64; x++){ const y = Math.round(42 + 3 * Math.sin(x / 10 + 1)); for(let yy = y; yy < 64; yy++) P.px(x, yy, yy === y ? GRAS[0] : yy < 54 ? GRAS[1] : GRAS[2]); }
-  for(let i = 0; i < 16; i++){ const x = (hash(i, 1, 99) * 62) | 0, y = 47 + ((hash(i, 2, 99) * 15) | 0), t = hash(i, 3, 99); P.px(x, y, t < 0.5 ? GRAS[0] : GRAS[3]); P.px(x + 1, y - 1, t < 0.5 ? GRAS[0] : GRAS[3]); if(t > 0.8) P.px(x, y, 0xfff0a0); }
-  // stallets gavel
-  for(let y = 2; y < 62; y++) for(let x = 6; x < 58; x++){ const hw = y < 22 ? 3 + (y - 2) * 1.2 : 25, k = hw - Math.abs(x + 0.5 - 32); if(k < 0) continue; const m = (x - 6) % 5;
-    P.px(x, y, y < 22 && k < 2.4 ? (k < 1.2 ? T[1] : T[0]) : y < 22 && k < 3.6 ? 0xfff8ec : y >= 22 && k < 3 ? (k < 1 ? VITT[2] : 0xfff8ec) : y < 24 && y >= 22 ? R[2] : m === 4 ? R[2] : m === 0 && hash(x, y >> 2, 9) < 0.25 ? R[0] : R[1]); }
-  P.rect(7, 59, 50, 3, STEN[1]); P.rect(7, 59, 50, 1, STEN[0]); P.rect(6, 62, 52, 1, 0x1e1a14, 0.26);
-  // dörröppningen med vit karm
-  P.rect(14, 15, 36, 47, 0xfff8ec); P.rect(14, 15, 36, 1, 0xffffff); P.rect(49, 16, 1, 46, VITT[2]); P.rect(17, 18, 30, 44, INNE); P.rect(17, 18, 30, 3, INNE2); P.rect(17, 18, 2, 44, INNE2);
-  // valpen
-  huvudFram(H, 32, 35, 'golden', 0, 2.3, { rosett: '#f07aa8', tunga: 1 }); H.kontur();
-  // halvdörren framför, med tassarna på kanten, och hjärtat
-  for(let y = 51; y < 62; y++) for(let x = 17; x < 47; x++) D.px(x, y, (x - 17) % 5 === 4 ? R[2] : R[1]); D.rect(17, 51, 30, 2, 0xfff8ec); D.rect(17, 53, 30, 1, VITT[2]); D.linje(18, 54, 31, 61, 0xfff8ec); D.linje(31, 54, 18, 61, 0xfff8ec); D.linje(32, 54, 45, 61, 0xfff8ec); D.linje(45, 54, 32, 61, 0xfff8ec); D.rect(31, 53, 2, 9, 0xfff8ec);
-  const G = hundPals('golden', 0, false).L; for(const x of [22, 38]){ oval(D, x + 2.5, 51, 3.4, 2.6, t => G[Math.min(3, t)]); D.px(x + 1, 52, G[3]); D.px(x + 3, 52, G[3]); }
-  karta(D, 49, 3, ['.RRR...RRR.', 'RPPRR.RRRRR', 'RPRRRRRRRRR', 'RRRRRRRRRRr', 'RRRRRRRRRRr', '.RRRRRRRRr.', '..RRRRRRr..', '...RRRRr...', '....RRr....', '.....r.....']);
-  D.kontur();
-  const c = P.canvas(), g = c.getContext('2d'); g.drawImage(H.canvas(), 0, 0); g.drawImage(D.canvas(), 0, 0); return c; }); }
+// appikonen (64×64): en goldenvalp på nära håll som tittar fram över stalldörren, solstrålar bakom taket och ett hjärta
+export function appikon(){ return memo('appikon', () => { const P = Pix(64, 64), H = Pix(64, 64), D = Pix(64, 64), R = STALLR;
+  // himlen med solstrålar
+  for(let y = 0; y < 64; y++) for(let x = 0; x < 64; x++){ const a = Math.atan2(y - 40, x - 32); P.px(x, y, Math.floor((a + Math.PI) / (Math.PI / 9)) & 1 ? 0x8cdcf4 : 0x6cc8ec); }
+  // gaveln: röda brädor, vit taklist och tegel
+  for(let y = 0; y < 64; y++) for(let x = 0; x < 64; x++){ const k = y * 1.05 + 4 - Math.abs(x + 0.5 - 32); if(k < 0) continue; const m = (x + 2) % 6; P.px(x, y, k < 1.5 ? 0x7c2c34 : k < 4.4 ? 0xb44440 : k < 5.4 ? 0x8c3438 : k < 7.6 ? 0xffffff : k < 8.6 ? VITT[2] : m === 5 ? R[2] : m === 0 ? R[0] : R[1]); }
+  huvudFram(H, 32, 33.5, 'golden', 0, 3.05, { tunga: 1 }); karta(H, 7, 12, ['.DDDD.......DDDDd.', 'DpppDDD...DDDDDDDd', 'DppDDDDDDDDDDDDDDd', 'DpDDDDDpDDdDDDDDDd', 'DDDDdddDDDddddDDDd', 'DDDDDDdDDDdDDDDDDd', 'DpDDDDdDDDdDDDDDdd', 'DDDDDDddddDDDDDDdd', '.DDDDd.....DDDDdd.', '..ddd.......dddd..'], { p: 0xffd4e4 }); H.kontur();
+  // halvdörren och tassarna
+  for(let y = 54; y < 64; y++) for(let x = 0; x < 64; x++) D.px(x, y, y < 56 ? 0xffffff : y === 56 ? VITT[2] : x % 6 === 5 ? R[2] : x % 6 === 0 ? R[0] : R[1]);
+  const G2 = hundPals('golden', 0, false).R; for(const x of [18, 46]){ oval(D, x, 54, 6, 4.6, t => G2[Math.max(0, t - 1)]); for(const d of [-2, 2]) D.rect(x + d - (d > 0 ? 1 : 0), 55, 1, 3, G2[2]); }
+  D.kontur(); const L2 = Pix(64, 64); karta(L2, 48, 3, ['..RRR...RRR..', '.RPPRR.RRRRr.', 'RPWPRRRRRRRRr', 'RPPRRRRRRRRRr', 'RPRRRRRRRRRRr', 'RRRRRRRRRRRrr', '.RRRRRRRRRRr.', '..RRRRRRRRr..', '...RRRRRRr...', '....RRRRr....', '.....RRr.....', '......r......']); L2.kontur();
+  return lager(64, 64, P, H, D, L2); }); }

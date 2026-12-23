@@ -529,7 +529,7 @@ function ritaStation(id, p){
     kn('st_' + id, x, y, p.w, p.h, () => { ljud('nej'); M.oppna('lastStation', { id }); });
   }
 }
-function etikettSt(s, x, y, glow = false, gra = false){ const w = Math.min(168, bredd(s, 12) + 14); g.fillStyle = glow ? 'rgba(76,138,54,0.9)' : 'rgba(42,28,30,0.72)'; g.fillRect(jamn(x - 4), jamn(y - 14), jamn(w), 18); text(s, x + 3, y, { storlek: 12, farg: gra ? '#d8c8ac' : FARG.ljus, max: 160 }); }
+function etikettSt(s, x, y, glow = false, gra = false){ const w = Math.min(168, bredd(s, 12) + 14); bild(G.etikett(jamn(w) / 2, glow ? 'passar' : gra ? 'last' : ''), jamn(x - 4), jamn(y - 14)); text(s, x + 3, y, { storlek: 12, farg: gra ? '#d8c8ac' : FARG.ljus, max: 160 }); }
 function ritaBygger(x, y, b){ bild(G.byggplats(92, 52, Math.floor(C.t * 4) % 4), x, y); const kv = tid((b.klar - Date.now()) / 1000), w = bredd(kv, 13) + 44;
   panel(jamn(x + 92 - w / 2), y + 60, jamn(w), 28, 'mork'); ikon('klocka', x + 92 - w / 2 + 4, y + 58); text(kv, x + 92 - w / 2 + 38, y + 79, { storlek: 13, farg: FARG.ljus }); }
 
@@ -897,7 +897,7 @@ export function avbrytDag(){ if(T.dag?.fas === 'dag'){ P.h('dag_avbruten', { dag
 // =====================================================================================================================
 function ritaHud(){
   const x = 6, y = C.st + 4, w = C.W - 12, h = 76;
-  g.fillStyle = '#3a2420'; g.fillRect(0, 0, C.W, topY() - 6);
+  { const th = Math.ceil((topY() - 6) / 2); bild(G.tak(Math.ceil(C.W / 2), th), 0, (topY() - 6) - th * 2); }
   kn('hudBand', 0, 0, C.W, topY() - 6, () => {});
   bild(G.skylt(jamn(w / 2), h / 2), x, y);
   const dagNu = dagFas() === 'dag';
