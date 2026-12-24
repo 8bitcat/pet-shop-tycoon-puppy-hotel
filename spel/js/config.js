@@ -1,5 +1,5 @@
 // Spelversionen och adresserna. Släpp en självuppdatering: node tools/slapp.mjs X.Y.Z "…"
-export const VERSION = '1.0.2';
+export const VERSION = '1.0.3';
 // AI-ljudet (spel/audio) väntar på Carls godkännande. false: syntljud, ingen musik, och app/build.mjs tar inte med filerna.
 export const AI_LJUD = false;
 export const WEB = 'https://8bitcat.github.io/pet-shop-tycoon-puppy-hotel/';

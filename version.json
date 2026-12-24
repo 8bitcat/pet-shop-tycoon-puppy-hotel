@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "title": "Småfixar i ljud och menyer",
-  "zip": "app-paket/hotel-1.0.2.zip",
-  "sha256": "01c05becb5c21e4a7b0a1a7ad60191f56b9b04f922ee0baf3987e818e3058feb"
+  "version": "1.0.3",
+  "title": "Improve every room in small steps and earn stars on the signs. Your daily gift now waits for you if you miss a day.",
+  "zip": "app-paket/hotel-1.0.3.zip",
+  "sha256": "9a6cb9de133a6beb51f154b9aceac9d890d6c9a5177dd4ca9d56de8f22de4dc8"
 }
