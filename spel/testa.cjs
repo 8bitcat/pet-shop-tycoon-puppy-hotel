@@ -148,7 +148,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.evaluate(() => { window.SPEL.datum('2026-12-10'); window.SPEL.T.ko.length = 0; window.SPEL.C.modal = null; }); await p.waitForTimeout(400);
     await tryck(/^navButik$/, 400); const dec = (await kn()).some((k) => k.id === 'kop_julkorg'); await bild('julkorg-butik-dec'); await stang();
     if(!dec) fel.push('Julkorgen säljs inte i december före julveckan');
-    await p.evaluate(() => { window.SPEL.datum('2026-12-29'); window.SPEL.T.ko.length = 0; window.SPEL.oppna('tema', { id: 'jul' }); }); await p.waitForTimeout(400); await bild('julkorg-temarutan');
+    await p.evaluate(() => { window.SPEL.datum('2026-12-29'); window.SPEL.T.ko.length = 0; window.SPEL.T.erb = null; window.SPEL.oppna('tema', { id: 'jul' }); }); await p.waitForTimeout(400); await bild('julkorg-temarutan');
     const iTema = (await kn()).find((k) => k.id === 'julkorg_tema_k'); if(!iTema) fel.push('Julkorgen syns inte i julveckans ruta');
     if(iTema && iTema.y + iTema.h > p.viewportSize().height - 34) fel.push('Julkorgen i temarutan hamnar under hemlinjen');
     await stang(); await p.evaluate(() => window.SPEL.oppna('julklapp')); await p.waitForTimeout(400); await bild('julkorg-julklapp');
@@ -385,7 +385,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     const b2 = await p.evaluate(() => { const s = window.SPEL.S(); return { t: s.inred.tapet, m: s.mynt }; }); if(b2.t !== 'guld' || b2.m !== a.m) fel.push('inredningen: byta tillbaka kostade eller fungerade inte ' + JSON.stringify(b2));
     await bild('inred-kopt');
     const ok = await p.evaluate(() => [window.SPEL.inredVal('matta', 'ben'), window.SPEL.inredVal('lampa', 'slinga')]); if(ok.includes(null)) fel.push('inredningen: matta/lampa ' + JSON.stringify(ok));
-    await p.evaluate(() => { const s = window.SPEL.S(); window.__m = s.mynt; s.mynt = 100; }); await tryck(/^inred_golv_klinker_k$/, 400);
+    await p.evaluate(() => { const s = window.SPEL.S(); window.__m = s.mynt; s.mynt = 100; }); await p.evaluate(() => { const m = window.SPEL.C.modal; m.sk = Math.min(m.skMax, 160); }); await p.waitForTimeout(300); await tryck(/^inred_golv_klinker_k$/, 400);
     if((await S()).modal !== 'brist') fel.push('inredningen: för lite mynt öppnade inte bristrutan (' + (await S()).modal + ')');
     await p.evaluate(() => { window.SPEL.S().mynt = window.__m; window.SPEL.C.modal = null; }); await p.waitForTimeout(500); await bild('inred-lobby');
     await p.evaluate(() => { const r = window.SPEL.S().inred; r.tapet = 'rosa'; r.golv = 'rutor'; r.matta = 'randig'; r.lampa = 'krona'; }); await p.waitForTimeout(300); await bild('inred-lobby-2');
@@ -454,9 +454,21 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     console.log('mätningen:', [...namn].sort().join(' '));
     if(saknas.length) fel.push('händelser som inte skickades: ' + saknas.join(' ')); if(medFran.length) fel.push('händelser med fältet fran: ' + medFran.join(' ')); }
 
+  // ---- balans: förbättringarna (Bygg → Förbättra), stjärnan på skylten och taket på ett erbjudande per spelpass ----
+  { await stang(); const f0 = await p.evaluate(() => { const s = window.SPEL.S(); window.__fm = s.mynt; window.__fn = s.niva; s.niva = 8; s.mynt += 90000; return { n: s.forb.lobby | 0, regler: s.regler }; });
+    if(f0.regler !== 2) fel.push('nytt spel har inte regler 2: ' + f0.regler);
+    await tryck(/^navBygg$/, 500); await tryck(/^flik_forb$/, 400); await bild('forb-lista'); await tryck(/^forb_lobby_k$/, 400);
+    const f1 = await p.evaluate(() => window.SPEL.S().forb.lobby | 0); if(f1 !== f0.n + 1) fel.push('förbättra lobbyn: ' + f0.n + ' → ' + f1);
+    await p.evaluate(() => { for(const id of ['mat', 'rast', 'bad']) for(let i = 0; i < 11; i++) window.SPEL.forbattra(id); }); await p.waitForTimeout(300); await bild('forb-lista-2');
+    await stang(); await p.waitForTimeout(2500); await bild('forb-stjarnor');
+    await p.evaluate(() => { const s = window.SPEL.S(); s.mynt = 0; }); await tryck(/^navBygg$/, 500); await tryck(/^flik_forb$/, 400); await tryck(/^forb_mat_k$/, 400);
+    if((await S()).modal !== 'brist') fel.push('förbättra utan mynt öppnade inte bristrutan'); await stang();
+    const tak = await p.evaluate(() => { const T = window.SPEL.T, s = window.SPEL.S(); s.mynt = window.__fm; s.niva = window.__fn; const e = T.erb; T.erb = 'spa'; const r = [window.SPEL.erbjTa ? window.SPEL.erbjTa('skotare') : null]; T.erb = e; return r; });
+    console.log('förbättringarna: lobbyn', f0.n, '→', f1, '· taket', JSON.stringify(tak)); if(tak[0] === true) fel.push('två olika erbjudanden i samma pass'); }
+
   // ---- p4: Tassbo allt-i-ett i nivårutan på nivå 5–8 när poolen eller veterinärhörnan är nästa mål, en gång per nivå ----
   { const spar = await p.evaluate(() => { const s = window.SPEL.S(), o = { niva: s.niva, ses: s.sessioner, pool: s.st.pool, tb: s.tassboNiva };
-      s.sessioner = 3; delete s.st.pool; delete s.bygger.pool; delete s.tassboNiva; return o; });
+      s.sessioner = 3; window.SPEL.T.erb = null; delete s.st.pool; delete s.bygger.pool; delete s.tassboNiva; return o; });
     const rad = async (niva) => { await p.evaluate((n) => { window.SPEL.S().niva = n; window.SPEL.oppna('nyNiva'); }, niva); await p.waitForTimeout(350);
       const k = await kn(), r = !!k.find((q) => q.id === 'nivaTassbo_k'), ok = k.find((q) => q.id === 'nyNivaOk'); return { r, ok }; };
     const i0 = await p.evaluate(() => window.__h8.length);

@@ -33,6 +33,8 @@ async function kopa(k, plats){
   else if(r === 'agt') toast(L(['You already own it.', 'Det har du redan.']), 'ok');
   return r;
 }
+// priset i pengar syns där mynt används (Kakburken = 5 000 mynt), när köp är tillåtna
+function myntPris(x, y, w){ if(!kopTillat()) return 0; text(L(['{0} coins = {1}', '{0} mynt = {1}'], tal(5000), P.prisText('kakburk')), x + w, y, { just: 'right', storlek: 12, farg: FARG.gra, max: w }); return 14; }
 // Kläderna: gratis från start, upplåsta med vänskap (summan av alla stamgästers vänskap) eller med Garderoben
 export const harKlad = (typ, f) => { const s = S(), n = D.kladLas(typ, f); if(D.TEMAKLAD[typ + ':' + f]) return !!s.klader[typ + ':' + f];   // temakläder: bara de man fått
   return !!(s.klader[typ + ':' + f] || s.kop.garderob || s.kop.tassbo || (n != null && F.vanskapSumma() >= n)); };
@@ -155,7 +157,8 @@ const TYPER = {
     if(flik === 'stam'){
       const l = F.stamgaster().sort((a, b) => (b.vanskap | 0) - (a.vanskap | 0));
       // K22: Garderoben visas där den behövs – när en stamgäst har nått vänskap 3
-      if(s.garderobErbjuden && kopTillat() && !s.kop.garderob && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { const h = F.hund(s.garderobErbjuden); s.tips.garderobSedd = true; visat(m, 'garderob', 'hundbok');   // pricken på Hundar släcks
+      if(m.garderobRad == null) m.garderobRad = !!s.garderobErbjuden && kopTillat() && !s.kop.garderob && !s.kop.tassbo && s.sessioner % 3 === 0 && F.erbjTa('garderob');   // vart tredje pass, så att platsen räcker till de andra erbjudandena
+      if(m.garderobRad && !s.kop.garderob && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { const h = F.hund(s.garderobErbjuden); s.tips.garderobSedd = true; visat(m, 'garderob', 'hundbok');   // pricken på Hundar släcks
         rad(x, y, w, 78, 'kop_garderob', L(D.KOP.garderob.namn), L(['{0} loves you! Dress up every regular.', '{0} älskar dig! Klä upp alla stamgäster.'], h ? h.namn : ''), P.prisText('garderob'), () => kopa('garderob', 'hundbok'), { id: 'bokGarderob', farg: 'gul', markerad: true, bryt: true }); }));
       if(!l.length) rader.push(R(110, (x, y, w) => stycke(L(['No regulars yet. A dog that goes home happy becomes a regular and comes back on its own weekday.', 'Inga stamgäster än. En hund som går hem glad blir stamgäst och kommer tillbaka på sin egen veckodag.']), x, y + 22, w, { storlek: 14, farg: FARG.gra, rad: 18 })));
       for(const h of l) rader.push(R(104, (x, y, w) => {
@@ -242,7 +245,9 @@ const TYPER = {
   // ---------- kvällen: dagens resultat ----------
   kvall(m){
     const s = S(), rader = m.rader || [], dt = C.t - (m.t0 || C.t);
-    const visaErbjud = m.erbjud && F.startpaketAktivt(), visaSkotare = !visaErbjud && m.vantade3 && kopTillat() && !F.harSkotare();
+    // hundskötaren: en kväll per pass, vart tredje pass (spavingen och garderoben har de andra passen)
+    if(m.skot == null){ m.skot = !m.erbjud && m.vantade3 && kopTillat() && !F.harSkotare() && S().sessioner % 3 === 2 && !C.T.erbSkot && F.erbjTa('skotare'); if(m.skot) C.T.erbSkot = true; }
+    const visaErbjud = m.erbjud && F.startpaketAktivt(), visaSkotare = m.skot && !visaErbjud && !F.harSkotare();
     // u6: raderna är 50 höga så att porträtten (48) inte ligger över varandra, och höjden räknas exakt (inget tomt papper)
     const RH = 50, hh = 244 + Math.min(4, rader.length) * RH + (visaSkotare || visaErbjud ? 64 : 0) + (m.perfekt ? 20 : 0);
     if(m.dricks == null) m.dricks = Math.max(10, Math.round(m.mynt * 0.08 * Math.max(0.5, (m.betyg || 3) - 2)));
@@ -285,7 +290,7 @@ const TYPER = {
       if(pris != null && !F.byggerNu(m.id)) knapp('stInfoBygg', x, y + 210, w, 46, L(['One more place · {0}', 'En plats till · {0}'], tal(pris)), () => { if(F.byggStart(m.id)) C.modal = null; }, { farg: 'gul', ikon: 'mynt', av: S().mynt < pris, nar: () => F.betala(pris, 'bygg_' + m.id) });
       else knapp('stInfoOk', x, y + 210, w, 46, L(['OK', 'Okej']), () => stang(), { farg: 'gron' }); }, 330); },
   lastStation(m){ const d = D.STATIONER[m.id], spa = m.id === 'fon' || m.id === 'pool';
-    const visaSpa = spa && kopTillat() && !S().kop.spa && !S().kop.tassbo;
+    const visaSpa = spa && kopTillat() && !S().kop.spa && !S().kop.tassbo && F.erbjTa('spa');
     ruta(L(d.namn), 'las', (x, y, w) => { stycke(L(d.text), x, y + 10, w, { storlek: 14, rad: 18 });
       stycke(L(['Opens at level {0}. Reach the goals to grow your daycare.', 'Öppnar på nivå {0}. Klara målen så växer dagiset.'], d.niva + 1), x, y + 70, w, { storlek: 13, farg: FARG.gra });
       knapp('lastMal', x, y + 118, w, 44, L(['See goals', 'Se målen']), () => oppna('mal'), { farg: 'gron', ikon: 'stjarna' });
@@ -296,7 +301,17 @@ const TYPER = {
     const s = S(), rader = [];
     // s11: fliken Inredning (tapet, golv, matta, lampor) från nivå 4
     // p7: med Julkorgen finns fliken även före nivå 4, då bara med granen
-    const flikar = F.inredOppen() || s.kop.julkorg ? [['st', L(['Stations', 'Stationer'])], ['inred', L(['Decor', 'Inredning'])]] : null;
+    const flikar = s.guide.klar ? [['st', L(['Stations', 'Stationer'])], ['forb', L(['Improve', 'Förbättra'])], ...(F.inredOppen() || s.kop.julkorg ? [['inred', L(['Decor', 'Inredning'])]] : [])] : null;
+    const huvud = kopTillat() ? (x, y, w) => 6 + myntPris(x, y + 12, w) : null;
+    // förbättringarna: lobbyn och varje byggd station i små steg
+    if(flikar && m.flik === 'forb'){
+      for(const f of F.forbLista()){ const klar = f.n >= f.max, vantar = !klar && f.n >= f.tak;
+        const under = L(['Step {0} of {1}', 'Steg {0} av {1}'], f.n, f.max) + (vantar ? ' · ' + L(['more at level {0}', 'fler på nivå {0}'], Math.max(s.niva + 1, D.STATIONER[f.id]?.niva | 0) + 1) : '');
+        rader.push(R(80, (x, y, w) => { rad(x, y, w, 80, f.ikon, L(f.namn), under, klar ? '✓' : vantar ? null : tal(f.pris), () => { if(!klar) F.forbattra(f.id); }, { id: 'forb_' + f.id, farg: klar ? 'gra' : 'gul', knappIkon: klar ? null : 'mynt', knappAv: !klar && s.mynt < f.pris, bryt: true,
+          nar: () => { const saknas = Math.ceil(f.pris - s.mynt); P.h('pengar_racker_inte', { saknas, varfor: 'forb_' + f.id }); oppna('brist', { saknas }); } });
+          matare(x + 46, y + 66, w - 170, 8, f.n / f.max, 'gron'); })); }
+      ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true, flikar, huvud: (x, y, w) => { const h1 = stycke(L(['Every step makes every dog pay 1 % more. Now: +{0} %. Five steps give a star on the sign.', 'Varje steg gör att alla hundar betalar 1 % mer. Nu: +{0} %. Fem steg ger en stjärna på skylten.'], F.forbAntal()), x, y + 14, w, { storlek: 13, farg: FARG.gra }); return h1 + 10 + myntPris(x, y + 14 + h1, w); } });
+      return; }
     if(flikar && m.flik === 'inred'){ const r = F.inred();
       rader.push(R(40, (x, y, w) => stycke(L(['Make the lobby your own. Everything you buy stays, and you can switch back any time.', 'Gör lobbyn till din egen. Det du köper blir kvar, och du kan byta tillbaka när du vill.']), x, y + 16, w, { storlek: 12, farg: FARG.gra })));
       for(const kat of [...(F.inredOppen() ? D.INREDNING.ordning : []), ...(s.kop.julkorg ? ['gran'] : [])]){ const k = D.INREDNING.kat[kat];   // p7: granen sist
@@ -306,7 +321,7 @@ const TYPER = {
             () => { if(vald) return; const res = F.inredVal(kat, v.id); if(res){ ljud(res === 'kopt' ? 'kop' : 'klick'); if(res === 'kopt'){ F.fest(C.W / 2, C.H / 3); toast(L(['New in the lobby: {0}!', 'Nytt i lobbyn: {0}!'], L(v.namn)), 'bygg'); } } },
             { id: 'inred_' + kat + '_' + v.id, markerad: vald, farg: ager ? 'gron' : 'gul', knappIkon: ager ? null : 'mynt', knappAv: !ager && s.mynt < v.pris,
               nar: () => { const saknas = Math.ceil(v.pris - s.mynt); P.h('pengar_racker_inte', { saknas, varfor: 'inred_' + kat }); oppna('brist', { saknas }); } }))); } }
-      ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true, flikar });
+      ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true, flikar, huvud });
       return; }
     rader.push(R(40, (x, y, w) => stycke(L(['More places = more dogs at once. More stations = new needs and better pay.', 'Fler platser = fler hundar samtidigt. Fler stationer = nya behov och bättre betalt.']), x, y + 16, w, { storlek: 12, farg: FARG.gra })));
     for(const id of D.STATIONORDNING){ const d = D.STATIONER[id], las = !F.stationOppen(id), n = F.platser(id), pris = F.nastaPris(id), bygger = F.byggerNu(id);
@@ -319,16 +334,17 @@ const TYPER = {
           { id: 'bygg_' + id, knappIkon: 'mynt', farg: 'gul', knappAv: pris != null && s.mynt < pris, av: las, bakgrund: false,
             nar: () => { const saknas = Math.ceil(pris - s.mynt); P.h('pengar_racker_inte', { saknas, varfor: 'bygg_' + id }); oppna('brist', { saknas }); } });
         stycke(L(d.text), x + 46, y + 74, w - 56, { storlek: 11, farg: FARG.gra, rad: 13 }); })); }
-    if(kopTillat() && !s.kop.spa && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { visat(m, 'spa', 'bygg'); rad(x, y, w, 78, 'kop_spa', L(D.KOP.spa.namn), L(['Grooming table and pool right away', 'Trimbord och pool direkt']), P.prisText('spa'), () => kopa('spa', 'bygg'), { id: 'byggSpa', farg: 'gul' }); }));
-    ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true, flikar });
+    if(m.spaRad == null) m.spaRad = kopTillat() && !s.kop.spa && !s.kop.tassbo && s.sessioner % 3 === 1 && F.erbjTa('spa');
+    if(m.spaRad && !s.kop.spa && !s.kop.tassbo) rader.push(R(78, (x, y, w) => { visat(m, 'spa', 'bygg'); rad(x, y, w, 78, 'kop_spa', L(D.KOP.spa.namn), L(['Grooming table and pool right away', 'Trimbord och pool direkt']), P.prisText('spa'), () => kopa('spa', 'bygg'), { id: 'byggSpa', farg: 'gul' }); }));
+    ark(L(['Build', 'Bygg']), 'bygg', rader, { hog: true, flikar, huvud });
     if(m.id && !m.skrollad){ m.skrollad = true; const i = D.STATIONORDNING.indexOf(m.id); m.sk = Math.min(m.skMax, Math.max(0, 40 + i * 96 - 60)); }
   },
   // ---------- godiset ----------
-  godisSlut(m){
+  godisSlut(m){ const salj = kopTillat() && F.erbjTa('godis');
     ruta(L(['Out of treats', 'Slut på godis']), 'godis', (x, y, w) => {
       stycke(L(['You get {0} free treats every day. A treat makes a waiting dog happy right away.', 'Du får {0} godisbitar gratis varje dag. Godis gör en väntande hund glad direkt.'], D.GODIS.perDag), x, y + 10, w, { storlek: 14, rad: 18 });
-      if(kopTillat()){ visat(m, 'godis', 'godis'); knapp('godisKop', x, y + 96, w, 48, L(['{0} · {1}', '{0} · {1}'], L(D.KOP.godis.namn), P.prisText('godis')), async () => { if(await kopa('godis', 'godis') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_godis' }); }
-      knapp('godisOk', x, y + (kopTillat() ? 152 : 96), w, 40, L(['OK', 'Okej']), () => stang(), { farg: 'vit', storlek: 14 }); }, kopTillat() ? 270 : 214);
+      if(salj){ visat(m, 'godis', 'godis'); knapp('godisKop', x, y + 96, w, 48, L(['{0} · {1}', '{0} · {1}'], L(D.KOP.godis.namn), P.prisText('godis')), async () => { if(await kopa('godis', 'godis') === 'ok') C.modal = null; }, { farg: 'gul', ikon: 'kop_godis' }); }
+      knapp('godisOk', x, y + (salj ? 152 : 96), w, 40, L(['OK', 'Okej']), () => stang(), { farg: 'vit', storlek: 14 }); }, salj ? 270 : 214);
   },
   // ---------- butiken (K24) ----------
   butik(m){
@@ -399,7 +415,7 @@ const TYPER = {
     // p4: på nivå 5–8, när poolen eller veterinärhörnan är nästa mål, visas Tassbo allt-i-ett en gång per nivå (samma pris)
     if(m.tassbo === undefined){ m.tassbo = null;
       const mal = ['pool', 'vet'].find((id) => (D.STATIONER[id].niva === i || D.STATIONER[id].niva === i + 1) && !F.stationKlar(id));
-      if(i >= 4 && i <= 7 && mal && kopTillat() && !s.kop.tassbo && s.tassboNiva !== i){ m.tassbo = mal; s.tassboNiva = i; F.spara(); } }
+      if(i >= 4 && i <= 7 && mal && kopTillat() && !s.kop.tassbo && s.tassboNiva !== i && F.erbjTa('tassbo')){ m.tassbo = mal; s.tassboNiva = i; F.spara(); } }
     const tb = m.tassbo, rY = 62 + Math.ceil(Math.min(nya.length, 6) / 2) * 40, under = L(['30,000 coins right away, plus the Spa Wing and the Dog Carer.', '30 000 mynt direkt, plus Spa-avdelningen och Hundskötaren.']);
     const kY = tb ? rY + 82 + radbryt(under, Math.min(C.W - 28, 362) - 32, 12).length * 15 + 6 : 186;
     ruta(L(['Level {0}!', 'Nivå {0}!'], i + 1), 'stjarna', (x, y, w) => { text(F.dagisNamn(), x, y + 14, { storlek: 18, farg: FARG.gron, max: w });
@@ -411,12 +427,12 @@ const TYPER = {
         stycke(under, x, y + rY + 86, w, { storlek: 12, rad: 15, farg: FARG.gra }); }
       knapp('nyNivaOk', x, y + kY, w, 46, L(['Let\'s go!', 'Kör!']), () => { C.modal = null; if(nya.some(([ik]) => ik.startsWith('st_'))) oppna('bygg'); }, { farg: 'gul', ikon: 'bygg' }); }, kY + 114);
   },
-  // ---------- dagens gåva (förlåtande svit) ----------
+  // ---------- dagens gåva ----------
   gava(){
-    const s = S(), klar = F.dagStr() !== s.gava.senast, igar = F.dagStr(Date.now() - 864e5);
-    const steg = klar ? (s.gava.senast === igar ? (s.gava.svit + 1) % 7 : Math.max(0, (s.gava.svit | 0) - 1)) : s.gava.svit | 0;
+    const s = S(), klar = F.dagStr() !== s.gava.senast;
+    const steg = klar ? (s.gava.senast ? ((s.gava.svit | 0) + 1) % 7 : 0) : s.gava.svit | 0;   // en missad dag kostar ingenting
     ruta(L(['Daily gift', 'Dagens gåva']), 'gava', (x, y, w) => {
-      stycke(L(['Come back every day for a bigger gift. Miss a day and you only go back one step.', 'Kom tillbaka varje dag för en större gåva. Missar du en dag går du bara tillbaka ett steg.']), x, y + 8, w, { storlek: 13, farg: FARG.gra, rad: 16 });
+      stycke(L(['A bigger gift every day you visit. Miss a day and the next gift waits for you.', 'En större gåva varje dag du är här. Missar du en dag väntar nästa gåva på dig.']), x, y + 8, w, { storlek: 13, farg: FARG.gra, rad: 16 });
       const kw = Math.floor((w - 18) / 4);
       D.GAVOR.forEach((gv, i) => { const cx = x + (i % 4) * (kw + 6), cy = y + 46 + Math.floor(i / 4) * 86, nu = i === steg, tagen = i < steg || (!klar && i === steg);
         C.g.fillStyle = nu && klar ? 'rgba(246,208,80,0.5)' : tagen ? 'rgba(138,126,120,0.2)' : 'rgba(156,122,72,0.15)'; C.g.fillRect(cx, cy, kw, 80);
@@ -455,14 +471,14 @@ const TYPER = {
       knapp('nattTa', x, y + 136, w, 50, L(['Collect', 'Hämta']), () => { const n = F.hamtaNatt(); if(!n) return; ljud('gava'); F.fest(C.W / 2, y + 60); F.flyg(x + 160, y + 96, 'mynt', 0, 8); C.modal = null; }, { farg: 'gul', ikon: 'gava' }); }, 264, { las: true }); },
   // ---------- s2: temat börjar (julveckan) ----------
   tema(m){ const t = D.TEMAN[m.id]; if(!t){ C.modal = null; return; } const stam = F.stamgaster().length > 0, th = radbryt(L(t.text), Math.min(C.W - 28, 362) - 32, 14).length * 18;
-    const jk = m.id === 'jul' && saljJulkorg();   // p7: Julkorgen i julveckans ruta
+    const jk = m.id === 'jul' && saljJulkorg() && F.erbjTa('julkorg');   // p7: Julkorgen i julveckans ruta
     ruta(L(t.namn), t.ikon, (x, y, w) => { const h = stycke(L(t.text), x, y + 10, w, { storlek: 14, rad: 18 });
       kladIk(...t.klader[0], x + w / 2 - 76, y + h + 6); kladIk(...t.klader[1], x + w / 2 - 16, y + h + 6); ikon(t.ikon, x + w / 2 + 44, y + h + 6, 2);
       const by = y + h + 52; if(stam) knapp('temaGarderob', x, by, w, 46, L(['Dress up a regular', 'Klä upp en stamgäst']), () => oppna('garderob', { del: 'tema_' + m.id }), { farg: 'gul', ikon: 'garderob' });
       knapp('temaOk', x, by + (stam ? 54 : 0), w, 44, L(['Lovely!', 'Härligt!']), () => stang(), { farg: 'gron' });
       if(jk) julkorgRad(m, x, by + (stam ? 54 : 0) + 52, w, 'tema'); }, 58 + th + 52 + (stam ? 54 : 0) + 60 + (jk ? 66 : 0)); },
   // ---------- s2: dagens temagåva (julklappen under granen) ----------
-  julklapp(m){ const id = C.T.tema; if(!id){ C.modal = null; return; } const t = D.TEMAN[id], klar = F.temaGavaKlar(), gv = F.temaGava(), dag = F.temaDag(id) + 1, n = F.temaDagar(id), jk = id === 'jul' && saljJulkorg(), pa = !!F.passNu() && S().guide.klar;   // p8: säsongspasset nås härifrån under temaveckan
+  julklapp(m){ const id = C.T.tema; if(!id){ C.modal = null; return; } const t = D.TEMAN[id], klar = F.temaGavaKlar(), gv = F.temaGava(), dag = F.temaDag(id) + 1, n = F.temaDagar(id), jk = id === 'jul' && saljJulkorg() && F.erbjTa('julkorg'), pa = !!F.passNu() && S().guide.klar;   // p8: säsongspasset nås härifrån under temaveckan
     ruta(L(t.gava), t.ikon, (x, y, w) => {
       text(L(['{0} · day {1} of {2}', '{0} · dag {1} av {2}'], L(t.namn), dag, n), x, y + 8, { storlek: 13, farg: FARG.gra, max: w });
       if(t.gran){ bild(G.julgran(Math.floor(C.t * 2.5)), x + w / 2 - 26, y + 24);   // granen med klapparna (1 bildpunkt = 2×2 som allt annat)

@@ -90,6 +90,38 @@ export const NIVAER = [
   { namn: ['Tassbo Grand', 'Tassbo Grand'],            mal: [{ typ: 'hundar', n: 320 }, { typ: 'vanskap', n: 5 }, { typ: 'stamgaster', n: 20 }] },
 ];
 export const DAGISNAMN = 'Tassbo';
+// ---------- balansen (mäts med C:/GamesProjects/balansagenten, node agent.mjs petshoptycoonpuppyhotel) ----------
+// Två regler: 1 = målen, byggtiderna och klädkraven ovan och nedan, för den som hade spelat före balansen (inget mål blir längre
+// och inget plagg låses). 2 = nya spelare: längre mål, ett mål till (förbättringar), längre byggtider sent i spelet, plaggen
+// utspridda över två veckor och högst två hundar fler om dagen än nivån säger. Räcker i tre veckor med 20 minuter om dagen.
+export const REGLER2 = {
+  mal: [
+    { hundar: 4, hjartan: 10 },
+    { hundar: 40, stamgaster: 5, forb: 5 },
+    { hjartan: 240, raser: 4, forb: 12 },
+    { hundar: 280, platser: 11, forb: 26 },
+    { stamgaster: 20, hjartan: 1400, perfekt: 5, forb: 45 },
+    { raser: 7, hundar: 720, forb: 66 },
+    { hjartan: 3400, platser: 17, stamgaster: 40, forb: 90 },
+    { vanskap: 4, hundar: 1650, forb: 118 },
+    { raser: 11, hjartan: 8600, perfekt: 20, forb: 152 },
+    { hundar: 3500, vanskap: 5, stamgaster: 80, forb: 190 },
+  ],
+  byggTid: { agility: [300, 2700], pool: [2700, 7200], vet: [7200, 21600] },
+  klader: { 'rosett:rod': 3, 'halsband:gron': 10, 'troja:bla': 150, 'rosett:gul': 410, 'troja:rod': 535, 'halsband:lila': 597, 'troja:gron': 718, 'rosett:lila': 772, 'troja:rosa': 830 },
+  extraGaster: 2,
+};
+export function anvandRegler2(){
+  NIVAER.forEach((n, i) => { const r = REGLER2.mal[i]; for(const m of n.mal) if(r[m.typ] && !m.id) m.n = r[m.typ]; if(r.forb) n.mal.push({ typ: 'forb', n: r.forb }); });
+  for(const [id, t] of Object.entries(REGLER2.byggTid)) STATIONER[id].byggTid = t;
+  Object.assign(KLADLAS, REGLER2.klader);
+}
+// Förbättringar: lobbyn och varje byggd station förbättras i steg för mynt. steg[i] = så många nya steg per sak som nivå i öppnar,
+// pris[i] = vad ett sådant steg kostar, bonus = mer betalt av varje hund per steg. stjarna = steg per stjärna på stationens skylt.
+export const FORB = { steg: [1, 1, 2, 3, 3, 3, 3, 3, 3, 5], pris: [80, 260, 900, 1900, 3000, 4000, 5500, 7000, 9000, 12000], bonus: 0.01, stjarna: 5,
+  lobby: { namn: ['The lobby', 'Lobbyn'], niva: 0, ikon: 'dorr' } };
+export const forbTak = (oppnar, niva) => FORB.steg.slice(oppnar, niva + 1).reduce((a, b) => a + b, 0);
+export function forbPris(oppnar, steg, nr){ let i = oppnar, kvar = steg; while(i < 9 && kvar >= FORB.steg[i]) kvar -= FORB.steg[i++]; return Math.round(FORB.pris[i] * (1 + (nr % 3) * 0.1) / 10) * 10; }
 
 // ---------- garderoben ----------
 // Tre slags kläder i tio färger. «gratis» finns från start, «van» låses upp när stamgästerna når vänskap
@@ -120,7 +152,7 @@ export const KLADLAS = { 'halsband:rod': 0, 'halsband:bla': 0, 'rosett:rosa': 0,
   'troja:rod': 14, 'halsband:lila': 18, 'troja:gron': 22, 'rosett:lila': 27, 'troja:rosa': 32 };
 export const kladLas = (typ, f) => KLADLAS[typ + ':' + f];   // undefined = bara med Garderoben
 
-// ---------- dagens gåva (förlåtande svit: missar man en dag går man tillbaka ett steg, inte till noll) ----------
+// ---------- dagens gåva (en missad dag kostar ingenting: nästa gåva väntar) ----------
 export const GAVOR = [{ mynt: 100 }, { mynt: 160 }, { mynt: 240, godis: 2 }, { mynt: 340 }, { mynt: 460 }, { mynt: 600 }, { mynt: 1200, klader: true }];
 
 // ---------- veckoteman (s2 Julveckan, s9 Strand-, Valp- och Regnveckan) ----------

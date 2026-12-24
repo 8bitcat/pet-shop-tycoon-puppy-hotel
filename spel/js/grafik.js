@@ -1146,6 +1146,10 @@ const IK = {
   kop_sasongspass: P => IK.pass(P),
   kop_julkorg: P => { karta(P, 5, 0, ['......WW', '...YGGWw', '..YGGGg.', '..YGGgg.', '.YGGGGg.', '.YGGGGgg', 'WWWWWWWw'], {}); for(let j = 0; j < 7; j++){ P.rect(2, 2 + j, 2, 1, (j >> 1) & 1 ? 0xffffff : ROD[1]); } P.rect(0, 1, 3, 1, ROD[1]); P.px(3, 1, 0xffffff); P.px(0, 2, 0xffffff); for(let x = 1; x < 15; x++) P.rect(x, 7 + (x & 1), 1, 2, GRAN[1 + (x % 3 === 0 ? 1 : 0)]); for(let y = 9; y < 16; y++) for(let x = 1 + (y > 14 ? 1 : 0); x < 15 - (y > 14 ? 1 : 0); x++) P.px(x, y, y === 9 ? 0xf6d09c : y === 10 ? TRA[0] : ((x >> 1) + y) & 1 ? TRA[1] : TRA[2]); P.rect(6, 11, 4, 3, ROD[1]); P.rect(6, 11, 4, 1, ROD[0]); P.px(7, 12, GUL[1]); P.px(8, 12, GUL[1]); },
 };
+// skylten för förbättringarna: en liten träplatta med 1–5 guldstjärnor (5×5 bildpunkter), uppe till höger på stationen
+export function forbSkylt(n){ return memo('forb' + n, () => { const w = n * 6 + 5, P = Pix(w, 11); P.rect(0, 0, w, 11, 0x40261f); P.rect(1, 1, w - 2, 9, 0x6a4030); P.rect(1, 1, w - 2, 1, 0x94603c);
+  const S5 = ['..o..', 'ogggo', '.ggg.', '.gmg.', 'm...m']; for(let i = 0; i < n; i++) S5.forEach((r, y) => [...r].forEach((c, x) => { if(c !== '.') P.px(3 + i * 6 + x, 3 + y, c === 'o' ? 0xfff0a0 : c === 'g' ? 0xf6d050 : 0xc88a28); }));
+  return ut(P, null, true); }); }
 export function ikon(namn){ return memo('ik' + namn, () => { const P = Pix(16, 16); (IK[namn] || IK.info)(P); return ut(P); }); }
 export const ikonNamn = Object.keys(IK);
 // små ikoner (9×9 bildpunkter) där en 16-ikon inte får plats: ritas ×2 som allt annat, aldrig en 16-ikon i skala 1

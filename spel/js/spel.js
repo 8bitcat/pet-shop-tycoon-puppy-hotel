@@ -25,7 +25,7 @@ const jamn = (v) => Math.round(v / 2) * 2;
 // ---------- spara och ladda ----------
 function nyttSpel(){
   return {
-    v: 1, mynt: 150, niva: 0, dag: 1, hjartan: 0, tot: { hundar: 0, perfekt: 0, bad: 0, mynt: 0, dagar: 0 },
+    v: 1, regler: 2, forb: {}, mynt: 150, niva: 0, dag: 1, hjartan: 0, tot: { hundar: 0, perfekt: 0, bad: 0, mynt: 0, dagar: 0 },
     st: { mat: { n: 1 }, rast: { n: 1 }, bad: { n: 1 } }, bygger: {},
     hundar: [], raser: {}, klader: { 'halsband:rod': true, 'halsband:bla': true, 'rosett:rosa': true },
     godis: { dag: '', n: 0 }, godisExtra: 0, betyg: 0,
@@ -34,8 +34,10 @@ function nyttSpel(){
   };
 }
 let S, befintlig = false;
-try { const r = Q.has('ny') ? null : localStorage.getItem(KEY); if(r){ S = Object.assign(nyttSpel(), JSON.parse(r)); befintlig = true; } } catch { /* ok */ }
+try { const r = Q.has('ny') ? null : localStorage.getItem(KEY); if(r){ const sp = JSON.parse(r); S = Object.assign(nyttSpel(), sp); befintlig = true;
+  if(!sp.regler) S.regler = sp.guide?.klar || sp.niva > 0 || sp.tot?.dagar > 0 ? 1 : 2; } } catch { /* ok */ }
 if(!S) S = nyttSpel();
+if(S.regler === 2) D.anvandRegler2();   // sparfiler från före balansen behåller sina mål (regler 1)
 const bortaSedan = befintlig ? S.sistSedd : 0;   // s1: när spelaren senast var här (före första sparningen)
 const T = { fx: [], flyg: [], ko: [], tipsNu: null, skak: 0, studs: 0, studsH: 0, dag: null, val: null, drag: null, agare: [], skotareT: 0, sk: null };
 C.S = S; C.T = T; C.scen = 'dagis';
@@ -80,6 +82,18 @@ function byggKlart(id){
   spara();
 }
 function byggTick(nu){ for(const id of Object.keys(S.bygger)) if(S.bygger[id].klar <= nu) byggKlart(id); }
+
+// ---------- förbättringarna ----------
+// S.forb = { id: antal steg }. En station går att förbättra när den är byggd, lobbyn från början.
+export function forbLista(){ return [['lobby', D.FORB.lobby], ...D.STATIONORDNING.map((id) => [id, D.STATIONER[id]])].map(([id, d], nr) => {
+  const n = S.forb[id] | 0, tak = D.forbTak(d.niva, S.niva), max = D.forbTak(d.niva, D.NIVAER.length - 1);
+  return { id, namn: d.namn, ikon: d.ikon || 'st_' + id, n, tak, max, finns: id === 'lobby' || stationKlar(id), pris: n < max ? D.forbPris(d.niva, n, nr) : 0 }; }).filter((f) => f.finns); }
+export const forbAntal = () => Object.values(S.forb).reduce((a, b) => a + b, 0);
+export const forbStjarnor = (id) => Math.min(5, Math.floor((S.forb[id] | 0) / D.FORB.stjarna));
+export function forbattra(id){ const f = forbLista().find((q) => q.id === id); if(!f || f.n >= f.tak || !betala(f.pris, 'forb_' + id)) return false;
+  const st = forbStjarnor(id); S.forb[id] = f.n + 1; P.h('forbattring', { id, steg: f.n + 1 }); ljud('bygg');
+  if(forbStjarnor(id) > st){ ljud('pling'); fest(C.W / 2, C.H / 3); toast(L(['{0} got a new star!', '{0} fick en ny stjärna!'], L(f.namn)), 'stjarna'); }
+  spara(); return true; }
 
 // ---------- hundarna ----------
 export const hund = (id) => S.hundar.find((h) => h.id === id);
@@ -238,6 +252,7 @@ export function malVarde(m){
     case 'raser': return [antalRaser(), m.n];
     case 'perfekt': return [S.tot.perfekt, m.n];
     case 'vanskap': return [maxVanskap(), m.n];
+    case 'forb': return [forbAntal(), m.n];
   }
   return [0, 1];
 }
@@ -251,11 +266,12 @@ export function malText(m){
     case 'raser': return L(['{0} breeds in the dog book', '{0} raser i hundboken'], m.n);
     case 'perfekt': return m.n === 1 ? L(['A perfect day', 'En perfekt dag']) : L(['{0} perfect days', '{0} perfekta dagar'], m.n);
     case 'vanskap': return L(['A regular at friendship {0}', 'En stamgäst med vänskap {0}'], m.n);
+    case 'forb': return L(['Make {0} improvements', 'Gör {0} förbättringar'], m.n);
   }
   return '';
 }
 export const malKlara = () => D.NIVAER[S.niva].mal.filter((m) => { const [a, b] = malVarde(m); return a >= b; }).length;
-export const nivaKlar = () => S.niva < D.NIVAER.length - 1 && malKlara() >= 3;
+export const nivaKlar = () => S.niva < D.NIVAER.length - 1 && malKlara() >= D.NIVAER[S.niva].mal.length;
 export const dagisNamn = () => L(D.NIVAER[S.niva].namn);
 export function nastaNiva(tvinga = false){   // tvinga: bara testerna och butiksbilderna
   if(S.niva >= D.NIVAER.length - 1 || (!tvinga && !nivaKlar())) return;
@@ -272,6 +288,10 @@ export function nastaNiva(tvinga = false){   // tvinga: bara testerna och butiks
 // En ruta i taget, aldrig under guiden, aldrig mitt under dagen och aldrig ovanpå en annan ruta.
 export function ko(typ, o = {}, forst = false){ if(T.ko.some((k) => k.typ === typ && JSON.stringify(k.o) === JSON.stringify(o))) return; if(forst) T.ko.unshift({ typ, o }); else T.ko.push({ typ, o }); }
 let autoRutor = 0;
+// Högst ett erbjudande per spelpass, alla sorter ihopräknade. T.erb = köpet som har passets plats. erbjTa(k) tar platsen om den
+// är ledig och svarar om k får visas. Startpaketet går först medan det gäller. Butiken och bristrutan är svar på spelaren och räknas inte.
+export const erbjFritt = (k) => (!T.erb || T.erb === k) && (k === 'valpkorg' || !startpaketAktivt());
+export const erbjTa = (k) => { if(!erbjFritt(k)) return false; T.erb = k; return true; };
 function koTick(){
   if(T.koVanta && C.t < T.koVanta) return;   // m9: belöningen får synas innan nästa ruta kommer
   // K26: betygsfrågan efter ett glatt ögonblick, men aldrig ovanpå en ruta och aldrig mitt under dagen
@@ -514,6 +534,7 @@ function ritaStation(id, p){
     for(const q of hundar){ const [px, py] = pl[q.plats] || pl[0]; ritaStationOvan(q, id, x + px * 2, y + py * 2); }
     if(b && b.klar > nu) ritaBygger(x, y, b);
     etikettSt(L(d.namn), x + 8, y + 18, passar && ledig(id) >= 0);
+    const fs = forbStjarnor(id); if(fs){ const c = G.forbSkylt(fs); bild(c, x + p.w - 4 - c.width * 2, y + 4); }   // en stjärna för vart femte förbättringssteg
     if(T.felSt?.id === id && C.t - T.felSt.t < 0.4 && Math.floor((C.t - T.felSt.t) * 10) % 2 === 0){ g.fillStyle = 'rgba(232,96,76,0.35)'; g.fillRect(x, y, p.w, p.h); }
     if(passar){ g.strokeStyle = Math.sin(C.t * 8) > 0 ? '#f6d050' : '#a8d65a'; g.lineWidth = 4; g.strokeRect(x + 2, y + 2, p.w - 4, p.h - 4); }
   } else if(b && b.klar > nu){ bild(G.stationTom(id), x, y); ritaBygger(x, y, b); etikettSt(L(d.namn), x + 8, y + 18);
@@ -656,9 +677,11 @@ let morgonCache = null;
 function morgonGaster(){
   if(morgonCache && morgonCache.dag === S.dag && morgonCache.wd === new Date().getDay()) return morgonCache;
   const wd = new Date().getDay(), n = antalGaster(), sover = (h) => !!S.natt?.lista.some((x) => x.id === h.id);   // s4: den som sover över väntar på sin ägare
-  const stam = blanda(stamgaster().filter((h) => h.veckodag === wd && !sover(h))), ovr = blanda(stamgaster().filter((h) => h.veckodag !== wd && !sover(h) && Math.random() < 0.3));
+  let stam = blanda(stamgaster().filter((h) => h.veckodag === wd && !sover(h))); const ovr = blanda(stamgaster().filter((h) => h.veckodag !== wd && !sover(h) && Math.random() < 0.3));
   // m12: alla stamgäster som har sin veckodag kommer (dagen blir större om det behövs), och minst en ny hund
-  const n2 = Math.max(n, stam.length + 1);
+  let n2 = Math.max(n, stam.length + 1);
+  // regler 2: dagen blir högst två hundar större, och har fler sin veckodag turas de om (den som inte varit här på längst går först)
+  if(S.regler === 2 && n2 > n + D.REGLER2.extraGaster){ n2 = n + D.REGLER2.extraGaster; stam = stam.sort((a, b) => (a.sist | 0) - (b.sist | 0)).slice(0, n2 - 1); }
   morgonCache = { dag: S.dag, wd, n: n2, stam: [...stam, ...ovr.slice(0, Math.max(0, n2 - 1 - stam.length))] };
   return morgonCache;
 }
@@ -845,6 +868,7 @@ export function betalning(q){
   if(kladd(h)) m *= 1 + b.klad;
   m *= 1 + b.vanskap * (h.vanskap | 0);
   m *= 1 + b.trick * tricks(h).length;   // s6: lite extra dricks för hundar som kan tricks
+  m *= 1 + D.FORB.bonus * forbAntal();
   if(S.kop.tassbo) m *= 2;
   return Math.round(m);
 }
@@ -853,7 +877,7 @@ function betalaHund(q){
   // s4: övernattningen betalas när spelaren öppnar nästa morgon (S.natt), inte nu
   if(natt){ rad.natt = true; if(!S.natt) S.natt = { datum: dagStr(idag().getTime()), lista: [] }; S.natt.lista.push({ id: h.id, namn: h.namn, mynt: m }); }
   else { mynt(m); d.res.mynt += m; flyg(q.x, wy(q.y) - 30, 'mynt', 0, 3); fx({ typ: 'mynt', x: q.x, y: q.y - 50, v: m, liv: 1.4 }); }
-  h.besok++; S.tot.hundar++; S.du.st.hundar++;
+  h.besok++; h.sist = S.dag; S.tot.hundar++; S.du.st.hundar++;
   if(!S.raser[h.ras]) S.raser[h.ras] = {}; if(!S.raser[h.ras][h.v]){ S.raser[h.ras][h.v] = true; rad.nyRas = true; }
   const glad = q.humor >= D.HUMOR.gladGrans && !q.behov.length;
   if(glad){ rad.glad = true; S.hjartan++; S.du.st.hjartan++; d.res.hjartan++; raknaUppdrag('glada'); passTassar(D.PASS.tassar.glad); flyg(q.x, wy(q.y) - 40, 'hjarta', 0.2, 1); }
@@ -887,6 +911,7 @@ export function nyMorgon(){
   if(godisKanSkicka() && stamgaster().length && S.tips.stam && S.tot.dagar >= 3) tips('godis', L(['New under Friends: send a friend a treat once a day, with a greeting from your best regular.', 'Nytt under Kompisar: skicka en godisbit till en kompis en gång om dagen, med en hälsning från din bästa stamgäst.']), 'sidVanner');   // s12
   if(inredOppen() && S.tips.stam) tips('inred', L(['New in Build: Decor. Wallpaper, floors, rugs and lamps for your lobby.', 'Nytt i Bygg: Inredning. Tapeter, golv, mattor och lampor till lobbyn.']), 'navBygg');   // s11
   if(promenadRedo() && S.tips.stam) tips('promenad', L(['Three dogs are waiting for the evening walk on the beach!', 'Tre hundar väntar på kvällspromenaden längs stranden!']), 'sidPromenad');   // s10
+  if(S.guide.klar && !forbAntal() && S.tips.stam && forbLista().some((f) => f.n < f.tak && S.mynt >= f.pris)) tips('forb', L(['Improve your rooms for coins under Build. Every step makes the owners pay more!', 'Förbättra rummen för mynt under Bygg. Varje steg gör att ägarna betalar mer!']), 'navBygg');
   // K23: startpaketet en gång efter en bra dag, från pass 3, aldrig efter en dålig dag
   if(S.guide.klar && stamgaster().length && !S.tips.stam) tips('stam', L(['Happy dogs become regulars and come back on their own weekday. See them in Dogs.', 'Glada hundar blir stamgäster och kommer tillbaka på sin egen veckodag. Se dem under Hundar.']), 'navHundar');
 }
@@ -946,12 +971,12 @@ function ritaHud(){
     // p8: utanför temaveckan har säsongspasset samma plats (under temaveckan nås det från temagåvan)
     else if(passNu() && S.guide.klar) lista.splice(1, 0, ['sidPass', 'pass', L(['Pass', 'Pass']), passRedo(), () => M.oppna('pass')]);
     // u5: knappen heter efter det den säljer, och tiden som är kvar står i en röd lapp på ikonen (ingen prick)
-    if(startpaketAktivt() && !T.erbKnapp){ T.erbKnapp = true; P.h('erbjudande_visat', { kop: 'valpkorg', plats: 'knapp' }); }   // p1: knappen syns (en gång per speltillfälle)
+    if(startpaketAktivt() && !T.erbKnapp && erbjTa('valpkorg')){ T.erbKnapp = true; P.h('erbjudande_visat', { kop: 'valpkorg', plats: 'knapp' }); }   // p1: knappen syns (en gång per speltillfälle)
     // s7: hundutställningen på lördagar (prick tills hunden är anmäld)
     if(utstIdag() || (S.utst && !S.utst.hamtad)) lista.push(['sidUtst', 'pokal', L(['Dog show', 'Utställning']), !utstGjord(), () => M.oppna(S.utst && (utstGjord() || !S.utst.hamtad) ? 'utstBedom' : 'utst')]);
     // s10: kvällspromenaden när dagiset har stängt för dagen (prick tills den är gjord)
     if(promenadRedo()) lista.push(['sidPromenad', 'koppel', L(['Walk', 'Promenad']), true, () => M.oppna('promenad')]);
-    if(startpaketAktivt()) lista.push(['sidErbjudande', 'kop_valpkorg', L(D.KOP.valpkorg.namn), false, () => M.oppna('erbjudande'), tidKort((S.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)]);
+    if(startpaketAktivt() && T.erb === 'valpkorg') lista.push(['sidErbjudande', 'kop_valpkorg', L(D.KOP.valpkorg.namn), false, () => M.oppna('erbjudande'), tidKort((S.startpaket.visad + 72 * 3600e3 - Date.now()) / 1000)]);
     // fler än sex knappar: Mål går bort ur raden (målraden ovanför öppnar samma sak)
     if(lista.length > 6) lista.splice(lista.findIndex(([id]) => id === 'sidMal'), 1);
     const gap = (C.W - lista.length * d) / (lista.length + 1);
@@ -988,7 +1013,7 @@ function ritaBricka(){
       { prick: (id === 'navBygg' && kanBygga() && fas !== 'dag') || (id === 'navHundar' && garderobNy()) }); });
 }
 const garderobNy = () => !!S.garderobErbjuden && !S.tips.garderobSedd && S.guide.klar && S.sessioner >= 2 && !S.kop.garderob && !S.kop.tassbo;
-export const kanBygga = () => D.STATIONORDNING.some((id) => stationOppen(id) && !byggerNu(id) && nastaPris(id) != null && S.mynt >= nastaPris(id));
+export const kanBygga = () => D.STATIONORDNING.some((id) => stationOppen(id) && !byggerNu(id) && nastaPris(id) != null && S.mynt >= nastaPris(id)) || forbLista().some((f) => f.n < f.tak && S.mynt >= f.pris);
 
 // =====================================================================================================================
 // GUIDEN: spelaren gör varje steg (1c, K14, K15)
@@ -1128,7 +1153,7 @@ cv.addEventListener('wheel', (e) => { if(C.modal) M.skroll?.(-e.deltaY, true); e
 
 // ---------- erbjudandet (K23) ----------
 function kollaErbjudande(){
-  if(S.kop.valpkorg || S.kop.tassbo || S.startpaket.visad || S.sessioner < 3 || !S.guide.klar) return false;
+  if(S.kop.valpkorg || S.kop.tassbo || S.startpaket.visad || S.sessioner < 3 || !S.guide.klar || !erbjTa('valpkorg')) return false;
   S.startpaket.visad = Date.now(); spara(); return true;   // erbjudande_visat skickas när kvällsrutan ritar raden (p1)
 }
 
@@ -1185,7 +1210,7 @@ M.init({ spara, flyg, fest, mynt, betala, byggStart, nyHund, hund, malVarde, mal
   vanskapSumma, antalRaser, tricks, dagStr, ko, tips, nyMorgon, avbrytDag, oppnaDagen, betalning, godisKvar, hundBild, portratt, kladd, hex, antalGaster, harSkotare,
   temaGavaKlar, temaGava, hamtaTemaGava, temaDag, temaDagar, raknaUppdrag, hamtaTillbaka, hamtaNatt,
   idagStr, utstIdag, utstGjord, utstPoang, utstAnmal, utstHamta, promenadHundar, promenadKlar, inred, inredOppen, inredAger, inredVal,
-  godisKanSkicka, bastaStamgast, godisKod, godisTaEmot, sasong, passNu, passNiva, passKan, passRedo, passKanKopas, passHamta, passTassar, julkorgTid });
+  forbLista, forbAntal, forbattra, erbjTa, erbjFritt, godisKanSkicka, bastaStamgast, godisKod, godisTaEmot, sasong, passNu, passNiva, passKan, passRedo, passKanKopas, passHamta, passTassar, julkorgTid });
 P.startaButik(() => {});
 P.startaNotiser({ lage: () => { const imorgon = (new Date().getDay() + 1) % 7, st = stamgaster().find((h) => h.veckodag === imorgon);
   const b = Object.entries(S.bygger).sort((x, y) => x[1].klar - y[1].klar)[0];
@@ -1207,7 +1232,7 @@ if(!S.guide.klar) guideStart(); else kollaTillbaka(bortaSedan);
 function aterkomst(sedan){
   if(!sedan) return false; kollaTillbaka(sedan);
   const min = Math.round((Date.now() - sedan) / 60000); if(min < 30) return false;
-  S.sessioner++; autoRutor = 0; T.erbKnapp = false; spara(); P.h('ny_session', { min, n: S.sessioner }); return true;
+  S.sessioner++; autoRutor = 0; T.erbKnapp = false; T.erb = null; T.erbSkot = false; spara(); P.h('ny_session', { min, n: S.sessioner }); return true;
 }
 document.addEventListener('visibilitychange', () => { if(document.hidden){ T.dold = Date.now(); spara(); } else { dagen(); aterkomst(T.dold); T.dold = 0; } });
 musik(T.dag ? 'dag' : 'morgon');
@@ -1215,7 +1240,7 @@ document.fonts?.load?.('16px Pix').catch(() => {});
 requestAnimationFrame(loop);
 
 // för testerna och skärmbilderna
-window.SPEL = { S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
+window.SPEL = { forbattra, forbLista, erbjTa, S: () => S, T, C, kn: () => C.KN.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
   guideMal: () => { const m = guideMal(); if(!m) return null; const k = m.id ? C.KN.filter((q) => m.id.test(q.id)).pop() : null; return { text: m.text, drag: !!m.drag, ingen: !!m.ingen, mal: k ? { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h } : null, mal2: m.mal2 || null }; },
   cam, nastaNiva, guideStart, kollaTillbaka, aterkomst, datum: (d) => { testDatum = d || null; T.temaT = -9; temaTick(); return T.tema; }, oppna: (...a) => M.oppna(...a), oppnaDagen, skicka: (namn, id) => { const gs = T.dag?.gaster.find((q) => q.hund.namn === namn) || T.dag?.gaster.find((q) => q.id === namn); return skicka(gs, id); },
   utstAnmal, utstPoang, utstIdag, promenadRedo, passTassar, passNu, geKop: (k) => KOPGE.ge(k), inredVal, godisKod, godisTaEmot, godisKanSkicka, halsning: H,

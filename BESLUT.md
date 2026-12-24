@@ -437,3 +437,34 @@ Före och efter: https://kingensdator.taildec823.ts.net/rapport/pet-shop-tycoon-
   Spelet är utan musik tills han har godkänt låtarna. Butikstexterna lovar inte längre ukulele och gitarr.
 - Namnet behålls (spelet står inte i NAMNVAL.md). Inga priser på köp som är ute är ändrade.
 - `ios-linux/bygg.sh --bygge <nr> --fortsatt` fortsätter från signeringen när Apples kvot tar slut mitt i ett bygge.
+
+## Balansen (24 dec, grenen `balans`, inte släppt)
+
+Mätt med balansagenten (`adaptrar/petshoptycoonpuppyhotel.mjs`), 3 pass om dagen, 3 frön. Före = master 838f654.
+
+| Vad | Före | Efter |
+|---|---|---|
+| Allt upplåst | dag 5 | dag 23–24 |
+| Nio av tio köp kommer inom | 7,6 min | 3,8 min |
+| Något nytt, dag 1–14 | 6 av 14 dagar | 14 av 14 dagar |
+| Köparen (Tassbo allt-i-ett) mot gratisspelaren | 2,2 gånger fortare | 1,2 gånger |
+| Olika erbjudanden i samma pass | upp till 3, sju visningar | 1 |
+
+- **Bara nya spelare får de nya reglerna** (`S.regler` 2). En sparfil från före balansen får `regler` 1 och behåller sina mål,
+  byggtider, klädkrav och hundar per dag. Den som är mitt i guiden räknas som ny. Allt i sparfilen finns kvar.
+- **Förbättringarna** (Bygg → Förbättra, `FORB` i data.js): lobbyn och varje byggd station förbättras i steg, 210 steg totalt.
+  Varje steg ger 1 % mer betalt av alla hundar. Fem steg ger en stjärna på skylten. De finns för alla spelare.
+  Därför har gamla spelare något att lägga mynten på efter nivå 10.
+- **Målen per nivå** är högre och varje nivå från 2 kräver förbättringar (`REGLER2.mal`). Alla mål på nivån måste vara klara.
+- **Byggtider:** agilitybanan 5 och 45 min, poolen 45 min och 2 h, veterinärhörnan 2 och 6 h.
+- **Kläderna** låses upp jämnt över två veckor (`REGLER2.klader`), så att dag 7–14 alltid ger något.
+- **Hundar per dag:** högst två fler än nivån ger. Har fler stamgäster samma veckodag turas de om. Förut växte dagen utan gräns.
+- **Erbjudanden:** högst ett per spelpass (`erbjTa`). Hundskötaren, Spavingen och Garderoben turas om, var tredje pass var, och
+  hundskötaren visas en kväll i passet i stället för varje kväll. Butiken och «Det saknas mynt» är svar på spelaren och räknas inte.
+- **Dagens gåva** backar inte längre efter en missad dag.
+- **Priset i pengar** («5 000 mynt = pris») står överst i Bygg, Förbättra och Inredning när köp visas.
+- Inget pris och inget innehåll i köpen är ändrat. Nya texter finns på alla 15 språk.
+- **Tre krav är inte aktuella:** spelet säljer inget sätt att hoppa över väntan, och köpta mynt är samma mynt som man tjänar.
+- Prov: `node spel/testa.cjs` (sv, de och 430×932) är utan fel, liksom i18n-koll och kopkollen. Sparfil från dag 4 i dagens version laddad i
+  webbläsaren: nivå, mynt, hundar och mål är oförändrade. Tio minuter spelade med riktiga tryck: nivå 2 efter 1,1 min, nivå 3 efter 7,2 min.
+- Kravet (`node krav.mjs petshoptycoonpuppyhotel`): I BALANS, 20 av 23 mål klaras (mätt 2026-12-24 11:51 UTC). De tre övriga är inte aktuella.
